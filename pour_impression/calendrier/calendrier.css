@@ -28,7 +28,6 @@
   margin: 0;
   font-size: 16px;
   font-weight: bold;
-  color: var(--sousabri-fonce);
 }
 .calendrier__suite {
   font-size: 10px;
@@ -66,7 +65,6 @@
   padding: 0.8mm 0;
   font-size: 9px;
   font-weight: bold;
-  color: var(--sousabri-fonce);
   text-align: center;
   border-bottom: 1px solid var(--gris-bordure);
 }
@@ -81,18 +79,13 @@
 .tableau-semis__nom {
   padding: 0 1mm;
   font-size: 12px;
-  border-bottom: 0.5px solid var(--gris-clair);
+  border-bottom: 0.5px solid var(--gris-bordure);
 }
 .tableau-semis__case {
   padding: 0 0.4mm;
   vertical-align: middle;
-  border-bottom: 0.5px solid var(--gris-clair);
-  border-left: 0.5px solid var(--blanc);
-}
-/* Mois courant (écran seulement, retiré à l'impression) */
-.tableau-semis__titre--actuel,
-.tableau-semis__case--actuel {
-  background: var(--bleu-clair);
+  border-bottom: 0.5px solid var(--gris-bordure);
+  border-left: 0.5px solid var(--gris-clair);
 }
 
 /* ----- Barres de semis : verte = sous abri, marron = pleine terre ----- */
@@ -100,7 +93,7 @@
   display: block;
   height: 1.8mm;
   margin: 0.3mm 0;
-  border-radius: 0.4mm;
+  border-radius: 0.2mm;
 }
 .barre--abri {
   background: var(--sousabri-moyen);
@@ -123,15 +116,5 @@
 .barre--legende {
   width: 6mm;
   margin: 0;
-}
-
-/* =============================================
-   IMPRESSION (le reste vient de styles_communs_pourimpression.css)
-   ============================================= */
-@media print {
-  .tableau-semis__titre--actuel,
-  .tableau-semis__case--actuel {
-    background: none;
-  }
 }
 

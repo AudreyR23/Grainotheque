@@ -19,7 +19,7 @@
       </span>
       <nav class="ligne ligne--pleine">
         <button v-if="etat.aEnregistrer.length > 0" type="button" class="btn btn--etape" @click="aller('appEnCours')">En cours ({{ etat.aEnregistrer.length }})</button>
-        <button type="button" class="btn" :class="{ 'btn--etape': etat.varieteOuverte }" @click="ouvrirVariete()">➕ Nouvelle variété</button>
+        <button type="button" class="btn" :class="{ 'btn--etape': etat.varieteOuverte }" @click="ouvrirVariete()">Nouvelle variété</button>
         <button type="button" class="btn" @click="aller('appMillesime')">Nouveau millésime</button>
       </nav>
       <p v-if="etat.erreurChargement" class="texte texte--erreur texte--gras entete__message">{{ etat.erreurChargement }}</p>
@@ -53,29 +53,34 @@
       <!-- ===== Variété ===== -->
       <div id="appVariete">
       <section>
-        <div class="ligne ligne--entre">
-          <h2>Nouvelle variété</h2>
-          <button type="button" class="btn" @click="etat.varieteOuverte = !etat.varieteOuverte">{{ etat.varieteOuverte ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span></button>
+        <div class="groupe">
+          <div class="ligne ligne--entre">
+            <h2>Nouvelle variété</h2>
+            <button type="button" class="btn" @click="etat.varieteOuverte = !etat.varieteOuverte">{{ etat.varieteOuverte ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span></button>
+          </div>
         </div>
         <div v-show="etat.varieteOuverte">
-        <div class="ligne">
-          <button type="button" class="btn" @click="reinitialiserVariete()">↩ Réinitialiser</button>
+        <div class="groupe">
+          <div class="ligne ligne--entre">
+            <div class="ligne">
+              <label class="texte texte--titre texte--discret" for="v-base">Modèle de base</label>
+              <div class="menu">
+                <input type="search" id="v-base" class="champ" autocomplete="off"
+                  :placeholder="etat.menuOuvert === 'v-base' && libelleDe(optionsEspeces, etat.varieteBase) ? libelleDe(optionsEspeces, etat.varieteBase) : 'Chercher un modèle…'"
+                  :value="etat.menuOuvert === 'v-base' ? etat.recherches['v-base'] : libelleDe(optionsEspeces, etat.varieteBase)"
+                  @input="saisirRecherche('v-base', $event)" @focus="ouvrirRecherche('v-base')" @click="ouvrirRecherche('v-base')" @blur="fermerRecherche('v-base')" />
+                <ul class="menu__liste" v-show="etat.menuOuvert === 'v-base'" @mousedown.prevent>
+                  <li v-for="o in resultatsEspece.affiches" :key="o.valeur" class="menu__item" :class="{ 'menu__item--choisi': o.valeur === etat.varieteBase }" @click="choisirRecherche('v-base', etat, 'varieteBase', o.valeur)">{{ o.libelle }}</li>
+                  <li v-if="resultatsEspece.affiches.length === 0" class="menu__item menu__item--vide">Aucun résultat</li>
+                  <li v-else-if="resultatsEspece.autres" class="menu__item menu__item--vide">… {{ resultatsEspece.autres }} autres, précise ta recherche</li>
+                </ul>
+              </div>
+            </div>
+            <button type="button" class="btn" @click="reinitialiserVariete()">Réinitialiser</button>
+          </div>
         </div>
         <p v-if="etat.bandeaux.variete" class="encart encart--succes texte texte--succes">🔗 Graines à identifier ({{ etat.bandeaux.variete.nb }} {{ pluriel(etat.bandeaux.variete.nb, 'étiquette') }}) : crée la variété, tu reviendras au millésime ensuite.</p>
 
-        <div class="groupe">
-          <label class="texte texte--titre texte--discret" for="v-base">Modèle de base (pré-remplit le formulaire)</label>
-          <div class="menu">
-            <input type="search" id="v-base" class="champ" autocomplete="off"
-              :placeholder="etat.menuOuvert === 'v-base' && libelleDe(optionsEspeces, etat.varieteBase) ? libelleDe(optionsEspeces, etat.varieteBase) : 'Chercher un modèle…'"
-              :value="etat.menuOuvert === 'v-base' ? etat.recherches['v-base'] : libelleDe(optionsEspeces, etat.varieteBase)"
-              @input="saisirRecherche('v-base', $event)" @focus="ouvrirRecherche('v-base')" @click="ouvrirRecherche('v-base')" @blur="fermerRecherche('v-base')" />
-            <ul class="menu__liste" v-show="etat.menuOuvert === 'v-base'" @mousedown.prevent>
-              <li v-for="o in resultatsEspece.affiches" :key="o.valeur" class="menu__item" :class="{ 'menu__item--choisi': o.valeur === etat.varieteBase }" @click="choisirRecherche('v-base', etat, 'varieteBase', o.valeur)">{{ o.libelle }}</li>
-              <li v-if="resultatsEspece.affiches.length === 0" class="menu__item menu__item--vide">Aucun résultat</li>
-              <li v-else-if="resultatsEspece.autres" class="menu__item menu__item--vide">… {{ resultatsEspece.autres }} autres, précise ta recherche</li>
-            </ul>
-          </div>        </div>
 
         <div class="grille">
           <div class="groupe">
@@ -247,9 +252,11 @@
       <!-- ===== Millésime ===== -->
       <div id="appMillesime">    
       <section>
+                <div class="groupe">
+
         <div class="ligne ligne--entre">
           <h2>Nouveau millésime</h2>
-          <button type="button" class="btn" @click="reinitialiserMillesime()">↩ Réinitialiser</button>
+          <button type="button" class="btn" @click="reinitialiserMillesime()">Réinitialiser</button>
         </div>
         <p v-if="etat.bandeaux.millesime" class="encart encart--succes texte texte--succes">
           <template v-if="etat.bandeaux.millesime.type === 'graines'">🔗 Variété « {{ etat.bandeaux.millesime.nom }} » créée — choisis l'origine et la quantité de tes graines.</template>
@@ -274,10 +281,10 @@
         <div v-if="ligneSansVariete" class="groupe">
           <span class="texte texte--discret">Variété déjà dans la liste : choisis-la dans le menu « Variété » ci-dessous. Sinon :</span>
           <div class="ligne">
-            <button type="button" class="btn" @click="allerCreerVariete()">➕ Créer la variété</button>
+            <button type="button" class="btn" @click="allerCreerVariete()">Créer la variété</button>
           </div>
         </div>
-
+</div>
         <div class="grille">
           <div class="groupe">
             <label class="texte texte--titre texte--discret" for="m-variete">Variété <span class="badge badge--obligatoire">obligatoire</span></label>
@@ -311,10 +318,14 @@
   v-model="etat.millesime.annee" />
           </div>
         </div>
-        <p v-if="millesimesMemeAnnee.length" class="texte texte--info">
-          Déjà {{ millesimesMemeAnnee.length }} {{ pluriel(millesimesMemeAnnee.length, 'millésime') }} {{ etat.millesime.annee }} pour cette variété :
+        <div class="groupe">      
+        <div v-if="millesimesMemeAnnee.length"
+               class="encart encart--info">
+            <div class="texte"> <span class="texte--gras texte--info">Déjà {{ millesimesMemeAnnee.length }} {{ pluriel(millesimesMemeAnnee.length, 'millésime') }} {{ etat.millesime.annee }} : </span>
           <template v-for="(x, i) in millesimesMemeAnnee" :key="x.id"><template v-if="i > 0"> ; </template>{{ x.origine || 'origine ?' }}<template v-if="x.qtte"> ({{ x.qtte }} graines)</template></template>.
-        </p>
+</div>
+</div>
+</div>  
         <div class="groupe">
           <span class="texte texte--titre texte--discret">Origine <span class="badge badge--obligatoire">obligatoire</span></span>
           <div class="ligne">
@@ -344,6 +355,7 @@
           </div>
           <p v-if="varieteVerrouillee && !etat.millesime.origine" class="texte texte--erreur texte--gras">Origine non reconnue : choisis-la à la main.</p>
         </div>
+          <div class="groupe">    
 
         <div class="ligne">
           <label class="case">
@@ -355,7 +367,7 @@
             <span class="case__texte">Plante mère</span>
           </label>
         </div>
-
+          </div>
         <div class="grille">
         <div v-if="etat.millesime.sachet" class="groupe">
           <label class="texte texte--titre texte--discret" for="m-qtte">Quantité de graines <span class="badge badge--obligatoire">obligatoire</span></label>
