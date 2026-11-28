@@ -243,9 +243,9 @@
             </div>
             <div v-for="l in etat.encart.lignes"
                  :key="l.id"
-                 class="texte texte--info">{{ dateAffichee(l.date) }} · mil. {{ l.original ? 'or.' : (l.anneeMil || '?') }} · {{ l.godets }} × {{ l.graines }}<template v-if="l.ou.length"> · {{ l.ou.join(', ') }}</template></div>
+                 class="texte texte--gras texte--info">{{ dateAffichee(l.date) }} · mil. {{ l.original ? 'or.' : (l.anneeMil || '?') }} · {{ l.godets }} × {{ l.graines }}<template v-if="l.ou.length"> · {{ l.ou.join(', ') }}</template></div>
             <div v-if="etat.encart.autres"
-                 class="texte texte--info">… et {{ etat.encart.autres }} {{ pluriel(etat.encart.autres, 'autre') }}</div>
+                 class="texte texte--gras texte--info">… et {{ etat.encart.autres }} {{ pluriel(etat.encart.autres, 'autre') }}</div>
             <div v-if="etat.encart.dejaDansListe"
                  class="texte texte--erreur texte--gras">⚠ Déjà dans ta liste à enregistrer</div>
           </div>

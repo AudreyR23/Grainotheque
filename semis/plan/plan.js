@@ -142,21 +142,23 @@ const etat = Vue.reactive({
   modeTablette: 'auto',      // 'auto' | 'oui' | 'non' (option du widget)
   coupuresVisibles: false,   // lignes de coupe A3 affichées
   colonnesManquantes: [],    // colonnes nécessaires absentes (ex. 'Semis.Positions')
-  succes: '',                // message de succès (disparaît seul)
+  zoneActive: null,          // label de la zone cliquée (filtre du panneau), null = toutes
+  recherche: '',             // texte tapé dans le champ du panneau
+  etiquetteChoisie: null,    // id de la ligne Semis choisie dans le panneau (pose en 2 touches)
+  panneau: [],               // plantes affichées dans le panneau (voir recalculerPanneau)
+  succes: '',              // message de succès (disparaît seul)
   erreur: '',                // erreur de sauvegarde (jusqu'au prochain clic)
   message: ''                // erreur de chargement, jusqu'au prochain chargement réussi
 });
 const afficherSucces = creerMessageTemporaire(texte => { etat.succes = texte; });
 effacerAuClic(() => { etat.erreur = ''; });
 
-// Données qui ne sont pas lues par le HTML (pas encore migré)
-let zoneActive   = null;
+// Données qui ne sont pas lues par le HTML (le panneau en reçoit une copie dans etat.panneau)
 let records      = [];
 let recordsParId = new Map();   // id de la ligne Semis → enregistrement
 let placements = [];             // [{ uid, pid, x, y, n }]  pid = id de la ligne Semis
 let nextUid = 1;
 let signaturePositions = '';
-let etiquetteChoisie = null;   // id de la ligne Semis choisie dans le panneau (pose en 2 touches)
 let finGlissement = 0;
 
 /* =============================================
@@ -172,6 +174,15 @@ Vue.createApp({
   }
 }).mount('#appBarre');
 
+Vue.createApp({
+  setup() {
+    return { etat, tabletteActive, choisirZone, choisirEtiquette, peutGlisser, commencerGlissement };
+  }
+}).mount('#appPanneau');
+
+// Le filtre du panneau change (texte tapé, zone cliquée) : la liste est recalculée
+Vue.watch(() => [etat.recherche, etat.zoneActive], recalculerPanneau);
+
 /* =============================================
    MODE TABLETTE
    ============================================= */
@@ -182,8 +193,7 @@ function tabletteActive() {
 }
 
 function appliquerModeTablette() {
-  // Lu par le CSS du panneau (body[data-tablette]) tant qu'il n'est pas migré ; la barre lit tabletteActive()
-  document.body.dataset.tablette = tabletteActive() ? 'oui' : 'non';
+  // La barre et le panneau lisent tabletteActive() eux-mêmes ; le SVG (pas encore migré) est redessiné
   renderAll();   // la croix × et la poignée changent de taille
 }
 
@@ -228,7 +238,7 @@ function modifierNombre(uid) {
   p.n = Number.isFinite(max) ? Math.min(n, Math.max(1, max)) : n;
   etat.modifie = true;
   renderPlants();
-  renderPanel();
+  recalculerPanneau();
 }
 
 function maxPlacements(r) {
@@ -344,14 +354,8 @@ grist.onRecords(afficherSemis, { includeColumns: 'normal' });
 function choisirMode(m) {
   etat.mode = m;
   vp.classList.toggle('edit-mode', m === 'edit' || m === 'select');
-  document.getElementById('zone-label').textContent = {
-    edit:   '✏️ Glisser les zones · Clic droit = pivoter',
-    plant:  '🌱 Toucher une plante puis toucher le plan',
-    select: '⬚ Tracer un rectangle, puis glisser la sélection',
-    view:   'Cliquer sur une zone'
-  }[m];
   if (m !== 'select') { selection.zones.clear(); selection.plants.clear(); }
-  if (m !== 'plant') etiquetteChoisie = null;
+  if (m !== 'plant') etat.etiquetteChoisie = null;
   renderAll();
 }
 
@@ -412,7 +416,7 @@ function renderZones() {
   layer.innerHTML = '';
   ZONES_DEF.forEach(z => {
     const st  = getZoneState(z);
-    const sel = zoneActive === z.label;
+    const sel = etat.zoneActive === z.label;
     const g   = document.createElementNS('http://www.w3.org/2000/svg','g');
     g.id      = 'zg-' + z.id;
     g.classList.add('zone-group');
@@ -554,68 +558,58 @@ function removePlacement(uid) {
   placements = placements.filter(p => p.uid !== uid);
   etat.modifie = true;
   renderPlants();
-  renderPanel();
+  recalculerPanneau();
 }
 
-function renderAll() { renderZones(); renderPlants(); renderPanel(); renderSelection(); }
+function renderAll() { renderZones(); renderPlants(); recalculerPanneau(); renderSelection(); }
 
 /* =============================================
-   PANEL
+   PANNEAU (#appPanneau)
    ============================================= */
-function renderPanel() {
-  const list   = document.getElementById('panel-list');
-  const search = (document.getElementById('search').value || '').toLowerCase();
-  const ouOk   = zoneActive ? (ZONE_MAP[zoneActive] || [zoneActive]) : null;
+// Lieux d'une ligne Semis (onRecords donne la ChoiceList sans le 'L')
+function lieuxDe(r) {
+  return Array.isArray(r.Ou) ? r.Ou : (r.Ou ? [r.Ou] : []);
+}
 
-  const filtered = records.filter(r => {
-    const txt = ((r.Nom || '') + ' ' + (r.Variete || '')).toLowerCase();
-    if (!txt.includes(search)) return false;
-    if (!ouOk) return true;
-    const vals = Array.isArray(r.Ou) ? r.Ou : (r.Ou ? [r.Ou] : []);
-    return vals.some(v => ouOk.includes(v));
-  });
-
-  list.innerHTML = '';
-  if (!filtered.length) {
-    list.innerHTML = '<div style="color:var(--gris);font-size:9px;padding:6px;text-align:center">Aucune plante</div>';
-    return;
-  }
+// Copie dans etat.panneau des plantes à afficher, filtrées par le texte tapé et la zone cliquée.
+// À appeler après chaque changement des étiquettes posées (le watch s'occupe des filtres).
+function recalculerPanneau() {
+  const saisie = normaliser(etat.recherche);
+  const lieuxZone = etat.zoneActive ? (ZONE_MAP[etat.zoneActive] || [etat.zoneActive]) : null;
   const totaux = totauxPieds();
-  filtered.forEach(r => {
-    const nbPlaces = totaux.get(r.id) || 0;
-    const nbMax    = maxPlacements(r);
-    const complet  = nbMax - nbPlaces <= 0;
-
-    const div = document.createElement('div');
-    div.className = 'etiquette-item' + (complet ? ' placed' : '');
-    const c = couleurType(r.Type);
-    div.style.setProperty('--fond', c.fond);
-    div.style.setProperty('--bord', c.bord);
-    div.dataset.id = r.id;
-    if (r.id === etiquetteChoisie) div.classList.add('choisie');
-    div.addEventListener('click', () => {
-      if (Date.now() - finGlissement < 400) return;
-      if (etat.mode !== 'plant' || complet) return;
-      etiquetteChoisie = (etiquetteChoisie === r.id) ? null : r.id;   // re-toucher = désélectionner
-      renderPanel();
+  etat.panneau = records
+    .filter(r => correspondRecherche(normaliser((r.Nom || '') + ' ' + (r.Variete || '')), saisie))
+    .filter(r => !lieuxZone || lieuxDe(r).some(l => lieuxZone.includes(l)))
+    .map(r => {
+      const places = totaux.get(r.id) || 0;
+      const max = maxPlacements(r);
+      const c = couleurType(r.Type);
+      return {
+        id: r.id, nom: r.Nom || '', variete: r.Variete || '', lieux: lieuxDe(r).join(', '),
+        places, max, complet: max - places <= 0, fond: c.fond, bord: c.bord
+      };
     });
+}
 
-    const ouStr = Array.isArray(r.Ou) ? r.Ou.join(', ') : (r.Ou || '');
-    const compteur = (Number.isFinite(nbMax) && nbMax > 1)
-      ? `<span class="compteur">${nbPlaces}/${nbMax}</span>` : '';
+// Clic sur une zone du plan (ou ✕ du panneau avec null) : filtre du panneau
+function choisirZone(label) {
+  etat.zoneActive = label;
+  renderZones();   // contour de la zone choisie (calque pas encore migré)
+}
 
-    div.innerHTML = `<div class="nom">${echapper(r.Nom)}${compteur}</div>
-      <div class="var">${echapper(r.Variete)}</div>
-      ${ouStr ? `<div class="ou">📍 ${echapper(ouStr)}</div>` : ''}`;
+// Pose en deux touches : toucher la plante, puis le plan ; re-toucher = désélectionner
+function choisirEtiquette(p) {
+  if (Date.now() - finGlissement < 400) return;   // fin d'un glissement, pas un vrai clic
+  if (etat.mode !== 'plant' || p.complet) return;
+  etat.etiquetteChoisie = etat.etiquetteChoisie === p.id ? null : p.id;
+}
 
-    if (!complet && etat.mode === 'plant' && !matchMedia('(pointer: coarse)').matches) {
-      div.draggable = true;
-      div.addEventListener('dragstart', e => {
-        e.dataTransfer.setData('plantId', r.id);
-      });
-    }
-    list.appendChild(div);
-  });
+// Glisser-déposer depuis le panneau : à la souris seulement
+function peutGlisser(p) {
+  return etat.mode === 'plant' && !p.complet && !matchMedia('(pointer: coarse)').matches;
+}
+function commencerGlissement(e, p) {
+  e.dataTransfer.setData('plantId', p.id);
 }
 
 
@@ -623,14 +617,11 @@ function renderPanel() {
    DRAG ZONES (mode edit)
    ============================================= */
 function onZoneMouseDown(e, z) {
-  if (etat.mode === 'plant' && etiquetteChoisie) return;
+  if (etat.mode === 'plant' && etat.etiquetteChoisie) return;
   if (etat.mode === 'select') { demarrerDeplacementSelection(e, 'zone', z.id); return; }
   if (etat.mode !== 'edit') {
     // Mode view/plant → sélection de zone
-    zoneActive = z.label;
-    document.getElementById('zone-label').textContent = '📍 ' + z.label;
-    renderZones();
-    renderPanel();
+    choisirZone(z.label);
     return;
   }
   e.preventDefault();
@@ -682,7 +673,7 @@ function poserEtiquette(id, pt) {
   }
   etat.modifie = true;
   renderPlants();
-  renderPanel();
+  recalculerPanneau();
 }
 svg.addEventListener('drop', e => {
   if (etat.mode !== 'plant') return;
@@ -692,12 +683,11 @@ svg.addEventListener('drop', e => {
   poserEtiquette(id, svgPoint(e, svg));
 });
 svg.addEventListener('click', e => {
-  if (etat.mode !== 'plant' || !etiquetteChoisie) return;
+  if (etat.mode !== 'plant' || !etat.etiquetteChoisie) return;
   if (e.target.closest('.placed-label')) return;   // un clic sur une étiquette ne pose rien
-  poserEtiquette(etiquetteChoisie, svgPoint(e, svg));
-  const r = recordsParId.get(etiquetteChoisie);
-  if (!r || resteAPlacer(r) <= 0) etiquetteChoisie = null;   // quota atteint : on désélectionne
-  renderPanel();
+  poserEtiquette(etat.etiquetteChoisie, svgPoint(e, svg));
+  const r = recordsParId.get(etat.etiquetteChoisie);
+  if (!r || resteAPlacer(r) <= 0) etat.etiquetteChoisie = null;   // quota atteint : on désélectionne
 });
 
 
@@ -878,7 +868,7 @@ function reinitialiserPlantes() {
   placements = [];
   etat.modifie = true;
   renderPlants();
-  renderPanel();
+  recalculerPanneau();
 }
 /* =============================================
    IMPRESSION A3 PAYSAGE + LIGNES DE COUPE

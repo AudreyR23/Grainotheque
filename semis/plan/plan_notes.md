@@ -11,7 +11,8 @@ Plan du jardin en SVG. Il affiche des zones (formes, rotation) et des étiquette
 ## Refonte en Vue (zone par zone)
 Zones prévues : `#appBarre`, `#appPanneau`, `#appZones`, `#appPlantes`, `#appNoms`, `#appSelection`, `#appImpression`. L'outil doit marcher à chaque étape.
 - **Étape 1 (26/11)** : barre d'outils = zone Vue `#appBarre` (`header.entete.barre`), classes communes (`btn`, `btn--etape` pour le mode choisi et les coupures visibles, `btn--enregistrer`, `statut`, `entete__message`) ; `btn--compact` local (PC), taille du commun en mode tablette. État partagé `etat` (mode, modifie, enCours, nbPlantes, tailleEtiquettes, modeTablette, coupuresVisibles, colonnesManquantes, succes, erreur, message). `onRecords(…, { includeColumns: 'normal' })`. Alerte « colonnes manquantes » (`COLONNES_SEMIS`, `COLONNES_PLAN`) : aucune étiquette et sauvegarde bloquée. Plan lu avec `tableEnLignes`. Code mort retiré : `trapeze2`, `.zoom-controls`/`.zoom-btn`, `.zone-label`, double test du déplacement du plan, badge de mode, `majStatut`/`messageJusqua`, ancien CSS de la barre.
-- Encore en JS « à l'ancienne » (étapes suivantes) : panneau, calques SVG, sélection, impression (`innerHTML`, `getElementById`, `body[data-tablette]`).
+- **Étape 2 (28/11)** : panneau = zone Vue `#appPanneau` (`div.zone-transparente` > `aside.panneau`). `etat` gagne `zoneActive`, `recherche` (`v-model`), `etiquetteChoisie`, `panneau`. `recalculerPanneau()` (remplace `renderPanel`) copie les plantes filtrées dans `etat.panneau` ; un `Vue.watch` sur `[recherche, zoneActive]` la relance. Recherche avec `normaliser` + `correspondRecherche` (sans accents, plusieurs mots). Fonctions de la zone : `choisirZone` (✕ = toutes les zones), `choisirEtiquette`, `peutGlisser`, `commencerGlissement`. Consignes du mode écrites dans le HTML. Tablette : `panneau--tablette` (variables `--taille-plante`, `--marge-plante`) ; `body[data-tablette]` supprimé. Plante choisie en orange, lieu en violet (`--ici-fonce`).
+- Encore en JS « à l'ancienne » (étapes suivantes) : calques SVG, sélection, impression (`innerHTML`, `getElementById`).
 
 ## Données
 - **Semis** : lit Nom, Variete, Type, Ou (ChoiceList, reçue sans 'L'), Plantes, A_produire, Positions.
@@ -23,6 +24,7 @@ Zones prévues : `#appBarre`, `#appPanneau`, `#appZones`, `#appPlantes`, `#appNo
 ## Fonctionnalités
 - Plusieurs étiquettes par ligne Semis, quota = colonne Plantes (la valeur de Plantes n'est jamais modifiée).
 - Nombre de pieds par étiquette (pastille sur l'étiquette) ; reste à placer = Plantes - somme des pieds posés.
+- Panneau : filtre par zone cliquée sur le plan (✕ pour revenir à toutes) et par texte ; compteur posés/quota.
 - Noms de zones dans un calque séparé, toujours horizontaux, au-dessus et alignés à gauche de la boîte englobante, avec halo blanc.
 - Modes : Vue, Éditer zones, Placer plantes, Sélection (rectangle puis déplacement de groupe). Le mode en cours = bouton orange.
 - Couleurs d'étiquettes selon le type (reconnu par l'emoji).
@@ -35,6 +37,7 @@ Zones prévues : `#appBarre`, `#appPanneau`, `#appZones`, `#appPlantes`, `#appNo
 - Pendant un glissement, on ne modifie que l'attribut `transform` de l'élément (mémorisé dans `drag`), sans reconstruire le SVG.
 - `signaturePositions` : `placements` n'est reconstruit que si les Positions ont changé.
 - `etat.modifie = true` bloque la relecture de Grist (étiquettes et zones) jusqu'à la sauvegarde.
+- Après tout changement des étiquettes posées : appeler `recalculerPanneau()` (les filtres passent par le watch).
 - Événements `pointer*` (souris et tactile), `capturer(e)` pour le tactile, `touch-action: none` en CSS.
 - FACTEUR_PLAN = 1.6 (zoom des zones par rapport aux coordonnées enregistrées).
 
@@ -50,3 +53,4 @@ Zones prévues : `#appBarre`, `#appPanneau`, `#appZones`, `#appPlantes`, `#appNo
 - Vérifier que `prompt()` fonctionne sur la vraie tablette, sinon boutons − et +.
 - Grille de fond : `<pattern id="grid">` défini mais aucun rectangle ne l'utilise (à remettre ou à retirer).
 - Noms de zones : ne déplacer que le nom de la zone glissée (`placerNom`), seulement si les glissements sont saccadés.
+- Commun (discussion à part) : `normaliser` ne transforme pas « œ » en « oe » (« coeur » ne trouve pas « Cœur »).

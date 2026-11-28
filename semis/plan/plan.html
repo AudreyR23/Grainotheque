@@ -44,14 +44,33 @@
 </header>
 
 <div class="app">
-  <!-- Panel gauche -->
-  <div class="panel" id="panel">
-    <div class="panel-title">🪏 Plan</div>
-    <div class="panel-zone-label" id="zone-label">Cliquer sur une zone</div>
-    <div class="panel-filter">
-      <input type="text" id="search" placeholder="🔍 Rechercher…" oninput="renderPanel()">
-    </div>
-    <div class="panel-list" id="panel-list"></div>
+  <!-- Panneau de gauche : zone transparente, c'est l'aside qui se place dans .app -->
+  <div id="appPanneau" class="zone-transparente">
+    <aside class="panneau" :class="{ 'panneau--tablette': tabletteActive() }">
+      <div class="panneau__entete">
+        <p class="texte texte--titre texte--gras">🪏 Plan</p>
+        <div v-if="etat.zoneActive" class="ligne ligne--entre">
+          <span class="texte texte--ici texte--gras">📍 {{ etat.zoneActive }}</span>
+          <button type="button" class="btn btn--suppr" title="Voir les plantes de toutes les zones" @click="choisirZone(null)">✕</button>
+        </div>
+        <p v-if="etat.mode === 'edit'" class="texte texte--note">✏️ Glisser les zones · Clic droit = pivoter</p>
+        <p v-else-if="etat.mode === 'plant'" class="texte texte--note">🌱 Toucher une plante puis toucher le plan</p>
+        <p v-else-if="etat.mode === 'select'" class="texte texte--note">⬚ Tracer un rectangle, puis glisser la sélection</p>
+        <p v-else-if="!etat.zoneActive" class="texte texte--note">Cliquer sur une zone</p>
+        <input type="search" class="champ champ--compact" placeholder="🔍 Rechercher…" autocomplete="off" v-model="etat.recherche">
+      </div>
+      <ul class="panneau__liste">
+        <li v-for="p in etat.panneau" :key="p.id" class="panneau__plante" :class="{ 'panneau__plante--complet': p.complet, 'panneau__plante--choisie': etat.etiquetteChoisie === p.id }" :style="{ '--fond': p.fond, '--bord': p.bord }" :draggable="peutGlisser(p)" @dragstart="commencerGlissement($event, p)" @click="choisirEtiquette(p)">
+          <div class="ligne ligne--entre">
+            <span class="panneau__nom">{{ p.nom }}</span>
+            <span v-if="Number.isFinite(p.max) && p.max > 1" class="panneau__compteur">{{ p.places }}/{{ p.max }}</span>
+          </div>
+          <div v-if="p.variete" class="panneau__variete">{{ p.variete }}</div>
+          <div v-if="p.lieux" class="panneau__lieu">📍 {{ p.lieux }}</div>
+        </li>
+        <li v-if="etat.charge && !etat.panneau.length" class="texte texte--discret panneau__vide">Aucune plante</li>
+      </ul>
+    </aside>
   </div>
 
   <!-- Plan -->
