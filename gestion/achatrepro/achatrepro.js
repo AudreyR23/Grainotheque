@@ -374,7 +374,7 @@ Vue.watch(() => etat.millesime.planteMere, coche => {
 Vue.watch(() => etat.issuEtiquettes, async actif => {
   etat.erreurEtiquettes = '';
   etat.etiquettesChargees = false;
-  if (!actif) { annulerLigneAttente(); return; }
+  if (!actif) { viderSaisieMillesime(); return; }   // on repart d'un formulaire d'achat vierge
   try {
     await chargerSemisEnAttente();
   } catch (e) {
@@ -712,11 +712,13 @@ function ajouterALaListe() {
 }
 
 function viderSaisieMillesime() {
-  // Après « Ajouter » : on garde l'année, l'origine, le nombre de saisons et la nature ; on vide le reste
+  // Après « Ajouter » : on garde l'année et la nature (sachet / plante mère) ; on vide le reste.
+  // L'origine n'est gardée que pour « Issu de mes étiquettes » (souvent Monjardin).
   Object.assign(etat.millesime, {
-    varieteId: '', qtte: '', sachetsReels: '',
+    varieteId: '', nbSaisons: 'or.', qtte: '', sachetsReels: '',
     anneePlantation: '', nbPlants: '', typePlant: '', lieux: []
   });
+  if (!etat.issuEtiquettes) etat.millesime.origine = '';
   etat.ligneAttenteId = '';
   etat.parcoursLigne = false;
   etat.bandeaux.millesime = null;

@@ -9,7 +9,6 @@ const TEXTES = {
 // Colonnes lues : si l'une manque (renommée, supprimée), le calendrier ne s'affiche pas
 const COLONNES_MILLESIMES = ['NomVariete', 'Nb_sachets'];
 const COLONNES_VARIETES = ['Nom', 'Variete', 'Type', 'NomVariete', 'Semis_sous_abris', 'Semis_pleine_terre'];
-const MOIS_COURANT = new Date().getMonth() + 1;   // colonne surlignée à l'écran (pas à l'impression)
 const LIGNES_PAR_COLONNE = 30;   // plantes par colonne (2 colonnes par feuille) : à ajuster après le test d'impression
 // Données lues dans Grist
 const recordsParId = {
@@ -39,7 +38,7 @@ Vue.createApp({
 
 Vue.createApp({
   setup() {
-    return { etat, LISTE_MOIS, MOIS_COURANT };
+    return { etat, LISTE_MOIS};
   }
 }).mount('#appPages');
 

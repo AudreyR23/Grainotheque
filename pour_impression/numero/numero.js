@@ -27,9 +27,6 @@ function imprimer() {
   window.print();
 }
 
-// Une erreur reste affichée jusqu'au prochain clic (phase de capture : effacée avant que le bouton agisse)
-effacerAuClic(() => { etat.message = ''; });
-
 Vue.createApp({
   setup() {
     return { etat, pluriel, imprimer };
