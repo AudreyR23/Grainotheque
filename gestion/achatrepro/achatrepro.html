@@ -38,7 +38,7 @@
                 <div><strong>{{ libelle(b.variete) }}</strong><span v-if="b.variete.type" class="carte__type">{{ b.variete.type }}</span></div>
                 <div class="texte texte--discret">
                   Millésime {{ b.annee }} · {{ b.origine }} · {{ b.nbSaisons === 'or.' ? 'original' : b.nbSaisons + ' ' + pluriel(Number(b.nbSaisons), 'saison') }}
-                  <template v-if="b.planteMere"> · 🌱 plante mère : {{ b.nbPlants }} {{ pluriel(b.nbPlants, 'plant') }}, plantée en {{ b.anneePlantation }} · {{ b.lieux.join(', ') }}</template>
+                  <template v-if="b.planteMere"> · 🌱 plante mère : {{ b.nbPlants }} {{ pluriel(b.nbPlants, 'plant') }}, plantée en {{ b.anneePlantation }}</template>
                   <template v-else> · {{ b.qtte }} {{ pluriel(b.qtte, 'graine') }}</template>
                   <template v-if="b.don > 0"> · don : {{ b.don }} {{ pluriel(b.don, 'sachet') }}</template>
                 </div>
@@ -321,7 +321,7 @@
         <div class="groupe">      
         <div v-if="millesimesMemeAnnee.length"
                class="encart encart--info">
-            <div class="texte"> <span class="texte--gras texte--info">Déjà {{ millesimesMemeAnnee.length }} {{ pluriel(millesimesMemeAnnee.length, 'millésime') }} {{ etat.millesime.annee }} : </span>
+            <div class="texte"> <span class="texte texte--gras texte--info">Déjà {{ millesimesMemeAnnee.length }} {{ pluriel(millesimesMemeAnnee.length, 'millésime') }} {{ etat.millesime.annee }} : </span>
           <template v-for="(x, i) in millesimesMemeAnnee" :key="x.id"><template v-if="i > 0"> ; </template>{{ x.origine || 'origine ?' }}<template v-if="x.qtte"> ({{ x.qtte }} graines)</template></template>.
 </div>
 </div>
@@ -403,23 +403,7 @@
               </ul>
             </div>
           </div>
-          <div class="groupe">
-            <span class="texte texte--titre texte--discret">Emplacement(s) <span class="badge badge--obligatoire">obligatoire</span></span>
-            <div>
-              <div v-if="etat.millesime.lieux.length" class="ligne ligne--sur-champ">
-                <span v-for="c in etat.millesime.lieux" :key="c" class="pastille pastille--lieu" @click="basculerDans(etat.millesime.lieux, c)">{{ c }} ✕</span>
-              </div>
-              <div class="menu">
-                <input type="search" class="champ" autocomplete="off" placeholder="Chercher…"
-                  :value="etat.menuOuvert === 'm-lieux' ? etat.recherches['m-lieux'] : ''"
-                  @input="saisirRecherche('m-lieux', $event)" @focus="ouvrirRecherche('m-lieux')" @click="ouvrirRecherche('m-lieux')" @blur="fermerRecherche('m-lieux')" />
-                <ul class="menu__liste" v-show="etat.menuOuvert === 'm-lieux'" @mousedown.prevent>
-                  <li v-for="c in lieuxProposes" :key="c" class="menu__item" @click="ajouterDans('m-lieux', etat.millesime.lieux, c)">{{ c }}</li>
-                  <li v-if="lieuxProposes.length === 0" class="menu__item menu__item--vide">Aucun choix</li>
-                </ul>
-              </div>
-            </div>
-          </div>
+          
           </div>
         </div>
         <div class="ligne">

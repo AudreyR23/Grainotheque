@@ -174,7 +174,7 @@
               </div>
               <div class="texte texte--discret">Semis {{ LISTE_MOIS[l.fenetre.debutMois - 1].court }} → {{ LISTE_MOIS[l.fenetre.finMois - 1].court }}</div>
               <div class="ligne"
-                   v-if="l.semisFait"><span class="pastille pastille--categorie pastille--info texte--info"><template v-if="l.semisFait">Déjà semée</template></span>
+                   v-if="l.semisFait"><span class="pastille pastille--categorie pastille--info texte texte--info"><template v-if="l.semisFait">Déjà semée</template></span>
               </div>
             </div>
             <button v-if="l.mil"
@@ -231,7 +231,7 @@
           </div>
           <div v-if="etat.encart"
                class="encart encart--info">
-            <div class="texte"> <span class="texte--gras">{{ etat.encart.type ? (etat.encart.type) : '—' }} ·</span>
+            <div class="texte"> <span class="texte texte--gras">{{ etat.encart.type ? (etat.encart.type) : '—' }} ·</span>
               Germination : <template v-if="etat.encart.dureeGerm">{{ etat.encart.dureeGerm }} {{ pluriel(etat.encart.dureeGerm, 'jour') }}</template><template v-else>non renseignée</template></div>
             <div class="texte texte--discret"
                  v-if="etat.encart.mere"> 

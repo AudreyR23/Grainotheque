@@ -15,13 +15,35 @@
         <template v-else-if="nombreAttentes() > 0">● Non sauvegardé ({{ nombreAttentes() }})</template>
         <template v-else>✓ À jour</template>
       </span>
+      <nav class="ligne ligne--pleine"> 
+        <button v-if="nombreAttentes() > 0" type="button" class="btn btn--etape" @click="aller('appAttentes')">En cours ({{ nombreAttentes() }})</button>
+        <button type="button" class="btn" @click="aller('appReutilisables')">Réutilisables</button>
+        <button type="button" class="btn" @click="aller('appFiche')">Attribuer</button>
+      </nav>
       <p v-if="etat.colonnesManquantes.length" class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie qu'elle existe dans Grist sous ce nom : sans elle, l'outil se tromperait.</p>
       <p v-if="etat.succes" class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
       <p v-if="etat.message" class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
       <p v-if="etat.erreur" class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
     </header>
 
-    <main>
+    <main class="page">
+
+      <div id="appAttentes">
+        <section v-if="etat.charge && nombreAttentes() > 0">
+          <h2>À enregistrer ({{ nombreAttentes() }})</h2>
+          <ul class="liste-carte">
+            <li v-for="a in etat.attentes" :key="a.id" class="carte carte--etape">
+              <div class="carte__contenu">
+                <div><strong v-if="a.action === 'liberer'">N° {{ a.numero }} libéré : {{ a.nom }}</strong><strong v-else>N° {{ a.numero }} : {{ a.nom }}</strong><span v-if="a.type" class="carte__type">{{ a.type }}</span></div>
+                <div v-if="a.action === 'liberer'" class="texte texte--discret">Épingle à refaire, liste à réimprimer (Numéros d'épingle).</div>
+              </div>
+              <button type="button" class="btn btn--suppr carte__action" title="Retirer de la liste" :aria-label="'Retirer ' + a.nom" @click="retirer(a.id)">✕</button>
+            </li>
+          </ul>
+          <button type="button" class="btn btn--enregistrer btn--grand" :disabled="etat.enCours" @click="enregistrer">{{ etat.enCours ? 'Enregistrement…' : 'Enregistrer' }}</button>
+        </section>
+      </div>
+
       <div id="appAnomalies">
         <section v-if="etat.doublons.length || etat.invalides.length">
           <h2>Anomalies</h2>
@@ -61,9 +83,9 @@
 
       <div id="appFiche">
         <section v-if="etat.charge && !etat.colonnesManquantes.length">
-          <h3>Prochain numéro à attribuer</h3>
+          <h2>Prochain numéro à attribuer</h2>
           <span class="pastille pastille--info">N° {{ etat.prochain.numero }}<template v-if="etat.prochain.nouveau"> (nouveau)</template></span>
-          <h3><label for="recherche">Variété sans numéro</label></h3>
+          <label for="recherche">Variété sans numéro</label></h3>
           <div class="ligne ligne--sur-champ">
             <label class="case"><input type="checkbox" class="case__saisie" v-model="etat.seulementDisponibles" /><span class="case__texte">Seulement les variétés disponibles</span></label>
           </div>
@@ -78,21 +100,6 @@
         </section>
       </div>
 
-      <div id="appAttentes">
-        <section v-if="etat.charge && nombreAttentes() > 0">
-          <h2>À enregistrer ({{ nombreAttentes() }})</h2>
-          <ul class="liste-carte">
-            <li v-for="a in etat.attentes" :key="a.id" class="carte carte--etape">
-              <div class="carte__contenu">
-                <div><strong v-if="a.action === 'liberer'">N° {{ a.numero }} libéré : {{ a.nom }}</strong><strong v-else>N° {{ a.numero }} : {{ a.nom }}</strong><span v-if="a.type" class="carte__type">{{ a.type }}</span></div>
-                <div v-if="a.action === 'liberer'" class="texte texte--discret">Épingle à refaire, liste à réimprimer (Numéros d'épingle).</div>
-              </div>
-              <button type="button" class="btn btn--suppr carte__action" title="Retirer de la liste" :aria-label="'Retirer ' + a.nom" @click="retirer(a.id)">✕</button>
-            </li>
-          </ul>
-          <button type="button" class="btn btn--enregistrer btn--grand" :disabled="etat.enCours" @click="enregistrer">{{ etat.enCours ? 'Enregistrement…' : 'Enregistrer' }}</button>
-        </section>
-      </div>
     </main>
 
     <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>

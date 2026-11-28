@@ -40,7 +40,7 @@ function millesimeVide() {
     origine: '',                       // une seule origine
     sachet: true, planteMere: false,
     qtte: '',                          // quantité de graines (sachet)
-    anneePlantation: '', nbPlants: '', typePlant: '', lieux: [],  // plante mère
+    anneePlantation: '', nbPlants: '', typePlant: '',  // plante mère
     sachetsReels: ''                   // « Issu de mes étiquettes » : sachets réels (le tien + dons)
   };
 }
@@ -71,13 +71,12 @@ const etat = Vue.reactive({
   // Millésimes
   choixOrigine: [],          // choix de la colonne Origine
   choixTypePlant: [],        // choix de la colonne Type_plant (plante mère)
-  lieux: [],                 // choix de la colonne Ou de Semis (emplacements des plantes mères)
   millesime: millesimeVide(),
   millesimesExistants: [],   // millésimes déjà dans Grist : sert à l'alerte « existe déjà »
   aEnregistrer: [],          // millésimes ajoutés à la liste, pas encore écrits dans Grist (perdus au rechargement : voulu)
   autresOrigines: false,     // panneau « Autre origine » ouvert
   menuOuvert: '',            // nom du menu déroulant ouvert ('' si aucun)
-  recherches: { 'm-variete': '', 'v-base': '', 'v-infos': '', 'm-lieux': '' },   // texte tapé dans chaque champ de recherche (clé = nom du menu)
+  recherches: { 'm-variete': '', 'v-base': '', 'v-infos': '' },   // texte tapé dans chaque champ de recherche (clé = nom du menu)
   ajout: { cible: '', texte: '', enCours: false },   // petit champ « ➕ Nouvelle origine / info » ouvert : 'origine' | 'info'
 
   // Étiquettes en attente (Semis.Etiq_en_attente)
@@ -112,7 +111,6 @@ const TEXTES = {
   anneePlantation: (min, max) => `L'année de plantation doit avoir 4 chiffres (entre ${min} et ${max}).`,
   nbPlantsObligatoire: 'Indiquer le nombre de plants (entier, au moins 1).',
   typePlantObligatoire: 'Choisir le type de plant.',
-  lieuxObligatoires: 'Choisir au moins un emplacement pour la plante mère.',
   ligneObligatoire: 'Choisir une ligne d\'étiquettes, ou décocher "Issu de mes étiquettes".',
   sachetsReelsObligatoire: 'Indiquer le nombre de sachets réels (au moins 1).',
  
@@ -122,9 +120,6 @@ const TEXTES = {
   originePasAjoutee: e => '❌ Origine non ajoutée : ' + e,
   infoPasAjoutee: e => '❌ Info non ajoutée : ' + e,
   erreurChargement: e => 'Erreur de chargement : ' + e,
-  aucunChoixLieux: 'aucun choix trouvé pour Semis.Ou',
-  lieuxNonCharges: e => 'Emplacements non chargés : ' + e + ' (impossible de créer une plante mère).',
-  suiteEchouee: e => '⚠️ Millésimes créés, mais la suite a échoué (' + e + ') : vérifie « À reproduire » des variétés, les lignes Semis des plantes mères et les lignes d\'étiquettes.',
   // --- Confirmations ---
   varieteCreee: nom => 'Variété créée : ' + nom,
   millesimesEnregistres: (n, decochees) => n + ' ' + pluriel(n, 'millésime') + ' ' + pluriel(n, 'enregistré') +
@@ -341,7 +336,6 @@ const optionsNbSaisons = NB_SAISONS.map(s => ({ valeur: s, libelle: s === 'or.' 
 const resultatsVariete = Vue.computed(() => chercher(optionsVarietes.value, etat.recherches['m-variete']));
 const resultatsEspece = Vue.computed(() => chercher(optionsEspeces.value, etat.recherches['v-base']));
 const infosProposees = Vue.computed(() => lieuxFiltres(etat.choixVariete.Infos, etat.variete.infos, etat.recherches['v-infos']));
-const lieuxProposes = Vue.computed(() => lieuxFiltres(etat.lieux, etat.millesime.lieux, etat.recherches['m-lieux']));
 
 // ===== 6. Observateurs (watch) =====
 // Choisir une espèce comme modèle de base (panneau Variété) :
@@ -367,7 +361,7 @@ Vue.watch(() => etat.millesime.sachet, coche => {
 });
 Vue.watch(() => etat.millesime.planteMere, coche => {
   if (coche) etat.millesime.sachet = false;
-  else Object.assign(etat.millesime, { anneePlantation: '', nbPlants: '', typePlant: '', lieux: [] });
+  else Object.assign(etat.millesime, { anneePlantation: '', nbPlants: '', typePlant: '' });
 });
 
 // Case « Issu de mes étiquettes » : charge la liste, ou libère le formulaire
@@ -681,7 +675,6 @@ function ajouterALaListe() {
   if (planteMere && !anneeValide(m.anneePlantation)) { dire(TEXTES.anneePlantation(ANNEE_MIN, anneeMax), true); return; }
   if (planteMere && !(nbPlants >= 1)) { dire(TEXTES.nbPlantsObligatoire, true); return; }
   if (planteMere && etat.choixTypePlant.length && !m.typePlant) { dire(TEXTES.typePlantObligatoire, true); return; }
-  if (planteMere && m.lieux.length === 0) { dire(TEXTES.lieuxObligatoires, true); return; }
 
   // Mode « Issu de mes étiquettes »
   const ligne = ligneAttente.value;
@@ -704,7 +697,6 @@ function ajouterALaListe() {
     origine: m.origine,
     sachet, planteMere, qtte, anneePlantation, nbPlants,
     typePlant: m.typePlant,
-    lieux: [...m.lieux],
     don: sachetsReels > 1 ? sachetsReels - 1 : 0,
     ligne: ligne ? { id: ligne.id, transit: ligne.transit } : null
   });
@@ -716,7 +708,7 @@ function viderSaisieMillesime() {
   // L'origine n'est gardée que pour « Issu de mes étiquettes » (souvent Monjardin).
   Object.assign(etat.millesime, {
     varieteId: '', nbSaisons: 'or.', qtte: '', sachetsReels: '',
-    anneePlantation: '', nbPlants: '', typePlant: '', lieux: []
+    anneePlantation: '', nbPlants: '', typePlant: ''
   });
   if (!etat.issuEtiquettes) etat.millesime.origine = '';
   etat.ligneAttenteId = '';
@@ -729,71 +721,50 @@ function retirerDeLaListe(id) {
   etat.aEnregistrer = etat.aEnregistrer.filter(b => b.id !== id);
 }
 
-// --- Enregistrement de toute la liste : deux envois à Grist ---
+// --- Enregistrement de toute la liste : un seul envoi à Grist ---
 async function enregistrerTout() {
   if (etat.enregistrement || etat.aEnregistrer.length === 0) return;
   const cartes = [...etat.aEnregistrer];
+  const varietesIds = [...new Set(cartes.map(b => b.varieteId))];
+  const decochees = etat.varietes.filter(v => varietesIds.includes(v.id) && v.aReproduire).length;   // pour le message seulement
+
+  // Tout part ensemble : les millésimes, « À reproduire » décoché, les lignes d'étiquettes
+  const actions = cartes.map(b => ['AddRecord', TABLE_MILLESIMES, null, {
+    NomVariete: b.varieteId,
+    Millesime: dateEnSecondes(b.annee + '-01-01'),   // 1er janvier
+    Nb_saisons_manuel: b.nbSaisons || null,
+    Origine: enListeChoix([b.origine]),
+    Nb_sachets: b.sachet ? NB_SACHETS : null,
+    Nb_plants: b.planteMere ? b.nbPlants : null,
+    Type_plant: b.planteMere ? (b.typePlant || null) : null,
+    Qtte_graines: b.sachet ? b.qtte : null,
+    Germination_historique: null,   // forcé à vide pour éviter une valeur par défaut
+    Plante_mere: b.planteMere,
+    Annee_plantation: b.anneePlantation,
+    ...(b.don > 0 ? { Don: b.don } : {})   // rien n'est écrit s'il n'y a rien à donner
+  }]);
+  for (const id of varietesIds) actions.push(['UpdateRecord', TABLE_VARIETES, id, { A_reproduire: false }]);
+  for (const b of cartes) if (b.ligne) actions.push(actionLigneEtiquettes(b.ligne));
+
   etat.enregistrement = true;
   try {
-    // Premier envoi : tous les millésimes (leurs identifiants servent aux lignes Semis des plantes mères)
-    let ids = [];
-    try {
-      const resultat = await grist.docApi.applyUserActions(cartes.map(b => ['AddRecord', TABLE_MILLESIMES, null, {
-        NomVariete: b.varieteId,
-        Millesime: dateEnSecondes(b.annee + '-01-01'),   // 1er janvier
-        Nb_saisons_manuel: b.nbSaisons || null,
-        Origine: enListeChoix([b.origine]),
-        Nb_sachets: b.sachet ? NB_SACHETS : null,
-        Nb_plants: b.planteMere ? b.nbPlants : null,
-        Type_plant: b.planteMere ? (b.typePlant || null) : null,
-        Qtte_graines: b.sachet ? b.qtte : null,
-        Germination_historique: null,   // forcé à vide pour éviter une valeur par défaut
-        Plante_mere: b.planteMere,
-        Annee_plantation: b.anneePlantation,
-        ...(b.don > 0 ? { Don: b.don } : {})   // rien n'est écrit s'il n'y a rien à donner
-      }]));
-      ids = resultat && resultat.retValues ? resultat.retValues : [];
-    } catch (e) {
-      dire(TEXTES.erreur(e.message), true);   // rien n'est écrit : les cartes restent
-      return;
-    }
-    etat.aEnregistrer = [];   // les millésimes existent : la liste se vide pour éviter un doublon
-
-    // Second envoi : tout le reste d'un seul coup
-    const varietesIds = [...new Set(cartes.map(b => b.varieteId))];
-    const decochees = etat.varietes.filter(v => varietesIds.includes(v.id) && v.aReproduire).length;   // pour le message seulement
-    const actions = varietesIds.map(id => ['UpdateRecord', TABLE_VARIETES, id, { A_reproduire: false }]);
-    cartes.forEach((b, i) => {
-      if (b.ligne) actions.push(actionLigneEtiquettes(b.ligne));
-      if (b.planteMere && ids[i]) {
-        actions.push(['AddRecord', TABLE_SEMIS, null, {
-          NomVariete: b.varieteId,
-          Millesime: ids[i],
-          Date_s: dateEnSecondes(b.anneePlantation + '-01-01'),
-          Plantes: b.nbPlants,
-          Ou: enListeChoix(b.lieux),
-          Nb_etiquettes: 0
-        }]);
-      }
-    });
-    try {
-      await grist.docApi.applyUserActions(actions);
-    } catch (e) {
-      dire(TEXTES.suiteEchouee(e.message), true);   // pas d'annulation : le message dit quoi vérifier
-      return;
-    }
-
-    for (const v of etat.varietes) if (varietesIds.includes(v.id)) v.aReproduire = false;
-    try {
-      await chargerMillesimes();
-    } catch (e) {
-      console.error('Rechargement des millésimes impossible :', e);
-    }
-    rafraichirEtiquettes();   // la liste des étiquettes en attente est remise à jour
-    dire(TEXTES.millesimesEnregistres(cartes.length, decochees));
-  } finally {
+    await grist.docApi.applyUserActions(actions);
+  } catch (e) {
+    dire(TEXTES.erreur(e.message), true);   // rien n'est écrit : les cartes restent
     etat.enregistrement = false;
+    return;
   }
+  etat.aEnregistrer = [];
+
+  for (const v of etat.varietes) if (varietesIds.includes(v.id)) v.aReproduire = false;
+  try {
+    await chargerMillesimes();
+  } catch (e) {
+    console.error('Rechargement des millésimes impossible :', e);
+  }
+  rafraichirEtiquettes();   // la liste des étiquettes en attente est remise à jour
+  dire(TEXTES.millesimesEnregistres(cartes.length, decochees));
+  etat.enregistrement = false;
 }
 
 // ===== 10. Ajouter un choix à une colonne (Origine, Infos) =====
@@ -905,7 +876,6 @@ Vue.createApp({
       ouvrirRecherche, saisirRecherche, fermerRecherche, choisirRecherche,
       basculerMenu, choisir, libelleDe,
       ouvrirAjout, annulerAjout, validerAjout,
-      basculerDans, ajouterDans, lieuxProposes
     };
   }
 }).mount('#appMillesime');
@@ -943,16 +913,6 @@ async function demarrer() {
   } catch (err) {
     console.error(err);
     etat.erreurChargement = TEXTES.erreurChargement(err.message);
-  }
-
-  // Emplacements des plantes mères : une erreur ici ne bloque que la création d'une plante mère
-  try {
-    const choixSemis = await lireChoixColonnes(TABLE_SEMIS, ['Ou']);
-    etat.lieux = sansVides(choixSemis.Ou);
-    if (!etat.lieux.length) throw new Error(TEXTES.aucunChoixLieux);
-  } catch (err) {
-    console.error(err);
-    etat.erreurChargement += (etat.erreurChargement ? ' ' : '') + TEXTES.lieuxNonCharges(err.message);
   }
   etat.charge = true;
 }

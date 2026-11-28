@@ -46,7 +46,7 @@ Scripts en fin de `<body>`, dans cet ordre : plugin Grist, Vue 3.4.38 (unpkg), `
 
 **Champs de nombre** (Germes, Plantés, Oups, Don, Nombre de plants) : champs texte (`type="text" inputmode="numeric"`), entiers seulement (`entierOuNull`). Le texte tapé est gardé dans `etat.brut` (clé « idSemis:cle ») ; s'il n'est pas un entier, message rouge sous le champ et refus à l'enregistrement.
 
-**À contrôler** (plantes mères) : par défaut, celles plantées avant l'année en cours et pas contrôlées cette année, **plus celles sans emplacement connu, toujours affichées** (`meresAControler(lieux)` : ex. une plante mère achetée et ajoutée par Achat-repro sans lieu ; **non testé**, voir « À faire »). Chaque carte affiche le nombre de plants et les lieux.
+**À contrôler** (plantes mères) : par défaut, celles plantées avant l'année en cours et pas contrôlées cette année, **plus celles sans emplacement connu, toujours affichées** (`meresAControler(lieux)` : ex. une plante mère achetée et ajoutée par Achat-repro sans lieu ; testé le 28/11/2026 avec la nouvelle saisie d'Achat-repro). Chaque carte affiche le nombre de plants et les lieux.
 - « Encore là » : `Statut_mere = Vivante`, `Controle_mere` = aujourd'hui. Sans lieu connu, le lieu devient obligatoire.
 - « Ajuster » : marque « Encore là », propose de modifier le nombre de plants (minimum 1) et d'ajouter un emplacement. Second clic : annule l'ajustement.
 - « Morte » : une pastille par lieu si plusieurs ; on coche ceux où elle est morte.
@@ -103,8 +103,7 @@ Un seul bouton « Enregistrer tout », collé en bas.
 - Les autres outils (Plan, Sélection pour étiquettes, Semis réalisés) ne lisent pas `Cloture` : supprimer les lignes clôturées sans trop attendre.
 
 ## À faire
-- **Tester la règle « plante mère sans emplacement toujours dans À contrôler »** (`meresAControler(lieux)`, code en place le 28/11, pas encore testé) : à faire avec la refonte de la saisie des plantes mères dans Achat-repro, qui n'écrira plus l'emplacement. Test : plante mère avec `Annee_plantation` = année en cours, sans ligne Semis (ou ligne sans `Ou`) → visible sans cocher « Inclure… », avec « emplacement inconnu » ; « Encore là » + lieu → ligne Semis créée ou complétée, la plante sort de la liste par défaut.
-- Avec cette refonte d'Achat-repro, vérifier : la ligne Semis de la plante mère est-elle encore créée, et avec quel `Plantes` ? (À gérer sait la créer à « Encore là », mais le Plan et les étiquettes ne verront la plante qu'une fois le lieu choisi.)
+- Filet de sécurité proposé (pas encore fait) : une liste `COLONNES_NECESSAIRES` et une alerte dans l'en-tête si une colonne lue manque (comme Étiquettes, Cahier, Calendrier). Le 28/11, la formule `Millesimes.Variete` avait sauté dans la base de test : les cartes des plantes mères n'affichaient plus que le nom, sans aucune erreur.
 
 ## Historique des données
 - 27/11/2026 : anciens semis en pleine terre mis à jour à la main dans Grist (`Date_p` = `Date_s`, puis `Plantes` = `Germes` pour ceux dont les germés étaient notés), à l'aide de colonnes formules temporaires.
@@ -134,4 +133,4 @@ Un seul bouton « Enregistrer tout », collé en bas.
 13. Semis en pleine terre : dans « À vérifier » tant que ses germés ne sont pas notés ; 12 germés enregistrés → `Germes` = 12, `Plantes` = 12, absent d'« À planter », visible dans le Plan et Sélection pour étiquettes ; en attente 5 puis 3 → `Plantes` = 8 ; NG → `Plantes` = 0, « Sans plant au jardin ». Un semis en godets n'a pas son `Plantes` changé par les germés.
 14. Recherche dans le volet : « N sur M lignes sans plant au jardin » ; « Tout clôturer » ne choisit que les lignes filtrées.
 15. Devenir plante mère : sans type de plant → refus, le volet s'ouvre ; avec 4 plants « pieds » → nouveau millésime (`Plante_mere`, `Nb_plants` 4, `Type_plant`, `Annee_plantation`, `Monjardin`, `Nb_saisons_manuel` = source + 1), nouvelle ligne Semis (`Plantes` 4, `Ou`, `Positions` recopiées), ancienne ligne clôturée et germination copiée dans le millésime du sachet ; visible dans « À contrôler » (case « Inclure… ») et à la même place sur le Plan. « Clôturer » et « Devenir plante mère » s'excluent.
-16. **Non testé** : plante mère sans emplacement plantée cette année → visible dans « À contrôler » sans cocher « Inclure… » (voir « À faire »).
+16. Plante mère ajoutée par Achat-repro sans emplacement, plantée cette année → visible dans « À contrôler » sans cocher « Inclure… », avec « emplacement inconnu » ; « Encore là » + lieu → ligne Semis créée ou complétée, la plante sort de la liste par défaut (testé le 28/11/2026).

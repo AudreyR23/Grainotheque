@@ -233,7 +233,7 @@ Vue.watch(() => [etat.recherche, etat.seulementDisponibles], recalculerListe);
 // ===== Zones Vue =====
 effacerAuClic(() => { etat.erreur = ''; });
 
-Vue.createApp({ setup() { return { etat, pluriel, nombreAttentes }; } }).mount('#appEntete');
+Vue.createApp({ setup() { return { etat, pluriel, nombreAttentes, aller }; } }).mount('#appEntete');
 Vue.createApp({ setup() { return { etat, pluriel }; } }).mount('#appAnomalies');
 Vue.createApp({ setup() { return { etat, enLiberation, basculerLiberation }; } }).mount('#appReutilisables');
 Vue.createApp({ setup() { return { etat, pluriel, attribuer, menuVisible, surFocus, ouvrirMenu, fermerMenu }; } }).mount('#appFiche');
