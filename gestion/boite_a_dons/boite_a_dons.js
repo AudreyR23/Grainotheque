@@ -22,7 +22,7 @@ function libelleSachets(nombre) {
 }
 
 function totalSachets(variete) {
-  return variete.millesimes.reduce((somme, m) => somme + (m.sachets || 0), 0);
+  return variete.millesimes.reduce((somme, m) => somme + (m.Nb_sachets || 0), 0);
 }
 
 function sauvegarderSelection() {

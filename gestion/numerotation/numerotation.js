@@ -12,7 +12,6 @@ const TEXTES = {
 const TABLE = 'Varietes';
 // Colonnes lues ou écrites. Disponible : formule Grist (un millésime non épuisé au moins)
 const COLONNES_NECESSAIRES = ['Nom', 'Variete', 'Type', 'Num_epingle', 'Lettre', 'Disponible'];
-const LIMITE_LISTE = 40;   // nombre max de variétés affichées dans la liste déroulante
 
 // ===== État lu par le HTML : Vue redessine quand il change =====
 const etat = Vue.reactive({
@@ -136,19 +135,17 @@ function recalculerSaisies() {
 // Variétés sans numéro, pas en attente, (disponibles si la case est cochée),
 // qui contiennent chaque mot tapé ; triées par nom
 function recalculerListe() {
-  const saisie = normaliser(etat.recherche);
-  if (!saisie) {
+  if (!normaliser(etat.recherche)) {
     etat.correspondances = [];
     etat.nbAutres = 0;
     return;
   }
-  const trouvees = sansNumero
-    .filter(v => !(v.id in etat.attributions)
-      && (!etat.seulementDisponibles || v.disponible)
-      && correspondRecherche(v.cle, saisie))
+  const candidates = sansNumero
+    .filter(v => !(v.id in etat.attributions) && (!etat.seulementDisponibles || v.disponible))
     .sort((x, y) => x.nom.localeCompare(y.nom, 'fr'));
-  etat.correspondances = trouvees.slice(0, LIMITE_LISTE).map(v => ({ id: v.id, nom: v.nom }));
-  etat.nbAutres = Math.max(0, trouvees.length - LIMITE_LISTE);
+  const r = chercher(candidates, etat.recherche, v => v.cle);
+  etat.correspondances = r.affiches.map(v => ({ id: v.id, nom: v.nom }));
+  etat.nbAutres = r.autres;
 }
 
 // ===== Attribuer (en attente) =====

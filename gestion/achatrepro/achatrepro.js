@@ -24,7 +24,6 @@ const COLONNES_CHOIX = [
   'Type', 'Exposition', 'Arrosage', 'Famille', 'Nature_du_sol', 'Qualite_du_sol', 'Ou_cultiver', 'Infos', 'Ou_semer'
 ];
 const MOIS_VALEURS = LISTE_MOIS.map(m => m.valeurs[0]);   // valeurs des listes de mois dans Grist
-const LIMITE_RECHERCHE = 40;         // nombre de résultats affichés dans une liste avec recherche
 // Champs communs à une espèce et à une variété : mêmes noms dans le formulaire
 function champsVides() {
   return {
@@ -228,13 +227,6 @@ function libelleDe(options, valeur) {
   return o ? o.libelle : '';
 }
 
-// Menus avec recherche : le texte tapé est dans etat.recherches[nom], la liste se réduit à chaque lettre
-function chercher(options, saisie) {
-  const s = normaliser(saisie);
-  const trouves = options.filter(o => correspondRecherche(normaliser(o.libelle), s));
-  return { affiches: trouves.slice(0, LIMITE_RECHERCHE), autres: Math.max(0, trouves.length - LIMITE_RECHERCHE) };
-}
-
 function ouvrirRecherche(nom) {
   etat.menuOuvert = nom;
 }
@@ -326,8 +318,8 @@ const optionsVarietes = Vue.computed(() =>
 const optionsEspeces = Vue.computed(() =>
   etat.especes.map(m => ({ valeur: m.id, libelle: m.nom })));
 const optionsNbSaisons = NB_SAISONS.map(s => ({ valeur: s, libelle: s === 'or.' ? TEXTES.orOriginal : s }));
-const resultatsVariete = Vue.computed(() => chercher(optionsVarietes.value, etat.recherches['m-variete']));
-const resultatsEspece = Vue.computed(() => chercher(optionsEspeces.value, etat.recherches['v-base']));
+const resultatsVariete = Vue.computed(() => chercher(optionsVarietes.value, etat.recherches['m-variete'], o => o.libelle));
+const resultatsEspece = Vue.computed(() => chercher(optionsEspeces.value, etat.recherches['v-base'], o => o.libelle));
 const infosProposees = Vue.computed(() => lieuxFiltres(etat.choixVariete.Infos, etat.variete.infos, etat.recherches['v-infos']));
 
 // ===== 6. Observateurs (watch) =====

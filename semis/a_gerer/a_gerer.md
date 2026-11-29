@@ -56,11 +56,11 @@ Scripts en fin de `<body>`, dans cet ordre : plugin Grist, Vue 3.4.38 (unpkg), `
 - Ligne Semis créée pour une plante mère sans ligne : `Plantes` = nombre de plants (ajusté, sinon `Nb_plants`, sinon 1).
 
 **Fin de saison** (volet replié en bas, case « Préparer la fin de saison (N lignes) ») : lignes datées, hors plantes mères, qui ne sont ni dans « À vérifier » (compté avec les semis sans durée, quelle que soit la case), ni dans « À planter », ni « En attente » de germination dans Grist. Code `casFinSaison(s)` :
-- `jardin` (`Plantes` > 0, semis en pleine terre levés compris) : carte « Au jardin, à décider » avec deux boutons exclusifs, « Clôturer » et « 🌱 Devenir plante mère » (orange quand il est choisi, second clic : annule, choisir l'un annule l'autre). Sans clic, la ligne est gardée et reviendra l'an prochain.
+- `jardin` (`Plantes` > 0, semis en pleine terre levés compris) : carte « Au jardin, à décider » avec deux boutons exclusifs, « Clôturer » et « 🌿 Devenir plante mère » (orange quand il est choisi, second clic : annule, choisir l'un annule l'autre). Sans clic, la ligne est gardée et reviendra l'an prochain.
 - `etiquettes` (`Nb_etiquettes` ou `Etiq_en_attente` > 0) : carte dans le même groupe, sans bouton, « Étiquettes en attente : passe d'abord par Achat-repro ».
 - `sans-plant` (semis ratés, NG, tout perdu ou donné) : pas de carte, une ligne « N lignes sans plant au jardin » (« N sur M » avec une recherche) et un bouton « Tout clôturer » (second clic : annule). Ce groupe **suit la recherche** : « Tout clôturer » n'agit que sur les lignes qui correspondent au filtre.
 - Rappel gris : « N lignes clôturées, à supprimer dans Grist (filtre Cloture) ».
-- Dans « En cours » : une seule carte « N lignes à clôturer · 🌱 N futures plantes mères » (clic : ouvre le volet ; ✕ : tout annuler). Compte dans « Non sauvegardé (n) ».
+- Dans « En cours » : une seule carte « N lignes à clôturer · 🌿 N futures plantes mères » (clic : ouvre le volet ; ✕ : tout annuler). Compte dans « Non sauvegardé (n) ».
 - Erreurs du volet : `etat.erreurs.saison`, affichées en haut du volet (`#erreur-saison`) ; `refuser("saison", …)` ouvre le volet.
 
 **Devenir plante mère** (bouton des cartes « Au jardin ») : pour une ligne plantée qui va rester (vivace). Saisie : nombre de plants (prérempli avec les plantés), type de plant (pastilles lues dans `Millesimes.Type_plant`, obligatoire s'il y a des choix). Les lieux sont ceux de la ligne (obligatoires : sinon message, à compléter dans Grist) ; à changer ensuite dans « À contrôler » (Ajuster).

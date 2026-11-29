@@ -67,7 +67,8 @@
              placeholder="Filtrer par nom de variété…"
              autocomplete="off"
              v-model="etat.recherche" />
-      <div class="filtres filtres__groupe">
+       <div class="filtres">      
+      <div class="filtres__groupe">
         <label class="texte texte--discret"
                for="boutonTri">Trier par</label>
         <div class="menu menu--auto">
@@ -93,6 +94,7 @@
               Nom
             </li>
           </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -184,7 +186,7 @@
         </div>
 
         <div v-if="recapMeres().length">
-          <h3>🌱 Plantes mères ({{ recapMeres().length }})</h3>
+          <h3>🌿 Plantes mères ({{ recapMeres().length }})</h3>
           <ul class="liste-carte grille">
             <li v-for="r in recapMeres()"
                 :key="r.id"
@@ -196,7 +198,7 @@
                         class="carte__type">{{ r.type }}</span>
                 </div>
                 <div class="ligne">
-                  <span class="pastille pastille--categorie pastille--plantemere">🌱 Plante mère</span>
+                  <span class="pastille pastille--categorie pastille--plantemere">🌿 Plante mère</span>
                   <span v-if="r.cas === 'vivante'"
                         class="texte texte--etape">Encore là ·</span>
                   <span v-else-if="r.cas === 'vivante-nouveau-lieu'"
@@ -242,7 +244,7 @@
                 <span v-if="nombreClotures()"
                       class="texte texte--etape">{{ nombreClotures() }} {{ pluriel(nombreClotures(), 'ligne à clôturer', 'lignes à clôturer') }}</span>
                 <span v-if="nombreDevenirMere()"
-                      class="texte texte--etape">🌱 {{ nombreDevenirMere() }} {{ pluriel(nombreDevenirMere(), 'future plante mère', 'futures plantes mères') }}</span>
+                      class="texte texte--etape">🌿 {{ nombreDevenirMere() }} {{ pluriel(nombreDevenirMere(), 'future plante mère', 'futures plantes mères') }}</span>
               </div>
               <button type="button"
                       class="btn btn--suppr carte__action"
@@ -465,7 +467,7 @@
     <div id="appMeres">
 <div class="ligne ligne--entre">      
       <h2>
-        🌱 À contrôler (<template v-if="etat.recherche.trim()">{{ etat.listeMeres.length }} sur </template>{{ etat.totalMeres }})
+        🌿 À contrôler (<template v-if="etat.recherche.trim()">{{ etat.listeMeres.length }} sur </template>{{ etat.totalMeres }})
       </h2>
         <button type="button" class="btn" @click="etat.controleMeres = !etat.controleMeres">{{ etat.controleMeres ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span></button>
 </div>
@@ -493,7 +495,7 @@
                     class="carte__type">{{ m.type }}</span>
             </div>
             <div class="ligne">
-              <span class="pastille pastille--categorie pastille--plantemere">🌱 Plante mère</span>
+              <span class="pastille pastille--categorie pastille--plantemere">🌿 Plante mère</span>
               <span class="texte texte--discret">{{ m.anneePlantation ? 'plantée en ' + m.anneePlantation :
                   'année de plantation inconnue' }}</span>
               <span v-if="m.anneeControle"
@@ -646,7 +648,7 @@
                         class="btn"
                         :class="{ 'btn--etape': devientMere(s.id) }"
                         @click="basculerDevenirMere(s)">
-                  🌱 Devenir plante mère
+                  🌿 Devenir plante mère
                 </button>
               </template>
             </div>

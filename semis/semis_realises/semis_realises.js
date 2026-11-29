@@ -132,19 +132,12 @@ async function chargerDonnees() {
 }
  
 // ===== Sélecteur de variété =====
-const MAX_RESULTATS = 40;
- 
 function afficherResultats() {
-  const saisie = normaliser(etat.rechercheVariete);
-  if (!saisie) { etat.listeVarieteOuverte = false; return; }
- 
-  const trouves = [...recordsParId.varietes.values()]
-    .filter(v => correspondRecherche(v.recherche, saisie))
-    .sort((a, b) => libelle(a).localeCompare(libelle(b), 'fr'));
- 
-  etat.resultatsVariete = trouves.slice(0, MAX_RESULTATS)
-    .map(v => ({ id: v.id, libelle: libelle(v) }));
-  etat.autresVarietes = Math.max(0, trouves.length - MAX_RESULTATS);
+  if (!normaliser(etat.rechercheVariete)) { etat.listeVarieteOuverte = false; return; }
+  const triees = [...recordsParId.varietes.values()].sort((a, b) => libelle(a).localeCompare(libelle(b), 'fr'));
+  const r = chercher(triees, etat.rechercheVariete, v => v.recherche);
+  etat.resultatsVariete = r.affiches.map(v => ({ id: v.id, libelle: libelle(v) }));
+  etat.autresVarietes = r.autres;
   etat.listeVarieteOuverte = true;
 }
  

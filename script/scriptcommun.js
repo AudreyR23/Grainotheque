@@ -221,3 +221,10 @@ function suivreZoom(idZone, definir) {
   new ResizeObserver(entrees => definir(facteurZoom(entrees[0].contentRect.width)))
     .observe(document.getElementById(idZone));
 }
+
+function chercher(liste, saisie, texteDe, limite = 40) {
+  // Éléments de la liste dont le texte contient chaque mot tapé : les 40 premiers, et le nombre des autres
+  const s = normaliser(saisie);
+  const trouves = liste.filter(x => correspondRecherche(normaliser(texteDe(x)), s));
+  return { affiches: trouves.slice(0, limite), autres: Math.max(0, trouves.length - limite) };
+}

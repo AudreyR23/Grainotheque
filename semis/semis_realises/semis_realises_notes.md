@@ -39,7 +39,7 @@
 - Colonnes de `Varietes` vérifiées au chargement : `COLONNES_VARIETES` + `colonnesAbsentes` → message rouge dans l'en-tête si l'une manque (une colonne renommée ne donne sinon aucune erreur).
 - Mois attendus dans les ChoiceList : valeurs de `LISTE_MOIS` (`Jan`, `Fév`… `Jui`, `Juil`, `Aou`… ou noms longs), lues par `numeroMois`.
 - **`Nb_saisons_manuel`** = nombre de saisons **saisi** ; **`Nb_saisons`** = formule affichée (calculée pour une plante mère, sinon recopie `Nb_saisons_manuel`). Ne pas renommer : Achat-repro écrit `Nb_saisons_manuel`, et le Cahier lit les deux (un échange des noms le fausserait sans erreur).
-- `Type_plant` n'est plus lu : une plante mère s'affiche « 🌱 Plante mère », sans son type de plant.
+- `Type_plant` n'est plus lu : une plante mère s'affiche « 🌿 Plante mère », sans son type de plant.
 
 ### Écrites (un seul `applyUserActions`)
 - **`Semis`** (`BulkAddRecord`) : `NomVariete`, `Millesime`, `Date_s`, **`Date_p`** (pleine terre seulement : = `Date_s`, planté le jour du semis ; sous abri : vide), `Nb_godets`, `Nb_graines`, `Ou` (`enListeChoix` ou `null`), `Germes` (= `null` explicite, sinon Grist met 0 et `Info_germination` conclut « NG »).
@@ -81,7 +81,7 @@ Les conditions 2 et 3 font une variété « déjà semée » : masquée par déf
 - **Titre** : « À semer en novembre (6) » ; avec Sous abri / Pleine terre coché : « (2 sur 6) ». Le nombre ne compte que les variétés non estompées. Bouton **Masquer / Afficher** à droite, largeur fixe (`.reserve` du commun avec « Masquer », le plus long) ; replie filtres et cartes, le titre reste.
 - **Filtres** : Mois (mois en cours par défaut), Afficher aussi les déjà semées, Sous abri, Pleine terre (cumulables), Trier par. **Mois et Trier par : menus maison** (bouton + liste, comme le tri d'À gérer), plus de `<select>` ; largeur fixe par `.reserve` (tous les mois pour Mois, « % de germination » pour le tri) ; pas de `champ--deroulant` (la réserve casserait la mise en ligne).
 - **Tri** : nom ; % de germination (meilleur d'abord) ; test (plus longtemps sans test d'abord, « jamais testé » en tête — voir 10).
-- **Carte** : liseré vert / marron / moitié-moitié (`carte--sousabri`, `--pleineterre`, `--sousabri-pleineterre`, commun) ; nom + type ; ligne de pastilles : Sous abri / Pleine terre, **« 🌱 Plante mère »** (`pastille--plantemere`) s'il y a une plante mère au jardin, **« Dans ta liste »** (orange) si la variété est déjà dans les cartes à enregistrer ; ligne grise : millésime (ou « Millésime sans date », « Pas de graines »), germination en %, ancienneté du test ; période de semis (« Semis Nov → Fév ») ; pastille bleue « Déjà semée » (`pastille--info texte--info`) si un semis existe dans la période.
+- **Carte** : liseré vert / marron / moitié-moitié (`carte--sousabri`, `--pleineterre`, `--sousabri-pleineterre`, commun) ; nom + type ; ligne de pastilles : Sous abri / Pleine terre, **« 🌿 Plante mère »** (`pastille--plantemere`) s'il y a une plante mère au jardin, **« Dans ta liste »** (orange) si la variété est déjà dans les cartes à enregistrer ; ligne grise : millésime (ou « Millésime sans date », « Pas de graines »), germination en %, ancienneté du test ; période de semis (« Semis Nov → Fév ») ; pastille bleue « Déjà semée » (`pastille--info texte--info`) si un semis existe dans la période.
 - **Semer** : absent sur « Pas de graines ». Remplit la fiche (`choisirVariete`), choisit le mode s'il n'y en a qu'un possible, fait défiler jusqu'à la fiche (`aller('appFiche')`). Le bouton de la variété en cours est orange (`btn--etape`).
 - **Liste vide** : « Rien à semer en … ».
 - **Mise à jour automatique** après « Enregistrer » : une variété semée disparaît (ou s'estompe).
@@ -91,7 +91,7 @@ Les conditions 2 et 3 font une variété « déjà semée » : masquée par déf
 2. **Recherche de variété** : sans accents ni casse, plusieurs mots, 40 résultats max.
 3. **Encart bleu** :
    - type **en gras** · « Germination : n jours » / « non renseignée » (écriture normale) ;
-   - « 🌱 Plante mère en place (plantée en …) » (pastille) ;
+   - « 🌿 Plante mère en place (plantée en …) » (pastille) ;
    - « Déjà semé en AAAA (n) » / « Pas encore semé en AAAA » : **année de la date saisie** ;
    - détail des **5 semis les plus récents** de cette année (du plus récent au plus ancien, en `texte--info`), puis « … et n autres » s'il y en a plus de 5 (le 5 est écrit deux fois dans `afficherDerniersSemis` : `slice(0, 5)` et `- 5`) ;
    - alerte rouge si la variété est déjà dans les cartes.
@@ -117,7 +117,7 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 - **État** : un seul `etat` ; la section À semer a son sous-objet `etat.aSemer` (`lignes`, `mois`, `afficherDejaSemees`, `tri`, `nbTotal`, `nbRetenues`, `filtreActif`, `filtreSousAbri`, `filtrePleineTerre`, `ouvert`, `listeTriOuverte`, `listeMoisOuverte`). Liste à enregistrer : `etat.aEnregistrer`.
 - **Noms** : `ajouterALaListe`, `retirerDeLaListe`, `prochainIdCarte`, `nombreAEnregistrer` (anciens noms en « étape intermédiaire » supprimés) ; menus : `basculerMoisASemer` / `choisirMoisASemer`, `basculerTriASemer` / `choisirTriASemer`.
 - **Données** : `recordsParId.varietes / millesimes / semis` (Map, non suivies par Vue), chargées une seule fois pour la fiche et la section.
-- **`meresDe(varieteId)`** : millésimes « plante mère » d'une variété ; une seule fonction pour l'encart (années de plantation) et la section À semer (pastille « 🌱 Plante mère », variété « déjà semée »).
+- **`meresDe(varieteId)`** : millésimes « plante mère » d'une variété ; une seule fonction pour l'encart (années de plantation) et la section À semer (pastille « 🌿 Plante mère », variété « déjà semée »).
 - **Le JS calcule, le HTML met en forme** : chaque ligne À semer contient `{ v, mil, sousAbris, pleineTerre, dejaSemee, semisFait, plant, fenetre, germination }` ; `categorie(l)` renvoie un code que le HTML transforme en `carte--…`. Carte à enregistrer : `reproduire` vaut `true`, `false` ou `null` (rien à écrire). Menus Mois / Tri : le JS ne garde que `mois` (1 à 12) et `tri` (`'nom'`, `'germination'`, `'test'`) ; les mots sont dans le HTML.
 - **watch** : `etat.date` → `afficherDerniersSemis` ; `mois`, `afficherDejaSemees`, `tri`, `filtreSousAbri`, `filtrePleineTerre` de `etat.aSemer` → `afficherASemer`.
 - **Bouton Semer** : `btn--etape` **ou** `btn--enregistrer`, jamais les deux (`btn--enregistrer` est après `btn--etape` dans le commun et l'emporterait).
@@ -195,7 +195,7 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 
 1. Démarrage : « Chargement… » puis « ✓ À jour », date du jour, section À semer du mois en cours, Millésime grisé, aucune erreur Vue, pas de cartes ni de bouton Enregistrer, pas de bouton « En cours ».
 2. Navigation : « Ce mois-ci (n) » et « Semis réalisés » descendent juste sous l'en-tête ; après un ajout, « En cours (n) » (orange) apparaît et remonte aux cartes.
-3. Section : menus Mois et Trier par (ouverture, choix surligné, fermeture par un clic ailleurs, un seul menu ouvert à la fois, largeur fixe), « (x sur n) », 3 tris, Masquer / Afficher (largeur fixe), « Rien à semer en … » sur un mois vide, pas de Semer sur « Pas de graines », pastille « 🌱 Plante mère » sur une variété avec plante mère (cocher « déjà semées »).
+3. Section : menus Mois et Trier par (ouverture, choix surligné, fermeture par un clic ailleurs, un seul menu ouvert à la fois, largeur fixe), « (x sur n) », 3 tris, Masquer / Afficher (largeur fixe), « Rien à semer en … » sur un mois vide, pas de Semer sur « Pas de graines », pastille « 🌿 Plante mère » sur une variété avec plante mère (cocher « déjà semées »).
 4. Semer : défilement jusqu'à la fiche, fiche remplie, mode choisi si un seul possible, case « À reproduire » = état de la variété, bouton orange.
 5. Recherche, choix : encart bleu (type en gras, germination normale, 5 semis les plus récents puis « … et n autres »), millésime présélectionné (ni épuisé ni plante mère).
 6. Pleine terre : `Où` apparaît, godets disparaît ; sans `Où` : erreur. Nombres : `abc`, `2,5`, `0`, `-1`, vide refusés.
@@ -230,5 +230,5 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
   - Mois et Trier par : menus maison au lieu des `<select>` (`listeMoisOuverte`, `listeTriOuverte`, `basculer… / choisir…ASemer`) ; `.champ--filtre` supprimée ;
   - `.page`, `.reserve`, `.menu--auto`, `.texte--info` passées au commun ;
   - encart : type seul en gras, plante mère en pastille, lignes de semis en `texte--info` ;
-  - plantes mères : « 🌱 Plante mère » partout, `Type_plant` plus lu ; `meresDe(varieteId)` partagée par l'encart et la section ; `typePlant` et la Map `plants` supprimés ;
+  - plantes mères : « 🌿 Plante mère » partout, `Type_plant` plus lu ; `meresDe(varieteId)` partagée par l'encart et la section ; `typePlant` et la Map `plants` supprimés ;
   - pleine terre : `Date_p` = `Date_s` à l'enregistrement.

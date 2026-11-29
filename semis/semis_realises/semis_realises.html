@@ -78,7 +78,7 @@
     </div>
     <section id="appASemer">
       <div class="ligne ligne--entre">
-        <h2>À semer en {{ LISTE_MOIS[etat.aSemer.mois - 1].long }} (<template v-if="etat.aSemer.filtreActif">{{ etat.aSemer.nbRetenues }} sur </template>{{ etat.aSemer.nbTotal }})</h2>
+        <h2>🗓️ À semer en {{ LISTE_MOIS[etat.aSemer.mois - 1].long }} (<template v-if="etat.aSemer.filtreActif">{{ etat.aSemer.nbRetenues }} sur </template>{{ etat.aSemer.nbTotal }})</h2>
         <button type="button"
                 class="btn"
                 @click="etat.aSemer.ouvert = !etat.aSemer.ouvert">{{ etat.aSemer.ouvert ? 'Masquer' : 'Afficher' }}<span class="reserve"
@@ -164,7 +164,7 @@
                 <span v-if="l.pleineTerre"
                       class="pastille pastille--categorie pastille--pleineterre">Pleine terre</span>
                 <span v-if="l.plant"
-                      class="pastille pastille--categorie pastille--plantemere">🌱 Plante mère</span>
+                      class="pastille pastille--categorie pastille--plantemere">🌿 Plante mère</span>
                 <span v-if="dansLaListe(l.v.id)"
                       class="pastille pastille--categorie pastille--etape">Dans ta liste</span>
               </div>
@@ -190,7 +190,7 @@
     <section>
       <div id="appFiche"
            class="formulaire">
-        <h2>Semis réalisés</h2>
+        <h2>🌱 Semis réalisés</h2>
            <div class="bascule">
 
           <button type="button"
@@ -235,7 +235,7 @@
               Germination : <template v-if="etat.encart.dureeGerm">{{ etat.encart.dureeGerm }} {{ pluriel(etat.encart.dureeGerm, 'jour') }}</template><template v-else>non renseignée</template></div>
             <div class="texte texte--discret"
                  v-if="etat.encart.mere"> 
-                 <span class="pastille pastille--categorie pastille--plantemere">🌱 Plante mère</span> en place<template v-if="etat.encart.anneesPlantation.length"> (plantée en {{ etat.encart.anneesPlantation.join(', ') }})</template>
+                 <span class="pastille pastille--categorie pastille--plantemere">🌿 Plante mère</span> en place<template v-if="etat.encart.anneesPlantation.length"> (plantée en {{ etat.encart.anneesPlantation.join(', ') }})</template>
             </div>
               <div class="texte texte--discret">
               <template v-if="etat.encart.nbSemis">Déjà semé en {{ etat.encart.annee }} ({{ etat.encart.nbSemis }}) :</template>
@@ -286,7 +286,7 @@
                  v-model="etat.date">
         </div>
 
-        <div :class="{ grille: etat.modeSemis === 'godets' }">
+        <div :class="{ 'grille grille--champs': etat.modeSemis === 'godets' }">
           <div v-show="etat.modeSemis === 'godets'"
                class="groupe">
             <label class="texte texte--titre texte--discret"
@@ -345,7 +345,7 @@
           </div>
         </div>
 
-        <div class="groupe">
+        <div>
           <label class="case"><input type="checkbox"
                    class="case__saisie"
                    v-model="etat.sachetVide"><span class="case__texte">Sachet vidé (millésime épuisé)</span></label>
