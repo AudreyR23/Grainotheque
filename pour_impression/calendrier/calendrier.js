@@ -1,6 +1,6 @@
 // ===== Messages (erreurs) =====
 const TEXTES = {
-  erreurChargement: (detail) => `Erreur de chargement : ${detail} (voir la console)`
+  erreurChargement: (detail) => `Erreur de chargement: ${detail}`
 };
 
 /* =============================================
@@ -26,10 +26,6 @@ const etat = Vue.reactive({
   message: ''                // erreur de chargement, affichée dans l'en-tête jusqu'au prochain chargement réussi
 });
 
-function imprimer() {
-  window.print();
-}
-
 Vue.createApp({
   setup() {
     return { etat, pluriel, imprimer };
@@ -42,9 +38,6 @@ Vue.createApp({
   }
 }).mount('#appPages');
 
-// ===== Aperçu à l'écran : feuilles réduites à la largeur du widget =====
-new ResizeObserver(entrees => {etat.zoom = facteurZoom(entrees[0].contentRect.width); })
-  .observe(document.getElementById('appPages'));
 /* =============================================
    UTILITAIRES
    ============================================= */

@@ -150,11 +150,6 @@ function noterImpression() {
   etat.imprimeA = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 }
 
-function imprimer() {
-  window.print();
-  noterImpression();   // Chrome, Firefox : print() attend la fermeture de la fenêtre d'impression
-}
-
 // ===== Marquer comme imprimées =====
 const afficherSucces = creerMessageTemporaire(texte => { etat.succes = texte; });
 
@@ -203,10 +198,6 @@ Vue.createApp({
     return { etat, estInversee, estDerniere, pluriel };
   }
 }).mount('#appPages');
-
-// ===== Aperçu à l'écran : feuilles réduites à la largeur du widget =====
-new ResizeObserver(entrees => { etat.zoom = facteurZoom(entrees[0].contentRect.width); })
-  .observe(document.getElementById('appPages'));
 
 // ===== Initialisation =====
 grist.ready({ requiredAccess: 'full' });

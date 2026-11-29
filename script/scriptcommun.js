@@ -202,3 +202,19 @@ function varieteReferencee(index, reference) {
   // index : résultat de indexerVarietes ; renvoie undefined si rien ne correspond
   return typeof reference === 'number' ? index.parId.get(reference) : index.parNom.get(reference);
 }
+
+function donnerLeFocus(id) {
+  Vue.nextTick(() => {
+    const el = document.getElementById(id);
+    if (el) el.focus();
+  });
+}
+
+// Pour outils d'impression//
+function imprimer() {
+  window.print();
+}
+
+// ===== Aperçu à l'écran : feuilles réduites à la largeur du widget =====
+new ResizeObserver(entrees => { etat.zoom = facteurZoom(entrees[0].contentRect.width); })
+  .observe(document.getElementById('appPages'));

@@ -1,6 +1,6 @@
 // ===== Messages construits par le JS =====
 const TEXTES = {
-  erreurChargement: (detail) => `Erreur de chargement : ${detail} (voir la console)`,
+  erreurChargement: (detail) => `Erreur de chargement: ${detail}`,
   echecEnregistrement: (detail) => `Erreur d'enregistrement : ${detail}. Rien n'a été écrit, tu peux réessayer.`,
   succes: (n, m) => 'Enregistré : ' + [
     n ? `${n} ${pluriel(n, 'variété numérotée', 'variétés numérotées')}` : '',
@@ -157,7 +157,7 @@ function attribuer(id) {
   etat.attributions[id] = calculerProchain().numero;
   etat.recherche = '';   // champ vidé, prêt pour la variété suivante
   recalculerSaisies();
-  Vue.nextTick(() => document.getElementById('recherche').focus());
+  donnerLeFocus('recherche');
 }
 
 // ===== Libérer (en attente) : 1er clic, carte ajoutée ; 2e clic, annulé =====

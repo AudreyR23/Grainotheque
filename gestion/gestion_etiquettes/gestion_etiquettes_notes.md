@@ -62,7 +62,7 @@ Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_
   Un seul `Vue.watch` (recherche + 3 filtres + case clôturées) : pas de `watch` en chaîne.
 - Chaque info d'une carte est un `<span>` avec son « · » final ; pastille verte « 🌱 Plante mère » comme dans a_gerer.
 - Orange = saisie en cours (À ajouter) ; gris gras = information de Grist importante (à imprimer, en attente) ; rouge = alerte.
-- CSS local : marge de `#appRecherche` et `#etapeIntermediaire`, largeur du champ « Nb » (`.champ--nb`, avec `champ--compact` du commun).
+- CSS local : marge de `#appRecherche` et `#etapeIntermediaire`, largeur du champ « Nb » (`.champ--court`, avec `champ--compact` du commun).
   Pas de `scroll-margin-top` : `aller()` (commun) tient compte de la hauteur de l'en-tête.
 - `.carte__contenu` (commun) est en colonne avec `gap: 6px` : le bloc à droite (✕, champ Nb) est centré par `.carte`.
 

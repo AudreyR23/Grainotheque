@@ -185,6 +185,12 @@ h3 {
   opacity: 0.6;
   cursor: default;
 }
+/* Petit champ du nombre, à droite, centré */
+.champ--court {
+  flex: none;
+  width: 4.5rem;
+  text-align: center;
+}
 
 /* ===== Case à cocher ===== */
 .case {

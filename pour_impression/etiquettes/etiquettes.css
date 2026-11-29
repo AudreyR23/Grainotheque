@@ -99,12 +99,6 @@
   padding-left: 10mm;
 }
 
-/* ----- Champ « Année de récolte » (en-tête) : complète .champ et .champ--compact du commun ----- */
-.champ--annee {
-  width: 5rem;
-  text-align: center;
-}
-
 /* ----- Aide repliable « Quelle ligne créer ? » (écran seulement) ----- */
 #aide {
   margin-bottom: 12px;

@@ -23,10 +23,6 @@ const etat = Vue.reactive({
   message: ''
 });
 
-function imprimer() {
-  window.print();
-}
-
 Vue.createApp({
   setup() {
     return { etat, pluriel, imprimer };
@@ -38,10 +34,6 @@ Vue.createApp({
     return { etat };
   }
 }).mount('#appPages');
-
-// ===== Aperçu à l'écran : feuilles réduites à la largeur du widget =====
-new ResizeObserver(entrees => {etat.zoom = facteurZoom(entrees[0].contentRect.width); })
-  .observe(document.getElementById('appPages'));
 
 /* =============================================
    CALCUL DES PAGES

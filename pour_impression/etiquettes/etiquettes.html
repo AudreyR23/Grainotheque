@@ -19,7 +19,7 @@
       <nav class="ligne ligne--pleine">
         <label class="ligne">
           <span class="texte">Récolte</span>
-          <input type="text" inputmode="numeric" class="champ champ--compact champ--annee" v-model="etat.saisieRecolte" />
+          <input type="text" inputmode="numeric" class="champ champ--compact champ--court" v-model="etat.saisieRecolte" />
         </label>
         <button type="button" class="btn" :disabled="etat.nbEtiquettes === 0 || etat.colonnesManquantes.length > 0 || etat.anneeRecolte === null" @click="imprimer">🖨️ Imprimer</button>
         <button type="button" class="btn" :disabled="etat.nbEtiquettes === 0 || etat.colonnesManquantes.length > 0 || etat.enregistrement || !etat.imprimeA" @click="marquerImprimees">{{ etat.enregistrement ? 'Enregistrement…' : '✅ Marquer comme imprimées' }}</button>

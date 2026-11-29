@@ -73,7 +73,7 @@ const TEXTES = {
     " — recharge le widget.",
 
   // Chargement
-  erreurChargement: (detail) => "Erreur de chargement : " + detail,
+  erreurChargement: (detail) => `Erreur de chargement: ${detail}`,
   emplacementsNonCharges: (detail) =>
     "Choix de Grist (Où, type de plant) non chargés : " + detail,
 };

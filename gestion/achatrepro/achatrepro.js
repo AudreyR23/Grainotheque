@@ -115,11 +115,11 @@ const TEXTES = {
   sachetsReelsObligatoire: 'Indiquer le nombre de sachets réels (au moins 1).',
  
   // --- Erreurs d'écriture et de lecture ---
-  erreur: e => '❌ Erreur : ' + e,
+  erreur: detail => '❌ Erreur : ' + detail,
   varieteIntrouvable: 'Variété introuvable dans la liste (recharge le widget).',
-  originePasAjoutee: e => '❌ Origine non ajoutée : ' + e,
-  infoPasAjoutee: e => '❌ Info non ajoutée : ' + e,
-  erreurChargement: e => 'Erreur de chargement : ' + e,
+  originePasAjoutee: detail => '❌ Origine non ajoutée : ' + detail,
+  infoPasAjoutee: detail => '❌ Info non ajoutée : ' + detail,
+  erreurChargement: (detail) => `Erreur de chargement: ${detail}`,
   // --- Confirmations ---
   varieteCreee: nom => 'Variété créée : ' + nom,
   millesimesEnregistres: (n, decochees) => n + ' ' + pluriel(n, 'millésime') + ' ' + pluriel(n, 'enregistré') +
@@ -202,13 +202,6 @@ function appliquerEspece(m, formulaire) {
     const v = m[cle];
     formulaire[cle] = Array.isArray(v) ? [...v] : v;
   }
-}
-
-function donnerLeFocus(id) {
-  Vue.nextTick(() => {
-    const el = document.getElementById(id);
-    if (el) el.focus();
-  });
 }
 
 function existeDeja(liste, valeur) {

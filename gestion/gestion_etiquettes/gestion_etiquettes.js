@@ -23,9 +23,9 @@ const etat = Vue.reactive({
 });
 // ===== Messages (erreurs et succès) =====
 const TEXTES = {
-  erreurChargement: (msg) => `Erreur de chargement : ${msg}`,
-  echec: (msg) => `Échec de l'enregistrement : ${msg} — tes saisies sont conservées.`,
-  rechargementEchoue: (msg) => `Enregistré, mais le rechargement a échoué : ${msg} — recharge le widget.`,
+  erreurChargement: (detail) => `Erreur de chargement: ${detail}`,
+  echec: (detail) => `Échec de l'enregistrement : ${detail} — tes saisies sont conservées.`,
+  rechargementEchoue: (detail) => `Enregistré, mais le rechargement a échoué : ${detail} — recharge le widget.`,
   succes: (n) => `✓ ${n} ${pluriel(n, 'ligne mise', 'lignes mises')} à jour.`
 };
 

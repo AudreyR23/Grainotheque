@@ -113,7 +113,7 @@
 - Une règle CSS invalide casse la suivante : point en trop, commentaire sans `*/`, `border-color: 1px solid …`.
 - Les classes de mise en page n'ont pas d'espacement externe : l'espacement vient de `gap` sur le parent. Exception assumée : Achat-repro ajoute localement `.groupe { margin-bottom: 10px; }` (ses groupes ne sont pas dans un parent avec `gap`).
 - Une classe va dans le commun si au moins deux outils l'utilisent à l'identique ; une règle qui cite un id reste dans l'outil.
-- Avant de créer une variante, chercher dans le commun si elle existe déjà, et s'appuyer dessus : l'outil n'ajoute que ce qui diffère (ex. `class="champ champ--compact champ--nb"`, où `champ--nb` ne fixe que la largeur).
+- Avant de créer une variante, chercher dans le commun si elle existe déjà, et s'appuyer dessus : l'outil n'ajoute que ce qui diffère (ex. `class="champ champ--compact champ--court"`, où `champ--court` ne fixe que la largeur).
 - Dans `carte__contenu` (colonne, `gap: 6px`), deux éléments à garder sur une même ligne (nom + type) se regroupent dans un `<div>`.
 
 ### Classes du commun à connaître
