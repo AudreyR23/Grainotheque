@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-11-29T13:10:12.636Z",
+  "genere_le": "2026-11-29T20:43:34.040Z",
   "varietes": [
     {
       "id": 104,
@@ -37,18 +37,51 @@
       "semis_profondeur": "0.5",
       "duree_germ": 21,
       "temp_germ": "18°",
-      "conservation": null,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 4
-        },
-        {
-          "Nb_sachets": 4
-        }
-      ]
+      "sachets": 9
+    },
+    {
+      "id": 1,
+      "nom": "Agastache",
+      "variete": "A fleurs blanches",
+      "description": "Cette variété résistante au gel, sélectionnée pour ses fleurs blanches, peut atteindre 1,20 m de hauteur et produit une abondance d’épis floraux très mellifères. Son feuillage possède un puissant parfum aromatique.",
+      "type": "🌿 Arom.Méd",
+      "famille": [
+        "Aromatique",
+        "Méllifère",
+        "Médicinale",
+        "Vivace"
+      ],
+      "exposition": "⛅☀️",
+      "arrosage": "💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "frais",
+        "léger"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "semis_profondeur": "0",
+      "duree_germ": 21,
+      "temp_germ": "20-22°",
+      "sachets": 1
     },
     {
       "id": 2,
@@ -92,71 +125,7 @@
       "semis_profondeur": "0",
       "duree_germ": 21,
       "temp_germ": "20-22°",
-      "conservation": null,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        },
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 2
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "nom": "Agastache",
-      "variete": "A fleurs blanches",
-      "description": "Cette variété résistante au gel, sélectionnée pour ses fleurs blanches, peut atteindre 1,20 m de hauteur et produit une abondance d’épis floraux très mellifères. Son feuillage possède un puissant parfum aromatique.",
-      "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique",
-        "Méllifère",
-        "Médicinale",
-        "Vivace",
-        "Aromatique"
-      ],
-      "exposition": "⛅☀️",
-      "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "frais",
-        "léger"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep"
-      ],
-      "semis_profondeur": "0",
-      "duree_germ": 21,
-      "temp_germ": "20-22°",
-      "conservation": null,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 7
     },
     {
       "id": 379,
@@ -200,18 +169,13 @@
       "semis_profondeur": "0.5",
       "duree_germ": 15,
       "temp_germ": "21-24°",
-      "conservation": 8,
-      "millesimes": [
-        {
-          "Nb_sachets": 4
-        }
-      ]
+      "sachets": 4
     },
     {
       "id": 4,
       "nom": "Arnica",
       "variete": "Américaine",
-      "description": "Cette plante vivace herbacée, connue pour soigner les traumatismes, les plaies, les coupures mais aussi les rhumatismes, les courbatures et les entorses. Plus facile à cultiver que sa cousine européenne, cette espèce est une excellente alternative pour le jardinier. ",
+      "description": "Cette plante vivace herbacée, connue pour soigner les traumatismes, les plaies, les coupures mais aussi les rhumatismes, les courbatures et les entorses. Plus facile à cultiver que sa cousine européenne, cette espèce est une excellente alternative pour le jardinier.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Méllifère",
@@ -249,60 +213,7 @@
       "semis_profondeur": "0.2",
       "duree_germ": 20,
       "temp_germ": "10-20°",
-      "conservation": null,
-      "millesimes": [
-        {
-          "Nb_sachets": 4
-        }
-      ]
-    },
-    {
-      "id": 8,
-      "nom": "Artemisia",
-      "variete": "Cola",
-      "description": "Artémisia 'Cola' est vivace, ses jeunes pousses ont l'odeur particulière du soda connu sous le même nom. Sèches ou fraîches, elles peuvent être utilisées pour aromatiser des sauces, salades ou des plats.",
-      "type": "🌿 Arom.Méd",
-      "famille": [
-        "Médicinale",
-        "Aromatique"
-      ],
-      "exposition": "☀️",
-      "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Mai",
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep"
-      ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 20,
-      "temp_germ": "20-25°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 8
-        }
-      ]
+      "sachets": 4
     },
     {
       "id": 7,
@@ -345,12 +256,50 @@
       "semis_profondeur": "0.5",
       "duree_germ": 20,
       "temp_germ": "20-25°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
+    },
+    {
+      "id": 8,
+      "nom": "Artemisia",
+      "variete": "Cola",
+      "description": "Artémisia 'Cola' est vivace, ses jeunes pousses ont l'odeur particulière du soda connu sous le même nom. Sèches ou fraîches, elles peuvent être utilisées pour aromatiser des sauces, salades ou des plats.",
+      "type": "🌿 Arom.Méd",
+      "famille": [
+        "Médicinale",
+        "Aromatique"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "léger",
+        "réchauffé"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "semis_profondeur": "0.5",
+      "duree_germ": 20,
+      "temp_germ": "20-25°",
+      "sachets": 8
     },
     {
       "id": 243,
@@ -393,12 +342,56 @@
       "semis_profondeur": "0.5",
       "duree_germ": 30,
       "temp_germ": "25",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 2
+    },
+    {
+      "id": 13,
+      "nom": "Basilic",
+      "variete": "Genovèse",
+      "description": "Cette variété italienne aux feuilles larges, brillantes et très parfumées. Son port compact peut être cultivé en pot ou en pleine terre. Indispensable dans la cuisine du sud (pour le pistou ou le pesto italien).",
+      "type": "🌿 Arom.Méd",
+      "famille": [
+        "Aromatique",
+        "Méllifère",
+        "Médicinale"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "caillouteux",
+        "humifère",
+        "sableux",
+        "terreau"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "léger",
+        "réchauffé"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "0.5",
+      "duree_germ": 10,
+      "temp_germ": "20°",
+      "sachets": 1
     },
     {
       "id": 15,
@@ -447,66 +440,7 @@
       "semis_profondeur": "0.5",
       "duree_germ": 10,
       "temp_germ": "20°",
-      "conservation": 8,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
-    },
-    {
-      "id": 13,
-      "nom": "Basilic",
-      "variete": "Genovèse",
-      "description": "Cette variété italienne aux feuilles larges, brillantes et très parfumées. Son port compact peut être cultivé en pot ou en pleine terre. Indispensable dans la cuisine du sud (pour le pistou ou le pesto italien). ",
-      "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique",
-        "Méllifère",
-        "Médicinale"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "caillouteux",
-        "humifère",
-        "sableux",
-        "terreau"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 10,
-      "temp_germ": "20°",
-      "conservation": 8,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 2
     },
     {
       "id": 110,
@@ -553,18 +487,7 @@
       "semis_profondeur": "1",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        },
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 4
     },
     {
       "id": 114,
@@ -608,15 +531,7 @@
       "semis_profondeur": "0.5",
       "duree_germ": 20,
       "temp_germ": "18-25°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 2
     },
     {
       "id": 116,
@@ -668,12 +583,7 @@
       "semis_profondeur": "1",
       "duree_germ": 15,
       "temp_germ": "13°",
-      "conservation": 2,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 117,
@@ -725,12 +635,7 @@
       "semis_profondeur": "1",
       "duree_germ": 15,
       "temp_germ": "13°",
-      "conservation": 2,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 118,
@@ -778,12 +683,7 @@
       "semis_profondeur": "2",
       "duree_germ": 15,
       "temp_germ": "15-25°",
-      "conservation": 4,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 432,
@@ -831,12 +731,7 @@
       "semis_profondeur": "0.5",
       "duree_germ": 15,
       "temp_germ": "10-30°",
-      "conservation": 4,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 433,
@@ -884,15 +779,54 @@
       "semis_profondeur": "0.5",
       "duree_germ": 15,
       "temp_germ": "10-30°",
-      "conservation": 4,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        },
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 3
+    },
+    {
+      "id": 247,
+      "nom": "Concombre",
+      "variete": "à Confire",
+      "description": "Cette espèce, aux dénominations multiples, offre des plantes grimpantes garnies de nombreux petits fruits. Ressemblant à de toutes petites pastèques, ils se dégustent crus, en rondelles dans les salades composées, à la croque, dès la récolte, ou encore au vinaigre à la manière des cornichons !",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "humifère",
+        "sableux"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Serre"
+      ],
+      "infos": [
+        "Précoce"
+      ],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "2",
+      "duree_germ": 10,
+      "temp_germ": "25°",
+      "sachets": 2
     },
     {
       "id": 249,
@@ -940,15 +874,7 @@
       "semis_profondeur": "2",
       "duree_germ": 10,
       "temp_germ": "22-25°",
-      "conservation": 10,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 3
     },
     {
       "id": 251,
@@ -996,15 +922,7 @@
       "semis_profondeur": "2",
       "duree_germ": 10,
       "temp_germ": "22-25°",
-      "conservation": 10,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 3
     },
     {
       "id": 253,
@@ -1052,70 +970,7 @@
       "semis_profondeur": "2",
       "duree_germ": 10,
       "temp_germ": "22-25°",
-      "conservation": 10,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 11
-        },
-        {
-          "Nb_sachets": 1
-        }
-      ]
-    },
-    {
-      "id": 247,
-      "nom": "Concombre",
-      "variete": "à Confire",
-      "description": "Cette espèce, aux dénominations multiples, offre des plantes grimpantes garnies de nombreux petits fruits. Ressemblant à de toutes petites pastèques, ils se dégustent crus, en rondelles dans les salades composées, à la croque, dès la récolte, ou encore au vinaigre à la manière des cornichons !",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [
-        "Précoce"
-      ],
-      "semis_sous_abris": [
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "2",
-      "duree_germ": 10,
-      "temp_germ": "25°",
-      "conservation": 10,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 13
     },
     {
       "id": 126,
@@ -1143,7 +998,6 @@
       "semis_sous_abris": [
         "Mar",
         "Avr",
-        "Mar",
         "Aou",
         "Sep"
       ],
@@ -1161,12 +1015,7 @@
       "semis_profondeur": "0",
       "duree_germ": 28,
       "temp_germ": "15-20°",
-      "conservation": 2,
-      "millesimes": [
-        {
-          "Nb_sachets": 4
-        }
-      ]
+      "sachets": 4
     },
     {
       "id": 25,
@@ -1216,12 +1065,7 @@
       "semis_profondeur": "1",
       "duree_germ": 30,
       "temp_germ": "15-20°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 2
     },
     {
       "id": 254,
@@ -1269,68 +1113,7 @@
       "semis_profondeur": "2",
       "duree_germ": 10,
       "temp_germ": "22-25°",
-      "conservation": 10,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
-    },
-    {
-      "id": 134,
-      "nom": "Cosmos",
-      "variete": "Versailles",
-      "description": "Cette variété est particulièrement adaptée aux bouquets grâce à ses tiges robustes. Elle est hâtive et vigoureuse. Elle offre des couleurs variées : rose, blanc pur, rouge carmin.\nCette espèce est très appréciée des oiseaux. On peut laisser sécher les fleurs à l’automne pour qu’ils se nourrissent des graines.",
-      "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Médicinale",
-        "Tinctoriale"
-      ],
-      "exposition": "☀️",
-      "arrosage": "💧",
-      "nature_du_sol": [
-        "argileux",
-        "calcaire",
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct",
-        "Nov"
-      ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 30,
-      "temp_germ": "20-25°",
-      "conservation": 2,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 131,
@@ -1381,12 +1164,58 @@
       "semis_profondeur": "0.5",
       "duree_germ": 30,
       "temp_germ": "20-25°",
-      "conservation": 2,
-      "millesimes": [
-        {
-          "Nb_sachets": 4
-        }
-      ]
+      "sachets": 4
+    },
+    {
+      "id": 134,
+      "nom": "Cosmos",
+      "variete": "Versailles",
+      "description": "Cette variété est particulièrement adaptée aux bouquets grâce à ses tiges robustes. Elle est hâtive et vigoureuse. Elle offre des couleurs variées : rose, blanc pur, rouge carmin.\nCette espèce est très appréciée des oiseaux. On peut laisser sécher les fleurs à l’automne pour qu’ils se nourrissent des graines.",
+      "type": "🌼 Fleurs",
+      "famille": [
+        "Florales",
+        "Méllifère",
+        "Médicinale",
+        "Tinctoriale"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧",
+      "nature_du_sol": [
+        "argileux",
+        "calcaire",
+        "humifère"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "semis_profondeur": "0.5",
+      "duree_germ": 30,
+      "temp_germ": "20-25°",
+      "sachets": 1
     },
     {
       "id": 219,
@@ -1436,12 +1265,56 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 6,
-      "millesimes": [
-        {
-          "Nb_sachets": 5
-        }
-      ]
+      "sachets": 5
+    },
+    {
+      "id": 258,
+      "nom": "Courge Maxima",
+      "variete": "(Mystère sucré)",
+      "description": "",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "frais",
+        "humide",
+        "meuble",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "semis_profondeur": "2",
+      "duree_germ": 15,
+      "temp_germ": "18-20°",
+      "sachets": 4
     },
     {
       "id": 260,
@@ -1491,12 +1364,7 @@
       "semis_profondeur": "2",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "conservation": 8,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 263,
@@ -1543,66 +1411,7 @@
       "semis_profondeur": "2",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "conservation": 8,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
-    },
-    {
-      "id": 258,
-      "nom": "Courge Maxima",
-      "variete": "(Mystère sucré)",
-      "description": "",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️",
-      "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "frais",
-        "humide",
-        "meuble",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct",
-        "Nov"
-      ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
-      "conservation": 8,
-      "millesimes": [
-        {
-          "Nb_sachets": 4
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 264,
@@ -1652,15 +1461,56 @@
       "semis_profondeur": "2",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "conservation": 8,
-      "millesimes": [
-        {
-          "Nb_sachets": 5
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 7
+    },
+    {
+      "id": 273,
+      "nom": "Courge Pepo",
+      "variete": "Baby Boo",
+      "description": "Cette variété, très décorative, produit de nombreux petits fruits blancs, jaunes à maturité complète, aplatis et côtelés. Leur chair également blanche, dense et sucrée, offre une saveur de châtaigne.\nLes fruits peuvent se conserver pendant plus d’une année.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "nature_du_sol": [
+        "humifère"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT"
+      ],
+      "infos": [
+        "Mi-Saison"
+      ],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "semis_profondeur": "2",
+      "duree_germ": 15,
+      "temp_germ": "18-20°",
+      "sachets": 3
     },
     {
       "id": 274,
@@ -1709,18 +1559,13 @@
       "semis_profondeur": "2",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "conservation": 8,
-      "millesimes": [
-        {
-          "Nb_sachets": 3
-        }
-      ]
+      "sachets": 3
     },
     {
       "id": 275,
       "nom": "Courge Pepo",
       "variete": "Jack Be Little",
-      "description": "Cette variété, aussi appelée Pomarine, est une variété coureuse, productive (8 à 20 fruits par pied). Elle produit des mini-citrouilles de 5 à 8 cm de diamètre sur 2 à 3 cm de hauteur, entre 100 et 300 g de chair jaune orangé, farineuse, sucrée avec un goût de châtaigne.\nA consommer farcie ou comme des pommes de terre sautées. ",
+      "description": "Cette variété, aussi appelée Pomarine, est une variété coureuse, productive (8 à 20 fruits par pied). Elle produit des mini-citrouilles de 5 à 8 cm de diamètre sur 2 à 3 cm de hauteur, entre 100 et 300 g de chair jaune orangé, farineuse, sucrée avec un goût de châtaigne.\nA consommer farcie ou comme des pommes de terre sautées.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1763,18 +1608,13 @@
       "semis_profondeur": "2",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "conservation": 8,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 277,
       "nom": "Courge Pepo",
       "variete": "Melonnette Jaspee de Vendee",
-      "description": "Une variété coureuse offrant 5 à 7 fruits par pied, de 15 cm de diamètre, 1 à 3 kg. Sa chair est orange, épaisse, très sucrée et d'excellente qualité gustative. Bonne conservation. Elle se bonifie au niveau gustatif avec le temps.\nUtilisations : crue râpée en vinaigrette ou rémoulade. Cuite : en purée, potage, tarte, flan, beignets.  ",
+      "description": "Une variété coureuse offrant 5 à 7 fruits par pied, de 15 cm de diamètre, 1 à 3 kg. Sa chair est orange, épaisse, très sucrée et d'excellente qualité gustative. Bonne conservation. Elle se bonifie au niveau gustatif avec le temps.\nUtilisations : crue râpée en vinaigrette ou rémoulade. Cuite : en purée, potage, tarte, flan, beignets.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1818,12 +1658,7 @@
       "semis_profondeur": "2",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "conservation": 8,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 279,
@@ -1873,123 +1708,7 @@
       "semis_profondeur": "2",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "conservation": 8,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
-    },
-    {
-      "id": 273,
-      "nom": "Courge Pepo",
-      "variete": "Baby Boo",
-      "description": "Cette variété, très décorative, produit de nombreux petits fruits blancs, jaunes à maturité complète, aplatis et côtelés. Leur chair également blanche, dense et sucrée, offre une saveur de châtaigne.\nLes fruits peuvent se conserver pendant plus d’une année.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️",
-      "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct",
-        "Nov"
-      ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
-      "conservation": 8,
-      "millesimes": [
-        {
-          "Nb_sachets": 3
-        }
-      ]
-    },
-    {
-      "id": 287,
-      "nom": "Courgette",
-      "variete": "Ronde de Piacenza",
-      "description": "Cette variété produit des fruits ronds très proches de la “Ronde de Nice” mais de couleur un peu plus foncée. Ils sont légèrement côtelés, de couleur vert clair rayée de vert foncé et se consomment quand ils ont la taille d’une balle de tennis.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "lourd",
-        "meuble",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison",
-        "Buisson."
-      ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Mai",
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 3
-        }
-      ]
+      "sachets": 2
     },
     {
       "id": 282,
@@ -2041,16 +1760,63 @@
       "semis_profondeur": "2",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
+    },
+    {
+      "id": 287,
+      "nom": "Courgette",
+      "variete": "Ronde de Piacenza",
+      "description": "Cette variété produit des fruits ronds très proches de la “Ronde de Nice” mais de couleur un peu plus foncée. Ils sont légèrement côtelés, de couleur vert clair rayée de vert foncé et se consomment quand ils ont la taille d’une balle de tennis.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "humifère"
+      ],
+      "qualite_du_sol": [
+        "lourd",
+        "meuble",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Serre"
+      ],
+      "infos": [
+        "Mi-Saison",
+        "Buisson."
+      ],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "2",
+      "duree_germ": 15,
+      "temp_germ": "18-20°",
+      "sachets": 3
     },
     {
       "id": 290,
-      "nom": "Courgette ",
+      "nom": "Courgette",
       "variete": "Sélection Sativa",
       "description": "Cette variété précoce, non coureuse et à port ouvert, offre de longs fruits jaunes et lisses à la chair très fine et tendre.",
       "type": "🍅 Lég-fru.",
@@ -2098,12 +1864,7 @@
       "semis_profondeur": "2",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 576,
@@ -2124,16 +1885,11 @@
       "semis_profondeur": "",
       "duree_germ": null,
       "temp_germ": "",
-      "conservation": null,
-      "millesimes": [
-        {
-          "Nb_sachets": 4
-        }
-      ]
+      "sachets": 4
     },
     {
       "id": 296,
-      "nom": "Haricot à écosser ",
+      "nom": "Haricot à écosser",
       "variete": "Midnight Black Turtle",
       "description": "Cette ancienne variété, adaptée aux régions à l'automne pluvieux, offre une abondance de petits grains noirs à consommer mi-secs ou secs. Très populaires en Amérique latine, ils sont parfaits pour la confection de soupe.",
       "type": "🍅 Lég-fru.",
@@ -2175,12 +1931,52 @@
       "semis_profondeur": "3",
       "duree_germ": 12,
       "temp_germ": "16-25°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
+    },
+    {
+      "id": 297,
+      "nom": "Haricot Mangetout",
+      "variete": "Blauhilde",
+      "description": "Cette variété offre une abondance de gousses cylindriques d'environ 25 cm de long, de couleur bleu-violet devenant vertes à la cuisson. Les grains sont blancs.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT"
+      ],
+      "infos": [
+        "A Rames",
+        "Précoce"
+      ],
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "3",
+      "duree_germ": 12,
+      "temp_germ": "16-25°",
+      "sachets": 3
     },
     {
       "id": 305,
@@ -2226,65 +2022,7 @@
       "semis_profondeur": "3",
       "duree_germ": 12,
       "temp_germ": "16-25°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
-    },
-    {
-      "id": 297,
-      "nom": "Haricot Mangetout",
-      "variete": "Blauhilde",
-      "description": "Cette variété offre une abondance de gousses cylindriques d'environ 25 cm de long, de couleur bleu-violet devenant vertes à la cuisson. Les grains sont blancs.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "⛅☀️",
-      "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "A Rames",
-        "Précoce"
-      ],
-      "semis_sous_abris": [],
-      "semis_pleine_terre": [
-        "Avr",
-        "Mai",
-        "Jui",
-        "Juil"
-      ],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "3",
-      "duree_germ": 12,
-      "temp_germ": "16-25°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 2
     },
     {
       "id": 391,
@@ -2325,12 +2063,7 @@
       "semis_profondeur": "2-3",
       "duree_germ": 10,
       "temp_germ": "17-20°",
-      "conservation": 2,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 2
     },
     {
       "id": 393,
@@ -2371,12 +2104,7 @@
       "semis_profondeur": "2-3",
       "duree_germ": 10,
       "temp_germ": "17-20°",
-      "conservation": 2,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 42,
@@ -2420,18 +2148,13 @@
       "semis_profondeur": "1",
       "duree_germ": 15,
       "temp_germ": "20°",
-      "conservation": 4,
-      "millesimes": [
-        {
-          "Nb_sachets": 3
-        }
-      ]
+      "sachets": 3
     },
     {
       "id": 310,
       "nom": "Melon",
       "variete": "Vert d’Espagne",
-      "description": "Le piel de sapo est une variété très ancienne à peau verte tachetée aux fruits ovales, à chair blanche très sucrée et savoureuse au parfum intense.\nLes fruits d´environ 2 kg, sont récoltés à partir de septembre, et stockés à l´abri du gel, jusqu´à Noël. La teneur en sucre des melons augmentera avec la conservation. ",
+      "description": "Le piel de sapo est une variété très ancienne à peau verte tachetée aux fruits ovales, à chair blanche très sucrée et savoureuse au parfum intense.\nLes fruits d´environ 2 kg, sont récoltés à partir de septembre, et stockés à l´abri du gel, jusqu´à Noël. La teneur en sucre des melons augmentera avec la conservation.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -2474,18 +2197,13 @@
       "semis_profondeur": "1.5",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 2
     },
     {
       "id": 49,
       "nom": "Menthe",
       "variete": "Fraise",
-      "description": "La menthe fraise est une variété de menthe incroyable au délicieux parfum de bonbon à la fraise. La menthe fraise s'utilisera en infusions, accompagnant le thé, des salades de fruits, crèmes, sorbets mais aussi dans des sauces pour des plats sucrés salés. \nLa menthe possède des vertus digestives et antispasmodiques. ",
+      "description": "La menthe fraise est une variété de menthe incroyable au délicieux parfum de bonbon à la fraise. La menthe fraise s'utilisera en infusions, accompagnant le thé, des salades de fruits, crèmes, sorbets mais aussi dans des sauces pour des plats sucrés salés. \nLa menthe possède des vertus digestives et antispasmodiques.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique"
@@ -2520,12 +2238,7 @@
       "semis_profondeur": "0.5",
       "duree_germ": 20,
       "temp_germ": "20°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 158,
@@ -2562,12 +2275,7 @@
       "semis_profondeur": "0.5",
       "duree_germ": 14,
       "temp_germ": "18-22°",
-      "conservation": null,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 62,
@@ -2619,12 +2327,7 @@
       "semis_profondeur": "0.3",
       "duree_germ": 20,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 4
-        }
-      ]
+      "sachets": 4
     },
     {
       "id": 437,
@@ -2677,18 +2380,13 @@
       "semis_profondeur": "1",
       "duree_germ": 30,
       "temp_germ": "20°",
-      "conservation": 1,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 315,
       "nom": "Physalis",
       "variete": "Coqueret du Pérou",
-      "description": "Au goût de groseille à maquereau. En confiture, ou dans une salade de fruits. ",
+      "description": "Au goût de groseille à maquereau. En confiture, ou dans une salade de fruits.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -2730,12 +2428,7 @@
       "semis_profondeur": "1",
       "duree_germ": 30,
       "temp_germ": "18-20°",
-      "conservation": null,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 318,
@@ -2784,18 +2477,13 @@
       "semis_profondeur": "1",
       "duree_germ": 30,
       "temp_germ": "18-20°",
-      "conservation": null,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 2
     },
     {
       "id": 404,
       "nom": "Pois Chiche",
       "variete": "Pascia",
-      "description": "Le pois-chiche est l´ingrédient indispensable des paëllas, houmous, panisse et autres plats orientaux. Variété trapue, hauteur 40-50 cm, porte une gousse jaune qui contient 1-2 graines beige.\nSe consomme sec et entier, il entre dans la composition de la paëlla, du houmous ou de la panisse, plat traditionnel marseillais. ",
+      "description": "Le pois-chiche est l´ingrédient indispensable des paëllas, houmous, panisse et autres plats orientaux. Variété trapue, hauteur 40-50 cm, porte une gousse jaune qui contient 1-2 graines beige.\nSe consomme sec et entier, il entre dans la composition de la paëlla, du houmous ou de la panisse, plat traditionnel marseillais.",
       "type": "🌾 Lég-gra.",
       "famille": [
         "Légumes à grains"
@@ -2823,12 +2511,7 @@
       "semis_profondeur": "4",
       "duree_germ": 8,
       "temp_germ": "10-15°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 165,
@@ -2865,12 +2548,99 @@
       "semis_profondeur": "0.5",
       "duree_germ": 10,
       "temp_germ": "20°",
-      "conservation": null,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
+    },
+    {
+      "id": 322,
+      "nom": "Poivron",
+      "variete": "(Chocolat)",
+      "description": "",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "caillouteux",
+        "humifère"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "meuble",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "0.5",
+      "duree_germ": 15,
+      "temp_germ": "20-30",
+      "sachets": 1
+    },
+    {
+      "id": 325,
+      "nom": "Poivron",
+      "variete": "(Orange)",
+      "description": "",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "caillouteux",
+        "humifère"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "meuble",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "0.5",
+      "duree_germ": 15,
+      "temp_germ": "20-30",
+      "sachets": 2
     },
     {
       "id": 565,
@@ -2918,114 +2688,7 @@
       "semis_profondeur": "0.5",
       "duree_germ": 15,
       "temp_germ": "20-30",
-      "conservation": 6,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
-    },
-    {
-      "id": 322,
-      "nom": "Poivron",
-      "variete": "(Chocolat)",
-      "description": "",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "caillouteux",
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "meuble",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 15,
-      "temp_germ": "20-30",
-      "conservation": 6,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
-    },
-    {
-      "id": 325,
-      "nom": "Poivron",
-      "variete": "(Orange)",
-      "description": "",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "caillouteux",
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "meuble",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 15,
-      "temp_germ": "20-30",
-      "conservation": 6,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 68,
@@ -3072,18 +2735,7 @@
       "semis_profondeur": "1",
       "duree_germ": 21,
       "temp_germ": "15-18°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 4
-        },
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 6
     },
     {
       "id": 169,
@@ -3134,12 +2786,7 @@
       "semis_profondeur": "0.2",
       "duree_germ": 21,
       "temp_germ": "15-20°",
-      "conservation": null,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 415,
@@ -3184,12 +2831,7 @@
       "semis_profondeur": "1-2",
       "duree_germ": 20,
       "temp_germ": "15-20°",
-      "conservation": 4,
-      "millesimes": [
-        {
-          "Nb_sachets": 6
-        }
-      ]
+      "sachets": 6
     },
     {
       "id": 416,
@@ -3234,12 +2876,7 @@
       "semis_profondeur": "1-2",
       "duree_germ": 20,
       "temp_germ": "15-20°",
-      "conservation": 4,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 418,
@@ -3284,12 +2921,7 @@
       "semis_profondeur": "1-2",
       "duree_germ": 20,
       "temp_germ": "15-20°",
-      "conservation": 4,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 173,
@@ -3339,12 +2971,7 @@
       "semis_profondeur": "1-2",
       "duree_germ": 7,
       "temp_germ": "20°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 174,
@@ -3394,18 +3021,13 @@
       "semis_profondeur": "1-2",
       "duree_germ": 7,
       "temp_germ": "20°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 178,
       "nom": "Stachys",
       "variete": "Byzantina",
-      "description": "Plante vivace tapissante et dense, formant rapidement un couvre-sol aussi agréable à regarder qu'à toucher: ses grandes feuilles, persistantes, grises et laineuses, extrêmement douces, lui ont valu son nom d'oreille d'ours ou de lapin. Les inflorescences estivales, toutes aussi grises et laineuses, portent de toutes petites fleurs rose-violacé. ",
+      "description": "Plante vivace tapissante et dense, formant rapidement un couvre-sol aussi agréable à regarder qu'à toucher: ses grandes feuilles, persistantes, grises et laineuses, extrêmement douces, lui ont valu son nom d'oreille d'ours ou de lapin. Les inflorescences estivales, toutes aussi grises et laineuses, portent de toutes petites fleurs rose-violacé.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -3442,15 +3064,7 @@
       "semis_profondeur": "0.2",
       "duree_germ": 21,
       "temp_germ": "10-20°",
-      "conservation": null,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 3
     },
     {
       "id": 182,
@@ -3488,12 +3102,7 @@
       "semis_profondeur": "0.5-1",
       "duree_germ": 20,
       "temp_germ": "18-20°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 183,
@@ -3544,12 +3153,7 @@
       "semis_profondeur": "0.5-1",
       "duree_germ": 20,
       "temp_germ": "18-20°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 184,
@@ -3587,12 +3191,7 @@
       "semis_profondeur": "0.5-1",
       "duree_germ": 20,
       "temp_germ": "18-20°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 185,
@@ -3630,327 +3229,7 @@
       "semis_profondeur": "0.5-1",
       "duree_germ": 20,
       "temp_germ": "18-20°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 5
-        }
-      ]
-    },
-    {
-      "id": 345,
-      "nom": "Tomate",
-      "variete": "Esmeralda Golosina (Verte)",
-      "description": "Cette variété vigoureuse et très résistante offre de gros fruits de couleur verte de saveur complexe, sucrée et très riche. Les plantes atteignent 1m50 de hauteur.\nC’est une nouvelle variété sélectionnée par Lee Goodwin au Nouveau-Mexique.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        },
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 1
-        }
-      ]
-    },
-    {
-      "id": 346,
-      "nom": "Tomate",
-      "variete": "Green Zebra",
-      "description": "Cette variété, vigoureuse et très productive, offre de nombreux petits fruits ronds d’environ 90 g, verts zébrés de jaune vert clair, à la chair vert émeraude de saveur douce et relevée à la fois.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
-    },
-    {
-      "id": 348,
-      "nom": "Tomate",
-      "variete": "Indigo Apple",
-      "description": "Cette variété produit des fruits bien ronds de 60 à 120 g, de couleur rouge se teintant de bleu violet au soleil sous l’action des antioxydants anthocyanes. Ils sont peu sensibles à l’éclatement, aux brûlures du soleil et sont de bonne conservation.\nCette variété est peu sensible aux maladies.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
-    },
-    {
-      "id": 350,
-      "nom": "Tomate",
-      "variete": "Noire de Crimée",
-      "description": "Cette variété vigoureuse produit une abondance de fruits ronds, à la chair dense d'un rouge-brun qui fonce avec le soleil. Elle offre un goût très doux.\nLa variété est très peu sensible à la sécheresse.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne",
-        "Mi-Saison"
-      ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 1
-        }
-      ]
-    },
-    {
-      "id": 355,
-      "nom": "Tomate",
-      "variete": "Russe",
-      "description": "De couleurs et de formes différentes, elles feront de votre potager un lieu de curiosité. Leur parfum et saveur vous feront découvrir le plaisir du goût retrouvé.\nLa tomate Russe est une tomate tardive, à très gros fruit de 350 à 600 g en moyenne (observée jusqu'à 1 kg). Chair dense, tendre, sucrée juteuse, très parfumée au goût musqué, à farcir, en sauce, purée.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
-    },
-    {
-      "id": 357,
-      "nom": "Tomate",
-      "variete": "Yellow perfection",
-      "description": "Cette très ancienne variété offre une abondance de petits fruits lisses et ronds, d’environ 5 cm de diamètre et de couleur jaune brillant. Leur peau fine renferme une chair juteuse très appréciée. Le feuillage rappelle celui de la pomme de terre.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne",
-        "Mi-Saison"
-      ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 5
     },
     {
       "id": 340,
@@ -3996,12 +3275,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     },
     {
       "id": 342,
@@ -4046,116 +3320,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        },
-        {
-          "Nb_sachets": 1
-        }
-      ]
-    },
-    {
-      "id": 347,
-      "nom": "Tomate",
-      "variete": "Grégori Altaï (Rose)",
-      "description": "Cette variété produit des fruits de 240 à 300 g à la saveur très appréciée. Le cœur très dense permet de couper des tranches très fines.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Précoce"
-      ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
-    },
-    {
-      "id": 354,
-      "nom": "Tomate",
-      "variete": "Petite coeur de bœuf",
-      "description": "",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 3
     },
     {
       "id": 344,
@@ -4201,12 +3366,233 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 2
+    },
+    {
+      "id": 345,
+      "nom": "Tomate",
+      "variete": "Esmeralda Golosina (Verte)",
+      "description": "Cette variété vigoureuse et très résistante offre de gros fruits de couleur verte de saveur complexe, sucrée et très riche. Les plantes atteignent 1m50 de hauteur.\nC’est une nouvelle variété sélectionnée par Lee Goodwin au Nouveau-Mexique.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [
+        "Mi-Saison"
+      ],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 4
+    },
+    {
+      "id": 346,
+      "nom": "Tomate",
+      "variete": "Green Zebra",
+      "description": "Cette variété, vigoureuse et très productive, offre de nombreux petits fruits ronds d’environ 90 g, verts zébrés de jaune vert clair, à la chair vert émeraude de saveur douce et relevée à la fois.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [
+        "Mi-Saison"
+      ],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 1
+    },
+    {
+      "id": 347,
+      "nom": "Tomate",
+      "variete": "Grégori Altaï (Rose)",
+      "description": "Cette variété produit des fruits de 240 à 300 g à la saveur très appréciée. Le cœur très dense permet de couper des tranches très fines.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [
+        "Précoce"
+      ],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 3
+    },
+    {
+      "id": 348,
+      "nom": "Tomate",
+      "variete": "Indigo Apple",
+      "description": "Cette variété produit des fruits bien ronds de 60 à 120 g, de couleur rouge se teintant de bleu violet au soleil sous l’action des antioxydants anthocyanes. Ils sont peu sensibles à l’éclatement, aux brûlures du soleil et sont de bonne conservation.\nCette variété est peu sensible aux maladies.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [
+        "Mi-Saison"
+      ],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 4
+    },
+    {
+      "id": 350,
+      "nom": "Tomate",
+      "variete": "Noire de Crimée",
+      "description": "Cette variété vigoureuse produit une abondance de fruits ronds, à la chair dense d'un rouge-brun qui fonce avec le soleil. Elle offre un goût très doux.\nLa variété est très peu sensible à la sécheresse.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [
+        "Ancienne",
+        "Mi-Saison"
+      ],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 2
     },
     {
       "id": 352,
@@ -4252,12 +3638,139 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
+    },
+    {
+      "id": 354,
+      "nom": "Tomate",
+      "variete": "Petite coeur de bœuf",
+      "description": "",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 1
+    },
+    {
+      "id": 355,
+      "nom": "Tomate",
+      "variete": "Russe",
+      "description": "De couleurs et de formes différentes, elles feront de votre potager un lieu de curiosité. Leur parfum et saveur vous feront découvrir le plaisir du goût retrouvé.\nLa tomate Russe est une tomate tardive, à très gros fruit de 350 à 600 g en moyenne (observée jusqu'à 1 kg). Chair dense, tendre, sucrée juteuse, très parfumée au goût musqué, à farcir, en sauce, purée.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 1
+    },
+    {
+      "id": 357,
+      "nom": "Tomate",
+      "variete": "Yellow perfection",
+      "description": "Cette très ancienne variété offre une abondance de petits fruits lisses et ronds, d’environ 5 cm de diamètre et de couleur jaune brillant. Leur peau fine renferme une chair juteuse très appréciée. Le feuillage rappelle celui de la pomme de terre.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [
+        "Ancienne",
+        "Mi-Saison"
+      ],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 3
     },
     {
       "id": 358,
@@ -4302,12 +3815,52 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
+    },
+    {
+      "id": 359,
+      "nom": "Tomate-cerise",
+      "variete": "Blush Tiger (Bigarée)",
+      "description": "Variété de mi-saison et au port indeterminé. Ses fruits de type cerise sont allongés de couleur jaune virant au rose à maturité. Sa saveur est très douce et fruitée.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [
+        "Mi-Saison"
+      ],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 2
     },
     {
       "id": 361,
@@ -4350,21 +3903,13 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 4
     },
     {
       "id": 362,
       "nom": "Tomate-cerise",
       "variete": "Cocktail Clémentine",
-      "description": "Fruits fermes, juteux, sucrés, d'excellente qualité pour apéritifs, brochettes, garniture, confiture. ",
+      "description": "Fruits fermes, juteux, sucrés, d'excellente qualité pour apéritifs, brochettes, garniture, confiture.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4401,15 +3946,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 3
     },
     {
       "id": 363,
@@ -4452,15 +3989,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 2
     },
     {
       "id": 365,
@@ -4505,12 +4034,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 2
     },
     {
       "id": 366,
@@ -4555,12 +4079,95 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
+    },
+    {
+      "id": 369,
+      "nom": "Tomate-cerise",
+      "variete": "Grosses rouges",
+      "description": "",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 2
+    },
+    {
+      "id": 370,
+      "nom": "Tomate-cerise",
+      "variete": "Helsing Junction Blues",
+      "description": "Cette variété aux tiges bleutées offre des “tomates-cerises” rondes d’environ 2,5 cm de diamètre. Elles prennent une teinte bleu-violet au soleil sous l’action de leurs anthocyanes, de puissants antioxydants.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [
+        "Mi-Saison"
+      ],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 5
     },
     {
       "id": 371,
@@ -4606,15 +4213,50 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 4
+    },
+    {
+      "id": 372,
+      "nom": "Tomate-cerise",
+      "variete": "Jaune-noire",
+      "description": "",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 2
     },
     {
       "id": 373,
@@ -4659,18 +4301,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 3
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 6
     },
     {
       "id": 375,
@@ -4713,15 +4344,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        },
-        {
-          "Nb_sachets": 3
-        }
-      ]
+      "sachets": 5
     },
     {
       "id": 377,
@@ -4767,121 +4390,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
-    },
-    {
-      "id": 359,
-      "nom": "Tomate-cerise",
-      "variete": "Blush Tiger (Bigarée)",
-      "description": "Variété de mi-saison et au port indeterminé. Ses fruits de type cerise sont allongés de couleur jaune virant au rose à maturité. Sa saveur est très douce et fruitée.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
-    },
-    {
-      "id": 370,
-      "nom": "Tomate-cerise",
-      "variete": "Helsing Junction Blues",
-      "description": "Cette variété aux tiges bleutées offre des “tomates-cerises” rondes d’environ 2,5 cm de diamètre. Elles prennent une teinte bleu-violet au soleil sous l’action de leurs anthocyanes, de puissants antioxydants.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        },
-        {
-          "Nb_sachets": 1
-        },
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 4
     },
     {
       "id": 378,
@@ -4924,108 +4433,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
-    },
-    {
-      "id": 369,
-      "nom": "Tomate-cerise",
-      "variete": "Grosses rouges",
-      "description": "",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
-    },
-    {
-      "id": 372,
-      "nom": "Tomate-cerise",
-      "variete": "Jaune-noire",
-      "description": "",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 2
-        }
-      ]
+      "sachets": 2
     },
     {
       "id": 187,
@@ -5070,16 +4478,11 @@
       "semis_profondeur": "3",
       "duree_germ": 21,
       "temp_germ": "20-25°",
-      "conservation": 3,
-      "millesimes": [
-        {
-          "Nb_sachets": 6
-        }
-      ]
+      "sachets": 6
     },
     {
       "id": 197,
-      "nom": "Vesce ",
+      "nom": "Vesce",
       "variete": "d’Hiver",
       "description": "Cette espèce est un excellent engrais vert ainsi qu'une plante fourragère d'hiver. Elle retient l'azote et s'enracine en profondeur tout en laissant une très bonne structure de sol.",
       "type": "🌼 Fleurs",
@@ -5120,12 +4523,7 @@
       "semis_profondeur": "1-3",
       "duree_germ": 20,
       "temp_germ": "4°",
-      "conservation": 4,
-      "millesimes": [
-        {
-          "Nb_sachets": 4
-        }
-      ]
+      "sachets": 4
     },
     {
       "id": 198,
@@ -5172,12 +4570,7 @@
       "semis_profondeur": "1",
       "duree_germ": 14,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 3
-        }
-      ]
+      "sachets": 3
     },
     {
       "id": 202,
@@ -5224,12 +4617,7 @@
       "semis_profondeur": "1",
       "duree_germ": 14,
       "temp_germ": "20-25°",
-      "conservation": 5,
-      "millesimes": [
-        {
-          "Nb_sachets": 1
-        }
-      ]
+      "sachets": 1
     }
   ]
 }

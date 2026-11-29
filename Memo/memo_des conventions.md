@@ -1,6 +1,6 @@
 # Mémo : conventions de mes outils Grist (à ne pas réexpliquer)
 
-> Mis à jour le 29/11/2026 après l'audit (commun, styles, messages, filtres). Le « pourquoi » des notions est dans `Comprendre_le_code.md`.
+> Mis à jour le 29/11/2026 après l'audit (commun, styles, messages, filtres) et la refonte de la Boîte à dons. Le « pourquoi » des notions est dans `Comprendre_le_code.md`.
 
 ## Contexte
 - Widgets Grist en HTML/CSS/JS hébergés sur GitHub (branche de dev `Vue`, branche en ligne `main`).
@@ -8,7 +8,7 @@
 - Je ne suis pas développeuse : donne des modifications précises (fichier, endroit exact, fonction complète à remplacer), avec un test après chaque étape. Je code moi-même ; tu relis les fichiers que je redépose.
 - **Une seule mécanique à comprendre** : tous les outils sont écrits de la même façon (zones Vue, pas de composants). Pas de « bonne pratique » qui ajoute une seconde mécanique.
 - Une discussion par outil. Les changements du commun (`scriptcommun.js`, CSS communs) se traitent à part.
-- Outils migrés : À gérer, Sélection pour étiquettes, Semis réalisés, Achat-repro (saisie) ; Étiquettes, Cahier, Calendrier, Numéros (impression) ; Numérotation. **Pas encore migrés : Boîte à dons et Plan** (chacun dans sa discussion).
+- Outils migrés : À gérer, Sélection pour étiquettes, Semis réalisés, Achat-repro (saisie) ; Étiquettes, Cahier, Calendrier, Numéros (impression) ; Numérotation ; Boîte à dons (page publique + générateur, 29/11). **Pas encore migré : Plan** (dans sa discussion).
 - Pas de Ferrari : écrire tout de suite quand l'action est petite et réversible (Ctrl+Z dans Grist) ; ne vérifier que ce qui arrive vraiment ; laisser à Grist ce qu'il sait faire (corriger une cellule, annuler, filtrer, supprimer des lignes).
 
 ## Fichiers et chargement
@@ -16,6 +16,7 @@
 - Outils d'impression : `../../styles/styles_communs_pourimpression.css` en plus, chargé **entre** le commun et le CSS de l'outil.
 - Les outils pas encore migrés utilisent encore l'ancien `styles_commun.css`.
 - Scripts en fin de `<body>`, dans cet ordre : plugin Grist, Vue 3.4.38 (unpkg), `scriptcommun.js`, `outil.js`.
+- **Exception : la page publique de la Boîte à dons** est hors de Grist : pas de plugin Grist (scripts : Vue, commun, outil), données lues dans `dons.json`, `localStorage` permis. Son générateur est un widget Grist ordinaire.
 - Les textes (`TEXTES`) sont dans `outil.js`, jamais dans un fichier à part.
 - `grist.ready({ requiredAccess: 'full' })`.
 - Dossier de travail : `Grist_potager/Grainotheque-widgets` seulement. Pas de npm dans ce projet.
@@ -26,12 +27,12 @@
 - Un seul état réactif `etat = Vue.reactive({...})`, en haut du fichier, **partagé par toutes les zones** de l'outil.
 - Toute fonction ou valeur appelée par le HTML doit figurer dans le `return` du `setup` de **sa** zone. Un oubli donne `Property "xxx" was accessed during render…` ou `xxx is not defined`, et la zone disparaît. Ne mettre dans le `return` que ce que la zone utilise.
 - Une expression invalide dans le HTML fait afficher les `{{ }}` bruts sur toute la zone. Cas fréquent : **dans `:class="{ … }"`, toujours mettre le nom de classe entre apostrophes** (`{ 'btn--etape': cond }`, `{ 'grille grille--champs': cond }`) : sans apostrophes, seul un mot unique sans tiret ni espace est accepté.
-- Vue ne suit pas les `Map` : les données restent dans des `Map` (`recordsParId`), et les listes affichées sont copiées dans `etat` par des fonctions `recalculer…()`.
-- Un `Vue.watch` recalcule les listes quand un filtre change. Les `watch` peuvent s'enchaîner : vérifier avant d'en ajouter.
+- Vue ne suit pas les `Map` : les données restent dans des `Map` (`recordsParId`), et les listes affichées sont copiées dans `etat` par des fonctions `recalculer…()`. Une table de correspondance qui doit être suivie (ex. sélection `{ id: n }` de la Boîte à dons) est un **objet** dans `etat` ; `delete etat.objet[id]` est suivi aussi.
+- Un `Vue.watch` recalcule les listes quand un filtre change. Les `watch` peuvent s'enchaîner : vérifier avant d'en ajouter. `{ deep: true }` pour réagir à un changement **à l'intérieur** d'un objet.
 - `@click` (pas `pointerdown`) dans les listes qui défilent. `@mousedown.prevent` sur un menu déroulant garde le focus dans le champ. Pour fermer un menu par un clic ailleurs, un écouteur `click` sur `document` (Safari ne donne pas le focus aux boutons).
 - Bouton dont le choix est en cours (et bouton d'une section ouverte) : `:class="{ 'btn--etape': condition }"`.
 - `v-else-if` / `v-else` doivent suivre directement la balise qui porte le `v-if`.
-- Pas de `createElement`, `innerHTML` ni `getElementById` pour écrire dans l'interface. Donner le focus : `donnerLeFocus(id)` (commun).
+- Pas de `createElement`, `innerHTML` ni `getElementById` pour écrire dans l'interface. Donner le focus : `donnerLeFocus(id)` (commun). Un fichier à télécharger : `<a :href="etat.lien" download="…">` avec `URL.createObjectURL` (générateur de la Boîte à dons).
 - Une chaîne entre apostrophes coupée sur deux lignes dans un `{{ }}` ou un `:class` fait planter toute la zone : la recoller sur une seule ligne.
 - Vue compile le HTML au `.mount()` : une erreur dans le HTML est signalée à la ligne `.mount(...)` du JS. Lire le texte de l'erreur.
 
@@ -48,7 +49,7 @@ Dans cet ordre :
 - `<main class="page">` : les blocs s'empilent avec l'écart du commun. Chaque bloc est une zone avec son `id`.
 - **« À enregistrer (n) » en premier**, zone `#appEnCours` : `<section v-show="etat.aEnregistrer.length > 0">`, `<h2>À enregistrer (n)</h2>`, `liste-carte`, `carte carte--etape`, ✕ `retirerDeLaListe(id)` (`btn btn--suppr carte__action`), puis **un seul** bouton « Enregistrer » `btn btn--enregistrer btn--grand` **dans** la section.
 - « Ajouter à la liste » ne parle pas à Grist : il contrôle la saisie, pousse un objet dans `etat.aEnregistrer` (clé `id` = `++prochainIdCarte`, copies de ce qu'il faut pour afficher la carte), vide **une partie** de la saisie (on garde ce qui sert à enchaîner : date, origine, mode…) et redonne le focus. Ce qu'une carte « prend » (ex. une ligne d'étiquettes) est retiré des choix tant que la carte existe.
-- **Section repliable** : un booléen dans l'état ; une ligne `ligne ligne--entre` avec le `<h2>` et un bouton `{{ ouvert ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span>`, puis un `<div v-show="ouvert">` autour du contenu. **Pas de case à cocher** pour replier. Un bouton de l'en-tête peut l'ouvrir et descendre dessus (ouvrir + `aller`).
+- **Section repliable** : un booléen dans l'état ; une ligne `ligne ligne--entre` avec le `<h2>` et un bouton `{{ ouvert ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span>`, puis un `<div v-show="ouvert">` autour du contenu. **Pas de case à cocher** pour replier. Un bouton de l'en-tête peut l'ouvrir et descendre dessus (ouvrir + `aller`). Plusieurs éléments repliables dans une liste (fiches de la Boîte à dons) : une liste d'ids dans l'état (`etat.fichesOuvertes`) + `basculerDans`.
 - Emojis gardés dans les titres (`🌱 Semis réalisés`, `🧹 Fin de saison`).
 - `aller` place l'élément juste sous l'en-tête collé. Si l'écran change de hauteur juste avant, l'appeler dans `Vue.nextTick`.
 
@@ -58,7 +59,7 @@ Dans cet ordre :
 - Libellé au-dessus d'un champ (dans un `groupe`) : `class="texte texte--titre texte--discret"`. Libellé sur la même ligne que son champ (filtres, « Nombre de plants ») : `class="texte texte--discret"`.
 - Texte d'une case à cocher : `<span class="case__texte">` ; la case : `class="case__saisie"`, le tout dans `<label class="case">`.
 - Deux champs côte à côte : `class="grille grille--champs"` (2 colonnes, écart de 12 px entre les lignes ; 1 colonne sur écran étroit). Grille ou pas : choisi outil par outil.
-- Une pastille seule dans un `groupe` (ex. « N° 12 ») : dans un `<div>`, sinon elle s'étire sur toute la largeur.
+- Une pastille seule dans un `groupe` (ex. « N° 12 ») : dans un `<div>`, sinon elle s'étire sur toute la largeur. Pareil pour un bouton seul dans une `carte--colonne`.
 - Petit champ de nombre à droite d'une carte : `champ champ--compact champ--court`.
 
 ### Filtres
@@ -77,39 +78,41 @@ Dans cet ordre :
 - `entete__filtres` : la recherche, puis la ligne de filtres dessous (dans l'en-tête seulement).
 - `filtres` : la ligne qui contient tous les filtres (cases, menus) ; dans une section, on l'utilise seule.
 - `filtres__groupe` : un seul filtre, son libellé + son menu.
+- Recherche sur une liste de cartes entière (pas de limite à 40) : texte normalisé une fois au chargement (`normaliser`), puis `correspondRecherche` dans `recalculerListe` (Semis réalisés, Boîte à dons).
 
 ### Menus et choix écrits à la main
 - **Pas de `<select>`** : un `<select>` natif ne se stylise pas. Menu = `<div class="menu">` > bouton `champ champ--bouton` (+ `champ--compact` dans les filtres) + `<ul class="menu__liste" v-show="…" @mousedown.prevent>` > `menu__item` (+ `--choisi`, `--vide`). **Pas de flèche ▾** (décision du 29/11 : `champ--deroulant` retiré).
 - Menu à largeur fixe (tri, mois) : `menu menu--auto` + copie invisible du plus long texte (`.reserve`) dans le bouton.
-- **Deux façons de retenir le menu ouvert, toutes deux acceptées** : une seule variable `etat.menuOuvert` qui contient le nom du menu (Achat-repro, avec `basculerMenu(nom)`, `choisir(objet, cle, valeur)`, `libelleDe(options, valeur)`), ou un booléen par menu (`etat.listeTriOuverte`… dans À gérer et Semis réalisés). On ne réécrit pas un outil pour passer de l'une à l'autre.
+- **Deux façons de retenir le menu ouvert, toutes deux acceptées** : une seule variable `etat.menuOuvert` qui contient le nom du menu (Achat-repro, avec `basculerMenu(nom)`, `choisir(objet, cle, valeur)`, `libelleDe(options, valeur)`), ou un booléen par menu (`etat.listeTriOuverte`… dans À gérer, Semis réalisés et Boîte à dons). On ne réécrit pas un outil pour passer de l'une à l'autre.
 - **Champ avec recherche** : `<input type="search">` dans un `menu`, liste calculée par `chercher(liste, saisie, texteDe)` du commun (`{ affiches, autres }`, 40 au plus) ou `lieuxFiltres` (choix multiple). Dernière ligne de la liste : « Aucun résultat » (`affiches.length === 0`) ou « … n autres, précise ta recherche » (`autres > 0`).
-- **Pastilles** (choix multiple) : `v-for` sur la liste des choix, `:class="{ 'pastille--etape': liste.includes(c) }"`, `@click="basculerDans(liste, c)"`.
+- **Pastilles** (choix multiple) : `v-for` sur la liste des choix, `:class="{ 'pastille--etape': liste.includes(c) }"`, `@click="basculerDans(liste, c)"`. Choix unique (type de la Boîte à dons) : `@click="etat.type = t"`.
 - **Ajout d'un choix** (Achat-repro) : `etat.ajout = { cible, texte, enCours }`, `ouvrirAjout`, `annulerAjout`, `validerAjout`.
 - Les choix vides de Grist sont ignorés **au chargement** (`sansVides(liste)`), pas dans le HTML.
 
 ## Principe : le JS calcule, le HTML met en forme
 - Le JS renvoie des valeurs ou des codes (`casOu(s)` → `'reste' | 'manquant' | 'aucun'`), jamais des phrases ni des classes de style.
 - Textes, `v-if` et classes sont dans le HTML (bandeaux d'enchaînement, encarts de doublon, avertissements, « Don : N sachets »…).
-- Exceptions assumées : messages d'erreur et de succès construits au moment d'une décision, tous dans le bloc `TEXTES` en haut de `outil.js` (une entrée `(noms) => …` pour une phrase avec des noms ou un nombre).
+- Exceptions assumées : messages d'erreur et de succès construits au moment d'une décision, tous dans le bloc `TEXTES` en haut de `outil.js` (une entrée `(noms) => …` pour une phrase avec des noms ou un nombre). Le message à copier de la Boîte à dons aussi (`TEXTES.bonjour`, `demande`, `ligneDemande`, `merci`).
 - Les pluriels passent par `pluriel` : jamais « (s) » écrit à la main.
 
 ## Messages
-- Tous s'affichent **dans l'en-tête collé**, avec `entete__message`. Exception : Semis réalisés garde `erreurFiche` sous la fiche ; À gérer affiche aussi l'erreur dans la section concernée (`erreurs.verifier`, `.planter`, `.meres`, `.saison`) et un résumé dans l'en-tête.
+- Tous s'affichent **dans l'en-tête collé**, avec `entete__message`. Exceptions : Semis réalisés garde `erreurFiche` sous la fiche ; À gérer affiche aussi l'erreur dans la section concernée (`erreurs.verifier`, `.planter`, `.meres`, `.saison`) et un résumé dans l'en-tête ; Boîte à dons affiche « Message copié » et l'erreur de copie dans son panneau (il recouvre l'en-tête).
 - **Succès** : `const afficherSucces = creerMessageTemporaire(texte => { etat.succes = texte; });` → disparaît après 4 s. `<p v-if="etat.succes" class="encart encart--succes texte texte--succes entete__message">`.
 - **Erreur** : texte dans `etat.erreur`, reste jusqu'au prochain clic : `effacerAuClic(() => { etat.erreur = ''; });`. Achat-repro : `dire(texte, erreur = false)` choisit entre les deux.
 - **Erreur de chargement** : `erreurChargement: (detail) => \`Erreur de chargement : ${detail}\`` dans `TEXTES` (même texte dans tous les outils, espace avant les deux-points), rangé dans `etat.message` (Achat-repro : `etat.erreurChargement`), affiché `<p v-if="etat.message" class="texte texte--erreur texte--gras entete__message">`, jusqu'au prochain chargement réussi.
 - **Après le renommage d'une clé de `TEXTES`, relire les `catch`** : un `catch` qui appelle une clé disparue plante à son tour, et l'erreur ne s'affiche jamais (Cahier et Numéros, 29/11).
 
 ## Fonctions communes (`scriptcommun.js`)
-- N'utilisent que leurs paramètres (jamais `etat`, `recordsParId`…). Exceptions : `lireChoixColonnes` appelle `grist` ; `aller`, `effacerAuClic`, `donnerLeFocus` et `suivreZoom` utilisent `document` (et `Vue` ou `ResizeObserver`) ; `numeroMois` lit `LISTE_MOIS`.
+- N'utilisent que leurs paramètres (jamais `etat`, `recordsParId`…). Exceptions : `lireChoixColonnes` appelle `grist` ; `aller`, `effacerAuClic`, `donnerLeFocus` et `suivreZoom` utilisent `document` (et `Vue` ou `ResizeObserver`) ; `numeroMois` lit `LISTE_MOIS`. Rien n'appelle `grist` au chargement du fichier : le commun se charge aussi hors de Grist (Boîte à dons).
 - Ce qui est propre à un outil se donne **en paramètre**, souvent sous forme d'une petite fonction : `definir` (`creerMessageTemporaire`, `suivreZoom`), `texteDe` (`chercher`).
 - Ne jamais redéfinir une fonction commune dans un outil : la copie locale la masque sans erreur. Avant d'écrire une fonction utilitaire, chercher ici.
 - Ne jamais déclarer dans un outil une `const` ou un `let` qui existe dans le commun (ex. `LISTE_MOIS`) : « Identifier … has already been declared » et **tout** le fichier de l'outil s'arrête. Une constante propre à une fonction commune se déclare **dans** la fonction.
 - **Mettre une fonction dans le commun** : (1) repérer les copies et ce qui change ; (2) une seule version, ce qui change devient paramètre ; (3) supprimer les copies, appeler la commune ; (4) tester chaque outil, Ctrl+Maj+F sur l'ancien nom = 0. Une fonction d'une ligne ou une « façon de faire » (les menus) reste dans l'outil.
 - **Données Grist** : `tableEnLignes`, `listeChoix` (accepte `['L', …]` de `fetchTable` **et** `[…]` de `onRecords`), `enListeChoix`, `colonneGrist(tabTables, tabColonnes, tableId, colId)`, `choixColonne`, `lireChoixColonnes(tableId, [colIds])`, `colonnesAbsentes(colonnes, liste)`, `estLigneMere(s)`, `indexerVarietes(lignes)` (→ `{ parId, parNom, doublons }`), `varieteReferencee(index, reference)`.
-- **Dates** : `anneeDepuisDate(valeur)` (secondes **ou** objet `Date`), `dateAffichee(secondes)`, `dateDuJour()` ('AAAA-MM-JJ'), `dateEnSecondes('AAAA-MM-JJ')`. Dates écrites dans Grist : toujours `dateEnSecondes`.
+- **Dates** : `anneeDepuisDate(valeur)` (secondes **ou** objet `Date`), `dateAffichee(secondes)`, `dateDuJour()` ('AAAA-MM-JJ'), `dateEnSecondes('AAAA-MM-JJ')`. Dates écrites dans Grist : toujours `dateEnSecondes`. Une date ISO (texte) s'affiche avec `dateAffichee(Date.parse(iso) / 1000)`.
 - **Mois** : `LISTE_MOIS` (12 objets `{ num, court, long, initiale, valeurs }` ; `valeurs[0]` = valeur des listes de choix Grist) et `numeroMois(valeur)`. Jamais de liste de mois locale.
 - **Textes et recherche** : `normaliser`, `correspondRecherche(texteNormalise, saisieNormalisee)`, `chercher(liste, saisie, texteDe, limite = 40)` (→ `{ affiches, autres }`), `lieuxFiltres(lieux, choisis, saisie)`, `libelle(v)` (« Nom - Variété »), `pluriel(n, singulier, formePluriel)`, `evolution(avant, apres, singulier, formePluriel)`.
+- **Listes** : `basculerDans(liste, valeur)` (ajoute la valeur, ou la retire si elle y est : pastilles d'Achat-repro, fiches de la Boîte à dons ; dans le commun depuis le 29/11).
 - **Nombres saisis** : `entierOuNull(valeur)`.
 - **Interface** : `creerMessageTemporaire(definir, duree = 4000)`, `effacerAuClic(effacer)`, `aller(id)`, `donnerLeFocus(id)`.
 - **Impression** : `facteurZoom(largeur)`, `suivreZoom(idZone, definir)`, `imprimer()`.
@@ -120,13 +123,13 @@ Dans cet ordre :
 - `Type` : l'emoji est en tête dans Grist (« 🌿 Arom.Méd »), affiché tel quel. `Semis.Type` et `Millesimes.Type` sont des formules `$NomVariete.Type`, jamais écrites par un outil.
 - Colonnes écrites par un outil : colonnes de **données**, jamais des colonnes formule. Une colonne vide créée dans Grist est parfois une colonne de formule : la convertir.
 - Une colonne écrite par un outil doit exister dans **toutes** les tables visées : sinon `KeyError 'Nom_colonne'`.
-- **Colonne renommée et seulement lue** : aucune erreur, la valeur vaut `undefined`. Après un renommage, chercher l'ancien nom dans tous les outils. Les outils qui le peuvent vérifient leurs colonnes : `COLONNES_NECESSAIRES` + `etat.colonnesManquantes = colonnesAbsentes(...)` + alerte dans l'en-tête.
+- **Colonne renommée et seulement lue** : aucune erreur, la valeur vaut `undefined`. Après un renommage, chercher l'ancien nom dans tous les outils. Les outils qui le peuvent vérifient leurs colonnes : `COLONNES_NECESSAIRES` + `etat.colonnesManquantes = colonnesAbsentes(...)` + alerte dans l'en-tête. Le générateur de la Boîte à dons **bloque** la génération si une colonne manque (rien de faux n'est publié).
 - Les ids de tables différentes se recoupent : ne jamais les mélanger dans un même objet.
 - Quantités saisies = ajouts aux valeurs chargées. Nombres saisis : **entiers seulement** (`entierOuNull`), champ `type="text" inputmode="numeric"`, message d'erreur si ce n'est pas un entier.
 - Pas de relecture avant écriture (décision du 23/11). Un contrôle de doublon se fait **en direct sur une liste déjà chargée** (alerte d'information).
 - **Un seul `applyUserActions` par enregistrement**, sauf quand une action a besoin d'un id créé par une autre (À gérer, « Devenir plante mère ») : **deux envois au maximum**, toutes les **lectures avant** la première écriture ; dès que le premier a réussi, vider la saisie correspondante. Achat-repro : un seul envoi depuis le 28/11.
 - Ajouter un choix à une colonne (Achat-repro, `ajouterChoixColonne`) : relire les réglages avec `colonneGrist`, ajouter dans `choices`, `ModifyColumn` en renvoyant **tous** les réglages lus.
-- `Millesimes.Nb_sachets` est numérique (1 pour un sachet, vide pour épuisé).
+- `Millesimes.Nb_sachets` est numérique (1 pour un sachet, vide pour épuisé). `Millesimes.Don` = nombre de sachets donnés ; `dons.json` publie leur total par variété (`sachets`).
 - **Plante mère** : une ligne `Millesimes` + une seule ligne `Semis` sans godets ni graines (`Ou`, `Plantes`), reconnue par `estLigneMere(s)`. **La ligne `Semis` est créée par À gérer** (« Encore là » avec un lieu, ou « Devenir plante mère ») ; Achat-repro n'écrit que la ligne `Millesimes`. `Millesimes.Nb_plants` fait foi ; `Semis.Plantes` le suit. Jamais `Epuise` pour une plante mère ; à la mort totale, À gérer décoche `Plante_mere`.
 - **Fin de saison** (À gérer) : la case de données `Semis.Cloture` marque une ligne terminée ; À gérer l'ignore partout et je la supprime à la main dans Grist (filtre Cloture). Dans le même envoi, la germination est copiée dans `Millesimes.Germination_historique` et `Annee_germination_ref`. Une ligne qui a des étiquettes en attente ne se clôture pas (passer d'abord par Achat-repro). « Devenir plante mère » : nouveau millésime, nouvelle ligne `Semis` (lieux et `Positions` recopiés), ancienne ligne clôturée.
 - Sachet mélangé : une variété à part entière « Espèce - Mélange ».
@@ -134,6 +137,7 @@ Dans cet ordre :
 
 ## Saisies non enregistrées
 - Elles vivent dans des objets de `etat` (`saisies`, `saisiesMeres`, `aEnregistrer`, `clotures`, `devenirMere`) et sont perdues au rechargement : voulu (pas de `sessionStorage`). Le statut « ● Non sauvegardé (n) » les signale.
+- Exception : la page publique de la Boîte à dons mémorise la sélection et le prénom dans `localStorage` (clé `boite_a_dons`), avec un `try` / `catch` (navigation privée).
 - Pas de `beforeunload` : ne s'affiche pas dans une iframe Grist.
 
 ## Couleurs
@@ -158,8 +162,9 @@ Dans cet ordre :
 - Champs : `champ` (+ `--flexible`, `--bouton`, `--compact`, `--court`) ; `.champ:disabled` grisé.
 - Boutons : `btn` (+ `--grand`, `--etape`, `--enregistrer`, `--suppr`). `.btn` a `line-height: 1.2` (emojis).
 - Cartes : `liste-carte`, `carte` (+ `--colonne`, `--etape`, `--cliquable`, `--plantemere`, `--sousabri`, `--pleineterre`, `--sousabri-pleineterre`), `carte__contenu`, `carte__type`, `carte__action`.
-- Encarts : `encart` (colonne, `gap: 4px` ; + `--succes`, `--alerte`, `--info`). Pastilles : `pastille` (+ `--lieu`, `--info`, `--categorie`, `--sousabri`, `--pleineterre`, `--plantemere`, `--etape`). Textes : `texte` (+ `--titre`, `--discret`, `--gras`, `--ici`, `--etape`, `--erreur`, `--morte`, `--succes`, `--info`, `--plantemere`, `--note`). Cases : `case`, `case__saisie`, `case__texte`. Statut : `statut`, `statut--non-sauvegarde`. Confirmation : `confirmation`, `confirmation__boite`, `confirmation__boutons`.
+- Encarts : `encart` (colonne, `gap: 4px` ; + `--succes`, `--alerte`, `--info`). Pastilles : `pastille` (+ `--lieu`, `--info`, `--categorie`, `--sousabri`, `--pleineterre`, `--plantemere`, `--etape`). Textes : `texte` (+ `--titre`, `--discret`, `--gras`, `--ici`, `--etape`, `--erreur`, `--morte`, `--succes`, `--info`, `--plantemere`, `--note`). Cases : `case`, `case__saisie`, `case__texte`. Statut : `statut`, `statut--non-sauvegarde`. Confirmation (aussi pour un panneau, Boîte à dons) : `confirmation`, `confirmation__boite`, `confirmation__boutons`.
 - Supprimées le 29/11 : `zone-transparente`, `btn--collant`, `champ--deroulant`.
+- Propre à la Boîte à dons : `barre` (barre fixe en bas, dans `boite_a_dons.css`).
 
 ## Outils d'impression
 - Lecture par `grist.onRecords(f, { includeColumns: 'normal' })` : toutes les colonnes, même masquées. L'ordre et le filtre d'impression sont ceux de la vue Grist. Garder l'alerte « colonnes manquantes » (`colonnesAbsentes(lignes[0], …)` ; par `fetchTable` : `colonnesAbsentes(table, …)`).
@@ -180,11 +185,11 @@ Dans cet ordre :
 
 ## Méthode de travail
 - Une modification à la fois, puis un test et la console (F12, filtre vidé).
-- **Partir du fichier réel** : avant de proposer un remplacement, relire le fichier redéposé et reprendre ses noms exacts.
+- **Partir du fichier réel** : avant de proposer un remplacement, relire le fichier redéposé et reprendre ses noms exacts. Si je dis « considère que j'ai bien collé », partir de ce qui a été donné.
 - Après un copier-coller, **relire le bloc autour** (un `return` grignoté, un `=` au lieu de `===`, un bloc dans la mauvaise fonction, un `id` en double).
 - Retirer une fonction = retirer aussi ses appels, ses `watch`, son HTML et sa place dans les `return` : Ctrl+Maj+F sur **chaque** nom retiré = 0 résultat.
 - Renommage global : casse respectée, du plus long au plus court, puis Ctrl+Maj+F sur l'ancien nom. **Relire les `catch`** : un nom oublié n'y plante que le jour d'une erreur.
-- Une évolution de structure se fait en étapes qui laissent l'outil utilisable (le nouveau à côté de l'ancien, tester, retirer l'ancien).
+- Une évolution de structure se fait en étapes qui laissent l'outil utilisable (le nouveau à côté de l'ancien, tester, retirer l'ancien). Pour une réécriture complète (Boîte à dons) : sur la branche `Vue`, une fonctionnalité par étape, `main` garde l'ancienne version jusqu'à la fin.
 - Ctrl+F5 après un changement du CSS ou du JS commun ; ouvrir tous les outils qui en dépendent.
 - Après un déplacement de fichiers : vérifier l'URL du widget dans Grist et les chemins relatifs.
 - Un commit avant chaque série de changements. Ordre en prod : commun d'abord, puis outils.
@@ -193,8 +198,8 @@ Dans cet ordre :
 - Après une série de changements, redéposer dans le projet Claude les fichiers modifiés (HTML et CSS compris).
 
 ## Points ouverts
-- **Boîte à dons** : refonte en Vue (discussion à part). Page publique hors Grist : `localStorage` y reste permis.
 - **Plan** : refonte en Vue, zone par zone (discussion à part).
-- Achat-repro : `ajouterChoixColonne`, `existeDeja`, `sansVides`, `basculerDans` pourraient rejoindre le commun si un autre outil en a besoin.
+- Boîte à dons : mise en prod (commun, page, générateur, `dons.json` régénéré au nouveau format) ; ajustements de style par moi dans `boite_a_dons.css`.
+- Achat-repro : `ajouterChoixColonne`, `existeDeja`, `sansVides` pourraient rejoindre le commun si un autre outil en a besoin.
 - Achat-repro : le doublon de **variété** garde « Créer quand même » ; la section Variété reste ouverte après une création.
 - Notes des outils (`*_notes.md`) : à reprendre dans la discussion de chaque outil (Achat-repro plante mère, Devenir plante mère, Étiquettes sans confirmation, `stylecommun.md`).

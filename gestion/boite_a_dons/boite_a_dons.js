@@ -40,10 +40,9 @@ let varietes = [];                // toutes les variétés de dons.json, prépar
 let varietesParId = new Map();    // id → variété
 
 function preparerVariete(v) {
-  // Une variété de dons.json + ce que la page calcule une seule fois
+  // Une variété de dons.json + ce que la page calcule une seule fois (recherche, mois)
   return {
     ...v,
-    sachets: v.millesimes.reduce((somme, m) => somme + (m.Nb_sachets || 0), 0),
     recherche: normaliser([v.nom, v.variete, v.description].join(' ')),
     moisSemis: [...v.semis_sous_abris, ...v.semis_pleine_terre].map(numeroMois)   // 'Mar' → 3
   };
