@@ -1,6 +1,6 @@
 // ===== Messages (erreurs) =====
 const TEXTES = {
-  erreurChargement: (detail) => `Erreur de chargement : ${detail} (voir la console)`
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`
 };
 
 /* =============================================
@@ -9,7 +9,6 @@ const TEXTES = {
 // Colonnes lues : si l'une manque (renommée, supprimée), le calendrier ne s'affiche pas
 const COLONNES_MILLESIMES = ['NomVariete', 'Nb_sachets'];
 const COLONNES_VARIETES = ['Nom', 'Variete', 'Type', 'NomVariete', 'Semis_sous_abris', 'Semis_pleine_terre'];
-const MOIS_COURANT = new Date().getMonth() + 1;   // colonne surlignée à l'écran (pas à l'impression)
 const LIGNES_PAR_COLONNE = 30;   // plantes par colonne (2 colonnes par feuille) : à ajuster après le test d'impression
 // Données lues dans Grist
 const recordsParId = {
@@ -27,10 +26,6 @@ const etat = Vue.reactive({
   message: ''                // erreur de chargement, affichée dans l'en-tête jusqu'au prochain chargement réussi
 });
 
-function imprimer() {
-  window.print();
-}
-
 Vue.createApp({
   setup() {
     return { etat, pluriel, imprimer };
@@ -39,13 +34,12 @@ Vue.createApp({
 
 Vue.createApp({
   setup() {
-    return { etat, LISTE_MOIS, MOIS_COURANT };
+    return { etat, LISTE_MOIS};
   }
 }).mount('#appPages');
 
-// ===== Aperçu à l'écran : feuilles réduites à la largeur du widget =====
-new ResizeObserver(entrees => {etat.zoom = facteurZoom(entrees[0].contentRect.width); })
-  .observe(document.getElementById('appPages'));
+suivreZoom('appPages', zoom => { etat.zoom = zoom; });
+
 /* =============================================
    UTILITAIRES
    ============================================= */

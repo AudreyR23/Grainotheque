@@ -1,15 +1,5 @@
 /* ===== Semis réalisés : uniquement ce qui n'est pas dans styles_communs.css ===== */
 
-/* ===== Formulaire : groupes empilés, l'espacement vient du gap ===== */
-.fiche {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.fiche__label {
-  font-size: 0.9rem;
-}
-
 /* ===== Bascule Sous abri / Pleine terre ===== */
 .bascule {
   display: grid;
@@ -42,18 +32,6 @@
   border-color: var(--pleineterre-fonce);
 }
 
-/* ===== Section « À semer » : filtres (la mise en ligne vient de .ligne du commun) ===== */
-.filtres {
-  column-gap: 16px;
-  row-gap: 8px;
-  margin-bottom: 10px;
-}
-.filtres__groupe {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.9rem;
-}
 .carte--deja-semee {
   opacity: 0.6;
 }

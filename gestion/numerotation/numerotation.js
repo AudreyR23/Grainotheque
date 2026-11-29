@@ -1,6 +1,6 @@
 // ===== Messages construits par le JS =====
 const TEXTES = {
-  erreurChargement: (detail) => `Erreur de chargement : ${detail} (voir la console)`,
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   echecEnregistrement: (detail) => `Erreur d'enregistrement : ${detail}. Rien n'a été écrit, tu peux réessayer.`,
   succes: (n, m) => 'Enregistré : ' + [
     n ? `${n} ${pluriel(n, 'variété numérotée', 'variétés numérotées')}` : '',
@@ -12,7 +12,6 @@ const TEXTES = {
 const TABLE = 'Varietes';
 // Colonnes lues ou écrites. Disponible : formule Grist (un millésime non épuisé au moins)
 const COLONNES_NECESSAIRES = ['Nom', 'Variete', 'Type', 'Num_epingle', 'Lettre', 'Disponible'];
-const LIMITE_LISTE = 40;   // nombre max de variétés affichées dans la liste déroulante
 
 // ===== État lu par le HTML : Vue redessine quand il change =====
 const etat = Vue.reactive({
@@ -136,19 +135,17 @@ function recalculerSaisies() {
 // Variétés sans numéro, pas en attente, (disponibles si la case est cochée),
 // qui contiennent chaque mot tapé ; triées par nom
 function recalculerListe() {
-  const saisie = normaliser(etat.recherche);
-  if (!saisie) {
+  if (!normaliser(etat.recherche)) {
     etat.correspondances = [];
     etat.nbAutres = 0;
     return;
   }
-  const trouvees = sansNumero
-    .filter(v => !(v.id in etat.attributions)
-      && (!etat.seulementDisponibles || v.disponible)
-      && correspondRecherche(v.cle, saisie))
+  const candidates = sansNumero
+    .filter(v => !(v.id in etat.attributions) && (!etat.seulementDisponibles || v.disponible))
     .sort((x, y) => x.nom.localeCompare(y.nom, 'fr'));
-  etat.correspondances = trouvees.slice(0, LIMITE_LISTE).map(v => ({ id: v.id, nom: v.nom }));
-  etat.nbAutres = Math.max(0, trouvees.length - LIMITE_LISTE);
+  const r = chercher(candidates, etat.recherche, v => v.cle);
+  etat.correspondances = r.affiches.map(v => ({ id: v.id, nom: v.nom }));
+  etat.nbAutres = r.autres;
 }
 
 // ===== Attribuer (en attente) =====
@@ -157,7 +154,7 @@ function attribuer(id) {
   etat.attributions[id] = calculerProchain().numero;
   etat.recherche = '';   // champ vidé, prêt pour la variété suivante
   recalculerSaisies();
-  Vue.nextTick(() => document.getElementById('recherche').focus());
+  donnerLeFocus('recherche');
 }
 
 // ===== Libérer (en attente) : 1er clic, carte ajoutée ; 2e clic, annulé =====
@@ -233,7 +230,7 @@ Vue.watch(() => [etat.recherche, etat.seulementDisponibles], recalculerListe);
 // ===== Zones Vue =====
 effacerAuClic(() => { etat.erreur = ''; });
 
-Vue.createApp({ setup() { return { etat, pluriel, nombreAttentes }; } }).mount('#appEntete');
+Vue.createApp({ setup() { return { etat, pluriel, nombreAttentes, aller }; } }).mount('#appEntete');
 Vue.createApp({ setup() { return { etat, pluriel }; } }).mount('#appAnomalies');
 Vue.createApp({ setup() { return { etat, enLiberation, basculerLiberation }; } }).mount('#appReutilisables');
 Vue.createApp({ setup() { return { etat, pluriel, attribuer, menuVisible, surFocus, ouvrirMenu, fermerMenu }; } }).mount('#appFiche');

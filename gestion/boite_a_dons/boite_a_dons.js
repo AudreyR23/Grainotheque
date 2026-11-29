@@ -1,334 +1,214 @@
-// ===== État global =====
-let donnees = null;
-let typeActif = '';   // '' = tous les types
-const selection = new Map();   // id variété -> nombre de sachets demandés
-let texteRecherche = '';
-let moisChoisi = '';   // '' = tous les mois, sinon l'abréviation (ex. 'Mar')
-const NOMS_MOIS = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jui', 'Juil', 'Aou', 'Sep', 'Oct', 'Nov', 'Déc'];
-const MOIS_LONGS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
-const varietesParId = new Map();
-const CLE_STOCKAGE = 'boite_a_dons_selection';
+// État lu par le HTML : Vue redessine quand il change
+const etat = Vue.reactive({
+  charge: false,      // devient vrai à la fin du chargement
+  message: '',        // erreur de chargement
+  miseAJour: '',      // date de génération de dons.json, déjà mise en forme
+  nbTotal: 0,         // nombre de variétés dans dons.json
+  types: [],          // [{ type, nb }] pour les pastilles, nb sur la liste complète
+  recherche: '',      // texte du champ Rechercher
+  type: '',           // type choisi ('' = tous)
+  mois: 0,            // mois choisi, 1 à 12 (0 = tous les mois)
+  listeMoisOuverte: false,
+  affichees: [],      // variétés qui passent les filtres
+  fichesOuvertes: [], // ids des variétés dont la fiche est dépliée
+  selection: {},      // { id de variété: nombre de sachets demandés } ; une variété à 0 n'y est pas
+  prenom: '',         // champ « Ton prénom » du panneau
+  panneauOuvert: false,
+  texteMessage: '',   // message à copier, refait à l'ouverture du panneau et quand le prénom change
+  copie: '',          // « Message copié. » (disparaît seul)
+  erreurCopie: ''     // copie impossible (effacée au prochain clic)
+});
 
-// ===== Utilitaires =====
-function creer(balise, classe, texte) {
-  const element = document.createElement(balise);
-  if (classe) element.className = classe;
-  if (texte) element.textContent = texte;
-  return element;
+// ===== Textes des messages =====
+const TEXTES = {
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
+  fichierIntrouvable: (code) => `dons.json introuvable (${code})`,
+
+  // Message envoyé par la personne
+  bonjour: (prenom) => prenom ? `Bonjour, ici ${prenom}.` : 'Bonjour,',
+  demande: 'Je voudrais ces graines de ta boîte à dons :',
+  ligneDemande: (nom, n) => `- ${nom} : ${n} ${pluriel(n, 'sachet')}`,
+  merci: 'Merci !',
+
+  // Copie
+  copie: 'Message copié.',
+  copieImpossible: 'Copie impossible : sélectionne le texte et copie-le à la main.'
+};
+
+// ===== Données =====
+let varietes = [];                // toutes les variétés de dons.json, préparées par preparerVariete
+let varietesParId = new Map();    // id → variété
+
+function preparerVariete(v) {
+  // Une variété de dons.json + ce que la page calcule une seule fois (recherche, mois)
+  return {
+    ...v,
+    recherche: normaliser([v.nom, v.variete, v.description].join(' ')),
+    moisSemis: [...v.semis_sous_abris, ...v.semis_pleine_terre].map(numeroMois)   // 'Mar' → 3
+  };
 }
 
-function libelleSachets(nombre) {
-  return nombre + (nombre > 1 ? ' sachets' : ' sachet');
-}
-
-function totalSachets(variete) {
-  return variete.millesimes.reduce((somme, m) => somme + (m.sachets || 0), 0);
-}
-
-function sauvegarderSelection() {
-  try {
-    localStorage.setItem(CLE_STOCKAGE, JSON.stringify({
-      selection: [...selection],
-      prenom: document.getElementById('prenom').value
-    }));
-  } catch (erreur) {
-    // stockage indisponible (navigation privée…) : on continue sans mémoriser
-  }
-}
-
-function restaurerSelection() {
-  try {
-    const brut = localStorage.getItem(CLE_STOCKAGE);
-    if (brut) {
-      const sauvegarde = JSON.parse(brut);
-      for (const [id, nombre] of sauvegarde.selection || []) {
-        const variete = varietesParId.get(id);
-        if (!variete) continue;                       // plus en don
-        const n = Math.min(totalSachets(variete), Number(nombre) || 0);
-        if (n > 0) selection.set(id, n);
-      }
-      document.getElementById('prenom').value = sauvegarde.prenom || '';
-    }
-  } catch (erreur) {
-    // données illisibles : on repart de zéro
-  }
-  majBarre();
-}
-
-// ===== Rendu =====
-
-function majBarre() {
-  const sachets = [...selection.values()].reduce((somme, n) => somme + n, 0);
-  document.getElementById('barreSelection').hidden = selection.size === 0;
-  document.getElementById('resumeSelection').textContent =
-    'Ma sélection : ' + libelleSachets(sachets) + ' · ' +
-    selection.size + (selection.size > 1 ? ' variétés' : ' variété');
-}
-
-function changerQuantite(variete, zone, delta) {
-  const maximum = totalSachets(variete);
-  const nombre = Math.min(maximum, Math.max(0, (selection.get(variete.id) || 0) + delta));
-  if (nombre === 0) selection.delete(variete.id);
-  else selection.set(variete.id, nombre);
-  remplirSelecteur(zone, variete);
-  majBarre();
-  sauvegarderSelection();
-}
-
-function remplirSelecteur(zone, variete) {
-  zone.replaceChildren();
-  const nombre = selection.get(variete.id) || 0;
-  const maximum = totalSachets(variete);
-
-  if (nombre === 0) {
-    const bouton = creer('button', 'btn-demande', "J'en veux");
-    bouton.type = 'button';
-    bouton.addEventListener('click', () => changerQuantite(variete, zone, 1));
-    zone.appendChild(bouton);
-    return;
-  }
-
-  const moins = creer('button', 'btn-quantite', '−');
-  moins.type = 'button';
-  moins.addEventListener('click', () => changerQuantite(variete, zone, -1));
-  const plus = creer('button', 'btn-quantite', '+');
-  plus.type = 'button';
-  plus.disabled = nombre >= maximum;
-  plus.addEventListener('click', () => changerQuantite(variete, zone, 1));
-
-  zone.append(moins, creer('span', 'quantite', String(nombre)), plus,
-    creer('span', 'champ-libelle', 'sur ' + maximum + ' dispo'));
-}
-
-function creerCarte(variete) {
-  const carte = creer('article', 'carte');
-
-  const entete = creer('div', 'carte-entete');
-  const titres = creer('div');
-  titres.appendChild(creer('h2', 'carte-nom', variete.nom));
-  if (variete.variete) titres.appendChild(creer('p', 'carte-variete', variete.variete));
-  entete.appendChild(titres);
-  entete.appendChild(creer('span', 'etiquette etiquette-total', libelleSachets(totalSachets(variete))));
-  carte.appendChild(entete);
-
-  if (variete.description) carte.appendChild(creer('p', 'carte-description', variete.description));
-
-  const zoneSelection = creer('div', 'selecteur');
-  remplirSelecteur(zoneSelection, variete);
-  carte.appendChild(zoneSelection);
-
-  const fiche = creer('details', 'fiche');
-  fiche.appendChild(creer('summary', '', 'Voir la fiche'));
-  fiche.appendChild(creerBloc('Culture', [
-    creerChamp('Type', variete.type),
-    creerChamp('Famille', variete.famille),
-    creerChamp('Exposition', variete.exposition),
-    creerChamp('Arrosage', variete.arrosage),
-    creerChamp('Où cultiver', variete.ou_cultiver),
-    creerChamp('Nature du sol', variete.nature_du_sol),
-    creerChamp('Qualité du sol', variete.qualite_du_sol),
-    creerChamp('Infos', variete.infos)
-  ]));
-  fiche.appendChild(creerBloc('Semis & germination', [
-    creerChamp('Semis s/abri', variete.semis_sous_abris),
-    creerChamp('Semis PT', variete.semis_pleine_terre),
-    creerChamp('Récolte', variete.recolte_floraison),
-    creerChamp('Profondeur', variete.semis_profondeur),
-    creerChamp('Durée germ.', variete.duree_germ != null ? variete.duree_germ + ' j' : ''),
-    creerChamp('T° germ.', variete.temp_germ)
-  ]));
-  carte.appendChild(fiche);
-
-  return carte;
-}
-
-function normaliser(texte) {
-  return String(texte || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-}
-
-function correspond(variete) {
-  if (typeActif && variete.type !== typeActif) return false;
-   if (moisChoisi && !variete.semis_sous_abris.includes(moisChoisi) && !variete.semis_pleine_terre.includes(moisChoisi)) return false;
-  if (texteRecherche) {
-    const cible = normaliser([variete.nom, variete.variete, variete.description].join(' '));
-    if (!texteRecherche.split(' ').every(mot => cible.includes(mot))) return false;
-  }
-  return true;
-}
-
-function afficherListe() {
-  const conteneur = document.getElementById('liste');
-  conteneur.replaceChildren();
-  const affichees = donnees.varietes.filter(correspond);
-  affichees.forEach(v => conteneur.appendChild(creerCarte(v)));
-  if (!affichees.length) conteneur.appendChild(creer('p', 'aide', 'Aucune variété ne correspond.'));
-
-  const filtres = [];
-  if (typeActif) filtres.push(typeActif);
-    if (moisChoisi) filtres.push('à semer en ' + MOIS_LONGS[NOMS_MOIS.indexOf(moisChoisi)].toLowerCase());
-  const date = new Date(donnees.genere_le).toLocaleDateString('fr-FR');
-  document.getElementById('sousTitre').textContent =
-    affichees.length + ' variété(s) disponible(s)' +
-    (filtres.length ? ' · ' + filtres.join(' · ') : '') + ' · mis à jour le ' + date;
-}
-
-function creerChamp(libelle, valeur) {
-  const champ = creer('div', 'champ');
-  champ.appendChild(creer('div', 'champ-libelle', libelle));
-  const contenu = creer('div', 'champ-valeur');
-  const valeurs = Array.isArray(valeur) ? valeur : (valeur ? [valeur] : []);
-  valeurs.forEach(x => contenu.appendChild(creer('span', 'etiquette', String(x))));
-  champ.appendChild(contenu);
-  return champ;
-}
-
-function creerBloc(titre, champs) {
-  const bloc = creer('section', 'bloc');
-  bloc.appendChild(creer('h3', 'bloc-titre', titre));
-  const grille = creer('div', 'bloc-grille');
-  champs.forEach(c => grille.appendChild(c));
-  bloc.appendChild(grille);
-  return bloc;
-}
-
-function creerPastille(type, libelle) {
-  const bouton = creer('button', 'pastille-look', libelle);
-  bouton.type = 'button';
-  bouton.dataset.type = type;
-  bouton.addEventListener('click', () => {
-    typeActif = type;
-    majPastilles();
-    afficherListe();
-  });
-  return bouton;
-}
-
-function majPastilles() {
-  document.querySelectorAll('.pastille-look').forEach(bouton =>
-    bouton.classList.toggle('active', bouton.dataset.type === typeActif));
-}
-
-function creerPastilles() {
-  const nav = document.getElementById('pastille-orga');
-  nav.replaceChildren();
+function compterTypes() {
+  // Types présents, avec le nombre de variétés de chacun, triés par nom
   const comptes = new Map();
-  donnees.varietes.forEach(v => {
+  for (const v of varietes) {
     if (v.type) comptes.set(v.type, (comptes.get(v.type) || 0) + 1);
-  });
-  const types = [...comptes.keys()].sort((a, b) => a.localeCompare(b, 'fr'));
-  nav.appendChild(creerPastille('', 'Tous (' + donnees.varietes.length + ')'));
-  types.forEach(t => nav.appendChild(creerPastille(t, t + ' (' + comptes.get(t) + ')')));
-  majPastilles();
+  }
+  return [...comptes]
+    .map(([type, nb]) => ({ type, nb }))
+    .sort((a, b) => a.type.localeCompare(b.type, 'fr'));
+}
+
+// ===== Filtres =====
+function recalculerListe() {
+  const saisie = normaliser(etat.recherche);
+  etat.affichees = varietes.filter(v =>
+    (!etat.type || v.type === etat.type) &&
+    (!etat.mois || v.moisSemis.includes(etat.mois)) &&
+    correspondRecherche(v.recherche, saisie));
+}
+
+function basculerMois() {
+  etat.listeMoisOuverte = !etat.listeMoisOuverte;
+}
+
+function choisirMois(num) {
+  etat.mois = num;               // le watch sur les filtres recalcule la liste
+  etat.listeMoisOuverte = false;
+}
+
+// Un toucher en dehors du menu le ferme
+document.addEventListener('click', e => {
+  if (!e.target.closest('#menuMois')) etat.listeMoisOuverte = false;
+});
+
+// ===== Sélection =====
+function changerQuantite(v, delta) {
+  // + 1 ou − 1 sachet, entre 0 et le nombre de sachets disponibles
+  const n = Math.min(v.sachets, Math.max(0, (etat.selection[v.id] || 0) + delta));
+  if (n === 0) delete etat.selection[v.id];
+  else etat.selection[v.id] = n;
+}
+
+function nbVarietesChoisies() {
+  return Object.keys(etat.selection).length;
+}
+
+function nbSachetsChoisis() {
+  return Object.values(etat.selection).reduce((somme, n) => somme + n, 0);
 }
 
 // ===== Panneau « Ma sélection » =====
 function lignesSelection() {
-  const lignes = [];
-  for (const [id, nombre] of selection) {
-    const v = varietesParId.get(id);
-    if (!v) continue;
-    const nom = v.variete ? v.nom + ' (' + v.variete + ')' : v.nom;
-    lignes.push({ nom: nom, nombre: nombre });
-  }
-  lignes.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
-  return lignes;
+  // [{ id, nom, nombre }] triées par nom, pour la liste du panneau et le message
+  return Object.entries(etat.selection)
+    .map(([id, nombre]) => ({ id: Number(id), nom: libelle(varietesParId.get(Number(id))), nombre }))
+    .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
 }
 
 function construireMessage() {
-  const prenom = document.getElementById('prenom').value.trim();
-  const texte = [prenom ? 'Bonjour, ici ' + prenom + '.' : 'Bonjour,'];
-  texte.push('Je voudrais ces graines de ta boîte à dons :');
-  lignesSelection().forEach(l => texte.push('- ' + l.nom + ' : ' + libelleSachets(l.nombre)));
-  texte.push('Merci !');
-  return texte.join('\n');
+  return [
+    TEXTES.bonjour(etat.prenom.trim()),
+    TEXTES.demande,
+    ...lignesSelection().map(l => TEXTES.ligneDemande(l.nom, l.nombre)),
+    TEXTES.merci
+  ].join('\n');
 }
 
 function ouvrirPanneau() {
-  const liste = document.getElementById('listeSelection');
-  liste.replaceChildren();
-  lignesSelection().forEach(l =>
-    liste.appendChild(creer('li', '', l.nom + ' : ' + libelleSachets(l.nombre))));
-  document.getElementById('message').value = construireMessage();
-  document.getElementById('retourCopie').textContent = '';
-  document.getElementById('panneau').showModal();
+  etat.texteMessage = construireMessage();
+  afficherCopie('');
+  etat.erreurCopie = '';
+  etat.panneauOuvert = true;
 }
 
+const afficherCopie = creerMessageTemporaire(texte => { etat.copie = texte; });
+effacerAuClic(() => { etat.erreurCopie = ''; });
+
 async function copierMessage() {
-  const zone = document.getElementById('message');
-  const retour = document.getElementById('retourCopie');
   try {
-    await navigator.clipboard.writeText(zone.value);
-    retour.textContent = 'Message copié.';
-  } catch (erreur) {
-    zone.select();
-    retour.textContent = document.execCommand('copy')
-      ? 'Message copié.'
-      : 'Copie impossible : sélectionne le texte et copie-le à la main.';
+    await navigator.clipboard.writeText(etat.texteMessage);
+    afficherCopie(TEXTES.copie);
+  } catch (e) {
+    etat.erreurCopie = TEXTES.copieImpossible;
   }
 }
 
+const peutPartager = !!navigator.share;   // menu « Partager » du téléphone (absent sur la plupart des PC)
+
 async function partagerMessage() {
   try {
-    await navigator.share({ text: document.getElementById('message').value });
-  } catch (erreur) {
+    await navigator.share({ text: etat.texteMessage });
+  } catch (e) {
     // partage annulé : rien à faire
   }
 }
 
-function initialiserPanneau() {
-  document.getElementById('btnVoirSelection').addEventListener('click', ouvrirPanneau);
-  document.getElementById('btnCopier').addEventListener('click', copierMessage);
-  document.getElementById('btnFermer').addEventListener('click', () =>
-    document.getElementById('panneau').close());
-  document.getElementById('prenom').addEventListener('input', () => {
-    document.getElementById('message').value = construireMessage();
-    sauvegarderSelection();
-  });
-    if (navigator.share) {
-    const bouton = document.getElementById('btnPartager');
-    bouton.hidden = false;
-    bouton.addEventListener('click', partagerMessage);
-  }
-}
+// ===== Mémorisation (localStorage : permis ici, la page est hors de Grist) =====
+const CLE_STOCKAGE = 'boite_a_dons';
 
-function initialiserFiltres() {
-  const liste = document.getElementById('selectMois');
-  liste.replaceChildren();
-  const tous = creer('option', '', 'À semer en : tous les mois');
-  tous.value = '';
-  liste.appendChild(tous);
-  NOMS_MOIS.forEach((abreviation, i) => {
-    const option = creer('option', '', MOIS_LONGS[i]);
-    option.value = abreviation;
-    liste.appendChild(option);
-  });
-  liste.addEventListener('change', () => {
-    moisChoisi = liste.value;
-    liste.classList.toggle('active', moisChoisi !== '');
-    afficherListe();
-  });
-  document.getElementById('recherche').addEventListener('input', evenement => {
-    texteRecherche = normaliser(evenement.target.value.trim());
-    afficherListe();
-  });
-}
-
-// ===== Démarrage =====
-async function demarrer() {
+function sauvegarder() {
   try {
-    const reponse = await fetch('./dons.json?v=' + Date.now());
-    if (!reponse.ok) throw new Error('dons.json introuvable (' + reponse.status + ')');
-    donnees = await reponse.json();
-    donnees.varietes.forEach(v => varietesParId.set(v.id, v));
-    restaurerSelection();
-    creerPastilles();
-    afficherListe();
-    initialiserPanneau();
-    initialiserFiltres();
-  } catch (erreur) {
-    document.getElementById('sousTitre').textContent = 'Erreur : ' + erreur.message;
-    console.error(erreur);
+    localStorage.setItem(CLE_STOCKAGE, JSON.stringify({ selection: etat.selection, prenom: etat.prenom }));
+  } catch (e) {
+    // stockage indisponible (navigation privée…) : la page continue sans mémoriser
   }
 }
 
-demarrer();
+function restaurer() {
+  // Relit la sélection mémorisée : variétés qui ne sont plus en don ignorées, quantités ramenées au disponible
+  try {
+    const sauvegarde = JSON.parse(localStorage.getItem(CLE_STOCKAGE) || '{}');
+    for (const [id, nombre] of Object.entries(sauvegarde.selection || {})) {
+      const v = varietesParId.get(Number(id));
+      const n = v ? Math.min(v.sachets, Number(nombre) || 0) : 0;
+      if (n > 0) etat.selection[v.id] = n;
+    }
+    etat.prenom = sauvegarde.prenom || '';
+  } catch (e) {
+    // données illisibles : on repart de zéro
+  }
+}
+
+// ===== Chargement =====
+async function charger() {
+  try {
+    // ?v=… : le navigateur ne ressert jamais un ancien dons.json gardé en mémoire
+    const reponse = await fetch('./dons.json?v=' + Date.now());
+    if (!reponse.ok) throw new Error(TEXTES.fichierIntrouvable(reponse.status));
+    const donnees = await reponse.json();
+    varietes = donnees.varietes.map(preparerVariete);
+    varietesParId = new Map(varietes.map(v => [v.id, v]));
+    etat.miseAJour = dateAffichee(Date.parse(donnees.genere_le) / 1000);
+    etat.nbTotal = varietes.length;
+    etat.types = compterTypes();
+    restaurer();
+    recalculerListe();
+    etat.charge = true;
+  } catch (err) {
+    console.error(err);
+    etat.message = TEXTES.erreurChargement(err.message);
+  }
+}
+
+// ===== Zones Vue =====
+Vue.createApp({ setup() { return { etat, pluriel, LISTE_MOIS, basculerMois, choisirMois }; } }).mount('#appEntete');
+Vue.createApp({ setup() { return { etat, pluriel, basculerDans, changerQuantite }; } }).mount('#appListe');
+Vue.createApp({ setup() { return { etat, pluriel, nbVarietesChoisies, nbSachetsChoisis, ouvrirPanneau }; } }).mount('#appBarre');
+Vue.createApp({ setup() { return {
+  etat, pluriel, lignesSelection, copierMessage, peutPartager, partagerMessage
+}; } }).mount('#appPanneau');
+
+// Quand un filtre change : la liste se recalcule, puis la page remonte au début de la liste
+Vue.watch(() => [etat.recherche, etat.type, etat.mois], () => {
+  recalculerListe();
+  Vue.nextTick(() => aller('appListe'));
+});
+
+// Quand la sélection ou le prénom change : on mémorise
+Vue.watch(() => [etat.selection, etat.prenom], sauvegarder, { deep: true });
+
+// Quand le prénom change : le message se refait (comme avant, une modification à la main du message est alors perdue)
+Vue.watch(() => etat.prenom, () => { etat.texteMessage = construireMessage(); });
+
+charger();

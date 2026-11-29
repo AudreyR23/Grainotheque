@@ -6,10 +6,3 @@
   border-color: var(--erreur-fonce);
   color: var(--erreur-fonce);
 }
-
-/* ===== Tri ===== */
-/* Ligne « Trier par » sous le champ de recherche */
-.ligne--tri {
-  gap: 8px;
-  margin-top: 6px;
-}

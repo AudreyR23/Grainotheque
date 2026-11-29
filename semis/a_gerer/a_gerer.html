@@ -50,6 +50,16 @@
         À clôturer ({{ etat.totalFinSaison }})
       </button>
     </nav>
+    <p v-if="etat.message"
+       class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
+    <p v-if="etat.erreurs.general"
+       class="texte texte--erreur texte--gras entete__message">
+      {{ etat.erreurs.general }}
+    </p>
+            <p v-if="etat.succes"
+       class="encart encart--succes texte texte--succes entete__message">
+      {{ etat.succes }}
+    </p>
     <div class="entete__filtres">
       <input id="recherche"
              class="champ champ--compact"
@@ -57,7 +67,8 @@
              placeholder="Filtrer par nom de variété…"
              autocomplete="off"
              v-model="etat.recherche" />
-      <div class="ligne ligne--tri">
+       <div class="filtres">      
+      <div class="filtres__groupe">
         <label class="texte texte--discret"
                for="boutonTri">Trier par</label>
         <div class="menu menu--auto">
@@ -83,25 +94,17 @@
               Nom
             </li>
           </ul>
+          </div>
         </div>
       </div>
     </div>
-    <p v-if="etat.succes"
-       class="encart encart--succes texte texte--succes entete__message">
-      {{ etat.succes }}
-    </p>
-    <p v-if="etat.message"
-       class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
-    <p v-if="etat.erreurs.general"
-       class="texte texte--erreur texte--gras entete__message">
-      {{ etat.erreurs.general }}
-    </p>
+
   </header>
 
   <main class="page">
     <div id="appEnCours">
-      <section v-if="recapGermes().length || recapPlantation().length || recapMeres().length || nombreClotures()">
-        <h2>En cours : pas encore enregistré</h2>
+      <section v-if="recapGermes().length || recapPlantation().length || recapMeres().length || nombreClotures() || nombreDevenirMere()">
+        <h2>À enregistrer ({{ nombreSaisies() }})</h2>
 
         <div v-if="recapGermes().length">
           <h3>🔍 Germination ({{ recapGermes().length }})</h3>
@@ -183,7 +186,7 @@
         </div>
 
         <div v-if="recapMeres().length">
-          <h3>🌱 Plantes mères ({{ recapMeres().length }})</h3>
+          <h3>🌿 Plantes mères ({{ recapMeres().length }})</h3>
           <ul class="liste-carte grille">
             <li v-for="r in recapMeres()"
                 :key="r.id"
@@ -195,7 +198,7 @@
                         class="carte__type">{{ r.type }}</span>
                 </div>
                 <div class="ligne">
-                  <span class="pastille pastille--categorie pastille--plantemere">🌱 Plante mère</span>
+                  <span class="pastille pastille--categorie pastille--plantemere">🌿 Plante mère</span>
                   <span v-if="r.cas === 'vivante'"
                         class="texte texte--etape">Encore là ·</span>
                   <span v-else-if="r.cas === 'vivante-nouveau-lieu'"
@@ -232,13 +235,16 @@
             </li>
           </ul>
         </div>
-        <div v-if="nombreClotures()">
+        <div v-if="nombreClotures() || nombreDevenirMere()">
           <h3>🧹 Fin de saison</h3>
           <ul class="liste-carte grille">
             <li class="carte carte--etape carte--cliquable"
                 @click="allerFinSaison()">
               <div class="carte__contenu">
-                <span class="texte texte--etape">{{ nombreClotures() }} {{ pluriel(nombreClotures(), 'ligne à clôturer', 'lignes à clôturer') }}</span>
+                <span v-if="nombreClotures()"
+                      class="texte texte--etape">{{ nombreClotures() }} {{ pluriel(nombreClotures(), 'ligne à clôturer', 'lignes à clôturer') }}</span>
+                <span v-if="nombreDevenirMere()"
+                      class="texte texte--etape">🌿 {{ nombreDevenirMere() }} {{ pluriel(nombreDevenirMere(), 'future plante mère', 'futures plantes mères') }}</span>
               </div>
               <button type="button"
                       class="btn btn--suppr carte__action"
@@ -250,15 +256,13 @@
             </li>
           </ul>
         </div>
-        <div class="zone-transparente">
           <button type="button"
                   class="btn btn--enregistrer btn--grand"
                   v-show="nombreSaisies() > 0"
                   :disabled="etat.enregistrement"
                   @click="enregistrerTout">
-            {{ etat.enregistrement ? 'Enregistrement…' : 'Enregistrer tout' }}
+            {{ etat.enregistrement ? 'Enregistrement…' : 'Enregistrer' }}
           </button>
-        </div>
       </section>
     </div>
 
@@ -328,7 +332,7 @@
                      :checked="valeurAttente(s.id)"
                      :disabled="!aGermes(s.id)"
                      @change="basculerAttente(s.id)" />
-              <span class="texte texte--discret">En attente</span></label>
+              <span class="case__texte">En attente</span></label>
           </div>
 
           <div v-if="tropDeGermes(s)"
@@ -347,8 +351,8 @@
       <h2>
         🪏 À planter (<template v-if="etat.recherche.trim()">{{ etat.listePlanter.length }} sur </template>{{ etat.totalPlanter }})
       </h2>
-      <label for="datePlantation">Date de plantation</label>
-      <div class="ligne">
+      <div class="groupe">
+      <label class="texte texte--titre texte--discret" for="datePlantation">Date de plantation</label>
         <input id="datePlantation"
                class="champ"
                type="date"
@@ -461,22 +465,17 @@
     </div>
 
     <div id="appMeres">
+<div class="ligne ligne--entre">      
       <h2>
-        🌱 À contrôler (<template v-if="etat.recherche.trim()">{{ etat.listeMeres.length }} sur </template>{{ etat.totalMeres }})
+        🌿 À contrôler (<template v-if="etat.recherche.trim()">{{ etat.listeMeres.length }} sur </template>{{ etat.totalMeres }})
       </h2>
-      <div class="ligne">
-        <label class="case">
-          <input type="checkbox"
-                 class="case__saisie"
-                 v-model="etat.controleMeres" />
-          <span class="case__texte">Contrôler les plantes mères ({{ etat.totalMeres }} à
-            contrôler)</span></label>
+        <button type="button" class="btn" @click="etat.controleMeres = !etat.controleMeres">{{ etat.controleMeres ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span></button>
+</div>
         <p v-if="etat.erreurs.meres"
            id="erreur-meres"
            class="texte texte--erreur texte--gras">
           {{ etat.erreurs.meres }}
         </p>
-      </div>
       <section v-if="etat.controleMeres">
         <div class="ligne">
           <label class="case">
@@ -496,7 +495,7 @@
                     class="carte__type">{{ m.type }}</span>
             </div>
             <div class="ligne">
-              <span class="pastille pastille--categorie pastille--plantemere">🌱 Plante mère</span>
+              <span class="pastille pastille--categorie pastille--plantemere">🌿 Plante mère</span>
               <span class="texte texte--discret">{{ m.anneePlantation ? 'plantée en ' + m.anneePlantation :
                   'année de plantation inconnue' }}</span>
               <span v-if="m.anneeControle"
@@ -599,27 +598,31 @@
       </p>
     </div>
     <div id="appFinSaison">
+      <div class="ligne ligne--entre">      
       <h2>🧹 Fin de saison</h2>
-      <div class="ligne">
-        <label class="case">
-          <input type="checkbox"
-                 class="case__saisie"
-                 v-model="etat.finSaison" />
-          <span class="case__texte">Préparer la fin de saison ({{ etat.totalFinSaison }} {{ pluriel(etat.totalFinSaison, 'ligne') }})</span>
-        </label>
-      </div>
-      <p v-if="etat.totalClotures"
+  <button type="button" class="btn" @click="etat.finSaison = !etat.finSaison">{{ etat.finSaison ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span></button>
+</div>
+      <p v-if="etat.erreurs.saison"
+         id="erreur-saison"
+         class="texte texte--erreur texte--gras">
+        {{ etat.erreurs.saison }}
+      </p>
+      <section v-if="etat.finSaison">
+ <div class="ligne">
+
+        <p v-if="etat.totalClotures"
          class="texte texte--discret">
         {{ etat.totalClotures }} {{ pluriel(etat.totalClotures, 'ligne clôturée', 'lignes clôturées') }}, à supprimer dans Grist (filtre Cloture).
       </p>
-      <section v-if="etat.finSaison">
+            </div>
+
         <h3>Au jardin, à décider ({{ etat.listeAuJardin.length }})</h3>
         <ul class="liste-carte grille">
           <li v-for="s in etat.listeAuJardin"
               :key="s.id"
               :id="'cloture-' + s.id"
               class="carte carte--colonne"
-              :class="{ 'carte--etape': aCloturer(s.id) }">
+              :class="{ 'carte--etape': aCloturer(s.id) || devientMere(s.id) }">
             <div>
               <strong>{{ libelle(s) }}</strong><span v-if="s.type"
                     class="carte__type">{{ s.type }}</span>
@@ -634,20 +637,53 @@
             <div class="ligne">
               <span v-if="casFinSaison(s) === 'etiquettes'"
                     class="texte texte--erreur texte--gras">⚠ Étiquettes en attente : passe d'abord par Achat-repro.</span>
-              <button v-else
-                      type="button"
-                      class="btn"
-                      :class="{ 'btn--etape': aCloturer(s.id) }"
-                      @click="basculerCloture(s.id)">
-                Clôturer
-              </button>
+              <template v-else>
+                <button type="button"
+                        class="btn"
+                        :class="{ 'btn--etape': aCloturer(s.id) }"
+                        @click="basculerCloture(s.id)">
+                  Clôturer
+                </button>
+                <button type="button"
+                        class="btn"
+                        :class="{ 'btn--etape': devientMere(s.id) }"
+                        @click="basculerDevenirMere(s)">
+                  🌿 Devenir plante mère
+                </button>
+              </template>
             </div>
+            <template v-if="devientMere(s.id)">
+              <div class="ligne">
+                <label class="texte texte--discret"
+                       :for="'devenir-' + s.id">Nombre de plants</label>
+                <input :id="'devenir-' + s.id"
+                       type="text"
+                       class="champ champ--flexible"
+                       inputmode="numeric"
+                       autocomplete="off"
+                       :value="etat.devenirMere[s.id].plants"
+                       @input="surPlantsDevenir(s.id, $event)" />
+                <span v-if="plantsDevenirInvalide(s.id)"
+                      class="texte texte--erreur texte--gras">⚠ Nombre entier, 1 au minimum.</span>
+              </div>
+              <div v-if="etat.typesPlant.length"
+                   class="ligne">
+                <span class="texte texte--discret">Type de plant :</span>
+                <span v-for="t in etat.typesPlant"
+                      :key="t"
+                      class="pastille"
+                      :class="{ 'pastille--etape': etat.devenirMere[s.id].typePlant === t }"
+                      @click="choisirTypePlant(s.id, t)">{{ t }}</span>
+              </div>
+              <span v-if="!s.ou.length"
+                    class="texte texte--erreur texte--gras">⚠ Pas d'emplacement : ajoute-le dans Grist (colonne Où).</span>
+            </template>
+            
           </li>
         </ul>
         <h3>Sans plant au jardin</h3>
         <div class="ligne">
-          <span class="texte texte--discret">{{ etat.idsSansPlant.length }} {{ pluriel(etat.idsSansPlant.length, 'ligne sans plant au jardin', 'lignes sans plant au jardin') }}</span>
-          <button v-if="etat.idsSansPlant.length"
+            <span class="texte texte--discret">{{ etat.idsSansPlant.length }} <template v-if="etat.recherche.trim()">sur {{ etat.totalSansPlant }} </template>{{ pluriel(etat.idsSansPlant.length, 'ligne sans plant au jardin', 'lignes sans plant au jardin') }}</span>          <button v-if="etat.idsSansPlant.length"
                   type="button"
                   class="btn"
                   :class="{ 'btn--etape': sansPlantTousChoisis() }"

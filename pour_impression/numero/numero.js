@@ -1,6 +1,6 @@
 // ===== Messages (erreurs) =====
 const TEXTES = {
-  echec: (msg) => `Erreur de chargement : ${msg} (voir la console)`
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`
 };
 
 /* =============================================
@@ -23,13 +23,6 @@ const etat = Vue.reactive({
   message: ''
 });
 
-function imprimer() {
-  window.print();
-}
-
-// Une erreur reste affichée jusqu'au prochain clic (phase de capture : effacée avant que le bouton agisse)
-effacerAuClic(() => { etat.message = ''; });
-
 Vue.createApp({
   setup() {
     return { etat, pluriel, imprimer };
@@ -42,9 +35,7 @@ Vue.createApp({
   }
 }).mount('#appPages');
 
-// ===== Aperçu à l'écran : feuilles réduites à la largeur du widget =====
-new ResizeObserver(entrees => {etat.zoom = facteurZoom(entrees[0].contentRect.width); })
-  .observe(document.getElementById('appPages'));
+suivreZoom('appPages', zoom => { etat.zoom = zoom; });
 
 /* =============================================
    CALCUL DES PAGES
@@ -110,7 +101,7 @@ async function charger() {
     etat.charge = true;
   } catch (err) {
     console.error('❌ Erreur lors du chargement des données Grist :', err);
-    etat.message = TEXTES.echec(err.message);
+    etat.message = TEXTES.erreurChargement(err.message);
   }
 }
 

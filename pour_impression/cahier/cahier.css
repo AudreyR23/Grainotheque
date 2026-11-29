@@ -40,7 +40,8 @@
   align-items: center;
   justify-content: center;
   border-bottom: 1px solid var(--gris-moyen);
-  min-height: 6mm;
+  height: calc(6mm + 1px);   /* hauteur fixe : 6 mm + la bordure, identique dans toutes les colonnes */
+  overflow: hidden;
 }
 .tableau__sachet:last-child {
   border-bottom: none;

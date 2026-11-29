@@ -16,8 +16,9 @@ function tableEnLignes(tableau) {
 }
 
 function listeChoix(valeur) {
-  // ChoiceList Grist : ['L', 'a', 'b'] → ['a', 'b']
-  return Array.isArray(valeur) && valeur[0] === 'L' ? valeur.slice(1) : [];
+  // ChoiceList Grist : ['L', 'a', 'b'] (fetchTable) ou ['a', 'b'] (onRecords) → ['a', 'b']
+  if (!Array.isArray(valeur)) return [];
+  return valeur[0] === 'L' ? valeur.slice(1) : valeur;
 }
 
 function normaliser(texte) {
@@ -201,4 +202,36 @@ function varieteReferencee(index, reference) {
   // Variété pointée par une colonne Référence vers Varietes : un id (nombre) ou le texte « Nom↵Variété » (onRecords)
   // index : résultat de indexerVarietes ; renvoie undefined si rien ne correspond
   return typeof reference === 'number' ? index.parId.get(reference) : index.parNom.get(reference);
+}
+
+function donnerLeFocus(id) {
+  Vue.nextTick(() => {
+    const el = document.getElementById(id);
+    if (el) el.focus();
+  });
+}
+
+// Pour outils d'impression//
+function imprimer() {
+  window.print();
+}
+
+function suivreZoom(idZone, definir) {
+  // Aperçu à l'écran : à chaque changement de largeur de la zone, calcule le zoom et le donne à definir
+  new ResizeObserver(entrees => definir(facteurZoom(entrees[0].contentRect.width)))
+    .observe(document.getElementById(idZone));
+}
+
+function chercher(liste, saisie, texteDe, limite = 40) {
+  // Éléments de la liste dont le texte contient chaque mot tapé : les 40 premiers, et le nombre des autres
+  const s = normaliser(saisie);
+  const trouves = liste.filter(x => correspondRecherche(normaliser(texteDe(x)), s));
+  return { affiches: trouves.slice(0, limite), autres: Math.max(0, trouves.length - limite) };
+}
+
+function basculerDans(liste, valeur) {
+  // Ajoute la valeur si elle n'est pas dans la liste, la retire sinon (pastilles, fiches dépliées)
+  const i = liste.indexOf(valeur);
+  if (i >= 0) liste.splice(i, 1);
+  else liste.push(valeur);
 }

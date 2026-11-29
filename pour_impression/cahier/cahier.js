@@ -1,6 +1,6 @@
 // ===== Messages (erreurs) =====
 const TEXTES = {
-  echec: (msg) => `Erreur de chargement : ${msg} (voir la console)`
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`
 };
 
 /* =============================================
@@ -36,10 +36,6 @@ const etat = Vue.reactive({
   message: ''
 });
 
-function imprimer() {
-  window.print();
-}
-
 Vue.createApp({
   setup() {
     return { etat, pluriel, imprimer };
@@ -52,10 +48,7 @@ Vue.createApp({
   }
 }).mount('#appPages');
 
-
-// ===== Aperçu à l'écran : feuilles réduites à la largeur du widget =====
-new ResizeObserver(entrees => { etat.zoom = facteurZoom(entrees[0].contentRect.width); })
-  .observe(document.getElementById('appPages'));
+suivreZoom('appPages', zoom => { etat.zoom = zoom; });
 
 /* =============================================
    UTILITAIRES
@@ -128,7 +121,7 @@ function buildGrainesMap(lignes) {
       });
     }
 
-const origine = (r.Origine || []).filter(x => x !== 'L').join(', ');
+const origine = listeChoix(r.Origine).join(', ');
         map.get(v.id).sachets.push({
       origine: origine,
       sachet: r.Nb_sachets ? String(r.Nb_sachets) : '',
@@ -223,7 +216,7 @@ async function afficherMillesimes(lignes) {
     etat.charge = true;
   } catch (err) {
     console.error('❌ Erreur lors du chargement des données Grist :', err);
-    etat.message = TEXTES.echec(err.message);
+    etat.message = TEXTES.erreurChargement(err.message);
   }
 }
 

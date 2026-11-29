@@ -150,11 +150,6 @@ function noterImpression() {
   etat.imprimeA = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 }
 
-function imprimer() {
-  window.print();
-  noterImpression();   // Chrome, Firefox : print() attend la fermeture de la fenêtre d'impression
-}
-
 // ===== Marquer comme imprimées =====
 const afficherSucces = creerMessageTemporaire(texte => { etat.succes = texte; });
 
@@ -184,7 +179,7 @@ async function marquerImprimees() {
 
 // Une erreur reste affichée jusqu'au prochain clic (phase de capture : effacée avant que le bouton agisse)
 effacerAuClic(() => { etat.erreur = ''; });
-// Autres navigateurs (Safari) : print() n'attend pas, l'événement « afterprint » prévient à la fermeture
+// Fermeture de la fenêtre d'impression : on note l'heure
 window.addEventListener('afterprint', noterImpression);
 // Année de récolte modifiée : on la valide, puis les étiquettes se recalculent (si les lignes sont déjà arrivées)
 Vue.watch(() => etat.saisieRecolte, texte => {
@@ -204,9 +199,7 @@ Vue.createApp({
   }
 }).mount('#appPages');
 
-// ===== Aperçu à l'écran : feuilles réduites à la largeur du widget =====
-new ResizeObserver(entrees => { etat.zoom = facteurZoom(entrees[0].contentRect.width); })
-  .observe(document.getElementById('appPages'));
+suivreZoom('appPages', zoom => { etat.zoom = zoom; });
 
 // ===== Initialisation =====
 grist.ready({ requiredAccess: 'full' });

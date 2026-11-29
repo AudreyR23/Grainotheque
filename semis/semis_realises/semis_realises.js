@@ -38,7 +38,7 @@ const etat = Vue.reactive({
     filtreSousAbri: false,
     filtrePleineTerre: false,
     ouvert: true,                      // section dépliée
-    listeTriOuverte: false,             // menu Tri ouvert                       // section dépliée
+    listeTriOuverte: false,             // menu Tri ouvert
     listeMoisOuverte: false            // menu Mois ouvert
   }
 });
@@ -56,7 +56,7 @@ const TEXTES = {
   lieuManquant: "Choisis au moins un emplacement (Où) pour un semis en pleine terre.",
  
   // Chargement
-  erreurChargement: (detail) => "Erreur de chargement : " + detail,
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   choixIntrouvables: (noms) => "Choix introuvables dans Grist : " + noms,
   choixNonCharges: (detail) => "Choix (Où) non chargés : " + detail,
   colonnesManquantes: (noms) => "Colonnes introuvables dans Varietes : " + noms,
@@ -132,19 +132,12 @@ async function chargerDonnees() {
 }
  
 // ===== Sélecteur de variété =====
-const MAX_RESULTATS = 40;
- 
 function afficherResultats() {
-  const saisie = normaliser(etat.rechercheVariete);
-  if (!saisie) { etat.listeVarieteOuverte = false; return; }
- 
-  const trouves = [...recordsParId.varietes.values()]
-    .filter(v => correspondRecherche(v.recherche, saisie))
-    .sort((a, b) => libelle(a).localeCompare(libelle(b), 'fr'));
- 
-  etat.resultatsVariete = trouves.slice(0, MAX_RESULTATS)
-    .map(v => ({ id: v.id, libelle: libelle(v) }));
-  etat.autresVarietes = Math.max(0, trouves.length - MAX_RESULTATS);
+  if (!normaliser(etat.rechercheVariete)) { etat.listeVarieteOuverte = false; return; }
+  const triees = [...recordsParId.varietes.values()].sort((a, b) => libelle(a).localeCompare(libelle(b), 'fr'));
+  const r = chercher(triees, etat.rechercheVariete, v => v.recherche);
+  etat.resultatsVariete = r.affiches.map(v => ({ id: v.id, libelle: libelle(v) }));
+  etat.autresVarietes = r.autres;
   etat.listeVarieteOuverte = true;
 }
  
@@ -335,7 +328,7 @@ function ajouterALaListe() {
   etat.rechercheOu = '';
   etat.sachetVide = false;
   etat.aReproduire = false;
-  Vue.nextTick(() => document.getElementById('rechercheVariete').focus());
+  donnerLeFocus('rechercheVariete');
 }
  
 function retirerDeLaListe(id) {

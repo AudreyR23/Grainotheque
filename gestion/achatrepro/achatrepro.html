@@ -3,433 +3,730 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1" />
   <title>Achat / repro</title>
-  <link rel="stylesheet" href="../../styles/styles_communs.css" />
-  <link rel="stylesheet" href="achatrepro.css" />
+  <link rel="stylesheet"
+        href="../../styles/styles_communs.css" />
+  <link rel="stylesheet"
+        href="achatrepro.css" />
 </head>
 
 <body>
-    <header id="appEntete" class="entete">
-      <h1>Achat / repro</h1>
-      <span class="statut" :class="{ 'statut--non-sauvegarde': etat.aEnregistrer.length > 0 }">
-        <template v-if="!etat.charge">Chargement…</template>
-        <template v-else-if="etat.aEnregistrer.length > 0">● Non sauvegardé ({{ etat.aEnregistrer.length }})</template>
-        <template v-else>✓ À jour</template>
-      </span>
-      <nav class="ligne ligne--pleine">
-        <button v-if="etat.aEnregistrer.length > 0" type="button" class="btn btn--etape" @click="aller('appEnCours')">En cours ({{ etat.aEnregistrer.length }})</button>
-        <button type="button" class="btn" :class="{ 'btn--etape': etat.varieteOuverte }" @click="ouvrirVariete()">Nouvelle variété</button>
-        <button type="button" class="btn" @click="aller('appMillesime')">Nouveau millésime</button>
-      </nav>
-      <p v-if="etat.erreurChargement" class="texte texte--erreur texte--gras entete__message">{{ etat.erreurChargement }}</p>
-      <p v-if="etat.succes" class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
-      <p v-if="etat.erreur" class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>      
-      </header>
+  <header id="appEntete"
+          class="entete">
+    <h1>Achat / repro</h1>
+    <span class="statut"
+          :class="{ 'statut--non-sauvegarde': etat.aEnregistrer.length > 0 }">
+      <template v-if="!etat.charge">Chargement…</template>
+      <template v-else-if="etat.aEnregistrer.length > 0">● Non sauvegardé ({{ etat.aEnregistrer.length }})</template>
+      <template v-else>✓ À jour</template>
+    </span>
+    <nav class="ligne ligne--pleine">
+      <button v-if="etat.aEnregistrer.length > 0"
+              type="button"
+              class="btn btn--etape"
+              @click="aller('appEnCours')">En cours ({{ etat.aEnregistrer.length }})</button>
+      <button type="button"
+              class="btn"
+              :class="{ 'btn--etape': etat.varieteOuverte }"
+              @click="ouvrirVariete()">Nouvelle variété</button>
+      <button type="button"
+              class="btn"
+              @click="aller('appMillesime')">Nouveau millésime</button>
+    </nav>
+    <p v-if="etat.erreurChargement"
+       class="texte texte--erreur texte--gras entete__message">{{ etat.erreurChargement }}</p>
+    <p v-if="etat.erreur"
+       class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
+    <p v-if="etat.succes"
+       class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
+  </header>
 
-    <main class="page">
-      <!-- ===== À enregistrer ===== -->
-      <div id="appEnCours">
-        <section v-show="etat.aEnregistrer.length > 0">
-          <h2>À enregistrer ({{ etat.aEnregistrer.length }})</h2>
-          <ul class="liste-carte">
-            <li v-for="b in etat.aEnregistrer" :key="b.id" class="carte carte--etape">
-              <div class="carte__contenu">
-                <div><strong>{{ libelle(b.variete) }}</strong><span v-if="b.variete.type" class="carte__type">{{ b.variete.type }}</span></div>
-                <div class="texte texte--discret">
-                  Millésime {{ b.annee }} · {{ b.origine }} · {{ b.nbSaisons === 'or.' ? 'original' : b.nbSaisons + ' ' + pluriel(Number(b.nbSaisons), 'saison') }}
-                  <template v-if="b.planteMere"> · 🌱 plante mère : {{ b.nbPlants }} {{ pluriel(b.nbPlants, 'plant') }}, plantée en {{ b.anneePlantation }} · {{ b.lieux.join(', ') }}</template>
-                  <template v-else> · {{ b.qtte }} {{ pluriel(b.qtte, 'graine') }}</template>
-                  <template v-if="b.don > 0"> · don : {{ b.don }} {{ pluriel(b.don, 'sachet') }}</template>
-                </div>
+  <main class="page">
+    <!-- ===== À enregistrer ===== -->
+    <div id="appEnCours">
+      <section v-show="etat.aEnregistrer.length > 0">
+        <h2>À enregistrer ({{ etat.aEnregistrer.length }})</h2>
+        <ul class="liste-carte">
+          <li v-for="b in etat.aEnregistrer"
+              :key="b.id"
+              class="carte carte--etape">
+            <div class="carte__contenu">
+              <div><strong>{{ libelle(b.variete) }}</strong><span v-if="b.variete.type"
+                      class="carte__type">{{ b.variete.type }}</span></div>
+              <div class="texte texte--discret">
+                Millésime {{ b.annee }} · {{ b.origine }} · {{ b.nbSaisons === 'or.' ? 'original' : b.nbSaisons + ' ' + pluriel(Number(b.nbSaisons), 'saison') }}
+                <template v-if="b.planteMere"> · 🌿 plante mère : {{ b.nbPlants }} {{ pluriel(b.nbPlants, 'plant') }}, plantée en {{ b.anneePlantation }}</template>
+                <template v-else> · {{ b.qtte }} {{ pluriel(b.qtte, 'graine') }}</template>
+                <template v-if="b.don > 0"> · don : {{ b.don }} {{ pluriel(b.don, 'sachet') }}</template>
               </div>
-              <button type="button" class="btn btn--suppr carte__action" title="Retirer de la liste" :aria-label="`Retirer ${libelle(b.variete)}`" @click="retirerDeLaListe(b.id)">✕</button>
-            </li>
-          </ul>
-          <button type="button" class="btn btn--enregistrer btn--grand" :disabled="etat.enregistrement" @click="enregistrerTout">{{ etat.enregistrement ? 'Enregistrement…' : 'Enregistrer' }}</button>          
-        </section>
-      </div>
+            </div>
+            <button type="button"
+                    class="btn btn--suppr carte__action"
+                    title="Retirer de la liste"
+                    :aria-label="`Retirer ${libelle(b.variete)}`"
+                    @click="retirerDeLaListe(b.id)">✕</button>
+          </li>
+        </ul>
+        <button type="button"
+                class="btn btn--enregistrer btn--grand"
+                :disabled="etat.enregistrement"
+                @click="enregistrerTout">{{ etat.enregistrement ? 'Enregistrement…' : 'Enregistrer' }}</button>
+      </section>
+    </div>
 
-      <!-- ===== Variété ===== -->
-      <div id="appVariete">
+    <!-- ===== Variété ===== -->
+    <div id="appVariete">
       <section>
-        <div class="groupe">
-          <div class="ligne ligne--entre">
-            <h2>Nouvelle variété</h2>
-            <button type="button" class="btn" @click="etat.varieteOuverte = !etat.varieteOuverte">{{ etat.varieteOuverte ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span></button>
-          </div>
+        <div class="ligne ligne--entre">
+          <h2>Nouvelle variété</h2>
+          <button type="button"
+                  class="btn"
+                  @click="etat.varieteOuverte = !etat.varieteOuverte">{{ etat.varieteOuverte ? 'Masquer' : 'Afficher' }}<span class="reserve"
+                  aria-hidden="true">Masquer</span></button>
         </div>
-        <div v-show="etat.varieteOuverte">
-        <div class="groupe">
+        <div class="formulaire"
+             v-show="etat.varieteOuverte">
           <div class="ligne ligne--entre">
             <div class="ligne">
-              <label class="texte texte--titre texte--discret" for="v-base">Modèle de base</label>
+              <label class="texte texte--titre texte--discret"
+                     for="v-base">Modèle de base</label>
               <div class="menu">
-                <input type="search" id="v-base" class="champ" autocomplete="off"
-                  :placeholder="etat.menuOuvert === 'v-base' && libelleDe(optionsEspeces, etat.varieteBase) ? libelleDe(optionsEspeces, etat.varieteBase) : 'Chercher un modèle…'"
-                  :value="etat.menuOuvert === 'v-base' ? etat.recherches['v-base'] : libelleDe(optionsEspeces, etat.varieteBase)"
-                  @input="saisirRecherche('v-base', $event)" @focus="ouvrirRecherche('v-base')" @click="ouvrirRecherche('v-base')" @blur="fermerRecherche('v-base')" />
-                <ul class="menu__liste" v-show="etat.menuOuvert === 'v-base'" @mousedown.prevent>
-                  <li v-for="o in resultatsEspece.affiches" :key="o.valeur" class="menu__item" :class="{ 'menu__item--choisi': o.valeur === etat.varieteBase }" @click="choisirRecherche('v-base', etat, 'varieteBase', o.valeur)">{{ o.libelle }}</li>
-                  <li v-if="resultatsEspece.affiches.length === 0" class="menu__item menu__item--vide">Aucun résultat</li>
-                  <li v-else-if="resultatsEspece.autres" class="menu__item menu__item--vide">… {{ resultatsEspece.autres }} autres, précise ta recherche</li>
+                <input type="search"
+                       id="v-base"
+                       class="champ"
+                       autocomplete="off"
+                       :placeholder="etat.menuOuvert === 'v-base' && libelleDe(optionsEspeces, etat.varieteBase) ? libelleDe(optionsEspeces, etat.varieteBase) : 'Chercher un modèle…'"
+                       :value="etat.menuOuvert === 'v-base' ? etat.recherches['v-base'] : libelleDe(optionsEspeces, etat.varieteBase)"
+                       @input="saisirRecherche('v-base', $event)"
+                       @focus="ouvrirRecherche('v-base')"
+                       @click="ouvrirRecherche('v-base')"
+                       @blur="fermerRecherche('v-base')" />
+                <ul class="menu__liste"
+                    v-show="etat.menuOuvert === 'v-base'"
+                    @mousedown.prevent>
+                  <li v-for="o in resultatsEspece.affiches"
+                      :key="o.valeur"
+                      class="menu__item"
+                      :class="{ 'menu__item--choisi': o.valeur === etat.varieteBase }"
+                      @click="choisirRecherche('v-base', etat, 'varieteBase', o.valeur)">{{ o.libelle }}</li>
+                  <li v-if="resultatsEspece.affiches.length === 0"
+                      class="menu__item menu__item--vide">Aucun résultat</li>
+                  <li v-else-if="resultatsEspece.autres"
+                      class="menu__item menu__item--vide">… {{ resultatsEspece.autres }} autres, précise ta recherche</li>
                 </ul>
               </div>
             </div>
-            <button type="button" class="btn" @click="reinitialiserVariete()">Réinitialiser</button>
+            <button type="button"
+                    class="btn"
+                    @click="reinitialiserVariete()">Réinitialiser</button>
           </div>
-        </div>
-        <p v-if="etat.bandeaux.variete" class="encart encart--succes texte texte--succes">🔗 Graines à identifier ({{ etat.bandeaux.variete.nb }} {{ pluriel(etat.bandeaux.variete.nb, 'étiquette') }}) : crée la variété, tu reviendras au millésime ensuite.</p>
+          <p v-if="etat.bandeaux.variete"
+             class="encart encart--succes texte texte--succes">🔗 Graines à identifier ({{ etat.bandeaux.variete.nb }} {{ pluriel(etat.bandeaux.variete.nb, 'étiquette') }}) : crée la variété, tu reviendras au millésime ensuite.</p>
 
 
-        <div class="grille">
-          <div class="groupe">
-            <label class="texte texte--titre texte--discret" for="v-nom">Nom</label>
-            <input id="v-nom" class="champ" type="text" placeholder="Tomate" autocomplete="off"
-              v-model="etat.variete.nom" />
-          </div>
-          <div class="groupe">
-            <label class="texte texte--titre texte--discret" for="v-variete">Variété</label>
-            <input id="v-variete" class="champ" type="text" placeholder="Orange Bourgoin" autocomplete="off"
-              v-model="etat.variete.variete" />
-          </div>
-        </div>
-
-                <h3>Culture</h3>
-        <div class="grille">
-          <div class="groupe">
-            <label class="texte texte--titre texte--discret" for="v-type">Type</label>
-            <div class="menu">
-              <button type="button" id="v-type" class="champ champ--bouton champ--deroulant" :class="{ 'champ--vide': !etat.variete.type }" @click="basculerMenu('v-type')">{{ etat.variete.type || 'Choisir un type' }}</button>
-              <ul class="menu__liste" v-show="etat.menuOuvert === 'v-type'" @mousedown.prevent>
-                <li v-for="o in etat.choixVariete.Type" :key="o" class="menu__item" :class="{ 'menu__item--choisi': o === etat.variete.type }" @click="choisir(etat.variete, 'type', o)">{{ o }}</li>
-              </ul>
+          <div class="grille">
+            <div class="groupe">
+              <label class="texte texte--titre texte--discret"
+                     for="v-nom">Nom</label>
+              <input id="v-nom"
+                     class="champ"
+                     type="text"
+                     placeholder="Tomate"
+                     autocomplete="off"
+                     v-model="etat.variete.nom" />
+            </div>
+            <div class="groupe">
+              <label class="texte texte--titre texte--discret"
+                     for="v-variete">Variété</label>
+              <input id="v-variete"
+                     class="champ"
+                     type="text"
+                     placeholder="Orange Bourgoin"
+                     autocomplete="off"
+                     v-model="etat.variete.variete" />
             </div>
           </div>
-          <div class="groupe">
-            <label class="texte texte--titre texte--discret" for="v-exposition">Exposition</label>
-            <div class="menu">
-              <button type="button" id="v-exposition" class="champ champ--bouton champ--deroulant" :class="{ 'champ--vide': !etat.variete.exposition }" @click="basculerMenu('v-exposition')">{{ etat.variete.exposition || 'Quelle exposition ?' }}</button>
-              <ul class="menu__liste" v-show="etat.menuOuvert === 'v-exposition'" @mousedown.prevent>
-                <li v-for="o in etat.choixVariete.Exposition" :key="o" class="menu__item" :class="{ 'menu__item--choisi': o === etat.variete.exposition }" @click="choisir(etat.variete, 'exposition', o)">{{ o }}</li>
-              </ul>
-            </div>
-          </div>
-          <div class="groupe">
-            <label class="texte texte--titre texte--discret" for="v-arrosage">Arrosage</label>
-             <div class="menu">
-              <button type="button" id="v-arrosage" class="champ champ--bouton champ--deroulant" :class="{ 'champ--vide': !etat.variete.arrosage }" @click="basculerMenu('v-arrosage')">{{ etat.variete.arrosage || 'Quel arrosage ?' }}</button>
-              <ul class="menu__liste" v-show="etat.menuOuvert === 'v-arrosage'" @mousedown.prevent>
-                <li v-for="o in etat.choixVariete.Arrosage" :key="o" class="menu__item" :class="{ 'menu__item--choisi': o === etat.variete.arrosage }" @click="choisir(etat.variete, 'arrosage', o)">{{ o }}</li>
-              </ul>
-            </div>
-          </div>
-          <div class="groupe">
-            <label class="texte texte--titre texte--discret" for="v-conservation">Conservation (ans)</label>
-            <input id="v-conservation" class="champ" type="text" inputmode="numeric"
-              placeholder="ex : 3" autocomplete="off" v-model="etat.variete.conservation" />
-          </div>
-        </div>
 
-        <div class="groupe">
-          <span class="texte texte--titre texte--discret">Famille</span>
-          <div class="ligne">
-            <span v-for="c in etat.choixVariete.Famille" :key="c" class="pastille pastille--choix" :class="{ 'pastille--etape': etat.variete.famille.includes(c) }" @click="basculerDans(etat.variete.famille, c)">{{ c }}</span>
-          </div>
-        
-        </div>
-
-        <h3>Semis et germination</h3>
-        <div class="grille">
-          <div class="groupe">
-            <label class="texte texte--titre texte--discret" for="v-profondeur">Profondeur de semis (cm)</label>
-            <input id="v-profondeur" class="champ" type="text" inputmode="decimal"
-              placeholder="ex : 1 ou 1-2" autocomplete="off" v-model="etat.variete.profondeur" />
-          </div>
-          <div class="groupe">
-            <label class="texte texte--titre texte--discret" for="v-duree-germ">Durée germination (jours)</label>
-            <input id="v-duree-germ" class="champ" type="text" inputmode="numeric"
-              placeholder="ex : 14" autocomplete="off" v-model="etat.variete.dureeGerm" />
-          </div>
-          <div class="groupe">
-            <label class="texte texte--titre texte--discret" for="v-temp-germ">Température germination</label>
-            <input id="v-temp-germ" class="champ" type="text" placeholder="ex: 20-25°" autocomplete="off"
-              v-model="etat.variete.tempGerm" />
-          </div>
-        </div>
-
-        <div class="groupe">
-          <span class="texte texte--titre texte--discret">Semis sous abri 🏠</span>
-          <div class="ligne">
-            <span v-for="c in MOIS_VALEURS" :key="c" class="pastille pastille--choix" :class="{ 'pastille--etape': etat.variete.abri.includes(c) }" @click="basculerDans(etat.variete.abri, c)">{{ c }}</span>
-          </div>
-                </div>
-        <div class="groupe">
-          <span class="texte texte--titre texte--discret">Semis pleine terre 🌿</span>
-          <div class="ligne">
-            <span v-for="c in MOIS_VALEURS" :key="c" class="pastille pastille--choix" :class="{ 'pastille--etape': etat.variete.terre.includes(c) }" @click="basculerDans(etat.variete.terre, c)">{{ c }}</span>
-          </div>
-        </div>
-        <div class="groupe">
-          <span class="texte texte--titre texte--discret">Récolte / Floraison 🌼</span>
-          <div class="ligne">
-            <span v-for="c in MOIS_VALEURS" :key="c" class="pastille pastille--choix" :class="{ 'pastille--etape': etat.variete.recolte.includes(c) }" @click="basculerDans(etat.variete.recolte, c)">{{ c }}</span>
-          </div>
-        </div>
-
-        <h3>Sol et lieu</h3>
-        <div class="groupe">
-          <span class="texte texte--titre texte--discret">Nature du sol</span>
-          <div class="ligne">
-            <span v-for="c in etat.choixVariete.Nature_du_sol" :key="c" class="pastille pastille--choix" :class="{ 'pastille--etape': etat.variete.natureSol.includes(c) }" @click="basculerDans(etat.variete.natureSol, c)">{{ c }}</span>
-          </div>
-        </div>
-        <div class="groupe">
-          <span class="texte texte--titre texte--discret">Qualité du sol</span>
-          <div class="ligne">
-            <span v-for="c in etat.choixVariete.Qualite_du_sol" :key="c" class="pastille pastille--choix" :class="{ 'pastille--etape': etat.variete.qualiteSol.includes(c) }" @click="basculerDans(etat.variete.qualiteSol, c)">{{ c }}</span>
-          </div>
-        </div>
-        <div class="grille">
-          <div class="groupe">
-            <span class="texte texte--titre texte--discret">Où cultiver</span>
-          <div class="ligne">
-            <span v-for="c in etat.choixVariete.Ou_cultiver" :key="c" class="pastille pastille--choix" :class="{ 'pastille--etape': etat.variete.ouCultiver.includes(c) }" @click="basculerDans(etat.variete.ouCultiver, c)">{{ c }}</span>
-          </div>
-          </div>
-          <div class="groupe">
-            <span class="texte texte--titre texte--discret">Où semer</span>
-          <div class="ligne">
-            <span v-for="c in etat.choixVariete.Ou_semer" :key="c" class="pastille pastille--choix" :class="{ 'pastille--etape': etat.variete.ouSemer.includes(c) }" @click="basculerDans(etat.variete.ouSemer, c)">{{ c }}</span>
-          </div>
-          </div>
-        </div>
-        <div class="groupe">
-          <span class="texte texte--titre texte--discret">Infos</span>
-          <div>
-            <div v-if="etat.variete.infos.length" class="ligne ligne--sur-champ">
-              <span v-for="c in etat.variete.infos" :key="c" class="pastille pastille--choix pastille--etape" @click="basculerDans(etat.variete.infos, c)">{{ c }} ✕</span>
-            </div>
-            <div class="menu">
-              <input type="search" class="champ" autocomplete="off" placeholder="Chercher…"
-                :value="etat.menuOuvert === 'v-infos' ? etat.recherches['v-infos'] : ''"
-                @input="saisirRecherche('v-infos', $event)" @focus="ouvrirRecherche('v-infos')" @click="ouvrirRecherche('v-infos')" @blur="fermerRecherche('v-infos')" />
-              <ul class="menu__liste" v-show="etat.menuOuvert === 'v-infos'" @mousedown.prevent>
-                <li v-for="c in infosProposees" :key="c" class="menu__item" @click="ajouterDans('v-infos', etat.variete.infos, c)">{{ c }}</li>
-                <li v-if="infosProposees.length === 0" class="menu__item menu__item--vide">Aucun choix</li>
-              </ul>
-            </div>
-          </div>
-          <button v-if="etat.ajout.cible !== 'info'" type="button" class="btn" @click="ouvrirAjout('info')">➕ Nouvelle info…</button>
-          <div v-else class="ligne">
-            <input id="ajout-info" type="text" class="champ champ--flexible" autocomplete="off" placeholder="Nouvelle info" v-model="etat.ajout.texte" @keydown.enter.prevent="validerAjout" />
-            <button type="button" class="btn btn--etape" :disabled="etat.ajout.enCours" @click="validerAjout">Ajouter</button>
-            <button type="button" class="btn" @click="annulerAjout">Annuler</button>
-          </div>
-        </div>
-
-        <div class="groupe">
-          <label class="texte texte--titre texte--discret" for="v-description">Description</label>
-          <textarea id="v-description" class="champ" rows="4" placeholder="Description libre de la variété…"
-            v-model="etat.variete.description"></textarea>
-        </div>
-         <div class="ligne">
-          <button type="button" class="btn btn--enregistrer" :disabled="etat.enregistrement" @click="creerVariete()"> Créer la variété</button>
-
-        <div v-if="doublonsVariete.length && !etat.doublonVarieteMasque" class="encart encart--alerte encart--cote texte texte--erreur">
-          <div>⚠️ {{ doublonsVariete.length > 1 ? doublonsVariete.length + ' variétés existent déjà' : 'Une variété existe déjà' }} :
-            <span class="texte texte--erreur texte--gras"> {{ doublonsVariete[0].nom }}{{ doublonsVariete[0].variete ? ' - ' + doublonsVariete[0].variete : '' }}.</span></div>
-          <div class="ligne">
-            <button type="button" class="btn btn--enregistrer" :disabled="etat.enregistrement" @click="creerVariete(true)">Créer quand même</button>
-            <button type="button" class="btn" @click="etat.doublonVarieteMasque = true">Annuler</button>
-          </div>
-        </div>
-       </div>
-      </div>
-      </section>
-</div>
-
-      <!-- ===== Millésime ===== -->
-      <div id="appMillesime">    
-      <section>
-                <div class="groupe">
-
-        <div class="ligne ligne--entre">
-          <h2>Nouveau millésime</h2>
-          <button type="button" class="btn" @click="reinitialiserMillesime()">Réinitialiser</button>
-        </div>
-        <p v-if="etat.bandeaux.millesime" class="encart encart--succes texte texte--succes">
-          <template v-if="etat.bandeaux.millesime.type === 'graines'">🔗 Variété « {{ etat.bandeaux.millesime.nom }} » créée — choisis l'origine et la quantité de tes graines.</template>
-          <template v-else>🔗 Variété « {{ etat.bandeaux.millesime.nom }} » créée — complète maintenant son millésime.</template>
-        </p>
-              <div class="ligne">
-        <label class="case">
-          <input type="checkbox" class="case__saisie" v-model="etat.issuEtiquettes" />
-          <span class="case__texte">Issu de mes étiquettes</span>
-        </label>
+          <h3>Culture</h3>
+          <div class="grille grille--champs">
+            <div class="groupe">
+              <label class="texte texte--titre texte--discret"
+                     for="v-type">Type</label>
+              <div class="menu">
+                <button type="button"
+                        id="v-type"
+                        class="champ champ--bouton"
+                        :class="{ 'champ--vide': !etat.variete.type }"
+                        @click="basculerMenu('v-type')">{{ etat.variete.type || 'Choisir un type' }}</button>
+                <ul class="menu__liste"
+                    v-show="etat.menuOuvert === 'v-type'"
+                    @mousedown.prevent>
+                  <li v-for="o in etat.choixVariete.Type"
+                      :key="o"
+                      class="menu__item"
+                      :class="{ 'menu__item--choisi': o === etat.variete.type }"
+                      @click="choisir(etat.variete, 'type', o)">{{ o }}</li>
+                </ul>
               </div>
-        <div v-if="etat.issuEtiquettes" class="groupe">
-          <label class="texte texte--discret" for="m-attente">Étiquettes imprimées en attente</label>
-          <div class="menu">
-            <button type="button" id="m-attente" class="champ champ--bouton champ--deroulant" :class="{ 'champ--vide': !libelleDe(optionsAttente, etat.ligneAttenteId) }" @click="basculerMenu('m-attente')">{{ libelleDe(optionsAttente, etat.ligneAttenteId) || '— Choisir une ligne —' }}</button>
-            <ul class="menu__liste" v-show="etat.menuOuvert === 'm-attente'" @mousedown.prevent>
-              <li class="menu__item" :class="{ 'menu__item--choisi': !etat.ligneAttenteId }" @click="choisir(etat, 'ligneAttenteId', '')">— Choisir une ligne —</li>
-              <li v-for="o in optionsAttente" :key="o.valeur" class="menu__item" :class="{ 'menu__item--choisi': o.valeur === etat.ligneAttenteId }" @click="choisir(etat, 'ligneAttenteId', o.valeur)">{{ o.libelle }}</li>
-            </ul>
+            </div>
+            <div class="groupe">
+              <label class="texte texte--titre texte--discret"
+                     for="v-exposition">Exposition</label>
+              <div class="menu">
+                <button type="button"
+                        id="v-exposition"
+                        class="champ champ--bouton"
+                        :class="{ 'champ--vide': !etat.variete.exposition }"
+                        @click="basculerMenu('v-exposition')">{{ etat.variete.exposition || 'Quelle exposition ?' }}</button>
+                <ul class="menu__liste"
+                    v-show="etat.menuOuvert === 'v-exposition'"
+                    @mousedown.prevent>
+                  <li v-for="o in etat.choixVariete.Exposition"
+                      :key="o"
+                      class="menu__item"
+                      :class="{ 'menu__item--choisi': o === etat.variete.exposition }"
+                      @click="choisir(etat.variete, 'exposition', o)">{{ o }}</li>
+                </ul>
+              </div>
+            </div>
+            <div class="groupe">
+              <label class="texte texte--titre texte--discret"
+                     for="v-arrosage">Arrosage</label>
+              <div class="menu">
+                <button type="button"
+                        id="v-arrosage"
+                        class="champ champ--bouton"
+                        :class="{ 'champ--vide': !etat.variete.arrosage }"
+                        @click="basculerMenu('v-arrosage')">{{ etat.variete.arrosage || 'Quel arrosage ?' }}</button>
+                <ul class="menu__liste"
+                    v-show="etat.menuOuvert === 'v-arrosage'"
+                    @mousedown.prevent>
+                  <li v-for="o in etat.choixVariete.Arrosage"
+                      :key="o"
+                      class="menu__item"
+                      :class="{ 'menu__item--choisi': o === etat.variete.arrosage }"
+                      @click="choisir(etat.variete, 'arrosage', o)">{{ o }}</li>
+                </ul>
+              </div>
+            </div>
+            <div class="groupe">
+              <label class="texte texte--titre texte--discret"
+                     for="v-conservation">Conservation (ans)</label>
+              <input id="v-conservation"
+                     class="champ"
+                     type="text"
+                     inputmode="numeric"
+                     placeholder="ex : 3"
+                     autocomplete="off"
+                     v-model="etat.variete.conservation" />
+            </div>
           </div>
-        </div>
-        <div v-if="ligneSansVariete" class="groupe">
-          <span class="texte texte--discret">Variété déjà dans la liste : choisis-la dans le menu « Variété » ci-dessous. Sinon :</span>
+
+          <div class="groupe">
+            <span class="texte texte--titre texte--discret">Famille</span>
+            <div class="ligne">
+              <span v-for="c in etat.choixVariete.Famille"
+                    :key="c"
+                    class="pastille pastille--choix"
+                    :class="{ 'pastille--etape': etat.variete.famille.includes(c) }"
+                    @click="basculerDans(etat.variete.famille, c)">{{ c }}</span>
+            </div>
+
+          </div>
+
+          <h3>Semis et germination</h3>
+          <div class="grille grille--champs">
+            <div class="groupe">
+              <label class="texte texte--titre texte--discret"
+                     for="v-profondeur">Profondeur de semis (cm)</label>
+              <input id="v-profondeur"
+                     class="champ"
+                     type="text"
+                     inputmode="decimal"
+                     placeholder="ex : 1 ou 1-2"
+                     autocomplete="off"
+                     v-model="etat.variete.profondeur" />
+            </div>
+            <div class="groupe">
+              <label class="texte texte--titre texte--discret"
+                     for="v-duree-germ">Durée germination (jours)</label>
+              <input id="v-duree-germ"
+                     class="champ"
+                     type="text"
+                     inputmode="numeric"
+                     placeholder="ex : 14"
+                     autocomplete="off"
+                     v-model="etat.variete.dureeGerm" />
+            </div>
+            <div class="groupe">
+              <label class="texte texte--titre texte--discret"
+                     for="v-temp-germ">Température germination</label>
+              <input id="v-temp-germ"
+                     class="champ"
+                     type="text"
+                     placeholder="ex: 20-25°"
+                     autocomplete="off"
+                     v-model="etat.variete.tempGerm" />
+            </div>
+          </div>
+
+          <div class="groupe">
+            <span class="texte texte--titre texte--discret">Semis sous abri 🏠</span>
+            <div class="ligne">
+              <span v-for="c in MOIS_VALEURS"
+                    :key="c"
+                    class="pastille pastille--choix"
+                    :class="{ 'pastille--etape': etat.variete.abri.includes(c) }"
+                    @click="basculerDans(etat.variete.abri, c)">{{ c }}</span>
+            </div>
+          </div>
+          <div class="groupe">
+            <span class="texte texte--titre texte--discret">Semis pleine terre 🌿</span>
+            <div class="ligne">
+              <span v-for="c in MOIS_VALEURS"
+                    :key="c"
+                    class="pastille pastille--choix"
+                    :class="{ 'pastille--etape': etat.variete.terre.includes(c) }"
+                    @click="basculerDans(etat.variete.terre, c)">{{ c }}</span>
+            </div>
+          </div>
+          <div class="groupe">
+            <span class="texte texte--titre texte--discret">Récolte / Floraison 🌼</span>
+            <div class="ligne">
+              <span v-for="c in MOIS_VALEURS"
+                    :key="c"
+                    class="pastille pastille--choix"
+                    :class="{ 'pastille--etape': etat.variete.recolte.includes(c) }"
+                    @click="basculerDans(etat.variete.recolte, c)">{{ c }}</span>
+            </div>
+          </div>
+
+          <h3>Sol et lieu</h3>
+          <div class="groupe">
+            <span class="texte texte--titre texte--discret">Nature du sol</span>
+            <div class="ligne">
+              <span v-for="c in etat.choixVariete.Nature_du_sol"
+                    :key="c"
+                    class="pastille pastille--choix"
+                    :class="{ 'pastille--etape': etat.variete.natureSol.includes(c) }"
+                    @click="basculerDans(etat.variete.natureSol, c)">{{ c }}</span>
+            </div>
+          </div>
+          <div class="groupe">
+            <span class="texte texte--titre texte--discret">Qualité du sol</span>
+            <div class="ligne">
+              <span v-for="c in etat.choixVariete.Qualite_du_sol"
+                    :key="c"
+                    class="pastille pastille--choix"
+                    :class="{ 'pastille--etape': etat.variete.qualiteSol.includes(c) }"
+                    @click="basculerDans(etat.variete.qualiteSol, c)">{{ c }}</span>
+            </div>
+          </div>
+          <div class="grille grille--champs">
+            <div class="groupe">
+              <span class="texte texte--titre texte--discret">Où cultiver</span>
+              <div class="ligne">
+                <span v-for="c in etat.choixVariete.Ou_cultiver"
+                      :key="c"
+                      class="pastille pastille--choix"
+                      :class="{ 'pastille--etape': etat.variete.ouCultiver.includes(c) }"
+                      @click="basculerDans(etat.variete.ouCultiver, c)">{{ c }}</span>
+              </div>
+            </div>
+            <div class="groupe">
+              <span class="texte texte--titre texte--discret">Où semer</span>
+              <div class="ligne">
+                <span v-for="c in etat.choixVariete.Ou_semer"
+                      :key="c"
+                      class="pastille pastille--choix"
+                      :class="{ 'pastille--etape': etat.variete.ouSemer.includes(c) }"
+                      @click="basculerDans(etat.variete.ouSemer, c)">{{ c }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="groupe">
+            <span class="texte texte--titre texte--discret">Infos</span>
+            <div>
+              <div v-if="etat.variete.infos.length"
+                   class="ligne ligne--sur-champ">
+                <span v-for="c in etat.variete.infos"
+                      :key="c"
+                      class="pastille pastille--choix pastille--etape"
+                      @click="basculerDans(etat.variete.infos, c)">{{ c }} ✕</span>
+              </div>
+              <div class="menu">
+                <input type="search"
+                       class="champ"
+                       autocomplete="off"
+                       placeholder="Chercher…"
+                       :value="etat.menuOuvert === 'v-infos' ? etat.recherches['v-infos'] : ''"
+                       @input="saisirRecherche('v-infos', $event)"
+                       @focus="ouvrirRecherche('v-infos')"
+                       @click="ouvrirRecherche('v-infos')"
+                       @blur="fermerRecherche('v-infos')" />
+                <ul class="menu__liste"
+                    v-show="etat.menuOuvert === 'v-infos'"
+                    @mousedown.prevent>
+                  <li v-for="c in infosProposees"
+                      :key="c"
+                      class="menu__item"
+                      @click="ajouterDans('v-infos', etat.variete.infos, c)">{{ c }}</li>
+                  <li v-if="infosProposees.length === 0"
+                      class="menu__item menu__item--vide">Aucun choix</li>
+                </ul>
+              </div>
+            </div>
+            <button v-if="etat.ajout.cible !== 'info'"
+                    type="button"
+                    class="btn"
+                    @click="ouvrirAjout('info')">➕ Nouvelle info…</button>
+            <div v-else
+                 class="ligne">
+              <input id="ajout-info"
+                     type="text"
+                     class="champ champ--flexible"
+                     autocomplete="off"
+                     placeholder="Nouvelle info"
+                     v-model="etat.ajout.texte"
+                     @keydown.enter.prevent="validerAjout" />
+              <button type="button"
+                      class="btn btn--etape"
+                      :disabled="etat.ajout.enCours"
+                      @click="validerAjout">Ajouter</button>
+              <button type="button"
+                      class="btn"
+                      @click="annulerAjout">Annuler</button>
+            </div>
+          </div>
+
+          <div class="groupe">
+            <label class="texte texte--titre texte--discret"
+                   for="v-description">Description</label>
+            <textarea id="v-description"
+                      class="champ"
+                      rows="4"
+                      placeholder="Description libre de la variété…"
+                      v-model="etat.variete.description"></textarea>
+          </div>
           <div class="ligne">
-            <button type="button" class="btn" @click="allerCreerVariete()">Créer la variété</button>
+            <button type="button"
+                    class="btn btn--enregistrer"
+                    :disabled="etat.enregistrement"
+                    @click="creerVariete()"> Créer la variété</button>
+
+            <div v-if="doublonsVariete.length && !etat.doublonVarieteMasque"
+                 class="encart encart--alerte encart--cote texte texte--erreur">
+              <div>⚠️ {{ doublonsVariete.length > 1 ? doublonsVariete.length + ' variétés existent déjà' : 'Une variété existe déjà' }} :
+                <span class="texte texte--erreur texte--gras"> {{ doublonsVariete[0].nom }}{{ doublonsVariete[0].variete ? ' - ' + doublonsVariete[0].variete : '' }}.</span>
+              </div>
+              <div class="ligne">
+                <button type="button"
+                        class="btn btn--enregistrer"
+                        :disabled="etat.enregistrement"
+                        @click="creerVariete(true)">Créer quand même</button>
+                <button type="button"
+                        class="btn"
+                        @click="etat.doublonVarieteMasque = true">Annuler</button>
+              </div>
+            </div>
           </div>
         </div>
-</div>
-        <div class="grille">
-          <div class="groupe">
-            <label class="texte texte--titre texte--discret" for="m-variete">Variété <span class="badge badge--obligatoire">obligatoire</span></label>
-            <div class="menu">
-              <input type="search" id="m-variete" class="champ" autocomplete="off" :disabled="varieteVerrouillee"
-                :placeholder="etat.menuOuvert === 'm-variete' && libelleDe(optionsVarietes, etat.millesime.varieteId) ? libelleDe(optionsVarietes, etat.millesime.varieteId) : 'Chercher une variété…'"
-                :value="etat.menuOuvert === 'm-variete' ? etat.recherches['m-variete'] : libelleDe(optionsVarietes, etat.millesime.varieteId)"
-                @input="saisirRecherche('m-variete', $event)" @focus="ouvrirRecherche('m-variete')" @click="ouvrirRecherche('m-variete')" @blur="fermerRecherche('m-variete')" />
-              <ul class="menu__liste" v-show="etat.menuOuvert === 'm-variete'" @mousedown.prevent>
-                <li v-for="o in resultatsVariete.affiches" :key="o.valeur" class="menu__item" :class="{ 'menu__item--choisi': o.valeur === etat.millesime.varieteId }" @click="choisirRecherche('m-variete', etat.millesime, 'varieteId', o.valeur)">{{ o.libelle }}</li>
-                <li v-if="resultatsVariete.affiches.length === 0" class="menu__item menu__item--vide">Aucun résultat</li>
-                <li v-else-if="resultatsVariete.autres" class="menu__item menu__item--vide">… {{ resultatsVariete.autres }} autres, précise ta recherche</li>
-              </ul>
-            </div>          </div>
-          <div class="groupe">
-            <label class="texte texte--titre texte--discret" for="m-type">Type</label>
-            <input id="m-type" class="champ" type="text" readonly :value="typeVariete" />
+      </section>
+    </div>
+
+    <!-- ===== Millésime ===== -->
+    <div id="appMillesime">
+      <section class="formulaire">
+          <div class="ligne ligne--entre">
+            <h2>Nouveau millésime</h2>
+            <button type="button"
+                    class="btn"
+                    @click="reinitialiserMillesime()">Réinitialiser</button>
           </div>
-          <div class="groupe">
-            <label class="texte texte--titre texte--discret" for="m-nb-saisons">Nb saisons</label>
+          <p v-if="etat.bandeaux.millesime"
+             class="encart encart--succes texte texte--succes">
+            <template v-if="etat.bandeaux.millesime.type === 'graines'">🔗 Variété « {{ etat.bandeaux.millesime.nom }} » créée — choisis l'origine et la quantité de tes graines.</template>
+            <template v-else>🔗 Variété « {{ etat.bandeaux.millesime.nom }} » créée — complète maintenant son millésime.</template>
+          </p>
+          <div class="ligne">
+            <label class="case">
+              <input type="checkbox"
+                     class="case__saisie"
+                     v-model="etat.issuEtiquettes" />
+              <span class="case__texte">Issu de mes étiquettes</span>
+            </label>
+          </div>
+          <div v-if="etat.issuEtiquettes"
+               class="groupe">
+            <label class="texte texte--titre texte--discret"
+                   for="m-attente">Étiquettes imprimées en attente</label>
             <div class="menu">
-              <button type="button" id="m-nb-saisons" class="champ champ--bouton champ--deroulant" :class="{ 'champ--vide': !libelleDe(optionsNbSaisons, etat.millesime.nbSaisons) }" @click="basculerMenu('m-nb-saisons')">{{ libelleDe(optionsNbSaisons, etat.millesime.nbSaisons) || '\u00a0' }}</button>
-              <ul class="menu__liste" v-show="etat.menuOuvert === 'm-nb-saisons'" @mousedown.prevent>
-                <li v-for="o in optionsNbSaisons" :key="o.valeur" class="menu__item" :class="{ 'menu__item--choisi': o.valeur === etat.millesime.nbSaisons }" @click="choisir(etat.millesime, 'nbSaisons', o.valeur)">{{ o.libelle }}</li>
+              <button type="button"
+                      id="m-attente"
+                      class="champ champ--bouton"
+                      :class="{ 'champ--vide': !libelleDe(optionsAttente, etat.ligneAttenteId) }"
+                      @click="basculerMenu('m-attente')">{{ libelleDe(optionsAttente, etat.ligneAttenteId) || '— Choisir une ligne —' }}</button>
+              <ul class="menu__liste"
+                  v-show="etat.menuOuvert === 'm-attente'"
+                  @mousedown.prevent>
+                <li class="menu__item"
+                    :class="{ 'menu__item--choisi': !etat.ligneAttenteId }"
+                    @click="choisir(etat, 'ligneAttenteId', '')">— Choisir une ligne —</li>
+                <li v-for="o in optionsAttente"
+                    :key="o.valeur"
+                    class="menu__item"
+                    :class="{ 'menu__item--choisi': o.valeur === etat.ligneAttenteId }"
+                    @click="choisir(etat, 'ligneAttenteId', o.valeur)">{{ o.libelle }}</li>
+              </ul>
+            </div>
+          </div>
+          <div v-if="ligneSansVariete"
+               class="groupe">
+            <span class="texte texte--discret">Variété déjà dans la liste : choisis-la dans le menu « Variété » ci-dessous. Sinon :</span>
+            <div class="ligne">
+              <button type="button"
+                      class="btn"
+                      @click="allerCreerVariete()">Créer la variété</button>
+            </div>
+          </div>
+        <div class="grille grille--champs">
+          <div class="groupe">
+            <label class="texte texte--titre texte--discret"
+                   for="m-variete">Variété <span class="badge badge--obligatoire">obligatoire</span></label>
+            <div class="menu">
+              <input type="search"
+                     id="m-variete"
+                     class="champ"
+                     autocomplete="off"
+                     :disabled="varieteVerrouillee"
+                     :placeholder="etat.menuOuvert === 'm-variete' && libelleDe(optionsVarietes, etat.millesime.varieteId) ? libelleDe(optionsVarietes, etat.millesime.varieteId) : 'Chercher une variété…'"
+                     :value="etat.menuOuvert === 'm-variete' ? etat.recherches['m-variete'] : libelleDe(optionsVarietes, etat.millesime.varieteId)"
+                     @input="saisirRecherche('m-variete', $event)"
+                     @focus="ouvrirRecherche('m-variete')"
+                     @click="ouvrirRecherche('m-variete')"
+                     @blur="fermerRecherche('m-variete')" />
+              <ul class="menu__liste"
+                  v-show="etat.menuOuvert === 'm-variete'"
+                  @mousedown.prevent>
+                <li v-for="o in resultatsVariete.affiches"
+                    :key="o.valeur"
+                    class="menu__item"
+                    :class="{ 'menu__item--choisi': o.valeur === etat.millesime.varieteId }"
+                    @click="choisirRecherche('m-variete', etat.millesime, 'varieteId', o.valeur)">{{ o.libelle }}</li>
+                <li v-if="resultatsVariete.affiches.length === 0"
+                    class="menu__item menu__item--vide">Aucun résultat</li>
+                <li v-else-if="resultatsVariete.autres"
+                    class="menu__item menu__item--vide">… {{ resultatsVariete.autres }} autres, précise ta recherche</li>
               </ul>
             </div>
           </div>
           <div class="groupe">
-            <label class="texte texte--titre texte--discret" for="m-annee">Millésime (année)</label>
-<input id="m-annee" class="champ" type="text" inputmode="numeric" maxlength="4" autocomplete="off"
-  v-model="etat.millesime.annee" />
+            <label class="texte texte--titre texte--discret"
+                   for="m-type">Type</label>
+            <input id="m-type"
+                   class="champ"
+                   type="text"
+                   readonly
+                   :value="typeVariete" />
+          </div>
+          <div class="groupe">
+            <label class="texte texte--titre texte--discret"
+                   for="m-nb-saisons">Nb saisons</label>
+            <div class="menu">
+              <button type="button"
+                      id="m-nb-saisons"
+                      class="champ champ--bouton"
+                      :class="{ 'champ--vide': !libelleDe(optionsNbSaisons, etat.millesime.nbSaisons) }"
+                      @click="basculerMenu('m-nb-saisons')">{{ libelleDe(optionsNbSaisons, etat.millesime.nbSaisons) || '\u00a0' }}</button>
+              <ul class="menu__liste"
+                  v-show="etat.menuOuvert === 'm-nb-saisons'"
+                  @mousedown.prevent>
+                <li v-for="o in optionsNbSaisons"
+                    :key="o.valeur"
+                    class="menu__item"
+                    :class="{ 'menu__item--choisi': o.valeur === etat.millesime.nbSaisons }"
+                    @click="choisir(etat.millesime, 'nbSaisons', o.valeur)">{{ o.libelle }}</li>
+              </ul>
+            </div>
+          </div>
+          <div class="groupe">
+            <label class="texte texte--titre texte--discret"
+                   for="m-annee">Millésime (année)</label>
+            <input id="m-annee"
+                   class="champ"
+                   type="text"
+                   inputmode="numeric"
+                   maxlength="4"
+                   autocomplete="off"
+                   v-model="etat.millesime.annee" />
           </div>
         </div>
-        <div class="groupe">      
         <div v-if="millesimesMemeAnnee.length"
-               class="encart encart--info">
-            <div class="texte"> <span class="texte--gras texte--info">Déjà {{ millesimesMemeAnnee.length }} {{ pluriel(millesimesMemeAnnee.length, 'millésime') }} {{ etat.millesime.annee }} : </span>
-          <template v-for="(x, i) in millesimesMemeAnnee" :key="x.id"><template v-if="i > 0"> ; </template>{{ x.origine || 'origine ?' }}<template v-if="x.qtte"> ({{ x.qtte }} graines)</template></template>.
-</div>
-</div>
-</div>  
+             class="encart encart--info">
+          <div class="texte"> <span class="texte texte--gras texte--info">Déjà {{ millesimesMemeAnnee.length }} {{ pluriel(millesimesMemeAnnee.length, 'millésime') }} {{ etat.millesime.annee }} : </span>
+            <template v-for="(x, i) in millesimesMemeAnnee"
+                      :key="x.id"><template v-if="i > 0"> ; </template>{{ x.origine || 'origine ?' }}<template v-if="x.qtte"> ({{ x.qtte }} graines)</template></template>.
+          </div>
+        </div>
         <div class="groupe">
           <span class="texte texte--titre texte--discret">Origine <span class="badge badge--obligatoire">obligatoire</span></span>
           <div class="ligne">
-            <span v-for="o in origineFavorites" :key="o" class="pastille pastille--choix"
-              :class="{ 'pastille--etape': etat.millesime.origine === o }"
-              @click="choisir(etat.millesime, 'origine', etat.millesime.origine === o ? '' : o)">{{ o }}</span>
+            <span v-for="o in origineFavorites"
+                  :key="o"
+                  class="pastille pastille--choix"
+                  :class="{ 'pastille--etape': etat.millesime.origine === o }"
+                  @click="choisir(etat.millesime, 'origine', etat.millesime.origine === o ? '' : o)">{{ o }}</span>
             <span class="pastille pastille--choix"
-              :class="{ 'pastille--etape': origineAutre }"
-              @click="etat.autresOrigines = !etat.autresOrigines">{{ origineAutre || 'Autre origine' }}</span>
-          </div>  
-          <div v-if="etat.autresOrigines" class="grille">
-          <div class="groupe">
-            <div class="menu">
-              <button type="button" id="m-origine-autre" class="champ champ--bouton champ--deroulant" :class="{ 'champ--vide': !origineAutre }" @click="basculerMenu('m-origine-autre')">{{ origineAutre || 'Choisir une origine' }}</button>
-              <ul class="menu__liste" v-show="etat.menuOuvert === 'm-origine-autre'" @mousedown.prevent>
-                <li v-for="o in origineAutres" :key="o" class="menu__item" :class="{ 'menu__item--choisi': o === etat.millesime.origine }" @click="choisir(etat.millesime, 'origine', o)">{{ o }}</li>
-              </ul>
-            </div>          </div>
-          <div class="groupe">    
-                        <button v-if="etat.ajout.cible !== 'origine'" type="button" class="btn" @click="ouvrirAjout('origine')">➕ Nouvelle origine…</button>
-            <div v-else class="ligne">
-              <input id="ajout-origine" type="text" class="champ champ--flexible" autocomplete="off" placeholder="Nouvelle origine" v-model="etat.ajout.texte" @keydown.enter.prevent="validerAjout" />
-              <button type="button" class="btn btn--etape" :disabled="etat.ajout.enCours" @click="validerAjout">Ajouter</button>
-              <button type="button" class="btn" @click="annulerAjout">Annuler</button>
-            </div>
+                  :class="{ 'pastille--etape': origineAutre }"
+                  @click="etat.autresOrigines = !etat.autresOrigines">{{ origineAutre || 'Autre origine' }}</span>
           </div>
-          </div>
-          <p v-if="varieteVerrouillee && !etat.millesime.origine" class="texte texte--erreur texte--gras">Origine non reconnue : choisis-la à la main.</p>
-        </div>
-          <div class="groupe">    
+          <div v-if="etat.autresOrigines"
+               class="grille grille--champs">
+              <div class="menu">
+                <button type="button"
+                        id="m-origine-autre"
+                        class="champ champ--bouton"
+                        :class="{ 'champ--vide': !origineAutre }"
+                        @click="basculerMenu('m-origine-autre')">{{ origineAutre || 'Choisir une origine' }}</button>
+                <ul class="menu__liste"
+                    v-show="etat.menuOuvert === 'm-origine-autre'"
+                    @mousedown.prevent>
+                  <li v-for="o in origineAutres"
+                      :key="o"
+                      class="menu__item"
+                      :class="{ 'menu__item--choisi': o === etat.millesime.origine }"
+                      @click="choisir(etat.millesime, 'origine', o)">{{ o }}</li>
+                </ul>
+              </div>
 
+              <button v-if="etat.ajout.cible !== 'origine'"
+                      type="button"
+                      class="btn"
+                      @click="ouvrirAjout('origine')">➕ Nouvelle origine…</button>
+              <div v-else
+                   class="ligne">
+                <input id="ajout-origine"
+                       type="text"
+                       class="champ champ--flexible"
+                       autocomplete="off"
+                       placeholder="Nouvelle origine"
+                       v-model="etat.ajout.texte"
+                       @keydown.enter.prevent="validerAjout" />
+                <button type="button"
+                        class="btn btn--etape"
+                        :disabled="etat.ajout.enCours"
+                        @click="validerAjout">Ajouter</button>
+                <button type="button"
+                        class="btn"
+                        @click="annulerAjout">Annuler</button>
+              </div>
+          </div>
+          <p v-if="varieteVerrouillee && !etat.millesime.origine"
+             class="texte texte--erreur texte--gras">Origine non reconnue : choisis-la à la main.</p>
+        </div>
         <div class="ligne">
           <label class="case">
-            <input type="checkbox" class="case__saisie" v-model="etat.millesime.sachet" />
+            <input type="checkbox"
+                   class="case__saisie"
+                   v-model="etat.millesime.sachet" />
             <span class="case__texte">Sachet</span>
           </label>
           <label class="case">
-            <input type="checkbox" class="case__saisie" v-model="etat.millesime.planteMere" />
+            <input type="checkbox"
+                   class="case__saisie"
+                   v-model="etat.millesime.planteMere" />
             <span class="case__texte">Plante mère</span>
           </label>
         </div>
+        <div class="grille grille--champs">
+          <div v-if="etat.millesime.sachet"
+               class="groupe">
+            <label class="texte texte--titre texte--discret"
+                   for="m-qtte">Quantité de graines <span class="badge badge--obligatoire">obligatoire</span></label>
+            <input id="m-qtte"
+                   class="champ"
+                   type="text"
+                   inputmode="numeric"
+                   autocomplete="off"
+                   placeholder="ex: 50"
+                   v-model="etat.millesime.qtte" />
           </div>
-        <div class="grille">
-        <div v-if="etat.millesime.sachet" class="groupe">
-          <label class="texte texte--titre texte--discret" for="m-qtte">Quantité de graines <span class="badge badge--obligatoire">obligatoire</span></label>
-<input id="m-qtte" class="champ" type="text" inputmode="numeric" autocomplete="off" placeholder="ex: 50"
-  v-model="etat.millesime.qtte" />
         </div>
-        </div>
-        <div v-if="ligneAttente && etat.millesime.sachet" class="groupe">
-          <label class="texte texte--titre texte--discret" for="m-sachets-reels">Sachets réels (le tien + dons) <span class="badge badge--obligatoire">obligatoire</span></label>
-<input id="m-sachets-reels" class="champ" type="text" inputmode="numeric" autocomplete="off"
-  v-model="etat.millesime.sachetsReels" />
-          <span v-if="donSachets !== null" class="texte texte--gras">Don : {{ donSachets }} {{ pluriel(donSachets, 'sachet') }}</span>
+        <div v-if="ligneAttente && etat.millesime.sachet"
+             class="groupe">
+          <label class="texte texte--titre texte--discret"
+                 for="m-sachets-reels">Sachets réels (le tien + dons) <span class="badge badge--obligatoire">obligatoire</span></label>
+          <input id="m-sachets-reels"
+                 class="champ"
+                 type="text"
+                 inputmode="numeric"
+                 autocomplete="off"
+                 v-model="etat.millesime.sachetsReels" />
+          <span v-if="donSachets !== null"
+                class="texte texte--gras">Don : {{ donSachets }} {{ pluriel(donSachets, 'sachet') }}</span>
         </div>
 
         <div v-if="etat.millesime.planteMere">
-          <div class="grille">
+          <div class="grille grille--champs">
             <div class="groupe">
-              <label class="texte texte--titre texte--discret" for="m-annee-plantation">Année de plantation <span class="badge badge--obligatoire">obligatoire</span></label>
-<input id="m-annee-plantation" class="champ" type="text" inputmode="numeric" maxlength="4" autocomplete="off"
-  v-model="etat.millesime.anneePlantation" />
-  </div>
+              <label class="texte texte--titre texte--discret"
+                     for="m-annee-plantation">Année de plantation <span class="badge badge--obligatoire">obligatoire</span></label>
+              <input id="m-annee-plantation"
+                     class="champ"
+                     type="text"
+                     inputmode="numeric"
+                     maxlength="4"
+                     autocomplete="off"
+                     v-model="etat.millesime.anneePlantation" />
+            </div>
             <div class="groupe">
-              <label class="texte texte--titre texte--discret" for="m-nb-plants">Nombre de plants <span class="badge badge--obligatoire">obligatoire</span></label>
-<input id="m-nb-plants" class="champ" type="text" inputmode="numeric" autocomplete="off"
-  placeholder="ex: 2" v-model="etat.millesime.nbPlants" />
+              <label class="texte texte--titre texte--discret"
+                     for="m-nb-plants">Nombre de plants <span class="badge badge--obligatoire">obligatoire</span></label>
+              <input id="m-nb-plants"
+                     class="champ"
+                     type="text"
+                     inputmode="numeric"
+                     autocomplete="off"
+                     placeholder="ex: 2"
+                     v-model="etat.millesime.nbPlants" />
             </div>
-          <div v-if="etat.choixTypePlant.length" class="groupe">
-            <label class="texte texte--titre texte--discret" for="m-type-plant">Type de plant <span class="badge badge--obligatoire">obligatoire</span></label>
-            <div class="menu">
-              <button type="button" id="m-type-plant" class="champ champ--bouton champ--deroulant" :class="{ 'champ--vide': !etat.millesime.typePlant }" @click="basculerMenu('m-type-plant')">{{ etat.millesime.typePlant || 'Choisir un type' }}</button>
-              <ul class="menu__liste" v-show="etat.menuOuvert === 'm-type-plant'" @mousedown.prevent>
-                <li v-for="o in etat.choixTypePlant" :key="o" class="menu__item" :class="{ 'menu__item--choisi': o === etat.millesime.typePlant }" @click="choisir(etat.millesime, 'typePlant', o)">{{ o }}</li>
-              </ul>
-            </div>
-          </div>
-          <div class="groupe">
-            <span class="texte texte--titre texte--discret">Emplacement(s) <span class="badge badge--obligatoire">obligatoire</span></span>
-            <div>
-              <div v-if="etat.millesime.lieux.length" class="ligne ligne--sur-champ">
-                <span v-for="c in etat.millesime.lieux" :key="c" class="pastille pastille--lieu" @click="basculerDans(etat.millesime.lieux, c)">{{ c }} ✕</span>
-              </div>
+            <div v-if="etat.choixTypePlant.length"
+                 class="groupe">
+              <label class="texte texte--titre texte--discret"
+                     for="m-type-plant">Type de plant <span class="badge badge--obligatoire">obligatoire</span></label>
               <div class="menu">
-                <input type="search" class="champ" autocomplete="off" placeholder="Chercher…"
-                  :value="etat.menuOuvert === 'm-lieux' ? etat.recherches['m-lieux'] : ''"
-                  @input="saisirRecherche('m-lieux', $event)" @focus="ouvrirRecherche('m-lieux')" @click="ouvrirRecherche('m-lieux')" @blur="fermerRecherche('m-lieux')" />
-                <ul class="menu__liste" v-show="etat.menuOuvert === 'm-lieux'" @mousedown.prevent>
-                  <li v-for="c in lieuxProposes" :key="c" class="menu__item" @click="ajouterDans('m-lieux', etat.millesime.lieux, c)">{{ c }}</li>
-                  <li v-if="lieuxProposes.length === 0" class="menu__item menu__item--vide">Aucun choix</li>
+                <button type="button"
+                        id="m-type-plant"
+                        class="champ champ--bouton"
+                        :class="{ 'champ--vide': !etat.millesime.typePlant }"
+                        @click="basculerMenu('m-type-plant')">{{ etat.millesime.typePlant || 'Choisir un type' }}</button>
+                <ul class="menu__liste"
+                    v-show="etat.menuOuvert === 'm-type-plant'"
+                    @mousedown.prevent>
+                  <li v-for="o in etat.choixTypePlant"
+                      :key="o"
+                      class="menu__item"
+                      :class="{ 'menu__item--choisi': o === etat.millesime.typePlant }"
+                      @click="choisir(etat.millesime, 'typePlant', o)">{{ o }}</li>
                 </ul>
               </div>
             </div>
-          </div>
+
           </div>
         </div>
         <div class="ligne">
-          <button type="button" class="btn btn--grand btn--etape" :disabled="etat.enregistrement" @click="ajouterALaListe()">Ajouter à la liste</button>          
+          <button type="button"
+                  class="btn btn--grand btn--etape"
+                  :disabled="etat.enregistrement"
+                  @click="ajouterALaListe()">Ajouter à la liste</button>
         </div>
 
       </section>
-</div>   
+    </div>
 
-    </main>
+  </main>
 
   <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
   <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>

@@ -1,6 +1,6 @@
 // ===== Messages (erreurs, succès) =====
 const TEXTES = {
-  erreurChargement: (detail) => `Erreur de chargement : ${detail} (voir la console)`,
+    erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   sauvegarde: '✅ Sauvegardé',
   erreurSauvegarde: (detail) => `❌ Sauvegarde impossible : ${detail} (voir la console)`
 };

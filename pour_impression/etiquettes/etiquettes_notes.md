@@ -98,7 +98,7 @@ Accès Grist : `full`. Versions dev (branche `Vue`) et prod (`main`).
   `zoom: 1`).
 - `etiquettes.css` : `.feuille { padding: 10mm }` (remplace celui du commun impression), étiquette : `rangee`, `etiquette`
   (+ `--inversee`, `__cadre`, `__forme`, `__contenu` (+ `--retourne`), `__nom`, `__variete`, `__espace` (+ `--petit`),
-  `__infos`, `__info`, `__libelle`, `__valeur`, `__saisons`) aux dimensions de l'ancien main.css, et `.champ--annee`
+  `__infos`, `__info`, `__libelle`, `__valeur`, `__saisons`) aux dimensions de l'ancien main.css, et `.champ--court`
   (largeur du champ « Récolte », avec `champ champ--compact`).
 - Utilisé du commun : `entete`, `entete__message`, `statut`, `ligne` (+ `--pleine`), `champ` (+ `--compact`),
   `btn` (+ `--enregistrer`), `texte` (+ `--discret`, `--gras`, `--erreur`, `--succes`, `--note`), `encart` (+ `--succes`),

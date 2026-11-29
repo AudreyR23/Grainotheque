@@ -8,8 +8,6 @@
   <title>Sélection pour étiquettes</title>
   <link rel="stylesheet"
         href="../../styles/styles_communs.css" />
-  <link rel="stylesheet"
-        href="gestion_etiquettes.css" />
 </head>
 
 <body>
@@ -18,8 +16,7 @@
     <h1>Sélection pour étiquettes</h1>
     <span class="statut"
           :class="{ 'statut--non-sauvegarde': nombreSaisies() > 0 }">
-      <template v-if="etat.message">⚠ Erreur de chargement</template>
-      <template v-else-if="!etat.charge">Chargement…</template>
+      <template v-if="!etat.charge">Chargement…</template>
       <template v-else-if="nombreSaisies() > 0">
         ● Non sauvegardé ({{ nombreSaisies() }})
       </template>
@@ -30,7 +27,7 @@
               type="button"
               class="btn btn--etape"
               @click="aller('etapeIntermediaire')">
-        À ajouter ({{ nombreSaisies() }})
+        En cours ({{ nombreSaisies() }})
       </button>
       <button type="button"
               class="btn"
@@ -38,22 +35,27 @@
         À étiqueter ({{ etat.totalEntrees }})
       </button>
     </nav>
-    <p v-if="etat.succes"
-       class="encart encart--succes texte texte--succes entete__message">
-      {{ etat.succes }}
-    </p>
+
     <p v-if="etat.message"
        class="texte texte--erreur texte--gras entete__message">
       {{ etat.message }}
     </p>
-        <div class="ligne entete__filtres">
+            <p v-if="etat.erreur"
+           class="texte texte--erreur texte--gras entete__message">
+          {{ etat.erreur }}
+        </p>
+            <p v-if="etat.succes"
+       class="encart encart--succes texte texte--succes entete__message">
+      {{ etat.succes }}
+    </p>
+        <div class="entete__filtres">
       <input id="recherche"
-             class="champ"
+             class="champ champ--compact"
              type="search"
              placeholder="Filtrer par nom de variété…"
              autocomplete="off"
              v-model="etat.recherche" />
-      <div class="ligne">
+      <div class="filtres">
         <label class="case">
           <input type="checkbox"
                  class="case__saisie"
@@ -81,7 +83,7 @@
     <div id="appEnCours">
       <section id="etapeIntermediaire"
                v-show="recapAjouts().length > 0">
-        <h2>À ajouter ({{ recapAjouts().length }})</h2>
+        <h2>À enregistrer ({{ recapAjouts().length }})</h2>
         <ul class="liste-carte grille">
           <li v-for="b in recapAjouts()"
               :key="b.id"
@@ -98,7 +100,7 @@
               <div class="ligne">
                 <span v-if="b.s && b.s.planteMere"
                       class="pastille pastille--categorie pastille--plantemere">
-                  🌱 Plante mère
+                  🌿 Plante mère
                 </span>
                 <span v-if="b.s && b.s.ou.length"
                       class="texte texte--ici">
@@ -129,10 +131,7 @@
             </button>
           </li>
         </ul>
-        <p v-if="etat.erreur"
-           class="texte texte--erreur texte--gras">
-          {{ etat.erreur }}
-        </p>
+
         <button type="button"
                 class="btn btn--enregistrer btn--grand"
                 :disabled="etat.enregistrement"
@@ -160,7 +159,7 @@
               <div>
                 <span v-if="s.planteMere"
                       class="pastille pastille--categorie pastille--plantemere">
-                  🌱 Plante mère
+                  🌿 Plante mère
                 </span>
                 <span v-if="s.planteMere"
                       class="texte texte--discret">
@@ -205,7 +204,7 @@
                  placeholder="Nb"
                  :aria-label="`Nombre d'étiquettes pour ${libelle(s)}`"
                  title="Nombre d'étiquettes à ajouter"
-                 class="champ champ--compact champ--nb"
+                 class="champ champ--compact champ--court"
                  :value="valeurNb(s.id)"
                  @input="surNb(s.id, $event)" />
         </li>

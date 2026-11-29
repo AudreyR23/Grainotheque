@@ -60,14 +60,12 @@ Volume : environ 143 plantes affichées.
 - **En-tête collé** (masqué à l'impression) : statut (Chargement… / ✓ Chargé), bouton Imprimer, « N plantes · P pages »,
   colonnes introuvables, points à revoir, erreur de chargement.
 - **Colonnes introuvables** : message rouge (`entete__message`), aucun calendrier, Imprimer grisé.
-- **Erreur de chargement** : `TEXTES.erreurChargement(detail)` dans `etat.message`, affichée dans l'en-tête (`entete__message`)
-  jusqu'au prochain chargement réussi (pas d'`effacerAuClic` : l'outil n'a pas d'autre erreur).
+- **Erreur de chargement** : `TEXTES.erreurChargement(detail)` dans `etat.message`, affichée dans l'en-tête (`entete__message`).
 - **Points à revoir dans Grist** : encart repliable (`<details>` / `<summary>`, sans JS) « ⚠ N points à revoir dans Grist ».
   Contenu (`etat.aRevoir` ; listes calculées par le JS, phrases dans le HTML) : variétés en double dans Varietes (même `NomVariete`),
   noms presque identiques (même `normaliser(Nom)`), plantes sans aucun mois, variétés sans aucun mois, types différents selon
   les variétés, mois non reconnus. `total` calculé par le JS.
 - **Imprimer** : `window.print()`.
-- **Mois courant** : colonne surlignée en bleu clair à l'écran, pas à l'impression.
 
 ## Choix techniques
 - Zones Vue : `#appEntete`, `#appPages` ; un seul `etat` (`charge`, `plantes`, `aRevoir`, `pages`, `zoom`, `colonnesManquantes`, `message`).

@@ -40,12 +40,12 @@
         Semis réalisés
       </button>
     </nav>
-    <p v-if="etat.succes"
-       class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
-    <p v-if="etat.erreur"
-       class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
     <p v-if="etat.message"
        class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
+    <p v-if="etat.erreur"
+       class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
+    <p v-if="etat.succes"
+       class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>       
   </header>
 
   <main class="page">
@@ -78,16 +78,16 @@
     </div>
     <section id="appASemer">
       <div class="ligne ligne--entre">
-        <h2>À semer en {{ LISTE_MOIS[etat.aSemer.mois - 1].long }} (<template v-if="etat.aSemer.filtreActif">{{ etat.aSemer.nbRetenues }} sur </template>{{ etat.aSemer.nbTotal }})</h2>
+        <h2>🗓️ À semer en {{ LISTE_MOIS[etat.aSemer.mois - 1].long }} (<template v-if="etat.aSemer.filtreActif">{{ etat.aSemer.nbRetenues }} sur </template>{{ etat.aSemer.nbTotal }})</h2>
         <button type="button"
                 class="btn"
                 @click="etat.aSemer.ouvert = !etat.aSemer.ouvert">{{ etat.aSemer.ouvert ? 'Masquer' : 'Afficher' }}<span class="reserve"
                 aria-hidden="true">Masquer</span></button>
       </div>
       <div v-show="etat.aSemer.ouvert">
-        <div class="ligne filtres">
+        <div class="filtres">
           <div class="filtres__groupe">
-            <label for="boutonMoisASemer">Mois</label>
+            <label class="texte texte--discret" for="boutonMoisASemer">Mois</label>
             <div id="menuMoisASemer" class="menu menu--auto">
               <button id="boutonMoisASemer"
                       type="button"
@@ -120,7 +120,7 @@
                    class="case__saisie"
                    v-model="etat.aSemer.filtrePleineTerre"><span class="case__texte">Pleine terre</span></label>
           <div class="filtres__groupe">
-            <label for="boutonTriASemer">Trier par</label>
+            <label class="texte texte--discret" for="boutonTriASemer">Trier par</label>
             <div id="menuTriASemer" class="menu menu--auto">
               <button id="boutonTriASemer"
                       type="button"
@@ -164,7 +164,7 @@
                 <span v-if="l.pleineTerre"
                       class="pastille pastille--categorie pastille--pleineterre">Pleine terre</span>
                 <span v-if="l.plant"
-                      class="pastille pastille--categorie pastille--plantemere">🌱 Plante mère</span>
+                      class="pastille pastille--categorie pastille--plantemere">🌿 Plante mère</span>
                 <span v-if="dansLaListe(l.v.id)"
                       class="pastille pastille--categorie pastille--etape">Dans ta liste</span>
               </div>
@@ -174,7 +174,7 @@
               </div>
               <div class="texte texte--discret">Semis {{ LISTE_MOIS[l.fenetre.debutMois - 1].court }} → {{ LISTE_MOIS[l.fenetre.finMois - 1].court }}</div>
               <div class="ligne"
-                   v-if="l.semisFait"><span class="pastille pastille--categorie pastille--info texte--info"><template v-if="l.semisFait">Déjà semée</template></span>
+                   v-if="l.semisFait"><span class="pastille pastille--categorie pastille--info texte texte--info">Déjà semée</span>
               </div>
             </div>
             <button v-if="l.mil"
@@ -189,8 +189,8 @@
     </section>
     <section>
       <div id="appFiche"
-           class="fiche">
-        <h2>Semis réalisés</h2>
+           class="formulaire">
+        <h2>🌱 Semis réalisés</h2>
            <div class="bascule">
 
           <button type="button"
@@ -204,7 +204,7 @@
         </div>
 
         <div class="groupe">
-          <label class="fiche__label"
+          <label class="texte texte--titre texte--discret"
                  for="rechercheVariete">Variété</label>
           <div class="menu">
             <input id="rechercheVariete"
@@ -231,11 +231,11 @@
           </div>
           <div v-if="etat.encart"
                class="encart encart--info">
-            <div class="texte"> <span class="texte--gras">{{ etat.encart.type ? (etat.encart.type) : '—' }} ·</span>
+            <div class="texte"> <span class="texte texte--gras">{{ etat.encart.type ? (etat.encart.type) : '—' }} ·</span>
               Germination : <template v-if="etat.encart.dureeGerm">{{ etat.encart.dureeGerm }} {{ pluriel(etat.encart.dureeGerm, 'jour') }}</template><template v-else>non renseignée</template></div>
             <div class="texte texte--discret"
                  v-if="etat.encart.mere"> 
-                 <span class="pastille pastille--categorie pastille--plantemere">🌱 Plante mère</span> en place<template v-if="etat.encart.anneesPlantation.length"> (plantée en {{ etat.encart.anneesPlantation.join(', ') }})</template>
+                 <span class="pastille pastille--categorie pastille--plantemere">🌿 Plante mère</span> en place<template v-if="etat.encart.anneesPlantation.length"> (plantée en {{ etat.encart.anneesPlantation.join(', ') }})</template>
             </div>
               <div class="texte texte--discret">
               <template v-if="etat.encart.nbSemis">Déjà semé en {{ etat.encart.annee }} ({{ etat.encart.nbSemis }}) :</template>
@@ -252,13 +252,13 @@
         </div>
 
         <div class="groupe">
-          <label class="fiche__label"
+          <label class="texte texte--titre texte--discret"
                  for="boutonMillesime">Millésime</label>
           <div id="menuMillesime"
                class="menu">
             <button id="boutonMillesime"
                     type="button"
-                    class="champ champ--bouton champ--deroulant"
+                    class="champ champ--bouton"
                     :disabled="etat.millesimes.length === 0"
                     @click="basculerListeMillesime">
               <template v-if="millesimeChoisi()">{{ libelleMillesime(millesimeChoisi()) }}</template>
@@ -278,7 +278,7 @@
         </div>
 
         <div class="groupe">
-          <label class="fiche__label"
+          <label class="texte texte--titre texte--discret"
                  for="dateSemis">Date du semis</label>
           <input id="dateSemis"
                  type="date"
@@ -286,10 +286,10 @@
                  v-model="etat.date">
         </div>
 
-        <div :class="{ grille: etat.modeSemis === 'godets' }">
+        <div :class="{ 'grille grille--champs': etat.modeSemis === 'godets' }">
           <div v-show="etat.modeSemis === 'godets'"
                class="groupe">
-            <label class="fiche__label"
+            <label class="texte texte--titre texte--discret"
                    for="nbGodets">Nb de godets</label>
             <input id="nbGodets"
                    type="text"
@@ -299,7 +299,7 @@
                    v-model="etat.nbGodets">
           </div>
           <div class="groupe">
-            <label class="fiche__label"
+            <label class="texte texte--titre texte--discret"
                    for="nbGraines">{{ etat.modeSemis === 'pleine_terre' ? 'Nb de graines' : 'Graines par godet' }}</label>
             <input id="nbGraines"
                    type="text"
@@ -312,7 +312,7 @@
 
         <div v-show="etat.modeSemis === 'pleine_terre'"
              class="groupe">
-          <label class="fiche__label"
+          <label class="texte texte--titre texte--discret"
                  for="rechercheOu">Où</label>
           <div v-if="etat.ouChoisis.length"
                class="ligne">
@@ -345,7 +345,7 @@
           </div>
         </div>
 
-        <div class="groupe">
+        <div>
           <label class="case"><input type="checkbox"
                    class="case__saisie"
                    v-model="etat.sachetVide"><span class="case__texte">Sachet vidé (millésime épuisé)</span></label>

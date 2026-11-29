@@ -1,19 +1,55 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="utf-8">
   <title>Générateur boîte à dons</title>
-  <link rel="stylesheet" href="generateur_dons.css">
-  <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+  <link rel="stylesheet"
+        href="../../../styles/styles_communs.css">
+  <link rel="stylesheet"
+        href="generateur_dons.css">
 </head>
+
 <body>
-  <div id="barre">
-    <button id="btnGenerer">Générer</button>
-    <button id="btnTelecharger" disabled>Télécharger dons.json</button>
-    <span id="statut">Prêt</span>
-  </div>
-  <div id="resume"></div>
-  <textarea id="apercu" readonly placeholder="L'aperçu du JSON apparaîtra ici"></textarea>
+  <header id="appEntete"
+          class="entete">
+    <h1>🎁 Générateur boîte à dons</h1>
+    <span class="statut">
+      <template v-if="etat.enCours">Lecture des données…</template>
+      <template v-else-if="etat.genereA">✓ Généré à {{ etat.genereA }}</template>
+      <template v-else>Prêt</template>
+    </span>
+    <p v-if="etat.message"
+       class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
+  </header>
+
+  <main class="page">
+    <div id="appGenerateur"
+         class="formulaire">
+      <div class="ligne">
+        <button type="button"
+                class="btn btn--enregistrer"
+                :disabled="etat.enCours"
+                @click="generer">Générer</button>
+        <a v-if="etat.lien"
+           class="btn"
+           :href="etat.lien"
+           download="dons.json">Télécharger dons.json</a>
+      </div>
+      <div v-if="etat.json"
+           class="texte">{{ etat.nbVarietes }} {{ pluriel(etat.nbVarietes, 'variété') }}, {{ etat.nbSachets }} {{ pluriel(etat.nbSachets, 'sachet') }} en don.</div>
+      <textarea id="apercu"
+                class="champ"
+                readonly
+                placeholder="L'aperçu du JSON apparaîtra ici"
+                :value="etat.json"></textarea>
+    </div>
+  </main>
+
+  <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+  <script src="../../../script/scriptcommun.js"></script>
   <script src="generateur_dons.js"></script>
 </body>
+
 </html>
