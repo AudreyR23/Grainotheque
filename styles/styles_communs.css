@@ -188,15 +188,6 @@ h3 {
   text-align: left;
   cursor: pointer;
 }
-.champ--deroulant {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.champ--deroulant::after {
-  content: '▾';
-}
 .champ--compact {
   padding: 6px 10px;
 }

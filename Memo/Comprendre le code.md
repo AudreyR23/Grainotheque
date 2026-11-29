@@ -1,0 +1,242 @@
+# Comprendre le code (mémo à cocher)
+
+> Fusion du 29/11/2026 de « Lire une fonction JS » et de « Notions à comprendre ».
+> Les notions de l'ancienne version (avant Vue : `createElement`, `className`, `sessionStorage`, `BroadcastChannel`…) ont été retirées : elles ne servent plus dans les outils.
+> 🔁 = notion qui a demandé plusieurs explications, à relire jusqu'à ce que ce soit clair. 🆕 = appris le 29/11.
+> À relire avec le code sous les yeux. Les règles de mes outils sont dans `memo_des conventions.md` ; ici, c'est le « pourquoi ».
+
+---
+
+## 1. Lire une fonction
+
+```js
+function casFinSaison(s) {
+  // 'etiquettes' : à finir d'abord dans Achat-repro ; 'jardin' : à décider ; 'sans-plant' : groupe « Tout clôturer »
+  if (s.etiquettes > 0) return "etiquettes";
+  return s.plantes > 0 ? "jardin" : "sans-plant";
+}
+```
+
+- [ ] **`function`** : mot du langage, « voici une fonction ». Ne se renomme jamais.
+- [ ] **Le nom** (`casFinSaison`) : choisi par toi. Il sert à appeler la fonction ailleurs.
+- [ ] **Le paramètre** (`(s)`) : ce qu'on donne à la fonction quand on l'appelle. C'est un nom provisoire, qui n'existe qu'à l'intérieur. On l'appelle avec `casFinSaison(ligne)`, et `s` vaut alors `ligne`. C'est pourquoi `libelle(v)` marche aussi avec `libelle(s)`.
+- [ ] **`{ … }`** : le début et la fin. « Remplacer la fonction », c'est remplacer de `function` jusqu'à **son** accolade fermante (compter les accolades), sans laisser l'ancien corps derrière.
+- [ ] **`//`** : commentaire, la fin de la ligne est ignorée. Du code collé après un `//` sur la même ligne disparaît. Un commentaire doit rester vrai après une modification.
+- [ ] **`return`** : « réponds ceci et arrête-toi ». Ce qui suit n'est pas lu.
+- [ ] **`;`** : fin d'une instruction.
+
+**Ce que fait cette fonction :** elle répond par un **code** (`"etiquettes"`, `"jardin"`, `"sans-plant"`) ; le HTML le transforme en phrase. C'est la règle « le JS calcule, le HTML met en forme ».
+**L'ordre des questions compte :** une ligne avec des étiquettes **et** des plantés répond `"etiquettes"`, la première question gagne.
+
+### Réponse directe : vrai ou faux
+
+```js
+function enPleineTerre(s) {
+  return !s.planteMere && s.date !== null && s.datePlantation === s.date;
+}
+```
+
+- [ ] **`return` suivi d'une condition** : la réponse est directement vrai ou faux, pas besoin de `if`.
+- [ ] **Chaque condition a une raison d'être** : sans `s.date !== null`, une ligne sans aucune date aurait `null === null` (vrai) et serait prise pour un semis en pleine terre. La comprendre avant de la supprimer.
+
+### 🆕 🔁 Une fonction qu'on donne à une autre fonction (« rappel »)
+
+```js
+const afficherSucces = creerMessageTemporaire(texte => { etat.succes = texte; });
+suivreZoom('appPages', zoom => { etat.zoom = zoom; });
+chercher(optionsVarietes.value, saisie, o => o.libelle);
+```
+
+- [ ] **`x => …`** est une petite fonction sans nom : « reçois `x`, fais ceci ». `texte => { etat.succes = texte; }` veut dire « quand tu as un texte, range-le dans `etat.succes` ».
+- [ ] **Pourquoi la donner en paramètre ?** Une fonction du commun n'a pas le droit de connaître `etat` (elle doit servir à tous les outils). Alors c'est l'outil qui lui dit **quoi faire** du résultat (`definir`) ou **où lire** le texte (`texteDe`). Le commun fait le travail, l'outil donne le détail qui lui est propre.
+- [ ] `o => o.libelle` : « pour chaque élément `o`, le texte à chercher est `o.libelle` ». Semis réalisés donne `v => v.recherche`, Numérotation `v => v.cle` : même fonction `chercher`, trois listes différentes.
+
+## 2. Les signes
+
+### Comparer
+
+| Écrit | Se lit | Exemple |
+|---|---|---|
+| `>` | plus grand que | `s.plantes > 0` |
+| `===` | est **égal** à | `s.datePlantation === s.date` |
+| `!==` | est **différent** de | `s.date !== null` |
+| `=` (un seul) | **range** une valeur, ne compare pas | `etat.tri = "nom"` |
+
+- [ ] 🔁 **`=` et `===` ne sont pas la même chose.** `if (a = b)` ne compare rien : ça remplace `a` par `b`, sans erreur. Relire chaque comparaison après un collage.
+
+### Combiner des conditions
+
+| Écrit | Se lit | Exemple |
+|---|---|---|
+| `!` | **pas** | `!s.planteMere` |
+| `&&` | **et** : toutes doivent être vraies | `!s.planteMere && s.date !== null` |
+| `\|\|` | **ou** ; aussi « ou bien, si c'est vide » | `(s.germes \|\| 0)` |
+| `??` | « ou bien, **seulement** si `null` ou `undefined` » | `s.datePlantation ?? s.date` |
+| `?.` | « si ça existe » | `a.mil?.germination` |
+
+- [ ] **`&&` s'arrête au premier faux.**
+- [ ] **`||` remplace aussi un 0 ou un texte vide ; `??` seulement l'absence.** Pour un nombre où 0 a un sens, préférer `??`.
+- [ ] 🔁 **`a.mil?.germination ?? -1`** : « la germination de `mil` ; si `mil` n'existe pas ou si la valeur est vide, -1 ». Sans `?.`, une variété sans graines fait planter.
+
+### Choisir en une ligne : le ternaire
+
+- [ ] **`condition ? A : B`** = « si vrai, A, sinon B ». Il peut s'enchaîner : `a && b ? 'les-deux' : a ? 'a' : 'b'`.
+
+### Valeurs particulières
+
+- [ ] **`null`** : « vide », écrit exprès (une date absente, un champ Grist vide). Pour qu'une colonne Grist reste vide, envoyer `null` : sans ça, Grist met 0 (et `Info_germination` conclut « NG »).
+- [ ] 🔁 **`undefined`** : « n'existe pas ». Une propriété mal nommée ou une colonne Grist renommée donne `undefined`, **sans aucune erreur** : l'outil se trompe en silence.
+- [ ] **`NaN`** : « pas un nombre » (`parseInt("or.")`). Pour une saisie, utiliser `entierOuNull` du commun, plus strict.
+- [ ] **Tester le type** : une formule Grist peut renvoyer un nombre **ou** un texte (`Annees_sans_test` : `2` ou « Jamais testé ») → `typeof a === 'number'`. Pour un booléen Grist, `=== true` évite de confondre `true`, `null` et `0`.
+
+## 3. Listes, objets, boucles
+
+```js
+for (const b of lignesGermes) {
+  const s = recordsParId.semis.get(b.idSemis);
+  if (enPleineTerre(s))
+    actions.push(["UpdateRecord", "Semis", b.idSemis, { Plantes: (s.germes || 0) + b.germes }]);
+}
+```
+
+- [ ] **`for (const b of liste) { … }`** : « pour chaque élément, appelle-le `b` et fais ceci ».
+- [ ] **`const`** : la valeur ne change plus dans le bloc. **`let`** : elle peut changer.
+- [ ] **`[ … ]`** : une **liste** (ordonnée). **`{ Nom: valeur }`** : un **objet** (paires nom : valeur).
+- [ ] **`liste.push(x)`** ajoute à la fin. **`...autreListe`** (trois points) ajoute les éléments un par un.
+- [ ] **`Map`** : un fichier rangé par numéro, `.get(12)` va chercher la fiche 12. **`Set`** : seulement « présent / absent » (`.add`, `.has`). Vue ne suit pas les `Map` : les listes affichées sont recopiées dans `etat`.
+- [ ] **Vider avant de recharger** : une fonction qui recharge commence par `.clear()` sur chaque `Map`, sinon d'anciennes valeurs restent.
+- [ ] **`if (…)` sans accolades** : permis pour **une** instruction (jusqu'au `;`). Deux instructions → `{ }`.
+- [ ] **Déstructuration** : `for (const { v, mil } of lignes)` sort directement les champs. Un champ oublié au `push` vaut `undefined` ici.
+- [ ] **Trier** : la fonction de tri renvoie un nombre (négatif : a avant b). `(gb - ga) || parNom` = « par germination décroissante, puis par nom ». Pour du texte français : `localeCompare(b, 'fr')`.
+- [ ] 🔁 **Deux objets qui portent les mêmes noms** : `b.germes` (ce que tu viens de taper) ≠ `s.germes` (ce qui est dans Grist). Toujours se demander **d'où vient** l'objet.
+
+## 4. Écrire dans Grist
+
+- [ ] **Une action** est une petite liste : `["UpdateRecord", "Semis", 12, { Plantes: 5 }]` = « table Semis, ligne 12, `Plantes` = 5 ». Autres : `"BulkUpdateRecord"`, `"AddRecord"`, `"BulkAddRecord"`, `"RemoveRecord"`.
+- [ ] **Rien n'est écrit pendant la boucle** : on remplit `actions`, puis un seul `applyUserActions(actions)`. Un envoi = un Ctrl+Z.
+- [ ] **Deux envois quand il faut un numéro** : le premier crée la ligne, Grist renvoie les numéros dans `resultat.retValues` (dans l'ordre), le second les utilise.
+- [ ] **Référence = id de ligne** : dans `Semis.Millesime`, on écrit l'**id** de la ligne de `Millesimes`, pas l'année.
+- [ ] **Avant d'écrire une valeur, se demander quelle formule la lit** (`Epuise`, `Info_germination`…).
+- [ ] **`async` / `await`** : la lecture et l'écriture prennent du temps ; `await` attend la fin avant de continuer. Une erreur dans une chaîne `.then(...)` bloque tout ce qui suit.
+
+### Les deux façons dont Grist envoie les données
+
+- [ ] 🔁 **`fetchTable`** (lecture à la demande, toute la table) : ChoiceList `['L', 'a', 'b']`, dates en **secondes**.
+- [ ] 🔁 **`onRecords`** (Grist envoie les lignes de la vue, à chaque changement) : ChoiceList `['a', 'b']` sans le `'L'`, dates en objets `Date`. `listeChoix` et `anneeDepuisDate` acceptent les deux formes.
+- [ ] **Dates** : Grist compte en secondes depuis 1970, à minuit UTC. JavaScript compte les mois de 0 à 11, d'où `getMonth() + 1`. Une période se compare « début inclus, fin exclue ».
+- [ ] **« Données » d'un widget** = la table dont il reçoit les lignes ; **« Sélectionner par »** = le lien avec un autre widget. Deux réglages distincts, à vérifier avant de soupçonner le code.
+
+## 5. Ce qu'on peut renommer, ou pas
+
+| Sorte de nom | Exemples | Renommer ? |
+|---|---|---|
+| Mots du langage | `function`, `return`, `if`, `for`, `const`, `null` | **Jamais** |
+| Noms du navigateur | `.push`, `.get`, `.filter`, `parseInt` | **Jamais** |
+| Noms fixés par Grist | `"UpdateRecord"`, `"AddRecord"` | **Jamais** |
+| Tables et colonnes Grist | `"Semis"`, `s.Nb_etiquettes` | Seulement si Grist change, et **partout** |
+| Paramètres, variables locales | `s`, `b`, `annee` | Oui, dans le bloc seulement |
+| Noms de fonctions | `casFinSaison` | Oui, **partout** : JS, HTML, `return` de la zone |
+| Propriétés préparées par l'outil | `s.plantes`, `b.germes` | Oui, **partout** : là où elles sont créées et là où elles sont lues |
+| Codes renvoyés | `"etiquettes"` | Oui, **partout** : le JS et le HTML les comparent |
+| Clés de `TEXTES` | `TEXTES.erreurChargement` | Oui, **partout** : 🆕 voir ci-dessous |
+
+- [ ] **Les noms de colonnes Grist ne sont écrits qu'à un endroit** (`chargerSemis`…) : c'est là qu'ils deviennent des noms de l'outil. Une colonne renommée se corrige là.
+- [ ] **Avant un renommage** : Ctrl+Maj+F sur l'ancien nom, noter le nombre. Après : 0 pour l'ancien, le même nombre pour le nouveau.
+- [ ] 🆕 🔁 **Un nom renommé dans un `catch` plante en silence** : Cahier et Numéros appelaient encore `TEXTES.echec(...)` après le renommage en `erreurChargement`. Le `catch` (le code qui gère une erreur) plantait à son tour, et l'erreur n'apparaissait jamais : l'en-tête restait sur « Chargement… ». Un `catch` ne sert que les jours où ça va mal : c'est le code le moins testé, à relire à chaque renommage.
+
+## 6. Le commun (`scriptcommun.js`)
+
+- [ ] **Règle** : une fonction commune n'utilise que ses paramètres (jamais `etat`), et les objets qu'on lui donne ont les mêmes noms de propriétés dans tous les outils (`.nom`, `.variete`).
+- [ ] 🔁 **Doublon de fonction ≠ doublon de `const`** : une fonction redéfinie dans un outil **masque** celle du commun, sans erreur (on corrige l'une, c'est l'autre qui tourne). Une `const` ou un `let` déclarés deux fois donnent « has already been declared » et **tout** le fichier de l'outil s'arrête.
+- [ ] 🆕 **Mettre une fonction dans le commun, en 4 étapes** :
+  1. repérer les copies (Ctrl+Maj+F) et noter ce qui change d'un outil à l'autre ;
+  2. écrire une seule version dans le commun : ce qui est propre à un outil devient un **paramètre** (souvent une petite fonction, voir §1 « rappel ») ;
+  3. dans chaque outil, supprimer la copie locale et appeler la fonction commune ;
+  4. tester chaque outil, puis Ctrl+Maj+F : l'ancien nom ne doit plus apparaître.
+- [ ] **Ça ne vaut pas toujours le coup** : une fonction d'une ligne, ou une « façon de faire » (les menus), se laisse dans l'outil. On fusionne quand le gain est réel.
+- [ ] **Fonction orpheline** (plus appelée) : à supprimer, après recherche.
+
+## 7. Vue
+
+- [ ] **Zone Vue** : tout ce qui est dans `<div id="appXxx">` est reconstruit par Vue. Un écouteur JS posé dedans est perdu.
+- [ ] **`v-show` / `v-if` / `:class` ne vont pas sur l'élément monté** lui-même : sur un élément à l'intérieur.
+- [ ] **`etat` (`Vue.reactive`)** : changer une propriété redessine l'écran. Toute propriété lue par le HTML doit exister dans `etat`.
+- [ ] **Fonction appelée par le HTML** : dans le `return` du `setup` de **sa** zone, sinon la zone disparaît (« was accessed during render »).
+- [ ] **`{{ }}`** affiche une valeur ; **`v-for`** répète ; **`v-if`** crée ou retire ; **`v-show`** cache ou montre ; **`@click`** réagit ; **`v-model`** relie un champ à une donnée dans les deux sens.
+- [ ] **`:attribut="..."`** (deux-points) : la valeur est du JS. Sans deux-points, c'est du texte fixe.
+- [ ] **`:value` + `@input` ou `v-model`** : `v-model` pour un champ simple ; `:value` + `@input` quand on veut garder le texte tapé à part (erreur de saisie à signaler).
+- [ ] **`Vue.watch`** : lance une fonction quand une donnée change (une case, la date). Les `watch` peuvent s'enchaîner.
+- [ ] **`Vue.nextTick`** : « attends que l'écran soit redessiné ». Pour donner le focus ou défiler vers un élément qui vient d'apparaître.
+- [ ] **`@mousedown.prevent`** sur une liste : garde le focus dans le champ, pour que la liste ne se ferme pas avant le `click`. **`click` et non `pointerdown`** dans une liste qui défile.
+- [ ] **Ordre des scripts** : Grist, Vue, commun, outil. Vue absent = `Vue is not defined`.
+- [ ] **Une erreur dans le HTML** est signalée à la ligne `.mount(...)` du JS : lire le texte de l'erreur.
+- [ ] 🆕 🔁 **Dans `:class="{ … }"`, un nom sans apostrophes doit être un mot unique.** `{ actif: cond }` marche ; `{ btn--etape: cond }` ou `{ grille grille--champs: cond }` ne marche pas : le tiret et l'espace cassent l'expression, et toute la zone affiche ses `{{ }}` bruts. Dès qu'il y a un tiret ou une espace : `{ 'grille grille--champs': cond }`. Comme les classes BEM ont toutes des tirets, mettre les apostrophes **toujours**.
+- [ ] 🔁 **Une chaîne entre apostrophes coupée sur deux lignes** dans un `{{ }}` fait planter la zone : la recoller.
+- [ ] **`aria-label`** : libellé invisible pour les lecteurs d'écran, sur un bouton sans texte (✕).
+
+## 8. HTML et CSS : la mise en page
+
+- [ ] **Les classes s'additionnent** : `btn` (socle) + variante (`btn--etape`) + taille (`btn--grand`). Oublier `btn` fait perdre police, padding, arrondi. Un élément n'a **qu'un** attribut `class`.
+- [ ] **Écrire les classes dans le HTML, pas la syntaxe CSS** : `class="btn btn--etape"`, jamais `class=".btn"` ni `button.btn`.
+- [ ] **Espace ou pas d'espace** : `.btn:disabled` (le bouton désactivé) ≠ `.btn :disabled` (un enfant). `.a.b` (deux classes sur le même élément) ≠ `.a .b` (b dans a).
+- [ ] **Qui gagne entre deux règles** : la plus précise (id > classe > balise), puis, à égalité, la dernière écrite. Mes outils n'ont qu'un niveau de classe : c'est l'ordre qui décide, et le CSS de l'outil (chargé après) gagne sur le commun.
+- [ ] **Inspecteur (F12, Éléments > Styles)** : une règle barrée a perdu. C'est le moyen de savoir, au lieu de deviner.
+- [ ] **Une règle CSS invalide casse la suivante** (point en trop, commentaire sans `*/`).
+- [ ] **`margin` (dehors) ≠ `padding` (dedans)**. 4 valeurs : haut, droite, bas, gauche ; 2 valeurs : haut-bas, gauche-droite. Marges symétriques (`4px 0 4px`) = centré verticalement à côté d'un bouton.
+- [ ] **Unités** : `rem` = taille de base (16 px), `px` fixe, `vh` = 1 % de la hauteur d'écran.
+- [ ] **Les variables CSS** (`var(--orange-clair)`) sont définies une fois dans `:root`. `-moyen` pour un liseré, `-fonce` pour du texte, `-clair` pour un fond.
+
+### Ranger les éléments : flex et grille
+
+- [ ] **`display: flex`** met les enfants côte à côte (`ligne`) ; avec `flex-direction: column`, l'un sous l'autre (`groupe`, `formulaire`, `page`).
+- [ ] **`gap`** = l'écart entre les enfants, posé sur le **parent**. C'est pourquoi mes classes de mise en page n'ont pas de marge.
+- [ ] 🆕 🔁 **Dans une colonne flex, chaque enfant s'étire sur toute la largeur.** C'est pourquoi la pastille « N° 12 » prenait toute la largeur dans un `groupe`. Solution : la mettre dans un simple `<div>`. C'est le `div` qui s'étire, la pastille garde sa taille. (Dans une `ligne`, au contraire, chaque enfant garde sa largeur.)
+- [ ] **`flex: none`** : l'élément ne se compresse pas (la ✕ garde sa taille). `flex: 1` : il prend la place restante (`champ--flexible`).
+- [ ] **`inline-block`** : un bloc aussi large que son contenu.
+- [ ] 🆕 🔁 **La grille a deux écarts** : `column-gap` (entre les colonnes) et `row-gap` (entre les lignes). `.grille` n'a que le premier ; `.grille--champs` ajoute le second (12 px). Les `groupe` à l'intérieur n'y peuvent rien : c'est la grille, leur parent, qui décide de l'écart.
+- [ ] 🆕 **`groupe`, `ligne` ou `div` simple ?** `groupe` = **un libellé + son champ**, empilés. Sans libellé, ce n'est pas un `groupe`. Des cases à mettre côte à côte → `ligne`. L'une sous l'autre → un `<div>` sans classe (ou un `groupe` si tu préfères leur écart de 4 px : c'est du rangement, pas un bug).
+- [ ] **`position: absolute` a besoin d'un repère** : la liste d'un menu se cale sur `.menu` parce qu'il est en `position: relative`.
+- [ ] **`position: sticky; top: 0`** : l'en-tête reste collé en haut pendant le défilement.
+- [ ] **`.reserve`** : une copie invisible du plus long texte, hauteur 0. Elle donne sa largeur au bouton, qui ne change plus de taille entre « Afficher » et « Masquer ».
+- [ ] **`[hidden] { display: none !important; }`** : sinon un `display` écrit dans une règle l'emporte sur `hidden`.
+
+### Champs et boutons
+
+- [ ] **Les éléments de formulaire suivent le thème du système** : toujours un `background` et une `color` dans `.champ` (et `color-scheme: light`).
+- [ ] **Un `<select>` natif ne se stylise pas** (sa liste est dessinée par le système) : d'où mes menus « bouton + liste ».
+- [ ] **`<input type="number">`** renvoie une valeur vide pour `abc` : il ne peut pas signaler l'erreur. D'où `type="text" inputmode="numeric"` + `entierOuNull`.
+- [ ] **Le contour de focus** : le définir (`.champ:focus`), ne jamais le supprimer (au clavier on ne verrait plus le champ actif).
+- [ ] **`font: inherit` avant `font-size`** : `font` remet tout à l'héritage, ce qui vient après le corrige.
+- [ ] **Retraits par défaut du navigateur** : une `ul` a puces et retrait, un `button` sa propre police : les neutraliser (`list-style: none`, `padding: 0`, `font: inherit`).
+- [ ] **Un état désactivé doit être stylé** (`:disabled`), sinon rien ne change à l'écran.
+- [ ] **Zones tactiles** : environ 44 px pour un doigt (30 px minimum). `:hover` n'existe quasiment pas sur tablette.
+- [ ] **Le liseré en deux couleurs** : bordure transparente + fond en dégradé net, `linear-gradient(to bottom, A 50%, B 50%)`, limité à une bande de 5 px à gauche.
+- [ ] **`opacity`** estompe tout l'élément d'un coup (texte, bouton, liseré).
+
+### Noms de classes
+
+- [ ] **Le même nom partout, lettre pour lettre** (CSS, HTML, JS) : une règle pour une classe que personne n'applique ne fait rien, sans erreur.
+- [ ] **Commun ou outil ?** « Deux outils s'en servent-ils à l'identique ? » Oui → commun. Une règle qui cite un id reste dans l'outil.
+- [ ] **Règle morte** : avant de supprimer une classe, Ctrl+Maj+F dans **tous** les fichiers. Aucun résultat = sans risque.
+- [ ] **`id` = lien avec le JS (`aller('appFiche')`), `class` = apparence.** Renommer une classe ne casse que l'aspect ; renommer un `id` casse ce qui le cherche.
+
+## 9. Méthode et pièges
+
+- [ ] **Une modification à la fois, un test, la console (F12, filtre vidé).** Si ça casse, on sait pourquoi.
+- [ ] **Enregistrer le fichier avant de tester** (point rond sur l'onglet), et les trois (HTML, JS, CSS) quand l'étape touche les trois.
+- [ ] **Le cache** : Ctrl+F5 (ou Ctrl+Maj+R) d'abord, devant un « bug fantôme ».
+- [ ] **Appliquer toute la consigne** : la plupart des bugs venaient d'un point non appliqué. Cocher chaque point.
+- [ ] **Remplacer ≠ ajouter** : l'ancienne version doit disparaître.
+- [ ] **Quand une consigne en corrige une autre, seule la dernière compte.**
+- [ ] **Toujours savoir dans quel fichier va chaque consigne** ; sinon demander.
+- [ ] **Relire la ponctuation après un collage** : une virgule manquante, une accolade non fermée bloquent **tout** le fichier. La ligne rouge de la console donne le numéro.
+- [ ] **Un collage doit rester lisible** : une instruction par ligne, indentation cohérente.
+- [ ] **Après un ménage ou un renommage, re-tester tout**, y compris les autres outils qui utilisent le commun.
+- [ ] **D'abord que ça marche, ensuite on nettoie**, en un passage séparé, avec un test à la fin. Retirer les `console.log` de diagnostic.
+- [ ] **Décrire le symptôme** : ce qu'on voit, ce qu'on attendait, la première ligne rouge, une capture.
+- [ ] **Donner des valeurs réelles** (copier-coller 2 ou 3 valeurs de la colonne) plutôt qu'une notation.
+- [ ] **Vérifier la configuration Grist avant le code** (Données, Sélectionner par, colonne formule ou données).
+- [ ] **Tester les cas limites** (plante mère, sans graines, période à cheval sur deux années) et **sur la tablette** (défilement, clavier numérique, contrastes).
+- [ ] **Diagnostic en console** : taper le nom d'une fonction (`lireFiche()`) donne la vraie valeur.
+- [ ] **Dans la console, `RPC_RESULT_OK`** = Grist a accepté ; les « n cachés » sont des messages filtrés.
+- [ ] **Dev puis prod**, jamais d'essai en prod. Un commit avant chaque série de changements.

@@ -157,7 +157,7 @@
               <div class="menu">
                 <button type="button"
                         id="v-type"
-                        class="champ champ--bouton champ--deroulant"
+                        class="champ champ--bouton"
                         :class="{ 'champ--vide': !etat.variete.type }"
                         @click="basculerMenu('v-type')">{{ etat.variete.type || 'Choisir un type' }}</button>
                 <ul class="menu__liste"
@@ -177,7 +177,7 @@
               <div class="menu">
                 <button type="button"
                         id="v-exposition"
-                        class="champ champ--bouton champ--deroulant"
+                        class="champ champ--bouton"
                         :class="{ 'champ--vide': !etat.variete.exposition }"
                         @click="basculerMenu('v-exposition')">{{ etat.variete.exposition || 'Quelle exposition ?' }}</button>
                 <ul class="menu__liste"
@@ -197,7 +197,7 @@
               <div class="menu">
                 <button type="button"
                         id="v-arrosage"
-                        class="champ champ--bouton champ--deroulant"
+                        class="champ champ--bouton"
                         :class="{ 'champ--vide': !etat.variete.arrosage }"
                         @click="basculerMenu('v-arrosage')">{{ etat.variete.arrosage || 'Quel arrosage ?' }}</button>
                 <ul class="menu__liste"
@@ -465,7 +465,7 @@
             <div class="menu">
               <button type="button"
                       id="m-attente"
-                      class="champ champ--bouton champ--deroulant"
+                      class="champ champ--bouton"
                       :class="{ 'champ--vide': !libelleDe(optionsAttente, etat.ligneAttenteId) }"
                       @click="basculerMenu('m-attente')">{{ libelleDe(optionsAttente, etat.ligneAttenteId) || '— Choisir une ligne —' }}</button>
               <ul class="menu__liste"
@@ -537,7 +537,7 @@
             <div class="menu">
               <button type="button"
                       id="m-nb-saisons"
-                      class="champ champ--bouton champ--deroulant"
+                      class="champ champ--bouton"
                       :class="{ 'champ--vide': !libelleDe(optionsNbSaisons, etat.millesime.nbSaisons) }"
                       @click="basculerMenu('m-nb-saisons')">{{ libelleDe(optionsNbSaisons, etat.millesime.nbSaisons) || '\u00a0' }}</button>
               <ul class="menu__liste"
@@ -584,11 +584,10 @@
           </div>
           <div v-if="etat.autresOrigines"
                class="grille grille--champs">
-            <div class="groupe">
               <div class="menu">
                 <button type="button"
                         id="m-origine-autre"
-                        class="champ champ--bouton champ--deroulant"
+                        class="champ champ--bouton"
                         :class="{ 'champ--vide': !origineAutre }"
                         @click="basculerMenu('m-origine-autre')">{{ origineAutre || 'Choisir une origine' }}</button>
                 <ul class="menu__liste"
@@ -601,7 +600,7 @@
                       @click="choisir(etat.millesime, 'origine', o)">{{ o }}</li>
                 </ul>
               </div>
-            </div>
+
               <button v-if="etat.ajout.cible !== 'origine'"
                       type="button"
                       class="btn"
@@ -700,7 +699,7 @@
               <div class="menu">
                 <button type="button"
                         id="m-type-plant"
-                        class="champ champ--bouton champ--deroulant"
+                        class="champ champ--bouton"
                         :class="{ 'champ--vide': !etat.millesime.typePlant }"
                         @click="basculerMenu('m-type-plant')">{{ etat.millesime.typePlant || 'Choisir un type' }}</button>
                 <ul class="menu__liste"

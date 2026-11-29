@@ -38,7 +38,7 @@ const etat = Vue.reactive({
     filtreSousAbri: false,
     filtrePleineTerre: false,
     ouvert: true,                      // section dépliée
-    listeTriOuverte: false,             // menu Tri ouvert                       // section dépliée
+    listeTriOuverte: false,             // menu Tri ouvert
     listeMoisOuverte: false            // menu Mois ouvert
   }
 });

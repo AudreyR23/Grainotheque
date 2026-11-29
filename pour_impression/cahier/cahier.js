@@ -216,7 +216,7 @@ async function afficherMillesimes(lignes) {
     etat.charge = true;
   } catch (err) {
     console.error('❌ Erreur lors du chargement des données Grist :', err);
-    etat.message = TEXTES.echec(err.message);
+    etat.message = TEXTES.erreurChargement(err.message);
   }
 }
 

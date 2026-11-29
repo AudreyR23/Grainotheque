@@ -139,7 +139,7 @@ Tous dans l'en-tête (comme Semis réalisés) : succès `etat.succes` (4 s, `aff
 - **Validations** : `entierOuNull`, `anneeValide`, `nettoyerProfondeur`, `MOTIF_PROFONDEUR`, `erreurChampsCommuns`.
 - **Origine de production** : `ORIGINE_PRODUCTION = 'Monjardin'` (affiché « AR » sur l'étiquette).
 - **Sachets et plants** : `NB_SACHETS = 1` dans `Nb_sachets` pour un sachet ; `Nb_plants` et `Type_plant` pour une plante mère. `Epuise` teste `Plante_mere` : une plante mère n'est jamais « épuisée ».
-- **Styles** : pastille choisie = `pastille--etape` (commun), non choisie = `pastille--choix:not(.pastille--etape)` (local). Bouton principal = `btn--enregistrer`. Rangée de pastilles posée sur un champ = `ligne--sur-champ` (commun). Locaux : `.groupe` (marge basse), `.badge`, `.encart--cote`, `.champ--deroulant`, `.champ--vide`, `.pastille--choix`.
+- **Styles** : pastille choisie = `pastille--etape` (commun), non choisie = `pastille--choix:not(.pastille--etape)` (local). Bouton principal = `btn--enregistrer`. Rangée de pastilles posée sur un champ = `ligne--sur-champ` (commun). Locaux : `.groupe` (marge basse), `.badge`, `.encart--cote`, `.champ--vide`, `.pastille--choix`.
 - **Espacement dans une section** : une `<section>` n'a pas de `gap` entre ses blocs. L'écart vient de `.groupe { margin-bottom: 10px }` : une ligne qui doit être séparée de la suivante (titre + Masquer, « Modèle de base » + Réinitialiser) se pose dans un `<div class="groupe">`. Dans une ligne `ligne--entre`, **deux** enfants seulement (sinon le 2ᵉ se retrouve au milieu) : regrouper libellé et champ dans une `<div class="ligne">`.
 
 ### Contrat entre les deux outils (achatrepro ↔ étiquettes)
@@ -217,7 +217,7 @@ Un seul Ctrl+Z dans Grist défait toute la série.
 - [ ] Doublon de **variété** : il garde « Créer quand même » / « Annuler » ; l'aligner sur le millésime (simple information) si ça gêne.
 - [ ] Après la création d'une variété, la section Variété reste ouverte : la refermer automatiquement si ça devient pénible.
 - [ ] Choix dupliqués entre `Especes`, `Varietes` et `Millesimes` (Famille, Infos…) : liste unique plus sûre, mais chantier Grist.
-- [ ] Rapprochements avec le commun : `ajouterChoixColonne`, `existeDeja`, `sansVides`, `basculerDans`, `chercher` ; menus d'Achat-repro (`etat.menuOuvert`, `etat.recherches`) et ceux d'À gérer (`ouvertOu`) à unifier si un outil est repris ; `.encart--cote`, `.pastille--choix`, `.badge`, `.champ--deroulant`.
+- [ ] Rapprochements avec le commun : `ajouterChoixColonne`, `existeDeja`, `sansVides`, `basculerDans`, `chercher` ; menus d'Achat-repro (`etat.menuOuvert`, `etat.recherches`) et ceux d'À gérer (`ouvertOu`) à unifier si un outil est repris ; `.encart--cote`, `.pastille--choix`, `.badge`.
 - Abandonné : fusionner la quantité dans un millésime existant (deux sachets = deux lignes, le second va à la boîte à dons).
 - Abandonné : plusieurs origines par millésime (une seule, décision du 25/10/2026).
 - Abandonné : créer l'espèce automatiquement à la création d'une variété ; panneau « Nouvelle espèce » (retiré le 25/11).

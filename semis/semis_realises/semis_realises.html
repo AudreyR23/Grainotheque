@@ -174,7 +174,7 @@
               </div>
               <div class="texte texte--discret">Semis {{ LISTE_MOIS[l.fenetre.debutMois - 1].court }} → {{ LISTE_MOIS[l.fenetre.finMois - 1].court }}</div>
               <div class="ligne"
-                   v-if="l.semisFait"><span class="pastille pastille--categorie pastille--info texte texte--info"><template v-if="l.semisFait">Déjà semée</template></span>
+                   v-if="l.semisFait"><span class="pastille pastille--categorie pastille--info texte texte--info">Déjà semée</span>
               </div>
             </div>
             <button v-if="l.mil"
@@ -258,7 +258,7 @@
                class="menu">
             <button id="boutonMillesime"
                     type="button"
-                    class="champ champ--bouton champ--deroulant"
+                    class="champ champ--bouton"
                     :disabled="etat.millesimes.length === 0"
                     @click="basculerListeMillesime">
               <template v-if="millesimeChoisi()">{{ libelleMillesime(millesimeChoisi()) }}</template>

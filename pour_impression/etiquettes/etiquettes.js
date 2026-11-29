@@ -179,7 +179,7 @@ async function marquerImprimees() {
 
 // Une erreur reste affichée jusqu'au prochain clic (phase de capture : effacée avant que le bouton agisse)
 effacerAuClic(() => { etat.erreur = ''; });
-// Autres navigateurs (Safari) : print() n'attend pas, l'événement « afterprint » prévient à la fermeture
+// Fermeture de la fenêtre d'impression : on note l'heure
 window.addEventListener('afterprint', noterImpression);
 // Année de récolte modifiée : on la valide, puis les étiquettes se recalculent (si les lignes sont déjà arrivées)
 Vue.watch(() => etat.saisieRecolte, texte => {
