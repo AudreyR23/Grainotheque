@@ -8,8 +8,6 @@
   <title>Sélection pour étiquettes</title>
   <link rel="stylesheet"
         href="../../styles/styles_communs.css" />
-  <link rel="stylesheet"
-        href="gestion_etiquettes.css" />
 </head>
 
 <body>
@@ -50,14 +48,14 @@
        class="encart encart--succes texte texte--succes entete__message">
       {{ etat.succes }}
     </p>
-        <div class="ligne entete__filtres">
+        <div class="entete__filtres">
       <input id="recherche"
              class="champ champ--compact"
              type="search"
              placeholder="Filtrer par nom de variété…"
              autocomplete="off"
              v-model="etat.recherche" />
-      <div class="ligne">
+      <div class="filtres">
         <label class="case">
           <input type="checkbox"
                  class="case__saisie"

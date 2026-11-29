@@ -1,6 +1,6 @@
 // ===== Messages construits par le JS =====
 const TEXTES = {
-  erreurChargement: (detail) => `Erreur de chargement: ${detail}`,
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   echecEnregistrement: (detail) => `Erreur d'enregistrement : ${detail}. Rien n'a été écrit, tu peux réessayer.`,
   succes: (n, m) => 'Enregistré : ' + [
     n ? `${n} ${pluriel(n, 'variété numérotée', 'variétés numérotées')}` : '',

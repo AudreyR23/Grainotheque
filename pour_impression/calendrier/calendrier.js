@@ -1,6 +1,6 @@
 // ===== Messages (erreurs) =====
 const TEXTES = {
-  erreurChargement: (detail) => `Erreur de chargement: ${detail}`
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`
 };
 
 /* =============================================
@@ -37,6 +37,8 @@ Vue.createApp({
     return { etat, LISTE_MOIS};
   }
 }).mount('#appPages');
+
+suivreZoom('appPages', zoom => { etat.zoom = zoom; });
 
 /* =============================================
    UTILITAIRES

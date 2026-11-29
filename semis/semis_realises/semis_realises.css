@@ -32,17 +32,6 @@
   border-color: var(--pleineterre-fonce);
 }
 
-/* ===== Section « À semer » : filtres (la mise en ligne vient de .ligne du commun) ===== */
-.filtres {
-  column-gap: 16px;
-  row-gap: 8px;
-  margin-bottom: 10px;
-}
-.filtres__groupe {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
 .carte--deja-semee {
   opacity: 0.6;
 }

@@ -199,6 +199,8 @@ Vue.createApp({
   }
 }).mount('#appPages');
 
+suivreZoom('appPages', zoom => { etat.zoom = zoom; });
+
 // ===== Initialisation =====
 grist.ready({ requiredAccess: 'full' });
 // includeColumns : reçoit aussi les colonnes masquées dans la vue (l'alerte reste comme filet de sécurité)

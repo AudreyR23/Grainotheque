@@ -1,6 +1,6 @@
 // ===== Messages (erreurs) =====
 const TEXTES = {
-  echec: (msg) => `Erreur de chargement : ${msg} (voir la console)`
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`
 };
 
 /* =============================================
@@ -34,6 +34,8 @@ Vue.createApp({
     return { etat };
   }
 }).mount('#appPages');
+
+suivreZoom('appPages', zoom => { etat.zoom = zoom; });
 
 /* =============================================
    CALCUL DES PAGES

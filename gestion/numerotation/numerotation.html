@@ -81,13 +81,15 @@
       </div>
 
       <div id="appFiche">
-        <section v-if="etat.charge && !etat.colonnesManquantes.length">
+        <section class="formulaire" v-if="etat.charge && !etat.colonnesManquantes.length">
           <h2>Prochain numéro à attribuer</h2>
-          <span class="texte texte--titre texte--discret pastille pastille--info">N° {{ etat.prochain.numero }}<template v-if="etat.prochain.nouveau"> (nouveau)</template></span>
-          <label class="texte texte--titre texte--discret" for="recherche"> Variété sans numéro</label>
-          <div class="ligne ligne--sur-champ">
-            <label class="case"><input type="checkbox" class="case__saisie" v-model="etat.seulementDisponibles" /><span class="case__texte">Seulement les variétés disponibles</span></label>
+          <div class="groupe">
+          <span class="texte texte--titre texte--discret">Numéro</span>
+          <span class="pastille pastille--info">N° {{ etat.prochain.numero }}<template v-if="etat.prochain.nouveau"> (nouveau)</template></span>
           </div>
+          <div class="groupe">
+          <label class="texte texte--titre texte--discret" for="recherche"> Variété sans numéro</label>
+          <label class="case"><input type="checkbox" class="case__saisie" v-model="etat.seulementDisponibles" /><span class="case__texte">Seulement les variétés disponibles</span></label>
           <div class="menu">
             <input id="recherche" type="search" class="champ" placeholder="Taper pour chercher…" autocomplete="off" v-model="etat.recherche" @focus="surFocus" @input="ouvrirMenu" @blur="fermerMenu" />
             <ul class="menu__liste" v-show="menuVisible()" @mousedown.prevent>
@@ -95,6 +97,7 @@
               <li v-if="!etat.correspondances.length" class="menu__item menu__item--vide"><template v-if="etat.seulementDisponibles">Aucune variété disponible trouvée (décoche la case pour voir les autres)</template><template v-else>Aucune variété trouvée</template></li>
               <li v-else-if="etat.nbAutres" class="menu__item menu__item--vide">… {{ etat.nbAutres }} {{ pluriel(etat.nbAutres, 'autre') }}, précise ta recherche</li>
             </ul>
+          </div>
           </div>
         </section>
       </div>

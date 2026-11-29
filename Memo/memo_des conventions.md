@@ -61,7 +61,7 @@
 - Zone Vue contenant un bouton `sticky` : `class="zone-transparente"` (`display: contents`).
 
 ## Fonctions communes (`scriptcommun.js`)
-- N'utilisent que leurs paramètres (jamais `etat`, `recordsParId`…). Exceptions : `lireChoixColonnes` appelle `grist` ; `aller` et `effacerAuClic` utilisent `document` ; `numeroMois` lit `LISTE_MOIS`.
+- N'utilisent que leurs paramètres (jamais `etat`, `recordsParId`…). Exceptions : `lireChoixColonnes` appelle `grist` ; `aller` et `effacerAuClic` utilisent `document` ; `numeroMois` lit `LISTE_MOIS`, `donnerLeFocus(id)` utilise aussi `document` et `Vue` .
 - Ne jamais redéfinir une fonction commune dans un outil : la copie locale la masque sans erreur. Avant d'écrire une fonction utilitaire, chercher ici.
 - Ne jamais déclarer dans un outil une `const` ou un `let` qui existe dans le commun (ex. `LISTE_MOIS`) : contrairement à une fonction, le doublon donne « Identifier … has already been declared » et **tout** le fichier de l'outil s'arrête. Une constante propre à une fonction commune se déclare **dans** la fonction (ex. la largeur de feuille dans `facteurZoom`).
 - **Données Grist** : `tableEnLignes`, `listeChoix`, `enListeChoix`, `colonneGrist(tabTables, tabColonnes, tableId, colId)` (ligne de la colonne dans les métadonnées, ou null), `choixColonne`, `lireChoixColonnes(tableId, [colIds])`, `colonnesAbsentes(colonnes, liste)`, `estLigneMere(s)` (`s` = ligne Semis préparée par l'outil avec `planteMere`, `millesimeId`, `godets`, `graines`), `indexerVarietes`(lignes)( -> { parId, parNom, doublons }) et `varieteReferencee`(index, reference)(id ou texte « Nom↵Variété » de onRecords).

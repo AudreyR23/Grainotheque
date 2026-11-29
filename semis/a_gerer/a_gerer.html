@@ -67,7 +67,7 @@
              placeholder="Filtrer par nom de variété…"
              autocomplete="off"
              v-model="etat.recherche" />
-      <div class="ligne ligne--tri">
+      <div class="filtres filtres__groupe">
         <label class="texte texte--discret"
                for="boutonTri">Trier par</label>
         <div class="menu menu--auto">
@@ -122,7 +122,7 @@
                   <span v-else
                         class="texte texte--etape">{{ evolution(r.avant, r.total, 'germé') }} ·</span>
                   <span v-if="r.attente"
-                        class="case__texte">En attente</span>
+                        class="texte texte--discret">En attente</span>
                   <span v-else-if="r.finAttente"
                         class="texte texte--discret">Fin de l'attente</span>
                   <span v-if="r.trop"
@@ -330,7 +330,7 @@
                      :checked="valeurAttente(s.id)"
                      :disabled="!aGermes(s.id)"
                      @change="basculerAttente(s.id)" />
-              <span class="texte texte--discret">En attente</span></label>
+              <span class="case__texte">En attente</span></label>
           </div>
 
           <div v-if="tropDeGermes(s)"

@@ -119,7 +119,7 @@ const TEXTES = {
   varieteIntrouvable: 'Variété introuvable dans la liste (recharge le widget).',
   originePasAjoutee: detail => '❌ Origine non ajoutée : ' + detail,
   infoPasAjoutee: detail => '❌ Info non ajoutée : ' + detail,
-  erreurChargement: (detail) => `Erreur de chargement: ${detail}`,
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   // --- Confirmations ---
   varieteCreee: nom => 'Variété créée : ' + nom,
   millesimesEnregistres: (n, decochees) => n + ' ' + pluriel(n, 'millésime') + ' ' + pluriel(n, 'enregistré') +
@@ -647,7 +647,7 @@ function actionLigneEtiquettes(ligne) {
     : ['UpdateRecord', TABLE_SEMIS, ligne.id, { Etiq_en_attente: null }];
 }
 // --- Liste « À enregistrer » : les millésimes saisis attendent ici le bouton Enregistrer ---
-let numeroCarte = 0;   // numéro de la prochaine carte (sert de clé dans la liste)
+let prochainIdCarte = 0;   // numéro de la prochaine carte (sert de clé dans la liste)
 
 function ajouterALaListe() {
   const m = etat.millesime;
@@ -682,7 +682,7 @@ function ajouterALaListe() {
   if (!v) { dire(TEXTES.varieteIntrouvable, true); return; }
 
   etat.aEnregistrer.push({
-    id: ++numeroCarte,
+    id: ++prochainIdCarte,
     varieteId: varId,
     variete: { nom: v.nom, variete: v.variete, type: v.type },   // copie pour l'affichage de la carte
     annee: parseInt(m.annee),

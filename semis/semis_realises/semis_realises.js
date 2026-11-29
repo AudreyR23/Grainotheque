@@ -56,7 +56,7 @@ const TEXTES = {
   lieuManquant: "Choisis au moins un emplacement (Où) pour un semis en pleine terre.",
  
   // Chargement
-  erreurChargement: (detail) => `Erreur de chargement: ${detail}`,
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   choixIntrouvables: (noms) => "Choix introuvables dans Grist : " + noms,
   choixNonCharges: (detail) => "Choix (Où) non chargés : " + detail,
   colonnesManquantes: (noms) => "Colonnes introuvables dans Varietes : " + noms,

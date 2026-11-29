@@ -16,8 +16,9 @@ function tableEnLignes(tableau) {
 }
 
 function listeChoix(valeur) {
-  // ChoiceList Grist : ['L', 'a', 'b'] → ['a', 'b']
-  return Array.isArray(valeur) && valeur[0] === 'L' ? valeur.slice(1) : [];
+  // ChoiceList Grist : ['L', 'a', 'b'] (fetchTable) ou ['a', 'b'] (onRecords) → ['a', 'b']
+  if (!Array.isArray(valeur)) return [];
+  return valeur[0] === 'L' ? valeur.slice(1) : valeur;
 }
 
 function normaliser(texte) {
@@ -215,6 +216,8 @@ function imprimer() {
   window.print();
 }
 
-// ===== Aperçu à l'écran : feuilles réduites à la largeur du widget =====
-new ResizeObserver(entrees => { etat.zoom = facteurZoom(entrees[0].contentRect.width); })
-  .observe(document.getElementById('appPages'));
+function suivreZoom(idZone, definir) {
+  // Aperçu à l'écran : à chaque changement de largeur de la zone, calcule le zoom et le donne à definir
+  new ResizeObserver(entrees => definir(facteurZoom(entrees[0].contentRect.width)))
+    .observe(document.getElementById(idZone));
+}

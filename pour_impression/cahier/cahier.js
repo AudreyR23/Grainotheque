@@ -1,6 +1,6 @@
 // ===== Messages (erreurs) =====
 const TEXTES = {
-  echec: (msg) => `Erreur de chargement : ${msg} (voir la console)`
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`
 };
 
 /* =============================================
@@ -47,6 +47,8 @@ Vue.createApp({
     return { etat, pluriel };
   }
 }).mount('#appPages');
+
+suivreZoom('appPages', zoom => { etat.zoom = zoom; });
 
 /* =============================================
    UTILITAIRES
@@ -119,7 +121,7 @@ function buildGrainesMap(lignes) {
       });
     }
 
-const origine = (r.Origine || []).filter(x => x !== 'L').join(', ');
+const origine = listeChoix(r.Origine).join(', ');
         map.get(v.id).sachets.push({
       origine: origine,
       sachet: r.Nb_sachets ? String(r.Nb_sachets) : '',
