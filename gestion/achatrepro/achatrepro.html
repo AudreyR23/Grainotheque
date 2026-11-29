@@ -23,8 +23,8 @@
         <button type="button" class="btn" @click="aller('appMillesime')">Nouveau millésime</button>
       </nav>
       <p v-if="etat.erreurChargement" class="texte texte--erreur texte--gras entete__message">{{ etat.erreurChargement }}</p>
+      <p v-if="etat.erreur" class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p> 
       <p v-if="etat.succes" class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
-      <p v-if="etat.erreur" class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>      
       </header>
 
     <main class="page">
@@ -53,14 +53,11 @@
       <!-- ===== Variété ===== -->
       <div id="appVariete">
       <section>
-        <div class="groupe">
           <div class="ligne ligne--entre">
             <h2>Nouvelle variété</h2>
             <button type="button" class="btn" @click="etat.varieteOuverte = !etat.varieteOuverte">{{ etat.varieteOuverte ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span></button>
           </div>
-        </div>
-        <div v-show="etat.varieteOuverte">
-        <div class="groupe">
+        <div class="formulaire" v-show="etat.varieteOuverte">
           <div class="ligne ligne--entre">
             <div class="ligne">
               <label class="texte texte--titre texte--discret" for="v-base">Modèle de base</label>
@@ -78,7 +75,6 @@
             </div>
             <button type="button" class="btn" @click="reinitialiserVariete()">Réinitialiser</button>
           </div>
-        </div>
         <p v-if="etat.bandeaux.variete" class="encart encart--succes texte texte--succes">🔗 Graines à identifier ({{ etat.bandeaux.variete.nb }} {{ pluriel(etat.bandeaux.variete.nb, 'étiquette') }}) : crée la variété, tu reviendras au millésime ensuite.</p>
 
 
@@ -251,7 +247,7 @@
 
       <!-- ===== Millésime ===== -->
       <div id="appMillesime">    
-      <section>
+      <section class="formulaire">
                 <div class="groupe">
 
         <div class="ligne ligne--entre">
@@ -269,7 +265,7 @@
         </label>
               </div>
         <div v-if="etat.issuEtiquettes" class="groupe">
-          <label class="texte texte--discret" for="m-attente">Étiquettes imprimées en attente</label>
+          <label class="texte texte--titre texte--discret" for="m-attente">Étiquettes imprimées en attente</label>
           <div class="menu">
             <button type="button" id="m-attente" class="champ champ--bouton champ--deroulant" :class="{ 'champ--vide': !libelleDe(optionsAttente, etat.ligneAttenteId) }" @click="basculerMenu('m-attente')">{{ libelleDe(optionsAttente, etat.ligneAttenteId) || '— Choisir une ligne —' }}</button>
             <ul class="menu__liste" v-show="etat.menuOuvert === 'm-attente'" @mousedown.prevent>
@@ -318,12 +314,10 @@
   v-model="etat.millesime.annee" />
           </div>
         </div>
-        <div class="groupe">      
         <div v-if="millesimesMemeAnnee.length"
                class="encart encart--info">
             <div class="texte"> <span class="texte texte--gras texte--info">Déjà {{ millesimesMemeAnnee.length }} {{ pluriel(millesimesMemeAnnee.length, 'millésime') }} {{ etat.millesime.annee }} : </span>
           <template v-for="(x, i) in millesimesMemeAnnee" :key="x.id"><template v-if="i > 0"> ; </template>{{ x.origine || 'origine ?' }}<template v-if="x.qtte"> ({{ x.qtte }} graines)</template></template>.
-</div>
 </div>
 </div>  
         <div class="groupe">
@@ -355,8 +349,6 @@
           </div>
           <p v-if="varieteVerrouillee && !etat.millesime.origine" class="texte texte--erreur texte--gras">Origine non reconnue : choisis-la à la main.</p>
         </div>
-          <div class="groupe">    
-
         <div class="ligne">
           <label class="case">
             <input type="checkbox" class="case__saisie" v-model="etat.millesime.sachet" />
@@ -367,7 +359,6 @@
             <span class="case__texte">Plante mère</span>
           </label>
         </div>
-          </div>
         <div class="grille">
         <div v-if="etat.millesime.sachet" class="groupe">
           <label class="texte texte--titre texte--discret" for="m-qtte">Quantité de graines <span class="badge badge--obligatoire">obligatoire</span></label>

@@ -18,8 +18,7 @@
     <h1>Sélection pour étiquettes</h1>
     <span class="statut"
           :class="{ 'statut--non-sauvegarde': nombreSaisies() > 0 }">
-      <template v-if="etat.message">⚠ Erreur de chargement</template>
-      <template v-else-if="!etat.charge">Chargement…</template>
+      <template v-if="!etat.charge">Chargement…</template>
       <template v-else-if="nombreSaisies() > 0">
         ● Non sauvegardé ({{ nombreSaisies() }})
       </template>
@@ -30,7 +29,7 @@
               type="button"
               class="btn btn--etape"
               @click="aller('etapeIntermediaire')">
-        À ajouter ({{ nombreSaisies() }})
+        En cours ({{ nombreSaisies() }})
       </button>
       <button type="button"
               class="btn"
@@ -38,17 +37,22 @@
         À étiqueter ({{ etat.totalEntrees }})
       </button>
     </nav>
-    <p v-if="etat.succes"
-       class="encart encart--succes texte texte--succes entete__message">
-      {{ etat.succes }}
-    </p>
+
     <p v-if="etat.message"
        class="texte texte--erreur texte--gras entete__message">
       {{ etat.message }}
     </p>
+            <p v-if="etat.erreur"
+           class="texte texte--erreur texte--gras entete__message">
+          {{ etat.erreur }}
+        </p>
+            <p v-if="etat.succes"
+       class="encart encart--succes texte texte--succes entete__message">
+      {{ etat.succes }}
+    </p>
         <div class="ligne entete__filtres">
       <input id="recherche"
-             class="champ"
+             class="champ champ--compact"
              type="search"
              placeholder="Filtrer par nom de variété…"
              autocomplete="off"
@@ -81,7 +85,7 @@
     <div id="appEnCours">
       <section id="etapeIntermediaire"
                v-show="recapAjouts().length > 0">
-        <h2>À ajouter ({{ recapAjouts().length }})</h2>
+        <h2>À enregistrer ({{ recapAjouts().length }})</h2>
         <ul class="liste-carte grille">
           <li v-for="b in recapAjouts()"
               :key="b.id"
@@ -129,10 +133,7 @@
             </button>
           </li>
         </ul>
-        <p v-if="etat.erreur"
-           class="texte texte--erreur texte--gras">
-          {{ etat.erreur }}
-        </p>
+
         <button type="button"
                 class="btn btn--enregistrer btn--grand"
                 :disabled="etat.enregistrement"

@@ -1,13 +1,5 @@
 /* ===== Outil « Sélection pour étiquettes » : seulement ce qui n'est pas dans le commun ===== */
 
-/* Recherche + filtres : l'espacement vient du parent (gap), pas des enfants */
-#appRecherche {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
 /* Petit champ du nombre, à droite, centré */
 .champ--nb {
   flex: none;

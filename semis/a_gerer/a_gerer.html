@@ -50,6 +50,16 @@
         À clôturer ({{ etat.totalFinSaison }})
       </button>
     </nav>
+    <p v-if="etat.message"
+       class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
+    <p v-if="etat.erreurs.general"
+       class="texte texte--erreur texte--gras entete__message">
+      {{ etat.erreurs.general }}
+    </p>
+            <p v-if="etat.succes"
+       class="encart encart--succes texte texte--succes entete__message">
+      {{ etat.succes }}
+    </p>
     <div class="entete__filtres">
       <input id="recherche"
              class="champ champ--compact"
@@ -86,22 +96,13 @@
         </div>
       </div>
     </div>
-    <p v-if="etat.succes"
-       class="encart encart--succes texte texte--succes entete__message">
-      {{ etat.succes }}
-    </p>
-    <p v-if="etat.message"
-       class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
-    <p v-if="etat.erreurs.general"
-       class="texte texte--erreur texte--gras entete__message">
-      {{ etat.erreurs.general }}
-    </p>
+
   </header>
 
   <main class="page">
     <div id="appEnCours">
       <section v-if="recapGermes().length || recapPlantation().length || recapMeres().length || nombreClotures() || nombreDevenirMere()">
-        <h2>En cours : pas encore enregistré</h2>
+        <h2>À enregistrer ({{ nombreSaisies() }})</h2>
 
         <div v-if="recapGermes().length">
           <h3>🔍 Germination ({{ recapGermes().length }})</h3>
@@ -253,15 +254,13 @@
             </li>
           </ul>
         </div>
-        <div class="zone-transparente">
           <button type="button"
                   class="btn btn--enregistrer btn--grand"
                   v-show="nombreSaisies() > 0"
                   :disabled="etat.enregistrement"
                   @click="enregistrerTout">
-            {{ etat.enregistrement ? 'Enregistrement…' : 'Enregistrer tout' }}
+            {{ etat.enregistrement ? 'Enregistrement…' : 'Enregistrer' }}
           </button>
-        </div>
       </section>
     </div>
 
@@ -350,8 +349,8 @@
       <h2>
         🪏 À planter (<template v-if="etat.recherche.trim()">{{ etat.listePlanter.length }} sur </template>{{ etat.totalPlanter }})
       </h2>
-      <label for="datePlantation">Date de plantation</label>
-      <div class="ligne">
+      <div class="groupe">
+      <label class="texte texte--titre texte--discret" for="datePlantation">Date de plantation</label>
         <input id="datePlantation"
                class="champ"
                type="date"
@@ -464,22 +463,17 @@
     </div>
 
     <div id="appMeres">
+<div class="ligne ligne--entre">      
       <h2>
         🌱 À contrôler (<template v-if="etat.recherche.trim()">{{ etat.listeMeres.length }} sur </template>{{ etat.totalMeres }})
       </h2>
-      <div class="ligne">
-        <label class="case">
-          <input type="checkbox"
-                 class="case__saisie"
-                 v-model="etat.controleMeres" />
-          <span class="case__texte">Contrôler les plantes mères ({{ etat.totalMeres }} à
-            contrôler)</span></label>
+        <button type="button" class="btn" @click="etat.controleMeres = !etat.controleMeres">{{ etat.controleMeres ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span></button>
+</div>
         <p v-if="etat.erreurs.meres"
            id="erreur-meres"
            class="texte texte--erreur texte--gras">
           {{ etat.erreurs.meres }}
         </p>
-      </div>
       <section v-if="etat.controleMeres">
         <div class="ligne">
           <label class="case">
@@ -602,25 +596,24 @@
       </p>
     </div>
     <div id="appFinSaison">
+      <div class="ligne ligne--entre">      
       <h2>🧹 Fin de saison</h2>
+  <button type="button" class="btn" @click="etat.finSaison = !etat.finSaison">{{ etat.finSaison ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span></button>
+</div>
       <p v-if="etat.erreurs.saison"
          id="erreur-saison"
          class="texte texte--erreur texte--gras">
         {{ etat.erreurs.saison }}
       </p>
-      <div class="ligne">
-        <label class="case">
-          <input type="checkbox"
-                 class="case__saisie"
-                 v-model="etat.finSaison" />
-          <span class="case__texte">Préparer la fin de saison ({{ etat.totalFinSaison }} {{ pluriel(etat.totalFinSaison, 'ligne') }})</span>
-        </label>
-      </div>
-      <p v-if="etat.totalClotures"
+      <section v-if="etat.finSaison">
+ <div class="ligne">
+
+        <p v-if="etat.totalClotures"
          class="texte texte--discret">
         {{ etat.totalClotures }} {{ pluriel(etat.totalClotures, 'ligne clôturée', 'lignes clôturées') }}, à supprimer dans Grist (filtre Cloture).
       </p>
-      <section v-if="etat.finSaison">
+            </div>
+
         <h3>Au jardin, à décider ({{ etat.listeAuJardin.length }})</h3>
         <ul class="liste-carte grille">
           <li v-for="s in etat.listeAuJardin"

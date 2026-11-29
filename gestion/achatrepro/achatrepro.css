@@ -37,8 +37,3 @@
   flex: 0 1 auto;    /* largeur du contenu, rétrécit si la place manque */
   margin-top: 0;
 }
-
-/* Espacement entre les groupes (ils ne sont pas dans un parent avec gap) */
-.groupe {
-  margin-bottom: 10px;
-}

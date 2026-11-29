@@ -10,8 +10,7 @@
     <header id="appEntete" class="entete">
       <h1>Numérotation des variétés</h1>
       <span class="statut" :class="{ 'statut--non-sauvegarde': nombreAttentes() > 0 }">
-        <template v-if="etat.message">⚠ Erreur de chargement</template>
-        <template v-else-if="!etat.charge">Chargement…</template>
+        <template v-if="!etat.charge">Chargement…</template>
         <template v-else-if="nombreAttentes() > 0">● Non sauvegardé ({{ nombreAttentes() }})</template>
         <template v-else>✓ À jour</template>
       </span>
@@ -21,9 +20,9 @@
         <button type="button" class="btn" @click="aller('appFiche')">Attribuer</button>
       </nav>
       <p v-if="etat.colonnesManquantes.length" class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie qu'elle existe dans Grist sous ce nom : sans elle, l'outil se tromperait.</p>
-      <p v-if="etat.succes" class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
       <p v-if="etat.message" class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
       <p v-if="etat.erreur" class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
+      <p v-if="etat.succes" class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
     </header>
 
     <main class="page">
@@ -47,8 +46,8 @@
       <div id="appAnomalies">
         <section v-if="etat.doublons.length || etat.invalides.length">
           <h2>Anomalies</h2>
-          <div class="carte__contenu encart encart--alerte">
-            <div class="texte texte--discret">À corriger dans Grist : vide (ou corrige) la cellule « N° épingle » de la variété concernée. Une variété vidée repasse dans « Variété sans numéro ».</div>
+          <div class="encart encart--alerte">
+            <div class="texte texte--discret">À corriger dans les tables</div>
             <template v-if="etat.doublons.length">
               <div class="texte texte--gras">⚠ {{ pluriel(etat.doublons.length, 'Doublon') }} ({{ etat.doublons.length }})</div>
               <div v-for="d in etat.doublons" :key="d.numero" class="texte texte--erreur texte--gras">N° {{ d.numero }} : {{ d.noms.join('  |  ') }}</div>
@@ -65,11 +64,11 @@
         <section v-if="etat.charge && etat.reutilisables.length">
           <div class="ligne ligne--entre">
             <h2>Numéros réutilisables ({{ etat.reutilisables.length }})</h2>
-            <button type="button" class="btn" @click="etat.reutilisablesOuvert = !etat.reutilisablesOuvert">{{ etat.reutilisablesOuvert ? 'Masquer' : 'Afficher' }}</button>
+            <button type="button" class="btn" @click="etat.reutilisablesOuvert = !etat.reutilisablesOuvert">{{ etat.reutilisablesOuvert ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span></button>
           </div>
           <div v-show="etat.reutilisablesOuvert">
             <p class="texte texte--discret">Variétés numérotées qui n'ont plus rien de disponible (aucun millésime, ou que des millésimes épuisés). « Libérer » vide leur numéro à l'enregistrement : il servira ensuite à une autre variété.</p>
-            <ul class="liste-carte">
+            <ul class="liste-carte grille">
               <li v-for="r in etat.reutilisables" :key="r.id" class="carte">
                 <div class="carte__contenu">
                   <div><strong>N° {{ r.numero }} : {{ r.nom }}</strong><span v-if="r.type" class="carte__type">{{ r.type }}</span></div>
@@ -84,8 +83,8 @@
       <div id="appFiche">
         <section v-if="etat.charge && !etat.colonnesManquantes.length">
           <h2>Prochain numéro à attribuer</h2>
-          <span class="pastille pastille--info">N° {{ etat.prochain.numero }}<template v-if="etat.prochain.nouveau"> (nouveau)</template></span>
-          <label for="recherche">Variété sans numéro</label></h3>
+          <span class="texte texte--titre texte--discret pastille pastille--info">N° {{ etat.prochain.numero }}<template v-if="etat.prochain.nouveau"> (nouveau)</template></span>
+          <label class="texte texte--titre texte--discret" for="recherche"> Variété sans numéro</label>
           <div class="ligne ligne--sur-champ">
             <label class="case"><input type="checkbox" class="case__saisie" v-model="etat.seulementDisponibles" /><span class="case__texte">Seulement les variétés disponibles</span></label>
           </div>
