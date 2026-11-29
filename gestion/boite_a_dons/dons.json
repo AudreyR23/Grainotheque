@@ -1,44 +1,6 @@
 {
-  "genere_le": "2026-11-29T20:43:34.040Z",
+  "genere_le": "2026-11-29T21:35:13.189Z",
   "varietes": [
-    {
-      "id": 104,
-      "nom": "Agapanthe",
-      "variete": "Bleue",
-      "description": "Caduque, rustique et surprenante, cette agapanthe de stature moyenne (80-90 cm en fleurs) porte en été des ombelles de fleurs sphériques d'un bleu soutenu sur de longues tiges presque noires. C'est une plante sans soucis, superbe en bordure de terrasse ou de massif, mais aussi en bac sur la terrasse ou le balcon.",
-      "type": "🌼 Fleurs",
-      "famille": [
-        "Florales"
-      ],
-      "exposition": "☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Jan",
-        "Fév",
-        "Déc"
-      ],
-      "semis_pleine_terre": [
-        "Sep",
-        "Oct",
-        "Nov"
-      ],
-      "recolte_floraison": [],
-      "semis_profondeur": "0.5",
-      "duree_germ": 21,
-      "temp_germ": "18°",
-      "sachets": 9
-    },
     {
       "id": 1,
       "nom": "Agastache",
@@ -169,118 +131,30 @@
       "semis_profondeur": "0.5",
       "duree_germ": 15,
       "temp_germ": "21-24°",
-      "sachets": 4
-    },
-    {
-      "id": 4,
-      "nom": "Arnica",
-      "variete": "Américaine",
-      "description": "Cette plante vivace herbacée, connue pour soigner les traumatismes, les plaies, les coupures mais aussi les rhumatismes, les courbatures et les entorses. Plus facile à cultiver que sa cousine européenne, cette espèce est une excellente alternative pour le jardinier.",
-      "type": "🌿 Arom.Méd",
-      "famille": [
-        "Méllifère",
-        "Médicinale",
-        "Vivace"
-      ],
-      "exposition": "☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "argileux",
-        "humifère",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "humide",
-        "meuble",
-        "riche"
-      ],
-      "ou_cultiver": [],
-      "infos": [],
-      "semis_sous_abris": [
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Mai",
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep"
-      ],
-      "semis_profondeur": "0.2",
-      "duree_germ": 20,
-      "temp_germ": "10-20°",
-      "sachets": 4
-    },
-    {
-      "id": 7,
-      "nom": "Artemisia",
-      "variete": "Armoise Japonaise",
-      "description": "Cette Armoise vivace peut dépasser un mètre de hauteur. C’est l'une des sources des moxas tout en étant une plante condimentaire et purificatrice car ses feuilles peuvent être utilisées en encens. C’est également une espèce extrêmement médicinale.\nAu Japon elle est appelée Yomogi, Kui-hao et Ssuk.",
-      "type": "🌿 Arom.Méd",
-      "famille": [
-        "Médicinale",
-        "Aromatique"
-      ],
-      "exposition": "☀️",
-      "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Mai",
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep"
-      ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 20,
-      "temp_germ": "20-25°",
       "sachets": 1
     },
     {
-      "id": 8,
-      "nom": "Artemisia",
-      "variete": "Cola",
-      "description": "Artémisia 'Cola' est vivace, ses jeunes pousses ont l'odeur particulière du soda connu sous le même nom. Sèches ou fraîches, elles peuvent être utilisées pour aromatiser des sauces, salades ou des plats.",
-      "type": "🌿 Arom.Méd",
+      "id": 383,
+      "nom": "Amarante à grains",
+      "variete": "New-Mexico",
+      "description": "Cette variété atteint 1,50 m de hauteur. Elle produit de magnifiques panicules de couleur rose-blanc gorgées de graines dorées.",
+      "type": "🌾 Lég-gra.",
       "famille": [
-        "Médicinale",
-        "Aromatique"
+        "Légumes à grains"
       ],
-      "exposition": "☀️",
+      "exposition": "",
       "arrosage": "💧",
       "nature_du_sol": [
         "tout"
       ],
       "qualite_du_sol": [
-        "drainé",
-        "léger",
-        "réchauffé"
+        "frais",
+        "meuble",
+        "riche"
       ],
       "ou_cultiver": [
         "PT",
-        "Pot"
+        "Serre"
       ],
       "infos": [],
       "semis_sous_abris": [
@@ -288,18 +162,64 @@
         "Avr",
         "Mai"
       ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
+      "semis_pleine_terre": [
+        "Avr",
         "Mai",
-        "Jui",
+        "Jui"
+      ],
+      "recolte_floraison": [
         "Juil",
         "Aou",
         "Sep"
       ],
       "semis_profondeur": "0.5",
-      "duree_germ": 20,
-      "temp_germ": "20-25°",
-      "sachets": 8
+      "duree_germ": 15,
+      "temp_germ": "21-24°",
+      "sachets": 3
+    },
+    {
+      "id": 384,
+      "nom": "Amarante à grains",
+      "variete": "Rodale Red Leaf",
+      "description": "Cette variété magnifique, d'un rouge foncé intense, n'est pas très grande, mais offre de très bons rendements en graines beige clair, idéales pour la cuisine, tout en étant assez précoce. Les feuilles, également comestibles, se consomment crues ou cuites. L'amarante Rodale Red Leaf s'intégrera également parfaitement dans des massifs fleuris et amènera une touche de couleur et de beauté au potager !",
+      "type": "🌾 Lég-gra.",
+      "famille": [
+        "Légumes à grains"
+      ],
+      "exposition": "",
+      "arrosage": "💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "frais",
+        "meuble",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Serre"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "semis_profondeur": "0.5",
+      "duree_germ": 15,
+      "temp_germ": "21-24°",
+      "sachets": 1
     },
     {
       "id": 243,
@@ -342,56 +262,50 @@
       "semis_profondeur": "0.5",
       "duree_germ": 30,
       "temp_germ": "25",
-      "sachets": 2
+      "sachets": 7
     },
     {
-      "id": 13,
-      "nom": "Basilic",
-      "variete": "Genovèse",
-      "description": "Cette variété italienne aux feuilles larges, brillantes et très parfumées. Son port compact peut être cultivé en pot ou en pleine terre. Indispensable dans la cuisine du sud (pour le pistou ou le pesto italien).",
-      "type": "🌿 Arom.Méd",
+      "id": 244,
+      "nom": "Aubergine",
+      "variete": "Imperial Black Beauty",
+      "description": "Cette variété ancienne produit 4 à 6 fruits en forme de grosse poire côtelée de parfois plus d’1 kg et de couleur violette, parfois noire.\nL’épiderme est exempt d’épines et la chair est tendre.",
+      "type": "🍅 Lég-fru.",
       "famille": [
-        "Aromatique",
-        "Méllifère",
-        "Médicinale"
+        "Légumes-fruits"
       ],
       "exposition": "☀️☀️",
-      "arrosage": "💧💧",
+      "arrosage": "💧💧💧",
       "nature_du_sol": [
-        "caillouteux",
-        "humifère",
-        "sableux",
-        "terreau"
+        "humifère"
       ],
       "qualite_du_sol": [
         "drainé",
-        "léger",
-        "réchauffé"
+        "réchauffé",
+        "riche"
       ],
       "ou_cultiver": [
         "PT",
-        "Pot",
         "Serre"
       ],
-      "infos": [],
+      "infos": [
+        "Ancienne"
+      ],
       "semis_sous_abris": [
+        "Fév",
         "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
+        "Avr"
       ],
       "semis_pleine_terre": [],
       "recolte_floraison": [
-        "Jui",
         "Juil",
         "Aou",
         "Sep",
         "Oct"
       ],
       "semis_profondeur": "0.5",
-      "duree_germ": 10,
-      "temp_germ": "20°",
-      "sachets": 1
+      "duree_germ": 30,
+      "temp_germ": "25",
+      "sachets": 8
     },
     {
       "id": 15,
@@ -443,6 +357,153 @@
       "sachets": 2
     },
     {
+      "id": 16,
+      "nom": "Basilic",
+      "variete": "Mammoth",
+      "description": "Cette variété produit de très grandes feuilles, pouvant atteindre la taille d’une main, légèrement gaufrées et de couleur verte allant vers le jaune. Elles exhalent un très fort parfum.",
+      "type": "🌿 Arom.Méd",
+      "famille": [
+        "Aromatique",
+        "Méllifère",
+        "Médicinale"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "caillouteux",
+        "humifère",
+        "sableux",
+        "terreau"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "léger",
+        "réchauffé"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "0.5",
+      "duree_germ": 10,
+      "temp_germ": "20°",
+      "sachets": 3
+    },
+    {
+      "id": 19,
+      "nom": "Basilic Tulsis",
+      "variete": "Kali",
+      "description": "Cette Tulsi à fleurs blanches offre des feuilles vertes pointues, légèrement allongées, au parfum citronné. Ce basilic est très réputé en Thaïlande, au Vietnam, au Cambodge, etc.\nOcimum americanum est résistant au champignon Fusarium oxysporum ssp. basilicii tout autant qu'au mildiou du basilic, Peronospora belbahrii.",
+      "type": "🌿 Arom.Méd",
+      "famille": [
+        "Aromatique",
+        "Méllifère",
+        "Médicinale"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "caillouteux",
+        "humifère",
+        "sableux",
+        "terreau"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "léger",
+        "réchauffé"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "0.5",
+      "duree_germ": 10,
+      "temp_germ": "20°",
+      "sachets": 2
+    },
+    {
+      "id": 22,
+      "nom": "Basilic Tulsis",
+      "variete": "Sacré",
+      "description": "Cette Tulsi, à port très ramifié, produit des feuilles vertes aux bords dentelés et offre un parfum et une saveur très prononcés. C'est une des plus facile à intégrer dans les jardins des zones tempérées.",
+      "type": "🌿 Arom.Méd",
+      "famille": [
+        "Aromatique",
+        "Méllifère",
+        "Médicinale"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "caillouteux",
+        "humifère",
+        "sableux",
+        "terreau"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "léger",
+        "réchauffé"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "0.5",
+      "duree_germ": 10,
+      "temp_germ": "20°",
+      "sachets": 1
+    },
+    {
       "id": 110,
       "nom": "Belles de Nuit",
       "variete": "À Fleurs Jaunes",
@@ -487,7 +548,100 @@
       "semis_profondeur": "1",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "sachets": 4
+      "sachets": 6
+    },
+    {
+      "id": 111,
+      "nom": "Belles de Nuit",
+      "variete": "À Fleurs Roses",
+      "description": "",
+      "type": "🌼 Fleurs",
+      "famille": [
+        "Florales",
+        "Médicinale",
+        "Vivace"
+      ],
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "humifère",
+        "littoral",
+        "sableux"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé"
+      ],
+      "ou_cultiver": [],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 15,
+      "temp_germ": "18-20°",
+      "sachets": 1
+    },
+    {
+      "id": 478,
+      "nom": "Belles de Nuit",
+      "variete": "À Fleurs Fuschia",
+      "description": "",
+      "type": "🌼 Fleurs",
+      "famille": [
+        "Florales",
+        "Médicinale",
+        "Vivace"
+      ],
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "humifère",
+        "littoral",
+        "sableux"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot"
+      ],
+      "infos": [
+        "H-24 tremper dans eau tiède"
+      ],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 15,
+      "temp_germ": "18-20°",
+      "sachets": 1
     },
     {
       "id": 114,
@@ -531,7 +685,7 @@
       "semis_profondeur": "0.5",
       "duree_germ": 20,
       "temp_germ": "18-25°",
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 116,
@@ -583,106 +737,6 @@
       "semis_profondeur": "1",
       "duree_germ": 15,
       "temp_germ": "13°",
-      "sachets": 1
-    },
-    {
-      "id": 117,
-      "nom": "Bourrache",
-      "variete": "À Fleurs Bleues",
-      "description": "Cette espèce mellifère, aux tiges et au feuillage recouverts de poils, produit une abondance de fleurs bleues. Les feuilles et les fleurs, crues ou cuites, se consomment comme condiment ou séchées, en infusions.\nL’apparition de tâches sur les sachets est due à l’huile contenue dans les graines.",
-      "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Médicinale",
-        "Engrais vert"
-      ],
-      "exposition": "⛅☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Avr",
-        "Mai",
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct",
-        "Nov"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 15,
-      "temp_germ": "13°",
-      "sachets": 1
-    },
-    {
-      "id": 118,
-      "nom": "Capucine Grimpante",
-      "variete": "de Lobb variée",
-      "description": "Cette capucine très vigoureuse est une plante annuelle pouvant atteindre 4 à 5 m de hauteur en peu de temps. Très florifère, elle offre des coloris vifs et variés. Elle est de culture très facile. La capucine est une plante comestible, notamment ses fleurs à la saveur doucement piquante, qui colore les salades. Elle a aussi la particularité d'attirer les pucerons.",
-      "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Médicinale"
-      ],
-      "exposition": "☀️",
-      "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Avr",
-        "Mai",
-        "Jui",
-        "Juil"
-      ],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct",
-        "Nov"
-      ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "15-25°",
       "sachets": 1
     },
     {
@@ -780,6 +834,54 @@
       "duree_germ": 15,
       "temp_germ": "10-30°",
       "sachets": 3
+    },
+    {
+      "id": 435,
+      "nom": "Carotte",
+      "variete": "Noire d’Espagne (Violette)",
+      "description": "Cette variété produit des racines allongées à l’épiderme violet presque noir et à la chair de couleur blanc-jaune. Elles offrent une texture fine ainsi qu’une excellente saveur.",
+      "type": "🥕 Lég-rac.",
+      "famille": [
+        "Légumes-racines"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "caillouteux",
+        "calcaire",
+        "sableux"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "pauvre",
+        "réchauffé",
+        "sec"
+      ],
+      "ou_cultiver": [
+        "PT"
+      ],
+      "infos": [],
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "semis_profondeur": "0.5",
+      "duree_germ": 15,
+      "temp_germ": "10-30°",
+      "sachets": 2
     },
     {
       "id": 247,
@@ -973,51 +1075,6 @@
       "sachets": 13
     },
     {
-      "id": 126,
-      "nom": "Coquelicot",
-      "variete": "",
-      "description": "",
-      "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Aromatique",
-        "Méllifère",
-        "Médicinale"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "frais"
-      ],
-      "ou_cultiver": [],
-      "infos": [],
-      "semis_sous_abris": [
-        "Mar",
-        "Avr",
-        "Aou",
-        "Sep"
-      ],
-      "semis_pleine_terre": [
-        "Avr",
-        "Mai",
-        "Aou",
-        "Sep"
-      ],
-      "recolte_floraison": [
-        "Mai",
-        "Jui",
-        "Juil"
-      ],
-      "semis_profondeur": "0",
-      "duree_germ": 28,
-      "temp_germ": "15-20°",
-      "sachets": 4
-    },
-    {
       "id": 25,
       "nom": "Coriandre",
       "variete": "Coriandrum Sativum",
@@ -1116,10 +1173,10 @@
       "sachets": 1
     },
     {
-      "id": 131,
+      "id": 133,
       "nom": "Cosmos",
-      "variete": "Candy Stripe",
-      "description": "Cette variété, au feuillage découpé et aux tiges dressées, offre une abondance de fleurs, blanc rosé, ourlées de rouge. À l’automne, les oiseaux viennent se régaler des fleurs montées en graines.",
+      "variete": "Orange",
+      "description": "Cette variété au feuillage découpé produit, jusqu’aux gelées, une abondance de fleurs lumineuses de couleur jaune et orange. Les fleurs laissées à sécher sur pied en automne offrent des graines très appréciées des oiseaux.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -1164,7 +1221,7 @@
       "semis_profondeur": "0.5",
       "duree_germ": 30,
       "temp_germ": "20-25°",
-      "sachets": 4
+      "sachets": 1
     },
     {
       "id": 134,
@@ -1215,7 +1272,7 @@
       "semis_profondeur": "0.5",
       "duree_germ": 30,
       "temp_germ": "20-25°",
-      "sachets": 1
+      "sachets": 3
     },
     {
       "id": 219,
@@ -1314,7 +1371,7 @@
       "semis_profondeur": "2",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "sachets": 4
+      "sachets": 3
     },
     {
       "id": 260,
@@ -1342,53 +1399,6 @@
         "Ancienne",
         "Tardive"
       ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct",
-        "Nov"
-      ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
-      "sachets": 1
-    },
-    {
-      "id": 263,
-      "nom": "Courge Maxima",
-      "variete": "Potimarron",
-      "description": "",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️",
-      "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "lourd",
-        "meuble",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -1510,56 +1520,7 @@
       "semis_profondeur": "2",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "sachets": 3
-    },
-    {
-      "id": 274,
-      "nom": "Courge Pepo",
-      "variete": "Baby Pam",
-      "description": "Cette variété produit des fruits sphériques pouvant atteindre 10 cm de diamètre et peser jusqu’à 2 kg. Leur épiderme orange très légèrement côtelé renferme une chair douce et sèche appréciée en pâtisserie.\nLa variété est souvent utilisée pour sculpter et peindre mais aussi pour les pâtisseries.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️",
-      "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct",
-        "Nov"
-      ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
-      "sachets": 3
+      "sachets": 6
     },
     {
       "id": 275,
@@ -1608,7 +1569,7 @@
       "semis_profondeur": "2",
       "duree_germ": 15,
       "temp_germ": "18-20°",
-      "sachets": 1
+      "sachets": 2
     },
     {
       "id": 277,
@@ -1867,24 +1828,104 @@
       "sachets": 1
     },
     {
-      "id": 576,
-      "nom": "GRaines de pimthe",
-      "variete": "test",
-      "description": "",
-      "type": "🌼 Fleurs",
-      "famille": [],
-      "exposition": "",
-      "arrosage": "",
-      "nature_du_sol": [],
-      "qualite_du_sol": [],
-      "ou_cultiver": [],
+      "id": 222,
+      "nom": "Cresson de Pará",
+      "variete": "Lemon Drops",
+      "description": "Cette variété ancienne, à port étalé, produit des feuilles vertes, arrondies et allongées et des fleurs jaunes. Feuilles et fleurs peuvent se consommer crues ou cuites. La saveur piquante et analgésique disparaît à la cuisson.",
+      "type": "🥬 Lég-feu.",
+      "famille": [
+        "Légumes-feuilles",
+        "Aromatique",
+        "Médicinale"
+      ],
+      "exposition": "⛅",
+      "arrosage": "💧💧💧",
+      "nature_du_sol": [
+        "humifère"
+      ],
+      "qualite_du_sol": [
+        "humide",
+        "léger"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
       "infos": [],
-      "semis_sous_abris": [],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [],
-      "semis_profondeur": "",
-      "duree_germ": null,
-      "temp_germ": "",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "0.2",
+      "duree_germ": 5,
+      "temp_germ": "18°",
+      "sachets": 1
+    },
+    {
+      "id": 33,
+      "nom": "Guimauve",
+      "variete": "Althea Officinalis",
+      "description": "Cette espèce vivace produit de très belles fleurs blanches teintées de rose ainsi que des feuilles et des racines riches en mucilages.",
+      "type": "🌿 Arom.Méd",
+      "famille": [
+        "Aromatique",
+        "Médicinale",
+        "Vivace"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "nature_du_sol": [
+        "calcaire",
+        "humifère",
+        "sableux"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "semis_pleine_terre": [
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "semis_profondeur": "0.5",
+      "duree_germ": 25,
+      "temp_germ": "20-25°",
       "sachets": 4
     },
     {
@@ -1979,6 +2020,50 @@
       "sachets": 3
     },
     {
+      "id": 302,
+      "nom": "Haricot Mangetout",
+      "variete": "Major",
+      "description": "Gousses fines, charnues, jaunes d'or de 16 à 18 cm de long, grains noirs. A utiliser en frais, conserves et congélation.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT"
+      ],
+      "infos": [
+        "Nain"
+      ],
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "3",
+      "duree_germ": 12,
+      "temp_germ": "16-25°",
+      "sachets": 2
+    },
+    {
       "id": 305,
       "nom": "Haricot Mangetout",
       "variete": "Roi des Belges",
@@ -2023,6 +2108,53 @@
       "duree_germ": 12,
       "temp_germ": "16-25°",
       "sachets": 2
+    },
+    {
+      "id": 147,
+      "nom": "Ipomée",
+      "variete": "Star Of Yelta",
+      "description": "Cette variété de grande amplitude offre des fleurs de couleur violet foncé avec une étoile rose fusionnant en un cœur blanc.",
+      "type": "🌼 Fleurs",
+      "famille": [
+        "Florales",
+        "Méllifère"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "nature_du_sol": [
+        "humifère",
+        "sableux"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 20,
+      "temp_germ": "18-20°",
+      "sachets": 1
     },
     {
       "id": 391,
@@ -2151,6 +2283,55 @@
       "sachets": 3
     },
     {
+      "id": 309,
+      "nom": "Melon",
+      "variete": "Petit Gris de Rennes",
+      "description": "Cette très ancienne variété produit une abondance de fruits de type “Sucrin”, d’environ 1 kg, à l’épiderme de couleur ocre et grossièrement dentelé. Leur chair orange offre une saveur parfumée et très appréciée.\nCette variété présente une croissance vigoureuse.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "nature_du_sol": [
+        "calcaire",
+        "humifère"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "léger",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Serre"
+      ],
+      "infos": [
+        "Ancienne",
+        "Précoce"
+      ],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1.5",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 6
+    },
+    {
       "id": 310,
       "nom": "Melon",
       "variete": "Vert d’Espagne",
@@ -2241,6 +2422,47 @@
       "sachets": 1
     },
     {
+      "id": 57,
+      "nom": "Menthe",
+      "variete": "Pomme",
+      "description": "Aromatique, vivace, vigoureuse, aux racines traçantes, ses feuilles sont ovales, vertes, dentées, au parfum de pomme, elles sont utilisées en cuisine pour sauces, crèmes, gelées, salades de fruits.",
+      "type": "🌿 Arom.Méd",
+      "famille": [
+        "Aromatique"
+      ],
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧💧",
+      "nature_du_sol": [],
+      "qualite_du_sol": [
+        "drainé",
+        "léger"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Jan",
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "0.5",
+      "duree_germ": 20,
+      "temp_germ": "20°",
+      "sachets": 1
+    },
+    {
       "id": 158,
       "nom": "Oeillet de Chine",
       "variete": "Siberian Blues",
@@ -2275,7 +2497,7 @@
       "semis_profondeur": "0.5",
       "duree_germ": 14,
       "temp_germ": "18-22°",
-      "sachets": 1
+      "sachets": 3
     },
     {
       "id": 62,
@@ -2428,7 +2650,7 @@
       "semis_profondeur": "1",
       "duree_germ": 30,
       "temp_germ": "18-20°",
-      "sachets": 1
+      "sachets": 2
     },
     {
       "id": 318,
@@ -2548,6 +2770,50 @@
       "semis_profondeur": "0.5",
       "duree_germ": 10,
       "temp_germ": "20°",
+      "sachets": 2
+    },
+    {
+      "id": 321,
+      "nom": "Pois gourmand",
+      "variete": "Géant Suisse",
+      "description": "",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "humifère"
+      ],
+      "qualite_du_sol": [
+        "frais",
+        "léger",
+        "meuble"
+      ],
+      "ou_cultiver": [
+        "PT"
+      ],
+      "infos": [
+        "Ancienne",
+        "Mi-Saison"
+      ],
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "recolte_floraison": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "semis_profondeur": "2-3",
+      "duree_germ": 10,
+      "temp_germ": "10-15°",
       "sachets": 1
     },
     {
@@ -2594,7 +2860,7 @@
       "semis_profondeur": "0.5",
       "duree_germ": 15,
       "temp_germ": "20-30",
-      "sachets": 1
+      "sachets": 5
     },
     {
       "id": 325,
@@ -2688,7 +2954,7 @@
       "semis_profondeur": "0.5",
       "duree_germ": 15,
       "temp_germ": "20-30",
-      "sachets": 1
+      "sachets": 6
     },
     {
       "id": 68,
@@ -2697,7 +2963,6 @@
       "description": "Cette espèce vivace de Réglisse est originaire du Yunnan, en Chine. Les gousses de graines sont très ornementales et de couleur rouge. Les fleurs lilas s’épanouissent sur des plantes de plus d’1 mètre de hauteur.\nC’est une plante très réputée dans la Pharmacopée Chinoise Traditionnelle.",
       "type": "🌿 Arom.Méd",
       "famille": [
-        "/",
         "Aromatique",
         "Médicinale",
         "Vivace"
@@ -2735,7 +3000,51 @@
       "semis_profondeur": "1",
       "duree_germ": 21,
       "temp_germ": "15-18°",
-      "sachets": 6
+      "sachets": 8
+    },
+    {
+      "id": 73,
+      "nom": "Sarriette",
+      "variete": "Des Montagnes",
+      "description": "Cette espèce vivace produit des feuilles plus aromatiques que la sarriette commune. Elles s’utilisent comme condiment pour rehausser de nombreux plats et pour faciliter la digestion. La sarriette préfère les sols calcaires, bien drainés et pas trop riches.\n\nSon odeur éloigne les pucerons et les moustiques.",
+      "type": "🌿 Arom.Méd",
+      "famille": [
+        "Aromatique",
+        "Méllifère",
+        "Médicinale",
+        "Vivace"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "léger"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "0.5",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 2
     },
     {
       "id": 169,
@@ -2786,7 +3095,7 @@
       "semis_profondeur": "0.2",
       "duree_germ": 21,
       "temp_germ": "15-20°",
-      "sachets": 1
+      "sachets": 2
     },
     {
       "id": 415,
@@ -2971,7 +3280,7 @@
       "semis_profondeur": "1-2",
       "duree_germ": 7,
       "temp_germ": "20°",
-      "sachets": 1
+      "sachets": 3
     },
     {
       "id": 174,
@@ -3024,6 +3333,56 @@
       "sachets": 1
     },
     {
+      "id": 571,
+      "nom": "Souci",
+      "variete": "Mélange",
+      "description": "Flashback Mix, Solar Flashback Mix, Strawberry Blonde, Resina",
+      "type": "🌼 Fleurs",
+      "famille": [
+        "Florales",
+        "Méllifère",
+        "Médicinale",
+        "Tinctoriale"
+      ],
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "léger"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "semis_profondeur": "1-2",
+      "duree_germ": 7,
+      "temp_germ": "20°",
+      "sachets": 2
+    },
+    {
       "id": 178,
       "nom": "Stachys",
       "variete": "Byzantina",
@@ -3064,7 +3423,7 @@
       "semis_profondeur": "0.2",
       "duree_germ": 21,
       "temp_germ": "10-20°",
-      "sachets": 3
+      "sachets": 8
     },
     {
       "id": 182,
@@ -3102,58 +3461,7 @@
       "semis_profondeur": "0.5-1",
       "duree_germ": 20,
       "temp_germ": "18-20°",
-      "sachets": 1
-    },
-    {
-      "id": 183,
-      "nom": "Tagète",
-      "variete": "Rose d’Inde jaune",
-      "description": "",
-      "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Médicinale",
-        "Tinctoriale"
-      ],
-      "exposition": "☀️",
-      "arrosage": "💧",
-      "nature_du_sol": [
-        "argileux",
-        "calcaire",
-        "humifère",
-        "terreau"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "0.5-1",
-      "duree_germ": 20,
-      "temp_germ": "18-20°",
-      "sachets": 1
+      "sachets": 2
     },
     {
       "id": 184,
@@ -3191,7 +3499,7 @@
       "semis_profondeur": "0.5-1",
       "duree_germ": 20,
       "temp_germ": "18-20°",
-      "sachets": 1
+      "sachets": 2
     },
     {
       "id": 185,
@@ -3229,13 +3537,13 @@
       "semis_profondeur": "0.5-1",
       "duree_germ": 20,
       "temp_germ": "18-20°",
-      "sachets": 5
+      "sachets": 7
     },
     {
-      "id": 340,
+      "id": 341,
       "nom": "Tomate",
-      "variete": "Ananas (Bigarée)",
-      "description": "Cette très ancienne variété offre des fruits de type “chair de bœuf”, pouvant atteindre 1 kg. Leur épiderme jaune marbré de rouge renferme une chair très ferme rappelant celle de l’ananas.\nLes fruits contiennent peu de graines et leur saveur est riche et douce avec une légère acidité. Le feuillage rappelle celui de la pomme de terre.",
+      "variete": "Bosque Blue",
+      "description": "Cette variété offre une abondance de fruits de 60 à 90 g, qui se teintent d’indigo grâce à la présence d’anthocyanes, de puissants anti-oxydants. Leur saveur est très appréciée. Cette variété atteint environ 2 m de hauteur.\nElle est issue d’un croisement entre la tomate “Blue” de l’Université d'Oregon et la variété “Amy’s Sugar Gem”.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -3256,8 +3564,7 @@
         "Serre"
       ],
       "infos": [
-        "Ancienne",
-        "Tardive"
+        "Mi-Saison"
       ],
       "semis_sous_abris": [
         "Fév",
@@ -3275,7 +3582,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 1
+      "sachets": 2
     },
     {
       "id": 342,
@@ -3320,7 +3627,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 3
+      "sachets": 6
     },
     {
       "id": 344,
@@ -3414,51 +3721,6 @@
       "sachets": 4
     },
     {
-      "id": 346,
-      "nom": "Tomate",
-      "variete": "Green Zebra",
-      "description": "Cette variété, vigoureuse et très productive, offre de nombreux petits fruits ronds d’environ 90 g, verts zébrés de jaune vert clair, à la chair vert émeraude de saveur douce et relevée à la fois.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "sachets": 1
-    },
-    {
       "id": 347,
       "nom": "Tomate",
       "variete": "Grégori Altaï (Rose)",
@@ -3501,7 +3763,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 3
+      "sachets": 6
     },
     {
       "id": 348,
@@ -3546,7 +3808,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 4
+      "sachets": 2
     },
     {
       "id": 350,
@@ -3638,7 +3900,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 1
+      "sachets": 3
     },
     {
       "id": 354,
@@ -3681,7 +3943,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 1
+      "sachets": 5
     },
     {
       "id": 355,
@@ -3770,7 +4032,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 3
+      "sachets": 7
     },
     {
       "id": 358,
@@ -3860,7 +4122,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 2
+      "sachets": 3
     },
     {
       "id": 361,
@@ -3903,7 +4165,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 4
+      "sachets": 9
     },
     {
       "id": 362,
@@ -3946,7 +4208,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 363,
@@ -3989,7 +4251,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 365,
@@ -4034,95 +4296,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 2
-    },
-    {
-      "id": 366,
-      "nom": "Tomate-cerise",
-      "variete": "Green Doctors Frosted",
-      "description": "Cette variété très vigoureuse offre des “tomates-cerises” de couleur vert clair à l’épiderme transparent et à la saveur très riche.\nC’est une mutation de la variété de tomate-cerise “Green Doctors”, elle-même une mutation de la variété “Dr. Carolyn”.",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 1
-    },
-    {
-      "id": 369,
-      "nom": "Tomate-cerise",
-      "variete": "Grosses rouges",
-      "description": "",
-      "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
-      "sachets": 2
     },
     {
       "id": 370,
@@ -4213,7 +4387,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 4
+      "sachets": 6
     },
     {
       "id": 372,
@@ -4256,7 +4430,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 2
+      "sachets": 6
     },
     {
       "id": 373,
@@ -4301,7 +4475,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 6
+      "sachets": 7
     },
     {
       "id": 375,
@@ -4347,6 +4521,52 @@
       "sachets": 5
     },
     {
+      "id": 376,
+      "nom": "Tomate-cerise",
+      "variete": "Piennolo Del Vesuvio",
+      "description": "Cette très ancienne variété offre une abondance de grappes de “tomates-cerises” de 20 à 30 g en forme de poires se terminant par un téton. C’est une tomate à sécher.",
+      "type": "🍅 Lég-fru.",
+      "famille": [
+        "Légumes-fruits"
+      ],
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé",
+        "riche"
+      ],
+      "ou_cultiver": [
+        "PT",
+        "Pot",
+        "Serre"
+      ],
+      "infos": [
+        "Ancienne",
+        "Mi-Saison"
+      ],
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1",
+      "duree_germ": 10,
+      "temp_germ": "20-25°",
+      "sachets": 4
+    },
+    {
       "id": 377,
       "nom": "Tomate-cerise",
       "variete": "Poire Jaune",
@@ -4390,7 +4610,7 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 4
+      "sachets": 8
     },
     {
       "id": 378,
@@ -4433,13 +4653,13 @@
       "semis_profondeur": "1",
       "duree_germ": 10,
       "temp_germ": "20-25°",
-      "sachets": 2
+      "sachets": 4
     },
     {
-      "id": 187,
+      "id": 189,
       "nom": "Tournesol",
-      "variete": "",
-      "description": "",
+      "variete": "Irish Eyes",
+      "description": "Cette variété offre, sur une tige fine et dressée, une abondance de fleurs aux pétales jaunes et pointus ainsi qu’au cœur vert. Elle convient parfaitement à la culture en pot et est appréciée pour la confection de bouquets.\nLes pétales des fleurs agrémentent les salades et les graines sont très appréciées des oiseaux.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -4478,7 +4698,142 @@
       "semis_profondeur": "3",
       "duree_germ": 21,
       "temp_germ": "20-25°",
-      "sachets": 6
+      "sachets": 1
+    },
+    {
+      "id": 191,
+      "nom": "Tournesol",
+      "variete": "Selma Sun",
+      "description": "Les tiges très ramifiées de cette variété portent de 6 à 30 fleurs de 5 à 10 cm de diamètre. Elles offrent une diversité de couleur allant du jaune à l’orange en passant par le brun, le jaune et le vert et font d’excellentes fleurs à couper.\nLes pétales des fleurs agrémentent les salades et les graines sont très appréciées des oiseaux.",
+      "type": "🌼 Fleurs",
+      "famille": [
+        "Florales",
+        "Méllifère",
+        "Engrais vert"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé"
+      ],
+      "ou_cultiver": [
+        "PT"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "3",
+      "duree_germ": 21,
+      "temp_germ": "20-25°",
+      "sachets": 1
+    },
+    {
+      "id": 192,
+      "nom": "Tournesol",
+      "variete": "Velvet Queen",
+      "description": "Cette variété peut atteindre 3,50 m de hauteur. Ses tiges teintées sont abondamment ramifiées et portent de nombreuses fleurs de couleur rouge dont le cœur rouge-noir est entouré d’un anneau plus clair.\nLes pétales des fleurs agrémentent les salades et les graines sont très appréciées des oiseaux.",
+      "type": "🌼 Fleurs",
+      "famille": [
+        "Florales",
+        "Méllifère",
+        "Engrais vert"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "réchauffé"
+      ],
+      "ou_cultiver": [
+        "PT"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "3",
+      "duree_germ": 21,
+      "temp_germ": "20-25°",
+      "sachets": 1
+    },
+    {
+      "id": 422,
+      "nom": "Tournesol à grains",
+      "variete": "Lyng’s California Greystripe",
+      "description": "Cette variété atteint 2 m de hauteur. Elle produit une tige dressée et épaisse portant une fleur unique de 25 cm de diamètre aux longs pétales jaune d’or et au cœur brun et bombé offrant une abondance de graines rayées.\nLes pétales des fleurs agrémentent les salades et les graines sont très appréciées des oiseaux.",
+      "type": "🌾 Lég-gra.",
+      "famille": [
+        "Légumes à grains"
+      ],
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "nature_du_sol": [
+        "tout"
+      ],
+      "qualite_du_sol": [
+        "drainé",
+        "frais",
+        "meuble",
+        "réchauffé"
+      ],
+      "ou_cultiver": [
+        "PT"
+      ],
+      "infos": [],
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_profondeur": "1-2",
+      "duree_germ": 14,
+      "temp_germ": "18-20°",
+      "sachets": 4
     },
     {
       "id": 197,
@@ -4523,7 +4878,7 @@
       "semis_profondeur": "1-3",
       "duree_germ": 20,
       "temp_germ": "4°",
-      "sachets": 4
+      "sachets": 3
     },
     {
       "id": 198,

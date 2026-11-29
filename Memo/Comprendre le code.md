@@ -1,8 +1,8 @@
 # Comprendre le code (mémo à cocher)
 
-> Fusion du 29/11/2026 de « Lire une fonction JS » et de « Notions à comprendre ».
+> Fusion du 29/11/2026 de « Lire une fonction JS » et de « Notions à comprendre ». Complété le 29/11 avec les notions de la refonte de la Boîte à dons (marquées 🆕 📦).
 > Les notions de l'ancienne version (avant Vue : `createElement`, `className`, `sessionStorage`, `BroadcastChannel`…) ont été retirées : elles ne servent plus dans les outils.
-> 🔁 = notion qui a demandé plusieurs explications, à relire jusqu'à ce que ce soit clair. 🆕 = appris le 29/11.
+> 🔁 = notion qui a demandé plusieurs explications, à relire jusqu'à ce que ce soit clair. 🆕 = appris le 29/11. 📦 = vu avec la Boîte à dons.
 > À relire avec le code sous les yeux. Les règles de mes outils sont dans `memo_des conventions.md` ; ici, c'est le « pourquoi ».
 
 ---
@@ -77,6 +77,7 @@ chercher(optionsVarietes.value, saisie, o => o.libelle);
 - [ ] **`&&` s'arrête au premier faux.**
 - [ ] **`||` remplace aussi un 0 ou un texte vide ; `??` seulement l'absence.** Pour un nombre où 0 a un sens, préférer `??`.
 - [ ] 🔁 **`a.mil?.germination ?? -1`** : « la germination de `mil` ; si `mil` n'existe pas ou si la valeur est vide, -1 ». Sans `?.`, une variété sans graines fait planter.
+- [ ] 🆕 📦 **`!!x`** (deux points d'exclamation) : transforme n'importe quoi en vrai ou faux. `!!navigator.share` = « le téléphone sait-il partager ? » → `true` ou `false`.
 
 ### Choisir en une ligne : le ternaire
 
@@ -85,9 +86,10 @@ chercher(optionsVarietes.value, saisie, o => o.libelle);
 ### Valeurs particulières
 
 - [ ] **`null`** : « vide », écrit exprès (une date absente, un champ Grist vide). Pour qu'une colonne Grist reste vide, envoyer `null` : sans ça, Grist met 0 (et `Info_germination` conclut « NG »).
-- [ ] 🔁 **`undefined`** : « n'existe pas ». Une propriété mal nommée ou une colonne Grist renommée donne `undefined`, **sans aucune erreur** : l'outil se trompe en silence.
+- [ ] 🔁 **`undefined`** : « n'existe pas ». Une propriété mal nommée ou une colonne Grist renommée donne `undefined`, **sans aucune erreur** : l'outil se trompe en silence. 📦 Exemple vécu : une page neuve avec un ancien `dons.json` affiche « undefined sachets ».
 - [ ] **`NaN`** : « pas un nombre » (`parseInt("or.")`). Pour une saisie, utiliser `entierOuNull` du commun, plus strict.
 - [ ] **Tester le type** : une formule Grist peut renvoyer un nombre **ou** un texte (`Annees_sans_test` : `2` ou « Jamais testé ») → `typeof a === 'number'`. Pour un booléen Grist, `=== true` évite de confondre `true`, `null` et `0`.
+- [ ] 🆕 📦 **0, `''`, `null`, `undefined` comptent pour « faux »** dans une condition. C'est voulu dans `mois: 0` (= tous les mois) : `!etat.mois` est vrai, et le filtre laisse tout passer. Piège inverse : si 0 était un vrai choix, il faudrait écrire `etat.mois === null`.
 
 ## 3. Listes, objets, boucles
 
@@ -103,10 +105,14 @@ for (const b of lignesGermes) {
 - [ ] **`const`** : la valeur ne change plus dans le bloc. **`let`** : elle peut changer.
 - [ ] **`[ … ]`** : une **liste** (ordonnée). **`{ Nom: valeur }`** : un **objet** (paires nom : valeur).
 - [ ] **`liste.push(x)`** ajoute à la fin. **`...autreListe`** (trois points) ajoute les éléments un par un.
+- [ ] 🆕 📦 **Les trois points marchent aussi pour un objet** : `{ ...v, recherche: '…' }` = « une copie de tous les champs de `v`, plus `recherche` ». C'est ainsi que `preparerVariete` garde tout ce que contient `dons.json` et y ajoute ce que la page calcule.
 - [ ] **`Map`** : un fichier rangé par numéro, `.get(12)` va chercher la fiche 12. **`Set`** : seulement « présent / absent » (`.add`, `.has`). Vue ne suit pas les `Map` : les listes affichées sont recopiées dans `etat`.
+- [ ] 🆕 📦 **`Map` ou objet ?** Pour une correspondance que l'écran doit suivre (la sélection `{ 104: 2, 15: 1 }` = « 2 sachets de la variété 104 »), un **objet** dans `etat` : Vue le suit. `etat.selection[104] = 3` change la valeur, `delete etat.selection[104]` la retire, et l'écran se redessine. Une `Map` reste pour les données qu'on ne fait que consulter (`varietesParId`).
+- [ ] 🆕 📦 **Parcourir un objet** : `Object.keys(o)` = la liste des noms (les ids), `Object.values(o)` = la liste des valeurs (les nombres), `Object.entries(o)` = la liste des paires `[id, nombre]`. On compte avec `.length` et on additionne avec `.reduce((somme, n) => somme + n, 0)`.
+- [ ] 🆕 📦 **Retirer les doublons** : `[...new Set(liste)]`. Le `Set` ne garde chaque valeur qu'une fois, les trois points le remettent en liste (dans l'ordre d'origine). Utilisé par le générateur pour « Aromatique » en double.
 - [ ] **Vider avant de recharger** : une fonction qui recharge commence par `.clear()` sur chaque `Map`, sinon d'anciennes valeurs restent.
 - [ ] **`if (…)` sans accolades** : permis pour **une** instruction (jusqu'au `;`). Deux instructions → `{ }`.
-- [ ] **Déstructuration** : `for (const { v, mil } of lignes)` sort directement les champs. Un champ oublié au `push` vaut `undefined` ici.
+- [ ] **Déstructuration** : `for (const { v, mil } of lignes)` sort directement les champs. Un champ oublié au `push` vaut `undefined` ici. 📦 Aussi avec des paires : `for (const [id, nombre] of Object.entries(o))`.
 - [ ] **Trier** : la fonction de tri renvoie un nombre (négatif : a avant b). `(gb - ga) || parNom` = « par germination décroissante, puis par nom ». Pour du texte français : `localeCompare(b, 'fr')`.
 - [ ] 🔁 **Deux objets qui portent les mêmes noms** : `b.germes` (ce que tu viens de taper) ≠ `s.germes` (ce qui est dans Grist). Toujours se demander **d'où vient** l'objet.
 
@@ -118,6 +124,7 @@ for (const b of lignesGermes) {
 - [ ] **Référence = id de ligne** : dans `Semis.Millesime`, on écrit l'**id** de la ligne de `Millesimes`, pas l'année.
 - [ ] **Avant d'écrire une valeur, se demander quelle formule la lit** (`Epuise`, `Info_germination`…).
 - [ ] **`async` / `await`** : la lecture et l'écriture prennent du temps ; `await` attend la fin avant de continuer. Une erreur dans une chaîne `.then(...)` bloque tout ce qui suit.
+- [ ] 🆕 📦 **`try { … } catch { … } finally { … }`** : `finally` s'exécute **dans tous les cas**, réussite ou erreur. On y remet `etat.enCours = false` : le bouton « Générer » ne reste jamais grisé.
 
 ### Les deux façons dont Grist envoie les données
 
@@ -126,19 +133,32 @@ for (const b of lignesGermes) {
 - [ ] **Dates** : Grist compte en secondes depuis 1970, à minuit UTC. JavaScript compte les mois de 0 à 11, d'où `getMonth() + 1`. Une période se compare « début inclus, fin exclue ».
 - [ ] **« Données » d'un widget** = la table dont il reçoit les lignes ; **« Sélectionner par »** = le lien avec un autre widget. Deux réglages distincts, à vérifier avant de soupçonner le code.
 
+## 4 bis. 🆕 📦 Hors de Grist : lire un fichier, mémoriser, copier (Boîte à dons)
+
+- [ ] **`fetch('./dons.json')`** va chercher un fichier à côté de la page. `reponse.ok` est faux si le fichier n'existe pas (404) : on lance alors soi-même une erreur avec `throw new Error(TEXTES.fichierIntrouvable(...))`, et le `catch` l'affiche. `await reponse.json()` transforme le texte en objets JavaScript.
+- [ ] **`?v=' + Date.now()`** ajoute un nombre différent à chaque visite : le navigateur croit que c'est un autre fichier et ne ressert jamais une vieille copie gardée en mémoire.
+- [ ] **JSON = du texte qui décrit des listes et des objets.** `JSON.stringify(objet)` → texte (pour enregistrer ou télécharger) ; `JSON.parse(texte)` → objet (pour relire). `JSON.stringify(x, null, 2)` met des retraits pour qu'on puisse le lire.
+- [ ] **`localStorage`** : une petite mémoire du navigateur, propre à **une adresse** (Live Server et GitHub Pages ont chacun la leur). On y range du texte : `setItem(cle, JSON.stringify(...))`, `JSON.parse(getItem(cle) || '{}')`. Toujours dans un `try` / `catch` : en navigation privée, il peut refuser, et la page doit continuer.
+- [ ] 🔁 **Les ids deviennent du texte** une fois enregistrés : `{ 104: 2 }` relu donne la clé `"104"`. D'où `Number(id)` avant de chercher la variété dans une `Map` (`map.get("104")` ne trouve pas `104`).
+- [ ] **Une date en texte ISO** (`"2026-11-29T13:10:12Z"`) : `Date.parse(...)` la transforme en millisecondes ; `/ 1000` donne les secondes qu'attend `dateAffichee`.
+- [ ] **Télécharger un fichier fabriqué par le JS** : `new Blob([texte])` emballe le texte, `URL.createObjectURL(blob)` lui donne une adresse temporaire, et un lien `<a :href="etat.lien" download="dons.json">` du HTML la télécharge. `URL.revokeObjectURL` libère l'ancienne adresse.
+- [ ] **Copier et partager** : `navigator.clipboard.writeText(texte)` et `navigator.share({ text })` peuvent **refuser** (adresse non sécurisée, partage annulé) : toujours avec `await` dans un `try` / `catch`. `navigator.share` n'existe pas sur la plupart des PC : on teste avant d'afficher le bouton.
+
 ## 5. Ce qu'on peut renommer, ou pas
 
 | Sorte de nom | Exemples | Renommer ? |
 |---|---|---|
 | Mots du langage | `function`, `return`, `if`, `for`, `const`, `null` | **Jamais** |
-| Noms du navigateur | `.push`, `.get`, `.filter`, `parseInt` | **Jamais** |
+| Noms du navigateur | `.push`, `.get`, `.filter`, `parseInt`, `localStorage`, `fetch` | **Jamais** |
 | Noms fixés par Grist | `"UpdateRecord"`, `"AddRecord"` | **Jamais** |
 | Tables et colonnes Grist | `"Semis"`, `s.Nb_etiquettes` | Seulement si Grist change, et **partout** |
+| Champs de `dons.json` | `v.semis_sous_abris`, `v.sachets` | Oui, mais **dans le générateur et la page à la fois**, puis republier le fichier |
 | Paramètres, variables locales | `s`, `b`, `annee` | Oui, dans le bloc seulement |
 | Noms de fonctions | `casFinSaison` | Oui, **partout** : JS, HTML, `return` de la zone |
 | Propriétés préparées par l'outil | `s.plantes`, `b.germes` | Oui, **partout** : là où elles sont créées et là où elles sont lues |
 | Codes renvoyés | `"etiquettes"` | Oui, **partout** : le JS et le HTML les comparent |
 | Clés de `TEXTES` | `TEXTES.erreurChargement` | Oui, **partout** : 🆕 voir ci-dessous |
+| Clé du `localStorage` | `'boite_a_dons'` | Oui, mais la mémoire enregistrée sous l'ancienne clé est perdue pour tout le monde |
 
 - [ ] **Les noms de colonnes Grist ne sont écrits qu'à un endroit** (`chargerSemis`…) : c'est là qu'ils deviennent des noms de l'outil. Une colonne renommée se corrige là.
 - [ ] **Avant un renommage** : Ctrl+Maj+F sur l'ancien nom, noter le nombre. Après : 0 pour l'ancien, le même nombre pour le nouveau.
@@ -154,6 +174,8 @@ for (const b of lignesGermes) {
   3. dans chaque outil, supprimer la copie locale et appeler la fonction commune ;
   4. tester chaque outil, puis Ctrl+Maj+F : l'ancien nom ne doit plus apparaître.
 - [ ] **Ça ne vaut pas toujours le coup** : une fonction d'une ligne, ou une « façon de faire » (les menus), se laisse dans l'outil. On fusionne quand le gain est réel.
+- [ ] 🆕 📦 **Exemple vécu : `basculerDans`** était dans Achat-repro ; la Boîte à dons en avait besoin aussi → passée dans le commun, copie d'Achat-repro supprimée, les deux outils testés.
+- [ ] 🆕 📦 **Préparer une fois au lieu d'une fonction de plus** : plutôt qu'écrire `moisDansListe(liste, mois)` (qui existait dans Semis réalisés), la Boîte à dons calcule au chargement `moisSemis` (les numéros des mois) ; le filtre devient `v.moisSemis.includes(etat.mois)`. Pas de copie, rien à fusionner.
 - [ ] **Fonction orpheline** (plus appelée) : à supprimer, après recherche.
 
 ## 7. Vue
@@ -163,16 +185,19 @@ for (const b of lignesGermes) {
 - [ ] **`etat` (`Vue.reactive`)** : changer une propriété redessine l'écran. Toute propriété lue par le HTML doit exister dans `etat`.
 - [ ] **Fonction appelée par le HTML** : dans le `return` du `setup` de **sa** zone, sinon la zone disparaît (« was accessed during render »).
 - [ ] **`{{ }}`** affiche une valeur ; **`v-for`** répète ; **`v-if`** crée ou retire ; **`v-show`** cache ou montre ; **`@click`** réagit ; **`v-model`** relie un champ à une donnée dans les deux sens.
+- [ ] 🆕 📦 **`@click` peut changer `etat` directement** : `@click="etat.type = t.type"` ou `@click="etat.panneauOuvert = false"`. Pas besoin d'écrire une fonction pour une seule affectation.
 - [ ] **`:attribut="..."`** (deux-points) : la valeur est du JS. Sans deux-points, c'est du texte fixe.
 - [ ] **`:value` + `@input` ou `v-model`** : `v-model` pour un champ simple ; `:value` + `@input` quand on veut garder le texte tapé à part (erreur de saisie à signaler).
 - [ ] **`Vue.watch`** : lance une fonction quand une donnée change (une case, la date). Les `watch` peuvent s'enchaîner.
-- [ ] **`Vue.nextTick`** : « attends que l'écran soit redessiné ». Pour donner le focus ou défiler vers un élément qui vient d'apparaître.
+- [ ] 🆕 📦 **`{ deep: true }`** : sans lui, un `watch` sur `etat.selection` ne voit pas qu'on passe de 1 à 2 sachets (c'est toujours le même objet). Avec lui, il regarde **à l'intérieur**.
+- [ ] **`Vue.nextTick`** : « attends que l'écran soit redessiné ». Pour donner le focus ou défiler vers un élément qui vient d'apparaître. 📦 Aussi après un filtre : la liste raccourcit d'abord, puis `aller('appListe')` remonte au début.
+- [ ] 🆕 📦 **`:key` dans un `v-for`** : il aide Vue à retrouver chaque élément. Deux clés identiques donnent un avertissement : pour une petite liste de textes qui peut contenir un doublon (pastilles d'une fiche), on peut l'omettre.
 - [ ] **`@mousedown.prevent`** sur une liste : garde le focus dans le champ, pour que la liste ne se ferme pas avant le `click`. **`click` et non `pointerdown`** dans une liste qui défile.
-- [ ] **Ordre des scripts** : Grist, Vue, commun, outil. Vue absent = `Vue is not defined`.
+- [ ] **Ordre des scripts** : Grist, Vue, commun, outil. Vue absent = `Vue is not defined`. 📦 Hors de Grist (page publique) : Vue, commun, outil.
 - [ ] **Une erreur dans le HTML** est signalée à la ligne `.mount(...)` du JS : lire le texte de l'erreur.
 - [ ] 🆕 🔁 **Dans `:class="{ … }"`, un nom sans apostrophes doit être un mot unique.** `{ actif: cond }` marche ; `{ btn--etape: cond }` ou `{ grille grille--champs: cond }` ne marche pas : le tiret et l'espace cassent l'expression, et toute la zone affiche ses `{{ }}` bruts. Dès qu'il y a un tiret ou une espace : `{ 'grille grille--champs': cond }`. Comme les classes BEM ont toutes des tirets, mettre les apostrophes **toujours**.
 - [ ] 🔁 **Une chaîne entre apostrophes coupée sur deux lignes** dans un `{{ }}` fait planter la zone : la recoller.
-- [ ] **`aria-label`** : libellé invisible pour les lecteurs d'écran, sur un bouton sans texte (✕).
+- [ ] **`aria-label`** : libellé invisible pour les lecteurs d'écran, sur un bouton sans texte (✕, − et +).
 
 ## 8. HTML et CSS : la mise en page
 
@@ -184,20 +209,21 @@ for (const b of lignesGermes) {
 - [ ] **Une règle CSS invalide casse la suivante** (point en trop, commentaire sans `*/`).
 - [ ] **`margin` (dehors) ≠ `padding` (dedans)**. 4 valeurs : haut, droite, bas, gauche ; 2 valeurs : haut-bas, gauche-droite. Marges symétriques (`4px 0 4px`) = centré verticalement à côté d'un bouton.
 - [ ] **Unités** : `rem` = taille de base (16 px), `px` fixe, `vh` = 1 % de la hauteur d'écran.
-- [ ] **Les variables CSS** (`var(--orange-clair)`) sont définies une fois dans `:root`. `-moyen` pour un liseré, `-fonce` pour du texte, `-clair` pour un fond.
+- [ ] **Les variables CSS** (`var(--orange-clair)`) sont définies une fois dans `:root`. `-moyen` pour un liseré, `-fonce` pour du texte, `-clair` pour un fond. 📦 Redéfinir ces variables dans le CSS d'un outil change ses couleurs sans toucher au HTML (piste pour un thème sombre).
 
 ### Ranger les éléments : flex et grille
 
 - [ ] **`display: flex`** met les enfants côte à côte (`ligne`) ; avec `flex-direction: column`, l'un sous l'autre (`groupe`, `formulaire`, `page`).
 - [ ] **`gap`** = l'écart entre les enfants, posé sur le **parent**. C'est pourquoi mes classes de mise en page n'ont pas de marge.
-- [ ] 🆕 🔁 **Dans une colonne flex, chaque enfant s'étire sur toute la largeur.** C'est pourquoi la pastille « N° 12 » prenait toute la largeur dans un `groupe`. Solution : la mettre dans un simple `<div>`. C'est le `div` qui s'étire, la pastille garde sa taille. (Dans une `ligne`, au contraire, chaque enfant garde sa largeur.)
+- [ ] 🆕 🔁 **Dans une colonne flex, chaque enfant s'étire sur toute la largeur.** C'est pourquoi la pastille « N° 12 » prenait toute la largeur dans un `groupe`. Solution : la mettre dans un simple `<div>`. C'est le `div` qui s'étire, la pastille garde sa taille. (Dans une `ligne`, au contraire, chaque enfant garde sa largeur.) 📦 Même chose pour le bouton « Voir la fiche » dans une `carte--colonne`.
 - [ ] **`flex: none`** : l'élément ne se compresse pas (la ✕ garde sa taille). `flex: 1` : il prend la place restante (`champ--flexible`).
 - [ ] **`inline-block`** : un bloc aussi large que son contenu.
 - [ ] 🆕 🔁 **La grille a deux écarts** : `column-gap` (entre les colonnes) et `row-gap` (entre les lignes). `.grille` n'a que le premier ; `.grille--champs` ajoute le second (12 px). Les `groupe` à l'intérieur n'y peuvent rien : c'est la grille, leur parent, qui décide de l'écart.
 - [ ] 🆕 **`groupe`, `ligne` ou `div` simple ?** `groupe` = **un libellé + son champ**, empilés. Sans libellé, ce n'est pas un `groupe`. Des cases à mettre côte à côte → `ligne`. L'une sous l'autre → un `<div>` sans classe (ou un `groupe` si tu préfères leur écart de 4 px : c'est du rangement, pas un bug).
 - [ ] **`position: absolute` a besoin d'un repère** : la liste d'un menu se cale sur `.menu` parce qu'il est en `position: relative`.
 - [ ] **`position: sticky; top: 0`** : l'en-tête reste collé en haut pendant le défilement.
-- [ ] **`.reserve`** : une copie invisible du plus long texte, hauteur 0. Elle donne sa largeur au bouton, qui ne change plus de taille entre « Afficher » et « Masquer ».
+- [ ] 🆕 📦 **`position: fixed`** : collé à l'**écran**, même quand on fait défiler (`bottom: 0` = en bas). Il passe par-dessus la page : on ajoute un `padding-bottom` au `body` pour que la dernière carte ne soit pas cachée (barre de la Boîte à dons). Le panneau `confirmation` utilise le même principe (`inset: 0` = tout l'écran).
+- [ ] **`.reserve`** : une copie invisible du plus long texte, hauteur 0. Elle donne sa largeur au bouton, qui ne change plus de taille entre « Afficher » et « Masquer ». 📦 Pour le menu mois : « tous les mois », plus long que « septembre ».
 - [ ] **`[hidden] { display: none !important; }`** : sinon un `display` écrit dans une règle l'emporte sur `hidden`.
 
 ### Champs et boutons
@@ -206,7 +232,7 @@ for (const b of lignesGermes) {
 - [ ] **Un `<select>` natif ne se stylise pas** (sa liste est dessinée par le système) : d'où mes menus « bouton + liste ».
 - [ ] **`<input type="number">`** renvoie une valeur vide pour `abc` : il ne peut pas signaler l'erreur. D'où `type="text" inputmode="numeric"` + `entierOuNull`.
 - [ ] **Le contour de focus** : le définir (`.champ:focus`), ne jamais le supprimer (au clavier on ne verrait plus le champ actif).
-- [ ] **`font: inherit` avant `font-size`** : `font` remet tout à l'héritage, ce qui vient après le corrige.
+- [ ] **`font: inherit` avant `font-size`** : `font` remet tout à l'héritage, ce qui vient après le corrige. 📦 Un `<textarea>` a sa propre police (souvent à chasse fixe) tant qu'on ne lui donne pas `font: inherit`.
 - [ ] **Retraits par défaut du navigateur** : une `ul` a puces et retrait, un `button` sa propre police : les neutraliser (`list-style: none`, `padding: 0`, `font: inherit`).
 - [ ] **Un état désactivé doit être stylé** (`:disabled`), sinon rien ne change à l'écran.
 - [ ] **Zones tactiles** : environ 44 px pour un doigt (30 px minimum). `:hover` n'existe quasiment pas sur tablette.
@@ -233,10 +259,13 @@ for (const b of lignesGermes) {
 - [ ] **Un collage doit rester lisible** : une instruction par ligne, indentation cohérente.
 - [ ] **Après un ménage ou un renommage, re-tester tout**, y compris les autres outils qui utilisent le commun.
 - [ ] **D'abord que ça marche, ensuite on nettoie**, en un passage séparé, avec un test à la fin. Retirer les `console.log` de diagnostic.
+- [ ] 🆕 📦 **Réécrire un outil entier par étapes** : sur la branche de dev, une fonctionnalité par étape (squelette → fiche → filtres → mois → sélection → mémoire → panneau → ménage), chaque étape testée ; la version en ligne garde l'ancienne jusqu'au bout.
+- [ ] 🆕 📦 **Changer un format partagé par deux fichiers** (`dons.json` lu par la page, écrit par le générateur) : d'abord le fichier qui **écrit**, régénérer, puis celui qui **lit**. Dans l'autre ordre, la page lit un champ qui n'existe pas encore (`undefined`).
 - [ ] **Décrire le symptôme** : ce qu'on voit, ce qu'on attendait, la première ligne rouge, une capture.
 - [ ] **Donner des valeurs réelles** (copier-coller 2 ou 3 valeurs de la colonne) plutôt qu'une notation.
 - [ ] **Vérifier la configuration Grist avant le code** (Données, Sélectionner par, colonne formule ou données).
-- [ ] **Tester les cas limites** (plante mère, sans graines, période à cheval sur deux années) et **sur la tablette** (défilement, clavier numérique, contrastes).
+- [ ] **Tester les cas limites** (plante mère, sans graines, période à cheval sur deux années) et **sur la tablette** (défilement, clavier numérique, contrastes). 📦 Tester un cas limite en modifiant **temporairement** une copie de dev du fichier de données (id changé, quantité réduite), puis le remettre.
 - [ ] **Diagnostic en console** : taper le nom d'une fonction (`lireFiche()`) donne la vraie valeur.
+- [ ] 🆕 📦 **Voir ce qu'une page a mémorisé** : F12 > Application (Firefox : Stockage) > Stockage local.
 - [ ] **Dans la console, `RPC_RESULT_OK`** = Grist a accepté ; les « n cachés » sont des messages filtrés.
 - [ ] **Dev puis prod**, jamais d'essai en prod. Un commit avant chaque série de changements.
