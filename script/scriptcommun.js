@@ -228,3 +228,10 @@ function chercher(liste, saisie, texteDe, limite = 40) {
   const trouves = liste.filter(x => correspondRecherche(normaliser(texteDe(x)), s));
   return { affiches: trouves.slice(0, limite), autres: Math.max(0, trouves.length - limite) };
 }
+
+function basculerDans(liste, valeur) {
+  // Ajoute la valeur si elle n'est pas dans la liste, la retire sinon (pastilles, fiches dépliées)
+  const i = liste.indexOf(valeur);
+  if (i >= 0) liste.splice(i, 1);
+  else liste.push(valeur);
+}

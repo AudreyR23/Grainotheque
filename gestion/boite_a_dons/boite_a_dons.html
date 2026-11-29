@@ -1,44 +1,270 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
   <title>Boîte à dons de graines</title>
-  <link rel="stylesheet" href="boite_a_dons.css">
+  <link rel="stylesheet"
+        href="../../styles/styles_communs.css">
+  <link rel="stylesheet"
+        href="boite_a_dons.css">        
 </head>
+
 <body>
-  <header>
-    <h1> 🎁 Boîte à dons</h1>
-    <p id="sousTitre">Chargement…</p>
+  <header id="appEntete"
+          class="entete">
+    <h1>🎁 Boîte à dons</h1>
+    <span class="statut">
+      <template v-if="!etat.charge">Chargement…</template>
+      <template v-else>{{ etat.affichees.length }} {{ pluriel(etat.affichees.length, 'variété disponible', 'variétés disponibles') }}<template v-if="etat.type"> · {{ etat.type }}</template><template v-if="etat.mois"> · à semer en {{ LISTE_MOIS[etat.mois - 1].long }}</template> · mis à jour le {{ etat.miseAJour }}</template>
+    </span>
+    <p v-if="etat.message"
+       class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
+    <div v-if="etat.charge"
+         class="entete__filtres">
+      <input id="recherche"
+             class="champ champ--compact"
+             type="search"
+             placeholder="Rechercher…"
+             autocomplete="off"
+             v-model="etat.recherche">
+      <div class="filtres">
+        <div class="filtres__groupe">
+          <label class="texte texte--discret"
+                 for="boutonMois">À semer en</label>
+          <div id="menuMois"
+               class="menu menu--auto">
+            <button id="boutonMois"
+                    type="button"
+                    class="champ champ--bouton champ--compact"
+                    @click="basculerMois()">
+              {{ etat.mois ? LISTE_MOIS[etat.mois - 1].long : 'tous les mois' }}
+              <span class="reserve"
+                    aria-hidden="true">tous les mois</span>
+            </button>
+            <ul class="menu__liste"
+                v-show="etat.listeMoisOuverte"
+                @mousedown.prevent>
+              <li class="menu__item"
+                  :class="{ 'menu__item--choisi': etat.mois === 0 }"
+                  @click="choisirMois(0)">tous les mois</li>
+              <li v-for="m in LISTE_MOIS"
+                  :key="m.num"
+                  class="menu__item"
+                  :class="{ 'menu__item--choisi': m.num === etat.mois }"
+                  @click="choisirMois(m.num)">{{ m.long }}</li>
+            </ul>
+          </div>
+        </div>        
+        <span class="pastille"
+              :class="{ 'pastille--etape': etat.type === '' }"
+              @click="etat.type = ''">Tous ({{ etat.nbTotal }})</span>
+        <span v-for="t in etat.types"
+              :key="t.type"
+              class="pastille"
+              :class="{ 'pastille--etape': etat.type === t.type }"
+              @click="etat.type = t.type">{{ t.type }} ({{ t.nb }})</span>
+      </div>
+    </div>
   </header>
-  <div id="outils">
-    <input id="recherche" type="search" placeholder="Rechercher…" autocomplete="off">
-    <select id="selectMois"></select>
-  </div>
-  <nav id="pastille-orga"></nav>
-  <main id="liste"></main>
-  <div id="barreSelection" hidden>
-    <span id="resumeSelection"></span>
-    <button type="button" id="btnVoirSelection" class="btn-demande">Voir ma sélection</button>
+
+  <main class="page">
+    <div id="appListe">
+      <p v-if="etat.charge && etat.affichees.length === 0"
+         class="texte texte--discret">Aucune variété ne correspond.</p>      
+      <ul class="liste-carte">
+        <li v-for="v in etat.affichees"
+            :key="v.id"
+            class="carte carte--colonne"
+            :class="{ 'carte--etape': etat.selection[v.id] }">
+          <div class="ligne ligne--entre">
+            <div>
+              <strong>{{ v.nom }}</strong>
+              <div v-if="v.variete"
+                   class="texte texte--discret">{{ v.variete }}</div>
+            </div>
+            <span class="pastille pastille--info">{{ v.sachets }} {{ pluriel(v.sachets, 'sachet') }}</span>
+          </div>
+          <div v-if="v.description"
+               class="texte">{{ v.description }}</div>
+          <div class="ligne">
+            <button v-if="!etat.selection[v.id]"
+                    type="button"
+                    class="btn btn--enregistrer"
+                    @click="changerQuantite(v, 1)">J'en veux</button>
+            <template v-else>
+              <button type="button"
+                      class="btn"
+                      aria-label="Un sachet de moins"
+                      @click="changerQuantite(v, -1)">−</button>
+              <span class="texte texte--etape">{{ etat.selection[v.id] }}</span>
+              <button type="button"
+                      class="btn"
+                      aria-label="Un sachet de plus"
+                      :disabled="etat.selection[v.id] >= v.sachets"
+                      @click="changerQuantite(v, 1)">+</button>
+              <span class="texte texte--discret">sur {{ v.sachets }} {{ pluriel(v.sachets, 'disponible') }}</span>
+            </template>
+          </div>
+               <div>
+            <button type="button"
+                    class="btn"
+                    :class="{ 'btn--etape': etat.fichesOuvertes.includes(v.id) }"
+                    @click="basculerDans(etat.fichesOuvertes, v.id)">{{ etat.fichesOuvertes.includes(v.id) ? 'Masquer la fiche' : 'Voir la fiche' }}<span class="reserve"
+                    aria-hidden="true">Masquer la fiche</span></button>
+          </div>
+          <div v-show="etat.fichesOuvertes.includes(v.id)">
+            <h3>Culture</h3>
+            <div class="grille grille--champs">
+              <div v-if="v.type"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">Type</span>
+                <div><span class="pastille pastille--categorie">{{ v.type }}</span></div>
+              </div>
+              <div v-if="v.famille.length"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">Famille</span>
+                <div class="ligne"><span v-for="x in v.famille"
+                        class="pastille pastille--categorie">{{ x }}</span></div>
+              </div>
+              <div v-if="v.exposition"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">Exposition</span>
+                <div><span class="pastille pastille--categorie">{{ v.exposition }}</span></div>
+              </div>
+              <div v-if="v.arrosage"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">Arrosage</span>
+                <div><span class="pastille pastille--categorie">{{ v.arrosage }}</span></div>
+              </div>
+              <div v-if="v.ou_cultiver.length"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">Où cultiver</span>
+                <div class="ligne"><span v-for="x in v.ou_cultiver"
+                        class="pastille pastille--categorie">{{ x }}</span></div>
+              </div>
+              <div v-if="v.nature_du_sol.length"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">Nature du sol</span>
+                <div class="ligne"><span v-for="x in v.nature_du_sol"
+                        class="pastille pastille--categorie">{{ x }}</span></div>
+              </div>
+              <div v-if="v.qualite_du_sol.length"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">Qualité du sol</span>
+                <div class="ligne"><span v-for="x in v.qualite_du_sol"
+                        class="pastille pastille--categorie">{{ x }}</span></div>
+              </div>
+              <div v-if="v.infos.length"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">Infos</span>
+                <div class="ligne"><span v-for="x in v.infos"
+                        class="pastille pastille--categorie">{{ x }}</span></div>
+              </div>
+            </div>
+            <h3>Semis &amp; germination</h3>
+            <div class="grille grille--champs">
+              <div v-if="v.semis_sous_abris.length"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">Semis sous abri</span>
+                <div class="ligne"><span v-for="x in v.semis_sous_abris"
+                        class="pastille pastille--categorie">{{ x }}</span></div>
+              </div>
+              <div v-if="v.semis_pleine_terre.length"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">Semis pleine terre</span>
+                <div class="ligne"><span v-for="x in v.semis_pleine_terre"
+                        class="pastille pastille--categorie">{{ x }}</span></div>
+              </div>
+              <div v-if="v.recolte_floraison.length"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">Récolte</span>
+                <div class="ligne"><span v-for="x in v.recolte_floraison"
+                        class="pastille pastille--categorie">{{ x }}</span></div>
+              </div>
+              <div v-if="v.semis_profondeur"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">Profondeur</span>
+                <div><span class="pastille pastille--categorie">{{ v.semis_profondeur }}</span></div>
+              </div>
+              <div v-if="v.duree_germ"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">Durée de germination</span>
+                <div><span class="pastille pastille--categorie">{{ v.duree_germ }} {{ pluriel(v.duree_germ, 'jour') }}</span></div>
+              </div>
+              <div v-if="v.temp_germ"
+                   class="groupe">
+                <span class="texte texte--titre texte--discret">T° de germination</span>
+                <div><span class="pastille pastille--categorie">{{ v.temp_germ }}</span></div>
+              </div>
+            </div>
+          </div>               
+        </li>
+      </ul>
+    </div>
+  </main>
+  <div id="appBarre">
+    <div v-show="nbVarietesChoisies() > 0"
+         class="barre ligne ligne--entre">
+      <span class="texte texte--gras">Ma sélection : {{ nbSachetsChoisis() }} {{ pluriel(nbSachetsChoisis(), 'sachet') }} · {{ nbVarietesChoisies() }} {{ pluriel(nbVarietesChoisies(), 'variété') }}</span>
+      <button type="button"
+              class="btn btn--enregistrer"
+              @click="ouvrirPanneau">Voir ma sélection</button>
+    </div>
   </div>
 
-  <dialog id="panneau">
-    <h2>Ma sélection</h2>
-    <ul id="listeSelection"></ul>
-    <label>Ton prénom
-      <input id="prenom" type="text" autocomplete="given-name">
-    </label>
-    <label>Message à m'envoyer
-      <textarea id="message" rows="8"></textarea>
-    </label>
-    <p class="aide">Copie le message et envoie-le-moi par le moyen habituel.</p>
-    <div class="panneau-actions">
-      <button type="button" id="btnCopier" class="btn-demande">Copier le message</button>
-      <button type="button" id="btnPartager" class="btn-secondaire" hidden>Partager</button>
-      <button type="button" id="btnFermer" class="btn-secondaire">Fermer</button>
+  <div id="appPanneau">
+    <div v-if="etat.panneauOuvert"
+         class="confirmation">
+      <div class="confirmation__boite formulaire">
+        <h2>Ma sélection</h2>
+        <div>
+          <div v-for="l in lignesSelection()"
+               :key="l.id"
+               class="texte">{{ l.nom }} : {{ l.nombre }} {{ pluriel(l.nombre, 'sachet') }}</div>
+        </div>
+        <div class="groupe">
+          <label class="texte texte--titre texte--discret"
+                 for="prenom">Ton prénom</label>
+          <input id="prenom"
+                 class="champ"
+                 type="text"
+                 autocomplete="given-name"
+                 v-model="etat.prenom">
+        </div>
+        <div class="groupe">
+          <label class="texte texte--titre texte--discret"
+                 for="texteMessage">Message à m'envoyer</label>
+          <textarea id="texteMessage"
+                    class="champ"
+                    rows="8"
+                    v-model="etat.texteMessage"></textarea>
+        </div>
+        <div class="texte texte--discret">Copie le message et envoie-le-moi par le moyen habituel.</div>
+        <div class="ligne">
+          <button type="button"
+                  class="btn btn--enregistrer"
+                  @click="copierMessage">Copier le message</button>
+          <button v-if="peutPartager"
+                  type="button"
+                  class="btn"
+                  @click="partagerMessage">Partager</button>
+          <button type="button"
+                  class="btn"
+                  @click="etat.panneauOuvert = false">Fermer</button>
+        </div>
+        <div v-if="etat.copie"
+             class="encart encart--succes texte texte--succes">{{ etat.copie }}</div>
+        <div v-if="etat.erreurCopie"
+             class="texte texte--erreur texte--gras">{{ etat.erreurCopie }}</div>
+      </div>
     </div>
-    <p id="retourCopie" class="aide"></p>
-  </dialog>
+  </div>
+  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+  <script src="../../script/scriptcommun.js"></script>
   <script src="boite_a_dons.js"></script>
 </body>
+
 </html>

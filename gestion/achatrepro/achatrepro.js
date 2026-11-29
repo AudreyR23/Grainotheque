@@ -254,14 +254,6 @@ function sansVides(liste) {
   return (liste || []).filter(c => String(c).trim() !== '');   // choix vides de Grist ignorés
 }
 
-// Choix multiples : pastilles ou liste avec recherche
-function basculerDans(liste, valeur) {
-  // Ajoute la valeur si elle n'y est pas, la retire sinon
-  const i = liste.indexOf(valeur);
-  if (i >= 0) liste.splice(i, 1);
-  else liste.push(valeur);
-}
-
 function ajouterDans(nom, liste, valeur) {
   liste.push(valeur);
   etat.recherches[nom] = '';
