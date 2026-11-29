@@ -27,7 +27,7 @@ const TEXTES = {
   // Message envoyé par la personne
   bonjour: (prenom) => prenom ? `Bonjour, ici ${prenom}.` : 'Bonjour,',
   demande: 'Je voudrais ces graines de ta boîte à dons :',
-  ligneDemande: (nom, n) => `- ${nom} : ${n} ${pluriel(n, 'sachet')}`,
+  ligneDemande: (id, nom, n) => `- ${nom} : ${n} ${pluriel(n, 'sachet')} (n°${id})`,
   merci: 'Merci !',
 
   // Copie
@@ -110,7 +110,7 @@ function construireMessage() {
   return [
     TEXTES.bonjour(etat.prenom.trim()),
     TEXTES.demande,
-    ...lignesSelection().map(l => TEXTES.ligneDemande(l.nom, l.nombre)),
+    ...lignesSelection().map(l => TEXTES.ligneDemande(l.id, l.nom, l.nombre)),
     TEXTES.merci
   ].join('\n');
 }

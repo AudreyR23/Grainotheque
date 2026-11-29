@@ -15,7 +15,7 @@
 <body>
   <header id="appEntete"
           class="entete">
-    <h1>🎁 Boîte à dons</h1>
+    <h1>📦 Boîte à graines</h1>
     <span class="statut">
       <template v-if="!etat.charge">Chargement…</template>
       <template v-else>{{ etat.affichees.length }} {{ pluriel(etat.affichees.length, 'variété disponible', 'variétés disponibles') }}<template v-if="etat.type"> · {{ etat.type }}</template><template v-if="etat.mois"> · à semer en {{ LISTE_MOIS[etat.mois - 1].long }}</template> · mis à jour le {{ etat.miseAJour }}</template>

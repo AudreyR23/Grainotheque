@@ -13,7 +13,7 @@
 <body>
   <header id="appEntete"
           class="entete">
-    <h1>🎁 Générateur boîte à dons</h1>
+    <h1>📦 Générateur boîte à graines</h1>
     <span class="statut">
       <template v-if="etat.enCours">Lecture des données…</template>
       <template v-else-if="etat.genereA">✓ Généré à {{ etat.genereA }}</template>
@@ -21,11 +21,69 @@
     </span>
     <p v-if="etat.message"
        class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
-  </header>
+    <p v-if="etat.erreur"
+       class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
+    <p v-if="etat.succes"
+       class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
+      </header>
 
   <main class="page">
+    <div id="appDemande"
+         class="formulaire">
+      <h2>📩 Demande reçue</h2>
+      <div class="groupe">
+        <label class="texte texte--titre texte--discret"
+               for="texteDemande">Message reçu (colle-le ici)</label>
+        <textarea id="texteDemande"
+                  class="champ"
+                  rows="6"
+                  v-model="etat.texteDemande"></textarea>
+      </div>
+      <div>
+        <button type="button"
+                class="btn"
+                :disabled="etat.enCours || !etat.texteDemande.trim()"
+                @click="lireDemande">Lire la demande</button>
+      </div>
+      <p v-if="etat.demandeLue && etat.lignesDemande.length === 0"
+         class="texte texte--erreur texte--gras">Aucune ligne de demande trouvée (lignes qui commencent par « - »).</p>
+      <ul v-if="etat.lignesDemande.length"
+          class="liste-carte">
+        <li v-for="l in etat.lignesDemande"
+            :key="l.cle"
+            class="carte"
+            :class="{ 'carte--etape': l.cas === 'ok' }">
+          <div class="carte__contenu">
+            <strong>{{ l.nom || l.texte }}</strong>
+            <div v-if="l.cas === 'ok'"
+                 class="texte texte--discret">{{ l.demandes }} {{ pluriel(l.demandes, 'sachet demandé', 'sachets demandés') }} sur {{ l.dispo }} en don</div>
+            <div v-else-if="l.cas === 'trop'"
+                 class="texte texte--erreur texte--gras">{{ l.demandes }} sachets demandés, mais seulement {{ l.dispo }} en don</div>
+            <div v-else-if="l.cas === 'sansDon'"
+                 class="texte texte--erreur texte--gras">Plus aucun sachet en don pour cette variété</div>
+            <div v-else-if="l.cas === 'doublon'"
+                 class="texte texte--erreur texte--gras">Variété déjà demandée plus haut dans le message</div>
+                 <div v-else
+                 class="texte texte--erreur texte--gras">Ligne illisible : numéro de variété ou nombre de sachets introuvable</div>
+          </div>
+        </li>
+      </ul>
+      <div v-if="nbSachetsARetirer() > 0"
+           class="groupe">
+        <div v-if="lignesEnRouge()"
+             class="texte texte--discret">Les lignes en rouge ne seront pas retirées.</div>
+        <div>
+          <button type="button"
+                  class="btn btn--enregistrer"
+                  :disabled="etat.enCours"
+                  @click="retirerDuStock">Retirer {{ nbSachetsARetirer() }} {{ pluriel(nbSachetsARetirer(), 'sachet') }} du stock</button>
+        </div>
+      </div>
+    </div>
+
     <div id="appGenerateur"
          class="formulaire">
+      <h2>📤 Publier</h2>
       <div class="ligne">
         <button type="button"
                 class="btn btn--enregistrer"
