@@ -43,7 +43,7 @@ function preparerVariete(v) {
   // Une variété de dons.json + ce que la page calcule une seule fois (recherche, mois)
   return {
     ...v,
-    recherche: normaliser([v.nom, v.variete, v.description].join(' ')),
+    recherche: normaliser([v.nom, v.variete].join(' ')),
     moisSemis: [...v.semis_sous_abris, ...v.semis_pleine_terre].map(numeroMois)   // 'Mar' → 3
   };
 }

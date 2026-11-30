@@ -1,11 +1,10 @@
 {
-  "genere_le": "2026-11-29T21:35:13.189Z",
+  "genere_le": "2026-11-30T06:48:31.637Z",
   "varietes": [
     {
       "id": 1,
       "nom": "Agastache",
       "variete": "A fleurs blanches",
-      "description": "Cette variété résistante au gel, sélectionnée pour ses fleurs blanches, peut atteindre 1,20 m de hauteur et produit une abondance d’épis floraux très mellifères. Son feuillage possède un puissant parfum aromatique.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique",
@@ -49,7 +48,6 @@
       "id": 2,
       "nom": "Agastache",
       "variete": "Rugosa/Menthe Coréenne",
-      "description": "Cette espèce est l’une des 50 plantes les plus essentielles de la pharmacopée Chinoise traditionnelle. Elle produit un feuillage fin de couleur argentée ainsi que des tiges dressées portant des fleurs mauves très mellifères. Elle est utilisée dans le traitement des diarrhées, problèmes gastriques, nausées, vomissements, fièvres et refroidissements.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Méllifère",
@@ -93,7 +91,6 @@
       "id": 379,
       "nom": "Amarante à grains",
       "variete": "Aurelia Verde",
-      "description": "Cette variété de taille moyenne produit un feuillage vert clair ainsi qu’une panicule érigée de couleur verte offrant une abondance de grains.",
       "type": "🌾 Lég-gra.",
       "famille": [
         "Légumes à grains"
@@ -137,7 +134,6 @@
       "id": 383,
       "nom": "Amarante à grains",
       "variete": "New-Mexico",
-      "description": "Cette variété atteint 1,50 m de hauteur. Elle produit de magnifiques panicules de couleur rose-blanc gorgées de graines dorées.",
       "type": "🌾 Lég-gra.",
       "famille": [
         "Légumes à grains"
@@ -181,7 +177,6 @@
       "id": 384,
       "nom": "Amarante à grains",
       "variete": "Rodale Red Leaf",
-      "description": "Cette variété magnifique, d'un rouge foncé intense, n'est pas très grande, mais offre de très bons rendements en graines beige clair, idéales pour la cuisine, tout en étant assez précoce. Les feuilles, également comestibles, se consomment crues ou cuites. L'amarante Rodale Red Leaf s'intégrera également parfaitement dans des massifs fleuris et amènera une touche de couleur et de beauté au potager !",
       "type": "🌾 Lég-gra.",
       "famille": [
         "Légumes à grains"
@@ -225,7 +220,6 @@
       "id": 243,
       "nom": "Aubergine",
       "variete": "Diamond",
-      "description": "Cette variété ancienne, très productive, offre des grappes de 4 à 6 fruits élancés, de 15 à 20 cm de long, de très bonne saveur exempte d’amertume. La petite taille de ses plants, tout au plus 60 cm de haut, la rend parfaite pour les cultures en pots.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -268,7 +262,6 @@
       "id": 244,
       "nom": "Aubergine",
       "variete": "Imperial Black Beauty",
-      "description": "Cette variété ancienne produit 4 à 6 fruits en forme de grosse poire côtelée de parfois plus d’1 kg et de couleur violette, parfois noire.\nL’épiderme est exempt d’épines et la chair est tendre.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -311,7 +304,6 @@
       "id": 15,
       "nom": "Basilic",
       "variete": "Grec",
-      "description": "Cette variété ancienne forme une boule de feuilles extrêmement fines et aromatiques, très parfumées. La floraison commence en début ou milieu d’automne, lorsque toutes les autres variétés sont déjà en graines.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique",
@@ -360,7 +352,6 @@
       "id": 16,
       "nom": "Basilic",
       "variete": "Mammoth",
-      "description": "Cette variété produit de très grandes feuilles, pouvant atteindre la taille d’une main, légèrement gaufrées et de couleur verte allant vers le jaune. Elles exhalent un très fort parfum.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique",
@@ -409,7 +400,6 @@
       "id": 19,
       "nom": "Basilic Tulsis",
       "variete": "Kali",
-      "description": "Cette Tulsi à fleurs blanches offre des feuilles vertes pointues, légèrement allongées, au parfum citronné. Ce basilic est très réputé en Thaïlande, au Vietnam, au Cambodge, etc.\nOcimum americanum est résistant au champignon Fusarium oxysporum ssp. basilicii tout autant qu'au mildiou du basilic, Peronospora belbahrii.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique",
@@ -458,7 +448,6 @@
       "id": 22,
       "nom": "Basilic Tulsis",
       "variete": "Sacré",
-      "description": "Cette Tulsi, à port très ramifié, produit des feuilles vertes aux bords dentelés et offre un parfum et une saveur très prononcés. C'est une des plus facile à intégrer dans les jardins des zones tempérées.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique",
@@ -507,7 +496,6 @@
       "id": 110,
       "nom": "Belles de Nuit",
       "variete": "À Fleurs Jaunes",
-      "description": "Cette variété peut atteindre 50 cm de hauteur et produit, pendant plusieurs semaines, une abondance de fleurs de diverses couleurs, s’épanouissant en soirée et offrant un puissant parfum.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -554,7 +542,6 @@
       "id": 111,
       "nom": "Belles de Nuit",
       "variete": "À Fleurs Roses",
-      "description": "",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -598,7 +585,6 @@
       "id": 478,
       "nom": "Belles de Nuit",
       "variete": "À Fleurs Fuschia",
-      "description": "",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -647,7 +633,6 @@
       "id": 114,
       "nom": "Bleuet",
       "variete": "Centaure Cyanus",
-      "description": "Cette espèce messicole et mellifère offre une abondance de magnifiques fleurs bleues, comestibles et médicinales. Elle devient malheureusement de plus en plus rare dans les champs.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -691,7 +676,6 @@
       "id": 116,
       "nom": "Bourrache",
       "variete": "À Fleurs Blanches",
-      "description": "Cette variété aux tiges et au feuillage recouvert de poils produit une abondance de fleurs blanches. Les feuilles fraîches, crues ou cuites, se consomment comme condiment. Séchées, feuilles et fleurs s’emploient en infusions.\nL’apparition de tâches sur les sachets est due à l’huile contenue dans les graines.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -743,7 +727,6 @@
       "id": 432,
       "nom": "Carotte",
       "variete": "de Kuttingen (Blanche)",
-      "description": "Cette très ancienne variété produit des racines blanches dont la chair fine offre une saveur aromatique et douce, moins sucrée que les autres carottes. Elle est de grande vigueur.\nCette variété rustique présente une croissance rapide et vigoureuse.",
       "type": "🥕 Lég-rac.",
       "famille": [
         "Légumes-racines"
@@ -791,7 +774,6 @@
       "id": 433,
       "nom": "Carotte",
       "variete": "Eskimo",
-      "description": "Variété d'origine nantaise, très résistante au gel, qui offre de belles racines de 16 à 18 cm de long. Semis de juin à octobre pour une récolte de novembre à avril. La carotte est appréciée pour sa saveur douce et sucrée ainsi que ses multiples utilisations : râpée, en potage ou en accompagnement de viandes et de poissons.",
       "type": "🥕 Lég-rac.",
       "famille": [
         "Légumes-racines"
@@ -839,7 +821,6 @@
       "id": 435,
       "nom": "Carotte",
       "variete": "Noire d’Espagne (Violette)",
-      "description": "Cette variété produit des racines allongées à l’épiderme violet presque noir et à la chair de couleur blanc-jaune. Elles offrent une texture fine ainsi qu’une excellente saveur.",
       "type": "🥕 Lég-rac.",
       "famille": [
         "Légumes-racines"
@@ -887,7 +868,6 @@
       "id": 247,
       "nom": "Concombre",
       "variete": "à Confire",
-      "description": "Cette espèce, aux dénominations multiples, offre des plantes grimpantes garnies de nombreux petits fruits. Ressemblant à de toutes petites pastèques, ils se dégustent crus, en rondelles dans les salades composées, à la croque, dès la récolte, ou encore au vinaigre à la manière des cornichons !",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -934,7 +914,6 @@
       "id": 249,
       "nom": "Concombre",
       "variete": "Le Généreux",
-      "description": "Cette variété ancienne produit une abondance de fruits verts et assez épais, de forme cylindrique et pouvant atteindre 20 cm de long. Ils offrent une saveur douce et sans amertume. Ils peuvent être cueillis petits et consommés comme des cornichons.\nCette variété présente une croissance vigoureuse.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -982,7 +961,6 @@
       "id": 251,
       "nom": "Concombre",
       "variete": "Poona Kheera",
-      "description": "Cette variété ancienne produit une abondance de fruits de la forme d’une pomme de terre et de couleur vert-crème, brunissant à maturité complète. Ils sont croquants et offrent une chair juteuse et douce.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1030,7 +1008,6 @@
       "id": 253,
       "nom": "Concombre",
       "variete": "Sikkim",
-      "description": "Cette ancienne variété produit des fruits ovales à la peau épaisse, brune et brodée à maturité complète. Dans de bonnes conditions de conservation, ils offrent une chair sans acidité plusieurs mois après la récolte.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1078,7 +1055,6 @@
       "id": 25,
       "nom": "Coriandre",
       "variete": "Coriandrum Sativum",
-      "description": "Cette variété produit de petites fleurs blanches ou rose pâle ainsi qu’un feuillage vert, arrondi et dentelé, offrant une saveur très aromatique.\nLa coriandre est très appréciée et utilisée dans la cuisine asiatique.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique",
@@ -1128,7 +1104,6 @@
       "id": 254,
       "nom": "Cornichon",
       "variete": "Amélioré de Bourbonne",
-      "description": "Cette variété ancienne produit des fruits verts, longs et fins, et légèrement velus. Ils se récoltent en grand nombre et s’utilisent en conserves s’ils sont cueillis dès formation ou peuvent aussi être consommés en concombres à maturité complète.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1176,7 +1151,6 @@
       "id": 133,
       "nom": "Cosmos",
       "variete": "Orange",
-      "description": "Cette variété au feuillage découpé produit, jusqu’aux gelées, une abondance de fleurs lumineuses de couleur jaune et orange. Les fleurs laissées à sécher sur pied en automne offrent des graines très appréciées des oiseaux.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -1227,7 +1201,6 @@
       "id": 134,
       "nom": "Cosmos",
       "variete": "Versailles",
-      "description": "Cette variété est particulièrement adaptée aux bouquets grâce à ses tiges robustes. Elle est hâtive et vigoureuse. Elle offre des couleurs variées : rose, blanc pur, rouge carmin.\nCette espèce est très appréciée des oiseaux. On peut laisser sécher les fleurs à l’automne pour qu’ils se nourrissent des graines.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -1278,7 +1251,6 @@
       "id": 219,
       "nom": "Côtes de Blette",
       "variete": "Bright Lights",
-      "description": "Cette variété, résistante aux maladies, offre des blettes à cardes or, roses, orange, rouges, blanches et encore d’autres variations lumineuses avec des feuilles vertes ou bronze.",
       "type": "🥬 Lég-feu.",
       "famille": [
         "Légumes-feuilles"
@@ -1328,7 +1300,6 @@
       "id": 258,
       "nom": "Courge Maxima",
       "variete": "(Mystère sucré)",
-      "description": "",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1377,7 +1348,6 @@
       "id": 260,
       "nom": "Courge Maxima",
       "variete": "Hubbard Vert",
-      "description": "Cette très ancienne variété offre de nombreux fruits en forme de fuseau pouvant atteindre 25 cm et peser jusqu'à 10 kg. Leur épiderme est vert-bronze et leur chair orange, épaisse et sèche offre une saveur douce. \nLes fruits peuvent se conserver presque 1 an.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1427,7 +1397,6 @@
       "id": 264,
       "nom": "Courge Maxima",
       "variete": "Potimarron (Hokkhaido) Vert",
-      "description": "Cette variété ancienne offre de 1 à 3 fruits ronds, légèrement côtelés, pouvant atteindre 15 cm de diamètre et peser jusqu’à 2,5 kg. Ils se conservent presque 1 an. Leur chair jaune est sèche, peu fibreuse et douce.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1477,7 +1446,6 @@
       "id": 273,
       "nom": "Courge Pepo",
       "variete": "Baby Boo",
-      "description": "Cette variété, très décorative, produit de nombreux petits fruits blancs, jaunes à maturité complète, aplatis et côtelés. Leur chair également blanche, dense et sucrée, offre une saveur de châtaigne.\nLes fruits peuvent se conserver pendant plus d’une année.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1526,7 +1494,6 @@
       "id": 275,
       "nom": "Courge Pepo",
       "variete": "Jack Be Little",
-      "description": "Cette variété, aussi appelée Pomarine, est une variété coureuse, productive (8 à 20 fruits par pied). Elle produit des mini-citrouilles de 5 à 8 cm de diamètre sur 2 à 3 cm de hauteur, entre 100 et 300 g de chair jaune orangé, farineuse, sucrée avec un goût de châtaigne.\nA consommer farcie ou comme des pommes de terre sautées.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1575,7 +1542,6 @@
       "id": 277,
       "nom": "Courge Pepo",
       "variete": "Melonnette Jaspee de Vendee",
-      "description": "Une variété coureuse offrant 5 à 7 fruits par pied, de 15 cm de diamètre, 1 à 3 kg. Sa chair est orange, épaisse, très sucrée et d'excellente qualité gustative. Bonne conservation. Elle se bonifie au niveau gustatif avec le temps.\nUtilisations : crue râpée en vinaigrette ou rémoulade. Cuite : en purée, potage, tarte, flan, beignets.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1625,7 +1591,6 @@
       "id": 279,
       "nom": "Courge Pepo",
       "variete": "Spaghetti Végétal",
-      "description": "Cette variété ancienne produit 2 à 5 fruits blancs devenant ambrés à maturité. Il peuvent atteindre 30 cm de long et peser jusqu’à 3kg. Ils se conservent de 6 à 12 mois. Leur chair jaune-orangé a peu de calories et se défait, à la cuisson, en filaments comme des spaghettis.\nCette variété présente une croissance très vigoureuse.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1675,7 +1640,6 @@
       "id": 282,
       "nom": "Courgette",
       "variete": "Bou Tozzina",
-      "description": "Cette variété ancienne produit des fruits cylindriques pouvant atteindre 25 cm de longueur et peser jusqu'à 500 g. Leur épiderme vert clair renferme une chair ferme, douce et fruitée.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1727,7 +1691,6 @@
       "id": 287,
       "nom": "Courgette",
       "variete": "Ronde de Piacenza",
-      "description": "Cette variété produit des fruits ronds très proches de la “Ronde de Nice” mais de couleur un peu plus foncée. Ils sont légèrement côtelés, de couleur vert clair rayée de vert foncé et se consomment quand ils ont la taille d’une balle de tennis.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1779,7 +1742,6 @@
       "id": 290,
       "nom": "Courgette",
       "variete": "Sélection Sativa",
-      "description": "Cette variété précoce, non coureuse et à port ouvert, offre de longs fruits jaunes et lisses à la chair très fine et tendre.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1831,7 +1793,6 @@
       "id": 222,
       "nom": "Cresson de Pará",
       "variete": "Lemon Drops",
-      "description": "Cette variété ancienne, à port étalé, produit des feuilles vertes, arrondies et allongées et des fleurs jaunes. Feuilles et fleurs peuvent se consommer crues ou cuites. La saveur piquante et analgésique disparaît à la cuisson.",
       "type": "🥬 Lég-feu.",
       "famille": [
         "Légumes-feuilles",
@@ -1879,7 +1840,6 @@
       "id": 33,
       "nom": "Guimauve",
       "variete": "Althea Officinalis",
-      "description": "Cette espèce vivace produit de très belles fleurs blanches teintées de rose ainsi que des feuilles et des racines riches en mucilages.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique",
@@ -1932,7 +1892,6 @@
       "id": 296,
       "nom": "Haricot à écosser",
       "variete": "Midnight Black Turtle",
-      "description": "Cette ancienne variété, adaptée aux régions à l'automne pluvieux, offre une abondance de petits grains noirs à consommer mi-secs ou secs. Très populaires en Amérique latine, ils sont parfaits pour la confection de soupe.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -1978,7 +1937,6 @@
       "id": 297,
       "nom": "Haricot Mangetout",
       "variete": "Blauhilde",
-      "description": "Cette variété offre une abondance de gousses cylindriques d'environ 25 cm de long, de couleur bleu-violet devenant vertes à la cuisson. Les grains sont blancs.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -2023,7 +1981,6 @@
       "id": 302,
       "nom": "Haricot Mangetout",
       "variete": "Major",
-      "description": "Gousses fines, charnues, jaunes d'or de 16 à 18 cm de long, grains noirs. A utiliser en frais, conserves et congélation.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -2067,7 +2024,6 @@
       "id": 305,
       "nom": "Haricot Mangetout",
       "variete": "Roi des Belges",
-      "description": "Cette ancienne variété, au port buissonnant et aux fleurs violettes, produit une abondance de longues gousses droites et vertes contenant de petits grains noirs. Il est conseillé de les cueillir lorsqu'elles sont jeunes.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -2113,7 +2069,6 @@
       "id": 147,
       "nom": "Ipomée",
       "variete": "Star Of Yelta",
-      "description": "Cette variété de grande amplitude offre des fleurs de couleur violet foncé avec une étoile rose fusionnant en un cœur blanc.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -2160,7 +2115,6 @@
       "id": 391,
       "nom": "Maïs Doux",
       "variete": "Martian Purple",
-      "description": "Cette variété unique produit des tiges, des feuilles et des soies de couleur rouge sombre ainsi que des épis, de 20 cm de long, contenant des graines rouge foncé presque noires.",
       "type": "🌾 Lég-gra.",
       "famille": [
         "Légumes à grains"
@@ -2201,7 +2155,6 @@
       "id": 393,
       "nom": "Maïs Doux",
       "variete": "Puget Gold",
-      "description": "Cette ancienne variété est adaptée aux régions humides ou à saisons courtes et produit de petits épis contenant des graines de couleur jaune.",
       "type": "🌾 Lég-gra.",
       "famille": [
         "Légumes à grains"
@@ -2242,7 +2195,6 @@
       "id": 42,
       "nom": "Mélisse",
       "variete": "Orange",
-      "description": "Plante aromatique dont les feuilles, au parfum d´orange, sont consommées en tisane, en salade ou pour aromatiser les liqueurs par exemple. La mélisse possède aussi des vertus sédatives et digestives. Les feuilles fraîches permettent de soulager les piqûres d´insectes.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique",
@@ -2286,7 +2238,6 @@
       "id": 309,
       "nom": "Melon",
       "variete": "Petit Gris de Rennes",
-      "description": "Cette très ancienne variété produit une abondance de fruits de type “Sucrin”, d’environ 1 kg, à l’épiderme de couleur ocre et grossièrement dentelé. Leur chair orange offre une saveur parfumée et très appréciée.\nCette variété présente une croissance vigoureuse.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -2335,7 +2286,6 @@
       "id": 310,
       "nom": "Melon",
       "variete": "Vert d’Espagne",
-      "description": "Le piel de sapo est une variété très ancienne à peau verte tachetée aux fruits ovales, à chair blanche très sucrée et savoureuse au parfum intense.\nLes fruits d´environ 2 kg, sont récoltés à partir de septembre, et stockés à l´abri du gel, jusqu´à Noël. La teneur en sucre des melons augmentera avec la conservation.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -2384,7 +2334,6 @@
       "id": 49,
       "nom": "Menthe",
       "variete": "Fraise",
-      "description": "La menthe fraise est une variété de menthe incroyable au délicieux parfum de bonbon à la fraise. La menthe fraise s'utilisera en infusions, accompagnant le thé, des salades de fruits, crèmes, sorbets mais aussi dans des sauces pour des plats sucrés salés. \nLa menthe possède des vertus digestives et antispasmodiques.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique"
@@ -2425,7 +2374,6 @@
       "id": 57,
       "nom": "Menthe",
       "variete": "Pomme",
-      "description": "Aromatique, vivace, vigoureuse, aux racines traçantes, ses feuilles sont ovales, vertes, dentées, au parfum de pomme, elles sont utilisées en cuisine pour sauces, crèmes, gelées, salades de fruits.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique"
@@ -2466,7 +2414,6 @@
       "id": 158,
       "nom": "Oeillet de Chine",
       "variete": "Siberian Blues",
-      "description": "Cette espèce, de 30 cm de hauteur et d’amplitude, offre des fleurs simples, qui exhalent un parfum exquis, d’un bleu violet assez rare pour cette espèce d’Œillet de Chine. La Médecine Traditionnelle Chinoise la prescrit pour traiter les problèmes gastro-intestinaux, fortifier le flux sanguin, harmoniser la menstruation, comme diurétique (dysurie, hématurie, douleurs, cystite, gonorrhée, infections…) et pour éliminer les furoncles.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -2503,7 +2450,6 @@
       "id": 62,
       "nom": "Origan",
       "variete": "Commun",
-      "description": "Cette espèce herbacée et vivace de 80 cm de haut produit des fleurs roses ou pourpres groupées en panicules ainsi que des feuilles vertes très aromatiques utilisées comme condiment se mariant bien au basilic ainsi qu'à d'autres herbes.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique",
@@ -2555,7 +2501,6 @@
       "id": 437,
       "nom": "Panais",
       "variete": "De Guernesey",
-      "description": "Cette variété ancienne produit des racines assez trapues, de forme conique et au collet assez plat. Elles sont charnues, peuvent atteindre 15 cm de longueur et offrent un épiderme blanc et lisse.",
       "type": "🥕 Lég-rac.",
       "famille": [
         "Légumes-racines"
@@ -2608,7 +2553,6 @@
       "id": 315,
       "nom": "Physalis",
       "variete": "Coqueret du Pérou",
-      "description": "Au goût de groseille à maquereau. En confiture, ou dans une salade de fruits.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -2656,7 +2600,6 @@
       "id": 318,
       "nom": "Physalis",
       "variete": "Purple Milpa",
-      "description": "",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -2705,7 +2648,6 @@
       "id": 404,
       "nom": "Pois Chiche",
       "variete": "Pascia",
-      "description": "Le pois-chiche est l´ingrédient indispensable des paëllas, houmous, panisse et autres plats orientaux. Variété trapue, hauteur 40-50 cm, porte une gousse jaune qui contient 1-2 graines beige.\nSe consomme sec et entier, il entre dans la composition de la paëlla, du houmous ou de la panisse, plat traditionnel marseillais.",
       "type": "🌾 Lég-gra.",
       "famille": [
         "Légumes à grains"
@@ -2739,7 +2681,6 @@
       "id": 165,
       "nom": "Pois de cœur",
       "variete": "Coeur des Indes",
-      "description": "Cette variété grimpante peut atteindre 2 à 3 m de hauteur. Elle offre des petites fleurs blanches. Ses graines noires de la taille d’un pois portent une tache blanche en forme de cœur. Elles lui ont donné son nom de “Cardiospermum” (“graines à cœur”). \nNon comestibles, elles sont très décoratives.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales"
@@ -2776,7 +2717,6 @@
       "id": 321,
       "nom": "Pois gourmand",
       "variete": "Géant Suisse",
-      "description": "",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -2820,7 +2760,6 @@
       "id": 322,
       "nom": "Poivron",
       "variete": "(Chocolat)",
-      "description": "",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -2866,7 +2805,6 @@
       "id": 325,
       "nom": "Poivron",
       "variete": "(Orange)",
-      "description": "",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -2912,7 +2850,6 @@
       "id": 565,
       "nom": "Poivron",
       "variete": "Corne de Taureau",
-      "description": "Cette variété ancienne, vigoureuse, offre une abondance de fruits en forme de cornes. Ils mûrissent de vert à rouge brillant et renferment une chair juteuse, à la saveur très appréciée, parfaite à farcir.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -2960,7 +2897,6 @@
       "id": 68,
       "nom": "Réglisse",
       "variete": "Yunnanensis",
-      "description": "Cette espèce vivace de Réglisse est originaire du Yunnan, en Chine. Les gousses de graines sont très ornementales et de couleur rouge. Les fleurs lilas s’épanouissent sur des plantes de plus d’1 mètre de hauteur.\nC’est une plante très réputée dans la Pharmacopée Chinoise Traditionnelle.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique",
@@ -3006,7 +2942,6 @@
       "id": 73,
       "nom": "Sarriette",
       "variete": "Des Montagnes",
-      "description": "Cette espèce vivace produit des feuilles plus aromatiques que la sarriette commune. Elles s’utilisent comme condiment pour rehausser de nombreux plats et pour faciliter la digestion. La sarriette préfère les sols calcaires, bien drainés et pas trop riches.\n\nSon odeur éloigne les pucerons et les moustiques.",
       "type": "🌿 Arom.Méd",
       "famille": [
         "Aromatique",
@@ -3050,7 +2985,6 @@
       "id": 169,
       "nom": "Scabieuse",
       "variete": "Black Knight",
-      "description": "Cette variété offre des fleurs très sombres de couleur violette sur des plantes de 60 à 90 cm de hauteur.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -3101,7 +3035,6 @@
       "id": 415,
       "nom": "Sorgho",
       "variete": "Black Amber Cane",
-      "description": "Cette ancienne variété très précoce atteint 3 m de hauteur et produit des grains noirs. Ses cannes sont utilisées pour confectionner de la mélasse.\nSorghum bicolor est une plante tinctoriale dont l’usage est assez répandu en Afrique. Ce sont les gaines des feuilles, souvent colorées de rouge que l’on utilise pour le teneur en anthocyane.",
       "type": "🌾 Lég-gra.",
       "famille": [
         "Légumes à grains",
@@ -3146,7 +3079,6 @@
       "id": 416,
       "nom": "Sorgho",
       "variete": "Dwarf Mayo",
-      "description": "Cette variété précoce offre, sur des plantes d’1 mètre de hauteur ou légèrement plus, des têtes aux couleurs riches d’un brun rouge profond.\nSorghum bicolor est une plante tinctoriale dont l’usage est assez répandu en Afrique. Ce sont les gaines des feuilles, souvent colorées de rouge que l’on utilise pour le teneur en anthocyane.",
       "type": "🌾 Lég-gra.",
       "famille": [
         "Légumes à grains",
@@ -3191,7 +3123,6 @@
       "id": 418,
       "nom": "Sorgho",
       "variete": "Tarahumara Popping",
-      "description": "Cette ancienne variété vigoureuse originaire du Mexique de 3 m de haut produit de belles panicules abondantes de graines blanches utilisées comme pop-corn.\nSorghum bicolor est une plante tinctoriale dont l’usage est assez répandu en Afrique. Ce sont les gaines des feuilles, souvent colorées de rouge que l’on utilise pour le teneur en anthocyane.",
       "type": "🌾 Lég-gra.",
       "famille": [
         "Légumes à grains",
@@ -3236,7 +3167,6 @@
       "id": 173,
       "nom": "Souci",
       "variete": "Calendula officinalis",
-      "description": "Cette variété offre, du printemps à l’automne, des fleurs de couleur orange et jaune, mellifères, tinctoriales et aux nombreuses vertus médicinales.\nElle est la plus connue des Calendula officinalis. L'origine du nom \"Calendula\" provient du fait qu'elle fleurit toute l'année, durant les calendes (1er jour du mois chez les Romains) de chaque mois.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -3286,7 +3216,6 @@
       "id": 174,
       "nom": "Souci",
       "variete": "Flashback Mix",
-      "description": "Cette variété au feuillage allongé et buissonnant produit une abondance de fleurs doubles de 3 à 5 cm de diamètre offrant une diversité de couleurs allant de pêche à abricot, en passant par orange et jaune citron ou doré. C’est une des plantes les plus réputées de la pharmacopée. Elle possède des propriétés antivirales, antitumorales, anti-inflammatoire et antioxydante.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -3336,7 +3265,6 @@
       "id": 571,
       "nom": "Souci",
       "variete": "Mélange",
-      "description": "Flashback Mix, Solar Flashback Mix, Strawberry Blonde, Resina",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -3386,7 +3314,6 @@
       "id": 178,
       "nom": "Stachys",
       "variete": "Byzantina",
-      "description": "Plante vivace tapissante et dense, formant rapidement un couvre-sol aussi agréable à regarder qu'à toucher: ses grandes feuilles, persistantes, grises et laineuses, extrêmement douces, lui ont valu son nom d'oreille d'ours ou de lapin. Les inflorescences estivales, toutes aussi grises et laineuses, portent de toutes petites fleurs rose-violacé.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -3429,7 +3356,6 @@
       "id": 182,
       "nom": "Tagète",
       "variete": "Jack’s Crakers",
-      "description": "Cette variété à croissance rapide offre, tout au long de l’été et du début d’automne, de grosses fleurs doubles, à l’allure de pompons éclatants, aux nuances de jaune et d’orange.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales"
@@ -3467,7 +3393,6 @@
       "id": 184,
       "nom": "Tagète",
       "variete": "Shades Of Gold Mix",
-      "description": "Cette variété offre de grosses fleurs doubles, allant du jaune pâle à l'orange vif, de près de 10 cm de large sur des plantes allant jusqu'à 1,5 m de haut. Idéales pour la création de bouquets fleuris, ces dernières égayeront votre maison tout l'hiver de leurs couleurs éclatantes !",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales"
@@ -3505,7 +3430,6 @@
       "id": 185,
       "nom": "Tagète",
       "variete": "Sparkler Marigold",
-      "description": "Cette variété buissonnante peut atteindre 1,2 m de hauteur et offre une profusion de magnifiques fleurs doubles aux pétales rouge-brun bordés de jaune d’or. L’odeur dégagée par les feuilles repousse certains insectes nuisibles comme les pucerons et en attire d’autres, plus utiles comme les papillons et les syrphes. La racine, quant à elle, sécrète une substance qui aurait un effet inhibiteur sur les nématodes et les aleurodes.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales"
@@ -3543,7 +3467,6 @@
       "id": 341,
       "nom": "Tomate",
       "variete": "Bosque Blue",
-      "description": "Cette variété offre une abondance de fruits de 60 à 90 g, qui se teintent d’indigo grâce à la présence d’anthocyanes, de puissants anti-oxydants. Leur saveur est très appréciée. Cette variété atteint environ 2 m de hauteur.\nElle est issue d’un croisement entre la tomate “Blue” de l’Université d'Oregon et la variété “Amy’s Sugar Gem”.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -3588,7 +3511,6 @@
       "id": 342,
       "nom": "Tomate",
       "variete": "Caro Rich (Orange)",
-      "description": "Cette variété offre des fruits rouge-orange avec une teneur en vitamine A 10 fois plus élevée que la plupart des autres variétés. Ses fruits ronds, légèrement aplatis et de bonne saveur, pèsent de 120 à 150 g.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -3633,7 +3555,6 @@
       "id": 344,
       "nom": "Tomate",
       "variete": "Cornue des Andes",
-      "description": "Cette variété est une des plus appréciées. Elle offre des fruits de type “tomate-piment” pouvant atteindre 15 à 18 cm de long. Ils sont très charnus et contiennent très peu de graines et de jus.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -3679,7 +3600,6 @@
       "id": 345,
       "nom": "Tomate",
       "variete": "Esmeralda Golosina (Verte)",
-      "description": "Cette variété vigoureuse et très résistante offre de gros fruits de couleur verte de saveur complexe, sucrée et très riche. Les plantes atteignent 1m50 de hauteur.\nC’est une nouvelle variété sélectionnée par Lee Goodwin au Nouveau-Mexique.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -3724,7 +3644,6 @@
       "id": 347,
       "nom": "Tomate",
       "variete": "Grégori Altaï (Rose)",
-      "description": "Cette variété produit des fruits de 240 à 300 g à la saveur très appréciée. Le cœur très dense permet de couper des tranches très fines.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -3769,7 +3688,6 @@
       "id": 348,
       "nom": "Tomate",
       "variete": "Indigo Apple",
-      "description": "Cette variété produit des fruits bien ronds de 60 à 120 g, de couleur rouge se teintant de bleu violet au soleil sous l’action des antioxydants anthocyanes. Ils sont peu sensibles à l’éclatement, aux brûlures du soleil et sont de bonne conservation.\nCette variété est peu sensible aux maladies.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -3814,7 +3732,6 @@
       "id": 350,
       "nom": "Tomate",
       "variete": "Noire de Crimée",
-      "description": "Cette variété vigoureuse produit une abondance de fruits ronds, à la chair dense d'un rouge-brun qui fonce avec le soleil. Elle offre un goût très doux.\nLa variété est très peu sensible à la sécheresse.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -3860,7 +3777,6 @@
       "id": 352,
       "nom": "Tomate",
       "variete": "Pêche Blanche",
-      "description": "Cette variété offre des fruits blanc-crème de la taille d’une pêche, à l’épiderme légèrement duveteux. La saveur est très douce.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -3906,7 +3822,6 @@
       "id": 354,
       "nom": "Tomate",
       "variete": "Petite coeur de bœuf",
-      "description": "",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -3949,7 +3864,6 @@
       "id": 355,
       "nom": "Tomate",
       "variete": "Russe",
-      "description": "De couleurs et de formes différentes, elles feront de votre potager un lieu de curiosité. Leur parfum et saveur vous feront découvrir le plaisir du goût retrouvé.\nLa tomate Russe est une tomate tardive, à très gros fruit de 350 à 600 g en moyenne (observée jusqu'à 1 kg). Chair dense, tendre, sucrée juteuse, très parfumée au goût musqué, à farcir, en sauce, purée.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -3992,7 +3906,6 @@
       "id": 357,
       "nom": "Tomate",
       "variete": "Yellow perfection",
-      "description": "Cette très ancienne variété offre une abondance de petits fruits lisses et ronds, d’environ 5 cm de diamètre et de couleur jaune brillant. Leur peau fine renferme une chair juteuse très appréciée. Le feuillage rappelle celui de la pomme de terre.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4038,7 +3951,6 @@
       "id": 358,
       "nom": "Tomate-cerise",
       "variete": "Black Cherry",
-      "description": "Cette variété productive offre, sur une longue période, des grappes de “tomates-cerises” d’environ 20 g, de couleur pourpre foncé à noire. Elles dévoilent une saveur douce très appréciée. Cette variété présente une croissance vigoureuse.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4083,7 +3995,6 @@
       "id": 359,
       "nom": "Tomate-cerise",
       "variete": "Blush Tiger (Bigarée)",
-      "description": "Variété de mi-saison et au port indeterminé. Ses fruits de type cerise sont allongés de couleur jaune virant au rose à maturité. Sa saveur est très douce et fruitée.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4128,7 +4039,6 @@
       "id": 361,
       "nom": "Tomate-cerise",
       "variete": "Cocktail",
-      "description": "",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4171,7 +4081,6 @@
       "id": 362,
       "nom": "Tomate-cerise",
       "variete": "Cocktail Clémentine",
-      "description": "Fruits fermes, juteux, sucrés, d'excellente qualité pour apéritifs, brochettes, garniture, confiture.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4214,7 +4123,6 @@
       "id": 363,
       "nom": "Tomate-cerise",
       "variete": "Dattorange",
-      "description": "Ce plant de tomate cerise allongée orange se distingue par sa forme rappelant une datte et sa saveur équilibrée entre sucre et acidité. C’est une variété vigoureuse, à haut rendement qui donne ses premiers fruits mûrs relativement tôt. Elle forme de belles grappes ramifiées. Variété adaptée pour les cultures de jardin, d’abri et en grands pots pour terrasse et balcon.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4257,7 +4165,6 @@
       "id": 365,
       "nom": "Tomate-cerise",
       "variete": "Gold Nugget",
-      "description": "Cette variété à port compact offre de nombreuses “tomates-cerises” légèrement ovales, de couleur or et pesant environ 10 g. Elles contiennent peu de graines et leur saveur est douce et riche.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4302,7 +4209,6 @@
       "id": 370,
       "nom": "Tomate-cerise",
       "variete": "Helsing Junction Blues",
-      "description": "Cette variété aux tiges bleutées offre des “tomates-cerises” rondes d’environ 2,5 cm de diamètre. Elles prennent une teinte bleu-violet au soleil sous l’action de leurs anthocyanes, de puissants antioxydants.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4347,7 +4253,6 @@
       "id": 371,
       "nom": "Tomate-cerise",
       "variete": "Isis Candy Cherry (Bigarée)",
-      "description": "Cette variété offre, durant toute la saison, une abondance de grappes de “tomates-cerises” rondes et ovales, marbrées de rouge et de jaune et mesurant 2,5 cm de diamètre. La chair, également rouge et jaune, est riche et fruitée.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4393,7 +4298,6 @@
       "id": 372,
       "nom": "Tomate-cerise",
       "variete": "Jaune-noire",
-      "description": "",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4436,7 +4340,6 @@
       "id": 373,
       "nom": "Tomate-cerise",
       "variete": "Madagascar (Bigarée)",
-      "description": "Cette variété offre des ”tomates-cerises” ovoïdes, de 30 à 50 g, de couleur rouge-rosé nuancée de jaune-orange. Elles sont de bonne conservation. La chair est très ferme, sucrée et parfumée.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4481,7 +4384,6 @@
       "id": 375,
       "nom": "Tomate-cerise",
       "variete": "Olivette",
-      "description": "La tomate olivette est une variété vigoureuse, productive et résistante aux maladies. Ses petits fruits rouges sont allongés et résistants à l'éclatement. Leur chair ferme est très savoureuse.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4524,7 +4426,6 @@
       "id": 376,
       "nom": "Tomate-cerise",
       "variete": "Piennolo Del Vesuvio",
-      "description": "Cette très ancienne variété offre une abondance de grappes de “tomates-cerises” de 20 à 30 g en forme de poires se terminant par un téton. C’est une tomate à sécher.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4570,7 +4471,6 @@
       "id": 377,
       "nom": "Tomate-cerise",
       "variete": "Poire Jaune",
-      "description": "Cette très ancienne variété vigoureuse offre, jusqu’aux gelées, une abondance de “tomates-cerises” en grappes, en forme de petites poires, à la saveur douce.\nÀ l’automne, on peut arracher tout le pied et le pendre dans un endroit sec afin de faire sécher les tomates.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4616,7 +4516,6 @@
       "id": 378,
       "nom": "Tomate-cerise",
       "variete": "Trilly",
-      "description": "Petits fruits allongées, bien rouge. Type mini San Marzano. Qualité gustative exceptionnelle, d'une saveur douce, fondante, et acidulée. Plante vigoureuse et facile à cultiver.",
       "type": "🍅 Lég-fru.",
       "famille": [
         "Légumes-fruits"
@@ -4659,7 +4558,6 @@
       "id": 189,
       "nom": "Tournesol",
       "variete": "Irish Eyes",
-      "description": "Cette variété offre, sur une tige fine et dressée, une abondance de fleurs aux pétales jaunes et pointus ainsi qu’au cœur vert. Elle convient parfaitement à la culture en pot et est appréciée pour la confection de bouquets.\nLes pétales des fleurs agrémentent les salades et les graines sont très appréciées des oiseaux.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -4704,7 +4602,6 @@
       "id": 191,
       "nom": "Tournesol",
       "variete": "Selma Sun",
-      "description": "Les tiges très ramifiées de cette variété portent de 6 à 30 fleurs de 5 à 10 cm de diamètre. Elles offrent une diversité de couleur allant du jaune à l’orange en passant par le brun, le jaune et le vert et font d’excellentes fleurs à couper.\nLes pétales des fleurs agrémentent les salades et les graines sont très appréciées des oiseaux.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -4749,7 +4646,6 @@
       "id": 192,
       "nom": "Tournesol",
       "variete": "Velvet Queen",
-      "description": "Cette variété peut atteindre 3,50 m de hauteur. Ses tiges teintées sont abondamment ramifiées et portent de nombreuses fleurs de couleur rouge dont le cœur rouge-noir est entouré d’un anneau plus clair.\nLes pétales des fleurs agrémentent les salades et les graines sont très appréciées des oiseaux.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -4794,7 +4690,6 @@
       "id": 422,
       "nom": "Tournesol à grains",
       "variete": "Lyng’s California Greystripe",
-      "description": "Cette variété atteint 2 m de hauteur. Elle produit une tige dressée et épaisse portant une fleur unique de 25 cm de diamètre aux longs pétales jaune d’or et au cœur brun et bombé offrant une abondance de graines rayées.\nLes pétales des fleurs agrémentent les salades et les graines sont très appréciées des oiseaux.",
       "type": "🌾 Lég-gra.",
       "famille": [
         "Légumes à grains"
@@ -4839,7 +4734,6 @@
       "id": 197,
       "nom": "Vesce",
       "variete": "d’Hiver",
-      "description": "Cette espèce est un excellent engrais vert ainsi qu'une plante fourragère d'hiver. Elle retient l'azote et s'enracine en profondeur tout en laissant une très bonne structure de sol.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -4884,7 +4778,6 @@
       "id": 198,
       "nom": "Zinnia",
       "variete": "Élégant double varié",
-      "description": "Annuelle produisant des grandes fleurs aux tons vifs : rose, jaune, violet, orange, rouge. Convient aux massifs et aux bordures. Fleurs très nectarifères qui attirent les papillons.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",
@@ -4931,7 +4824,6 @@
       "id": 202,
       "nom": "Zinnia",
       "variete": "Red Spider",
-      "description": "Cette variété offre des plantes de taille moyenne aux fleurs rouges très simples avec des pétales bien détachés les uns des autres.",
       "type": "🌼 Fleurs",
       "famille": [
         "Florales",

@@ -60,7 +60,7 @@ Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_
 - Zones Vue : `#appEntete`, `#appRecherche`, `#appAjouts`, `#appSelection` ; un seul `etat`.
 - Données dans `recordsParId.semis` (Map) ; listes affichées copiées dans `etat` par `afficherSelection()`.
   Un seul `Vue.watch` (recherche + 3 filtres + case clôturées) : pas de `watch` en chaîne.
-- Chaque info d'une carte est un `<span>` avec son « · » final ; pastille verte « 🌿 Plante mère » comme dans a_gerer.
+- Chaque info d'une carte est un `<span>` avec son « · » final ; pastille verte « 🪴 Plante mère » comme dans a_gerer.
 - Orange = saisie en cours (À ajouter) ; gris gras = information de Grist importante (à imprimer, en attente) ; rouge = alerte.
 - CSS local : marge de `#appRecherche` et `#etapeIntermediaire`, largeur du champ « Nb » (`.champ--court`, avec `champ--compact` du commun).
   Pas de `scroll-margin-top` : `aller()` (commun) tient compte de la hauteur de l'en-tête.

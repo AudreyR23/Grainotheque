@@ -23,7 +23,7 @@ const TEXTES = {
 };
 
 // Colonnes lues (une colonne renommée ne donne pas d'erreur, juste une valeur vide : on vérifie)
-const COLONNES_VARIETES = ['Nom', 'Variete', 'Description', 'Type', 'Famille', 'Exposition', 'Arrosage',
+const COLONNES_VARIETES = ['Nom', 'Variete', 'Type', 'Famille', 'Exposition', 'Arrosage',
   'Nature_du_sol', 'Qualite_du_sol', 'Ou_cultiver', 'Infos', 'Semis_sous_abris', 'Semis_pleine_terre',
   'Recolte_floraison', 'Semis_profondeur', 'Duree_germ', 'Temp_germ'];
 const COLONNES_MILLESIMES = ['NomVariete', 'Don', 'Millesime', 'Nb_saisons_manuel'];
@@ -191,7 +191,6 @@ async function generer() {
         id: v.id,
         nom: texteNet(v.Nom),
         variete: texteNet(v.Variete),
-        description: texteNet(v.Description),
         type: texteNet(v.Type),
         famille: listeNette(v.Famille),
         exposition: texteNet(v.Exposition),

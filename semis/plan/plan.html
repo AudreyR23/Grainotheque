@@ -12,7 +12,7 @@
 <header id="appBarre" class="entete barre">
   <nav class="ligne">
     <button type="button" class="btn" :class="{ 'btn--compact': !tabletteActive(), 'btn--etape': etat.mode === 'edit' }" title="Déplacer et pivoter les zones" @click="choisirMode('edit')">✏️ Éditer zones</button>
-    <button type="button" class="btn" :class="{ 'btn--compact': !tabletteActive(), 'btn--etape': etat.mode === 'plant' }" title="Placer les plantes" @click="choisirMode('plant')">🌿 Placer plantes</button>
+    <button type="button" class="btn" :class="{ 'btn--compact': !tabletteActive(), 'btn--etape': etat.mode === 'plant' }" title="Placer les plantes" @click="choisirMode('plant')">🪴 Placer plantes</button>
     <button type="button" class="btn" :class="{ 'btn--compact': !tabletteActive(), 'btn--etape': etat.mode === 'select' }" title="Sélectionner une surface et la déplacer" @click="choisirMode('select')">⬚ Sélection</button>
     <button type="button" class="btn" :class="{ 'btn--compact': !tabletteActive(), 'btn--etape': etat.mode === 'view' }" title="Vue normale" @click="choisirMode('view')">👁 Vue</button>
     <span class="barre__separateur"></span>
@@ -54,7 +54,7 @@
           <button type="button" class="btn btn--suppr" title="Voir les plantes de toutes les zones" @click="choisirZone(null)">✕</button>
         </div>
         <p v-if="etat.mode === 'edit'" class="texte texte--note">✏️ Glisser les zones · Clic droit = pivoter</p>
-        <p v-else-if="etat.mode === 'plant'" class="texte texte--note">🌿 Toucher une plante puis toucher le plan</p>
+        <p v-else-if="etat.mode === 'plant'" class="texte texte--note">🪴 Toucher une plante puis toucher le plan</p>
         <p v-else-if="etat.mode === 'select'" class="texte texte--note">⬚ Tracer un rectangle, puis glisser la sélection</p>
         <p v-else-if="!etat.zoneActive" class="texte texte--note">Cliquer sur une zone</p>
         <input type="search" class="champ champ--compact" placeholder="🔍 Rechercher…" autocomplete="off" v-model="etat.recherche">

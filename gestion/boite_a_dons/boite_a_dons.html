@@ -81,15 +81,17 @@
             :class="{ 'carte--etape': etat.selection[v.id] }">
           <div class="ligne ligne--entre">
             <div>
-              <strong>{{ v.nom }}</strong>
-              <div v-if="v.variete"
-                   class="texte texte--discret">{{ v.variete }}</div>
+              <span><strong>{{ v.nom }}</strong></span><span v-if="v.variete"
+                   class="texte texte--discret"> - {{ v.variete }}</span>
             </div>
             <span class="pastille pastille--info">{{ v.sachets }} {{ pluriel(v.sachets, 'sachet') }}</span>
           </div>
-          <div v-if="v.description"
-               class="texte">{{ v.description }}</div>
-          <div class="ligne">
+          <div class="ligne ligne--pleine">
+            <button type="button"
+                    class="btn"
+                    :class="{ 'btn--etape': etat.fichesOuvertes.includes(v.id) }"
+                    @click="basculerDans(etat.fichesOuvertes, v.id)">{{ etat.fichesOuvertes.includes(v.id) ? 'Masquer la fiche' : 'Voir la fiche' }}<span class="reserve"
+                    aria-hidden="true">Masquer la fiche</span></button>
             <button v-if="!etat.selection[v.id]"
                     type="button"
                     class="btn btn--enregistrer"
@@ -107,13 +109,7 @@
                       @click="changerQuantite(v, 1)">+</button>
               <span class="texte texte--discret">sur {{ v.sachets }} {{ pluriel(v.sachets, 'disponible') }}</span>
             </template>
-          </div>
-               <div>
-            <button type="button"
-                    class="btn"
-                    :class="{ 'btn--etape': etat.fichesOuvertes.includes(v.id) }"
-                    @click="basculerDans(etat.fichesOuvertes, v.id)">{{ etat.fichesOuvertes.includes(v.id) ? 'Masquer la fiche' : 'Voir la fiche' }}<span class="reserve"
-                    aria-hidden="true">Masquer la fiche</span></button>
+
           </div>
           <div v-show="etat.fichesOuvertes.includes(v.id)">
             <h3>Culture</h3>

@@ -43,7 +43,6 @@ Scripts de la page : Vue, commun, outil (pas de plugin Grist). Scripts du géné
       "id": 104,
       "nom": "Agapanthe",
       "variete": "Bleue",
-      "description": "…",
       "type": "🌼 Fleurs",
       "famille": ["Florales"],
       "exposition": "☀️",
@@ -71,10 +70,10 @@ Scripts de la page : Vue, commun, outil (pas de plugin Grist). Scripts du géné
 
 ## 4. Fonctionnalités de la page publique
 
-- **Cartes** : nom, variété en gris, pastille bleue « N sachets », description. Liseré orange (`carte--etape`) quand la variété est choisie.
+- **Cartes** : nom, variété en gris, pastille bleue « N sachets ». Liseré orange (`carte--etape`) quand la variété est choisie.
 - **Fiche** : bouton « Voir la fiche / Masquer la fiche » (`etat.fichesOuvertes` + `basculerDans`), plusieurs fiches ouvertes possibles. Blocs *Culture* (type, famille, exposition, arrosage, où cultiver, nature et qualité du sol, infos) et *Semis & germination* (semis sous abri, pleine terre, récolte, profondeur, durée et T° de germination), en grille 2 colonnes. Un champ vide n'est pas affiché.
 - **Filtres dans l'en-tête** (ils se combinent) :
-  - recherche sur nom, variété et description, sans accents ni majuscules, plusieurs mots dans n'importe quel ordre (`normaliser` au chargement + `correspondRecherche`) ;
+  - recherche sur nom, variété, sans accents ni majuscules, plusieurs mots dans n'importe quel ordre (`normaliser` au chargement + `correspondRecherche`) ;
   - menu « À semer en » (bouton + liste, `tous les mois` ou un mois) : le mois doit figurer en semis sous abri ou en pleine terre (`moisSemis` préparé au chargement) ;
   - pastilles de type avec le nombre de variétés (compté sur la liste complète) et « Tous ».
   - Après un changement de filtre, la page remonte au début de la liste (`aller('appListe')` dans `Vue.nextTick`).
