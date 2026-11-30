@@ -9,7 +9,6 @@
   align-items: flex-start;
   gap: 5mm;
 }
-
 /* ----- Colonne : 20 épingles au plus ----- */
 .liste-epingles {
   flex: 1;

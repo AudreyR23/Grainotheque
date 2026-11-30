@@ -11,7 +11,7 @@ const etat = Vue.reactive({
   charge: false, // true quand les données sont chargées
   enregistrement: false, // true pendant l'enregistrement
   succes: "", // message de succès
-    erreurs: { verifier: "", planter: "", meres: "", saison: "", general: "" },
+  erreurs: { verifier: "", planter: "", meres: "", saison: "", general: "" },
   message: "", // erreur de chargement, ou emplacements non chargés
   brut: {}, // texte tapé dans les champs de nombre (germes, plantes, oups, don), clé « idSemis:cle »
   tri: "defaut", // 'defaut' ou 'nom'
@@ -51,7 +51,8 @@ const TEXTES = {
   rienEnregistreVoir: (section) =>
     `Rien n'est enregistré : voir « ${section} ».`,
   dateManquante: "Renseigne la date de plantation.",
-  nombreInvalide: (noms) => "Nombre entier attendu (sans virgule ni lettre) : " + noms,
+  nombreInvalide: (noms) =>
+    "Nombre entier attendu (sans virgule ni lettre) : " + noms,
   lieuManquant:
     "Choisis un emplacement (Où) pour les cartes marquées en rouge ci-dessus.",
   meresSansEmplacement: (noms) =>
@@ -59,10 +60,14 @@ const TEXTES = {
   meresLieuxMortsNonCoches: (noms) =>
     "Coche les lieux où la plante est morte : " + noms,
   meresPlantsInvalides: (noms) =>
-    "Nombre de plants invalide (nombre entier, 1 au minimum) : " +
+    "Nombre de plants invalide (nombre entier, 1 au minimum) : " + noms,
+  devenirIncomplet: (noms) =>
+    "Devenir plante mère : indique le nombre de plants (entier, 1 au minimum), le type de plant, et vérifie l'emplacement pour : " +
     noms,
-  devenirIncomplet: (noms) => "Devenir plante mère : indique le nombre de plants (entier, 1 au minimum), le type de plant, et vérifie l'emplacement pour : " + noms,
-  suiteMeresEchouee: (detail) => "Plantes mères créées dans Millesimes, mais la suite a échoué (" + detail + ") : vérifie leurs lignes Semis et la clôture des anciennes lignes, puis recharge le widget.",
+  suiteMeresEchouee: (detail) =>
+    "Plantes mères créées dans Millesimes, mais la suite a échoué (" +
+    detail +
+    ") : vérifie leurs lignes Semis et la clôture des anciennes lignes, puis recharge le widget.",
   // Résultat de l'enregistrement
   succes: (n) => `✓ ${n} ${pluriel(n, "ligne mise", "lignes mises")} à jour.`,
   echecEnregistrement: (detail) =>
@@ -258,7 +263,13 @@ async function allerMere(idMillesime) {
 }
 // ===== Erreurs d'enregistrement =====
 function effacerErreurs() {
-  etat.erreurs = { verifier: "", planter: "", meres: "", saison: "", general: "" };
+  etat.erreurs = {
+    verifier: "",
+    planter: "",
+    meres: "",
+    saison: "",
+    general: "",
+  };
 }
 // Une erreur reste affichée jusqu'au prochain clic
 effacerAuClic(effacerErreurs);
@@ -327,7 +338,8 @@ async function chargerMillesimes() {
       anneePlantation: m.Annee_plantation || null,
       statut: m.Statut_mere || "", // '' | 'Vivante' | 'Morte'
       anneeControle: anneeDepuisDate(m.Controle_mere),
-      germinationSemis: typeof m.Germination_semis === "number" ? m.Germination_semis : null,
+      germinationSemis:
+        typeof m.Germination_semis === "number" ? m.Germination_semis : null,
       saisons: m.Nb_saisons_manuel || "",
     });
   }
@@ -571,7 +583,10 @@ function surGermes(idSemis, e) {
 function basculerNG(idSemis) {
   // 1er clic : 0 germe ; 2e clic : on annule
   delete etat.brut[`${idSemis}:germes`];
-  majSaisie(idSemis, champsGermes(idSemis, saisieDe(idSemis).germes === 0 ? null : 0));
+  majSaisie(
+    idSemis,
+    champsGermes(idSemis, saisieDe(idSemis).germes === 0 ? null : 0),
+  );
 }
 
 function valeurAttente(idSemis) {
@@ -657,7 +672,8 @@ function nombreSaisies() {
     saisiesGermes().length +
     saisiesPlantation().length +
     Object.keys(etat.saisiesMeres).length +
-    nombreClotures() + nombreDevenirMere()
+    nombreClotures() +
+    nombreDevenirMere()
   );
 }
 
@@ -771,9 +787,17 @@ function besoinLieuMere(m) {
 // ===== Fin de saison =====
 function semisFinSaison() {
   // Lignes datées, hors plantes mères, qui ne sont ni à vérifier, ni à planter, ni en train de germer
-  const ailleurs = new Set([...semisAVerifier(true), ...semisAPlanter()].map((s) => s.id));
+  const ailleurs = new Set(
+    [...semisAVerifier(true), ...semisAPlanter()].map((s) => s.id),
+  );
   return [...recordsParId.semis.values()]
-    .filter((s) => s.date !== null && !s.planteMere && s.info !== "En attente" && !ailleurs.has(s.id))
+    .filter(
+      (s) =>
+        s.date !== null &&
+        !s.planteMere &&
+        s.info !== "En attente" &&
+        !ailleurs.has(s.id),
+    )
     .sort((a, b) => a.date - b.date);
 }
 
@@ -786,7 +810,10 @@ function casFinSaison(s) {
 function recalculerFinSaison() {
   const tous = semisFinSaison();
   etat.totalFinSaison = tous.length;
-  recalculerListe("AuJardin", tous.filter((s) => casFinSaison(s) !== "sans-plant"));
+  recalculerListe(
+    "AuJardin",
+    tous.filter((s) => casFinSaison(s) !== "sans-plant"),
+  );
   // Sans plant : suit la recherche, comme les autres listes (« Tout clôturer » n'agit que sur ce qui est visible)
   const sansPlant = tous.filter((s) => casFinSaison(s) === "sans-plant");
   etat.totalSansPlant = sansPlant.length;
@@ -807,7 +834,10 @@ function basculerCloture(idSemis) {
 }
 
 function sansPlantTousChoisis() {
-  return etat.idsSansPlant.length > 0 && etat.idsSansPlant.every((id) => etat.clotures[id]);
+  return (
+    etat.idsSansPlant.length > 0 &&
+    etat.idsSansPlant.every((id) => etat.clotures[id])
+  );
 }
 
 function toutCloturerSansPlant() {
@@ -838,12 +868,16 @@ function basculerDevenirMere(s) {
   if (etat.devenirMere[s.id]) delete etat.devenirMere[s.id];
   else {
     delete etat.clotures[s.id];
-    etat.devenirMere[s.id] = { plants: s.plantes ? String(s.plantes) : "", typePlant: "" };
+    etat.devenirMere[s.id] = {
+      plants: s.plantes ? String(s.plantes) : "",
+      typePlant: "",
+    };
   }
 }
 
 function surPlantsDevenir(idSemis, e) {
-  if (etat.devenirMere[idSemis]) etat.devenirMere[idSemis].plants = e.target.value;
+  if (etat.devenirMere[idSemis])
+    etat.devenirMere[idSemis].plants = e.target.value;
 }
 
 function choisirTypePlant(idSemis, type) {
@@ -906,9 +940,11 @@ function actionsGermination(idsClotures) {
   }
   for (const s of recordsParId.semis.values()) {
     if (!anneeParMillesime.has(s.millesimeId)) continue;
-    if (s.germes === null || s.germes === undefined || s.date === null) continue;
+    if (s.germes === null || s.germes === undefined || s.date === null)
+      continue;
     const annee = anneeDepuisDate(s.date);
-    if (annee > anneeParMillesime.get(s.millesimeId)) anneeParMillesime.set(s.millesimeId, annee);
+    if (annee > anneeParMillesime.get(s.millesimeId))
+      anneeParMillesime.set(s.millesimeId, annee);
   }
   const actions = [];
   for (const [idMillesime, annee] of anneeParMillesime) {
@@ -934,11 +970,15 @@ async function enregistrerTout() {
     .filter((l) => recordsParId.millesimes.has(l.id));
   const lignesClotures = Object.keys(etat.clotures)
     .map(Number)
-    .filter((id) => recordsParId.semis.has(id));    
+    .filter((id) => recordsParId.semis.has(id));
   const lignesDevenir = Object.entries(etat.devenirMere)
-    .map(([id, d]) => ({ idSemis: Number(id), d, s: recordsParId.semis.get(Number(id)) }))
-    .filter((l) => l.s);  
-    if (
+    .map(([id, d]) => ({
+      idSemis: Number(id),
+      d,
+      s: recordsParId.semis.get(Number(id)),
+    }))
+    .filter((l) => l.s);
+  if (
     (lignesGermes.length === 0 &&
       lignesPlantation.length === 0 &&
       lignesMeres.length === 0 &&
@@ -952,12 +992,20 @@ async function enregistrerTout() {
   // Champs de nombre qui contiennent autre chose qu'un entier
   const germesInvalides = semisSaisieInvalide(["germes"]);
   if (germesInvalides.length) {
-    refuser("verifier", TEXTES.nombreInvalide(germesInvalides.map((s) => libelle(s)).join(", ")));
+    refuser(
+      "verifier",
+      TEXTES.nombreInvalide(germesInvalides.map((s) => libelle(s)).join(", ")),
+    );
     return;
   }
   const quantitesInvalides = semisSaisieInvalide(["plantes", "oups", "don"]);
   if (quantitesInvalides.length) {
-    refuser("planter", TEXTES.nombreInvalide(quantitesInvalides.map((s) => libelle(s)).join(", ")));
+    refuser(
+      "planter",
+      TEXTES.nombreInvalide(
+        quantitesInvalides.map((s) => libelle(s)).join(", "),
+      ),
+    );
     return;
   }
   const dateP = etat.datePlantation;
@@ -1016,24 +1064,42 @@ async function enregistrerTout() {
     refuser("meres", TEXTES.meresPlantsInvalides(noms));
     return;
   }
-    const devenirIncomplets = lignesDevenir.filter(
-    (l) => !plantsValide(l.d) || (etat.typesPlant.length && !l.d.typePlant) || l.s.ou.length === 0,
+  const devenirIncomplets = lignesDevenir.filter(
+    (l) =>
+      !plantsValide(l.d) ||
+      (etat.typesPlant.length && !l.d.typePlant) ||
+      l.s.ou.length === 0,
   );
   if (devenirIncomplets.length) {
-    refuser("saison", TEXTES.devenirIncomplet(devenirIncomplets.map((l) => libelle(l.s)).join(", ")));
+    refuser(
+      "saison",
+      TEXTES.devenirIncomplet(
+        devenirIncomplets.map((l) => libelle(l.s)).join(", "),
+      ),
+    );
     return;
   }
   afficherSucces("");
   etat.enregistrement = true;
 
-  const n = lignesGermes.length + lignesPlantation.length + lignesMeres.length + lignesClotures.length + lignesDevenir.length;
+  const n =
+    lignesGermes.length +
+    lignesPlantation.length +
+    lignesMeres.length +
+    lignesClotures.length +
+    lignesDevenir.length;
   let meresCreees = false; // le 1er envoi (millésimes des futures plantes mères) a réussi
   try {
-      // Devenir plante mère, 1er envoi : les millésimes (leur numéro sert aux nouvelles lignes Semis)
+    // Devenir plante mère, 1er envoi : les millésimes (leur numéro sert aux nouvelles lignes Semis)
     let idsMeres = [];
     if (lignesDevenir.length) {
       const resultat = await grist.docApi.applyUserActions(
-        lignesDevenir.map((l) => ["AddRecord", "Millesimes", null, champsMillesimeMere(l)]),
+        lignesDevenir.map((l) => [
+          "AddRecord",
+          "Millesimes",
+          null,
+          champsMillesimeMere(l),
+        ]),
       );
       idsMeres = resultat && resultat.retValues ? resultat.retValues : [];
       meresCreees = true;
@@ -1053,11 +1119,16 @@ async function enregistrerTout() {
         },
       ]);
     }
-        // Semis en pleine terre : déjà au jardin, les germés sont aussi les plantés (lu par le Plan et les étiquettes)
+    // Semis en pleine terre : déjà au jardin, les germés sont aussi les plantés (lu par le Plan et les étiquettes)
     for (const b of lignesGermes) {
       const s = recordsParId.semis.get(b.idSemis);
       if (enPleineTerre(s))
-        actions.push(["UpdateRecord", "Semis", b.idSemis, { Plantes: (s.germes || 0) + b.germes }]);
+        actions.push([
+          "UpdateRecord",
+          "Semis",
+          b.idSemis,
+          { Plantes: (s.germes || 0) + b.germes },
+        ]);
     }
     for (const p of lignesPlantation) {
       const s = recordsParId.semis.get(p.idSemis);
@@ -1099,7 +1170,12 @@ async function enregistrerTout() {
           actions.push(["UpdateRecord", "Millesimes", l.id, { Nb_plants: n }]);
           const lignes = lignesSemisMere(l.id); // en principe une seule : on modifie la première
           if (lignes.length)
-            actions.push(["UpdateRecord", "Semis", lignes[0].id, { Plantes: n }]);
+            actions.push([
+              "UpdateRecord",
+              "Semis",
+              lignes[0].id,
+              { Plantes: n },
+            ]);
         }
       });
       // Lignes Semis des plantes mères : on retire les lieux morts ; mort totale : Plantes = 0
@@ -1172,7 +1248,10 @@ async function enregistrerTout() {
       ]);
     });
     // Fin de saison : case Cloture + copie de la germination (lignes clôturées et anciennes lignes des futures plantes mères)
-    const idsAFermer = [...lignesClotures, ...lignesDevenir.map((l) => l.idSemis)];
+    const idsAFermer = [
+      ...lignesClotures,
+      ...lignesDevenir.map((l) => l.idSemis),
+    ];
     if (idsAFermer.length) {
       actions.push([
         "BulkUpdateRecord",
@@ -1181,11 +1260,11 @@ async function enregistrerTout() {
         { Cloture: idsAFermer.map(() => true) },
       ]);
       actions.push(...actionsGermination(idsAFermer));
-    }  
+    }
     await grist.docApi.applyUserActions(actions);
     etat.saisies = {};
     etat.saisiesMeres = {};
-    etat.clotures = {};    
+    etat.clotures = {};
     etat.brut = {};
     afficherSucces(TEXTES.succes(n));
   } catch (err) {
@@ -1245,7 +1324,8 @@ Vue.createApp({
       allerFinSaison,
       pluriel,
       evolution,
-      nombreSaisies, enregistrerTout 
+      nombreSaisies,
+      enregistrerTout,
     };
   },
 }).mount("#appEnCours");
@@ -1260,14 +1340,13 @@ Vue.createApp({
       valeurGermes,
       surGermes,
       basculerNG,
-      saisieInvalide, 
+      saisieInvalide,
       estNG,
       valeurAttente,
       basculerAttente,
       tropDeGermes,
       totalGermes,
       resteAGermer,
-
     };
   },
 }).mount("#appVerifier");

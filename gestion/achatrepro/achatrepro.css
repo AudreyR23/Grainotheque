@@ -4,7 +4,6 @@
 .champ--vide {
   color: var(--gris-fonce);
 }
-
 /* ===== Pastille cochable (choix multiple) ===== */
 .pastille--choix {
   cursor: pointer;
@@ -17,7 +16,6 @@
   border-color: var(--gris);
   color: var(--label);
 }
-
 /* ===== Badge « obligatoire » ===== */
 .badge {
   margin-left: 4px;
@@ -29,9 +27,7 @@
   background:var(--erreur-clair);
   color: var(--erreur-fonce);
 }
-
 /* ===== Encart d'alerte (doublon) ===== */
-
 /* Encart d'alerte à côté d'un bouton : prend la place restante, passe dessous si c'est trop étroit */
 .encart--cote {
   flex: 0 1 auto;    /* largeur du contenu, rétrécit si la place manque */

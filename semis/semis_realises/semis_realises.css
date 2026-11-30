@@ -31,7 +31,6 @@
   background: var(--pleineterre-moyen);
   border-color: var(--pleineterre-fonce);
 }
-
 .carte--deja-semee {
   opacity: 0.6;
 }

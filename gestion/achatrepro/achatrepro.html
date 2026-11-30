@@ -77,7 +77,8 @@
     </div>
 
     <!-- ===== Variété ===== -->
-    <div id="appVariete">
+    <div id="appVariete"
+         class="pile">
       <section>
         <div class="ligne ligne--entre">
           <h2>Nouvelle variété</h2>
@@ -439,58 +440,58 @@
     <!-- ===== Millésime ===== -->
     <div id="appMillesime">
       <section class="formulaire">
-          <div class="ligne ligne--entre">
-            <h2>Nouveau millésime</h2>
+        <div class="ligne ligne--entre">
+          <h2>Nouveau millésime</h2>
+          <button type="button"
+                  class="btn"
+                  @click="reinitialiserMillesime()">Réinitialiser</button>
+        </div>
+        <p v-if="etat.bandeaux.millesime"
+           class="encart encart--succes texte texte--succes">
+          <template v-if="etat.bandeaux.millesime.type === 'graines'">🔗 Variété « {{ etat.bandeaux.millesime.nom }} » créée — choisis l'origine et la quantité de tes graines.</template>
+          <template v-else>🔗 Variété « {{ etat.bandeaux.millesime.nom }} » créée — complète maintenant son millésime.</template>
+        </p>
+        <div class="ligne">
+          <label class="case">
+            <input type="checkbox"
+                   class="case__saisie"
+                   v-model="etat.issuEtiquettes" />
+            <span class="case__texte">Issu de mes étiquettes</span>
+          </label>
+        </div>
+        <div v-if="etat.issuEtiquettes"
+             class="groupe">
+          <label class="texte texte--titre texte--discret"
+                 for="m-attente">Étiquettes imprimées en attente</label>
+          <div class="menu">
+            <button type="button"
+                    id="m-attente"
+                    class="champ champ--bouton"
+                    :class="{ 'champ--vide': !libelleDe(optionsAttente, etat.ligneAttenteId) }"
+                    @click="basculerMenu('m-attente')">{{ libelleDe(optionsAttente, etat.ligneAttenteId) || '— Choisir une ligne —' }}</button>
+            <ul class="menu__liste"
+                v-show="etat.menuOuvert === 'm-attente'"
+                @mousedown.prevent>
+              <li class="menu__item"
+                  :class="{ 'menu__item--choisi': !etat.ligneAttenteId }"
+                  @click="choisir(etat, 'ligneAttenteId', '')">— Choisir une ligne —</li>
+              <li v-for="o in optionsAttente"
+                  :key="o.valeur"
+                  class="menu__item"
+                  :class="{ 'menu__item--choisi': o.valeur === etat.ligneAttenteId }"
+                  @click="choisir(etat, 'ligneAttenteId', o.valeur)">{{ o.libelle }}</li>
+            </ul>
+          </div>
+        </div>
+        <div v-if="ligneSansVariete"
+             class="groupe">
+          <span class="texte texte--discret">Variété déjà dans la liste : choisis-la dans le menu « Variété » ci-dessous. Sinon :</span>
+          <div class="ligne">
             <button type="button"
                     class="btn"
-                    @click="reinitialiserMillesime()">Réinitialiser</button>
+                    @click="allerCreerVariete()">Créer la variété</button>
           </div>
-          <p v-if="etat.bandeaux.millesime"
-             class="encart encart--succes texte texte--succes">
-            <template v-if="etat.bandeaux.millesime.type === 'graines'">🔗 Variété « {{ etat.bandeaux.millesime.nom }} » créée — choisis l'origine et la quantité de tes graines.</template>
-            <template v-else>🔗 Variété « {{ etat.bandeaux.millesime.nom }} » créée — complète maintenant son millésime.</template>
-          </p>
-          <div class="ligne">
-            <label class="case">
-              <input type="checkbox"
-                     class="case__saisie"
-                     v-model="etat.issuEtiquettes" />
-              <span class="case__texte">Issu de mes étiquettes</span>
-            </label>
-          </div>
-          <div v-if="etat.issuEtiquettes"
-               class="groupe">
-            <label class="texte texte--titre texte--discret"
-                   for="m-attente">Étiquettes imprimées en attente</label>
-            <div class="menu">
-              <button type="button"
-                      id="m-attente"
-                      class="champ champ--bouton"
-                      :class="{ 'champ--vide': !libelleDe(optionsAttente, etat.ligneAttenteId) }"
-                      @click="basculerMenu('m-attente')">{{ libelleDe(optionsAttente, etat.ligneAttenteId) || '— Choisir une ligne —' }}</button>
-              <ul class="menu__liste"
-                  v-show="etat.menuOuvert === 'm-attente'"
-                  @mousedown.prevent>
-                <li class="menu__item"
-                    :class="{ 'menu__item--choisi': !etat.ligneAttenteId }"
-                    @click="choisir(etat, 'ligneAttenteId', '')">— Choisir une ligne —</li>
-                <li v-for="o in optionsAttente"
-                    :key="o.valeur"
-                    class="menu__item"
-                    :class="{ 'menu__item--choisi': o.valeur === etat.ligneAttenteId }"
-                    @click="choisir(etat, 'ligneAttenteId', o.valeur)">{{ o.libelle }}</li>
-              </ul>
-            </div>
-          </div>
-          <div v-if="ligneSansVariete"
-               class="groupe">
-            <span class="texte texte--discret">Variété déjà dans la liste : choisis-la dans le menu « Variété » ci-dessous. Sinon :</span>
-            <div class="ligne">
-              <button type="button"
-                      class="btn"
-                      @click="allerCreerVariete()">Créer la variété</button>
-            </div>
-          </div>
+        </div>
         <div class="grille grille--champs">
           <div class="groupe">
             <label class="texte texte--titre texte--discret"
@@ -584,44 +585,44 @@
           </div>
           <div v-if="etat.autresOrigines"
                class="grille grille--champs">
-              <div class="menu">
-                <button type="button"
-                        id="m-origine-autre"
-                        class="champ champ--bouton"
-                        :class="{ 'champ--vide': !origineAutre }"
-                        @click="basculerMenu('m-origine-autre')">{{ origineAutre || 'Choisir une origine' }}</button>
-                <ul class="menu__liste"
-                    v-show="etat.menuOuvert === 'm-origine-autre'"
-                    @mousedown.prevent>
-                  <li v-for="o in origineAutres"
-                      :key="o"
-                      class="menu__item"
-                      :class="{ 'menu__item--choisi': o === etat.millesime.origine }"
-                      @click="choisir(etat.millesime, 'origine', o)">{{ o }}</li>
-                </ul>
-              </div>
+            <div class="menu">
+              <button type="button"
+                      id="m-origine-autre"
+                      class="champ champ--bouton"
+                      :class="{ 'champ--vide': !origineAutre }"
+                      @click="basculerMenu('m-origine-autre')">{{ origineAutre || 'Choisir une origine' }}</button>
+              <ul class="menu__liste"
+                  v-show="etat.menuOuvert === 'm-origine-autre'"
+                  @mousedown.prevent>
+                <li v-for="o in origineAutres"
+                    :key="o"
+                    class="menu__item"
+                    :class="{ 'menu__item--choisi': o === etat.millesime.origine }"
+                    @click="choisir(etat.millesime, 'origine', o)">{{ o }}</li>
+              </ul>
+            </div>
 
-              <button v-if="etat.ajout.cible !== 'origine'"
-                      type="button"
+            <button v-if="etat.ajout.cible !== 'origine'"
+                    type="button"
+                    class="btn"
+                    @click="ouvrirAjout('origine')">➕ Nouvelle origine…</button>
+            <div v-else
+                 class="ligne">
+              <input id="ajout-origine"
+                     type="text"
+                     class="champ champ--flexible"
+                     autocomplete="off"
+                     placeholder="Nouvelle origine"
+                     v-model="etat.ajout.texte"
+                     @keydown.enter.prevent="validerAjout" />
+              <button type="button"
+                      class="btn btn--etape"
+                      :disabled="etat.ajout.enCours"
+                      @click="validerAjout">Ajouter</button>
+              <button type="button"
                       class="btn"
-                      @click="ouvrirAjout('origine')">➕ Nouvelle origine…</button>
-              <div v-else
-                   class="ligne">
-                <input id="ajout-origine"
-                       type="text"
-                       class="champ champ--flexible"
-                       autocomplete="off"
-                       placeholder="Nouvelle origine"
-                       v-model="etat.ajout.texte"
-                       @keydown.enter.prevent="validerAjout" />
-                <button type="button"
-                        class="btn btn--etape"
-                        :disabled="etat.ajout.enCours"
-                        @click="validerAjout">Ajouter</button>
-                <button type="button"
-                        class="btn"
-                        @click="annulerAjout">Annuler</button>
-              </div>
+                      @click="annulerAjout">Annuler</button>
+            </div>
           </div>
           <p v-if="varieteVerrouillee && !etat.millesime.origine"
              class="texte texte--erreur texte--gras">Origine non reconnue : choisis-la à la main.</p>
@@ -729,7 +730,7 @@
   </main>
 
   <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
-  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+  <script src="../../script/vue-3.4.38.global.prod.js"></script>
   <script src="../../script/scriptcommun.js"></script>
   <script src="achatrepro.js"></script>
 </body>

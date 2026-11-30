@@ -1,58 +1,75 @@
 // ===== Messages (erreurs) =====
 const TEXTES = {
-  erreurChargement: (detail) => `Erreur de chargement : ${detail}`
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
 };
 
 /* =============================================
    CONFIGURATION
    ============================================= */
 // Colonnes lues : si l'une manque (renommée, supprimée), le calendrier ne s'affiche pas
-const COLONNES_MILLESIMES = ['NomVariete', 'Nb_sachets'];
-const COLONNES_VARIETES = ['Nom', 'Variete', 'Type', 'NomVariete', 'Semis_sous_abris', 'Semis_pleine_terre'];
-const LIGNES_PAR_COLONNE = 30;   // plantes par colonne (2 colonnes par feuille) : à ajuster après le test d'impression
+const COLONNES_MILLESIMES = ["NomVariete", "Nb_sachets"];
+const COLONNES_VARIETES = [
+  "Nom",
+  "Variete",
+  "Type",
+  "NomVariete",
+  "Semis_sous_abris",
+  "Semis_pleine_terre",
+];
+const LIGNES_PAR_COLONNE = 30; // plantes par colonne (2 colonnes par feuille) : à ajuster après le test d'impression
 // Données lues dans Grist
 const recordsParId = {
-  varietes: indexerVarietes([]),   // { parId, parNom, doublons } (voir indexerVarietes dans scriptcommun.js)
-  millesimes: new Map()            // table Millesimes : id → ligne, telle que reçue de onRecords
+  varietes: indexerVarietes([]), // { parId, parNom, doublons } (voir indexerVarietes dans scriptcommun.js)
+  millesimes: new Map(), // table Millesimes : id → ligne, telle que reçue de onRecords
 };
 // État lu par le HTML : Vue redessine quand il change
 const etat = Vue.reactive({
-  charge: false,             // true quand les données sont chargées
-  plantes: [],               // [plante] triées ; plante = { cle, nom, type, mois: [12 cases] }
-  aRevoir: aRevoirVide(),    // données à corriger dans Grist (en-tête seulement, jamais imprimé)
-  pages: [],                 // [page] ; page = { type, suite, colonnes: [[plante]] } (1 ou 2 colonnes)
-  zoom: 1,                   // réduction des feuilles à l'écran (1 = taille réelle ; sans effet à l'impression)
-  colonnesManquantes: [],    // colonnes nécessaires absentes (ex. 'Varietes.Type')
-  message: ''                // erreur de chargement, affichée dans l'en-tête jusqu'au prochain chargement réussi
+  charge: false, // true quand les données sont chargées
+  plantes: [], // [plante] triées ; plante = { cle, nom, type, mois: [12 cases] }
+  aRevoir: aRevoirVide(), // données à corriger dans Grist (en-tête seulement, jamais imprimé)
+  pages: [], // [page] ; page = { type, suite, colonnes: [[plante]] } (1 ou 2 colonnes)
+  zoom: 1, // réduction des feuilles à l'écran (1 = taille réelle ; sans effet à l'impression)
+  colonnesManquantes: [], // colonnes nécessaires absentes (ex. 'Varietes.Type')
+  message: "", // erreur de chargement, affichée dans l'en-tête jusqu'au prochain chargement réussi
 });
 
 Vue.createApp({
   setup() {
     return { etat, pluriel, imprimer };
-  }
-}).mount('#appEntete');
+  },
+}).mount("#appEntete");
 
 Vue.createApp({
   setup() {
-    return { etat, LISTE_MOIS};
-  }
-}).mount('#appPages');
+    return { etat, LISTE_MOIS };
+  },
+}).mount("#appPages");
 
-suivreZoom('appPages', zoom => { etat.zoom = zoom; });
+suivreZoom("appPages", (zoom) => {
+  etat.zoom = zoom;
+});
 
 /* =============================================
    UTILITAIRES
    ============================================= */
 // Points à corriger dans Grist (listes de noms ; le HTML écrit les phrases)
 function aRevoirVide() {
-  return { total: 0, nomsEnDouble: [], nomsProches: [], plantesSansMois: [], varietesSansMois: [], typesDifferents: [], moisInconnus: [] };
+  return {
+    total: 0,
+    nomsEnDouble: [],
+    nomsProches: [],
+    plantesSansMois: [],
+    varietesSansMois: [],
+    typesDifferents: [],
+    moisInconnus: [],
+  };
 }
 
 // ChoiceList de mois ['L', 'Mar', 'Avr'] → [3, 4] ; une valeur non reconnue est ajoutée à inconnus (un Set)
 function moisDe(valeur, inconnus) {
   const nums = [];
   for (const v of listeChoix(valeur)) {
-const n = numeroMois(v);
+    const n = numeroMois(v);
     if (n) nums.push(n);
     else inconnus.add(v);
   }
@@ -61,9 +78,9 @@ const n = numeroMois(v);
 
 // Code d'une case : 'toutes' les variétés sèment ce mois-là, 'certaines', ou 'aucune'
 function casDuMois(varietes, cle, num) {
-  const n = varietes.filter(v => v[cle].includes(num)).length;
-  if (n === 0) return 'aucune';
-  return n === varietes.length ? 'toutes' : 'certaines';
+  const n = varietes.filter((v) => v[cle].includes(num)).length;
+  if (n === 0) return "aucune";
+  return n === varietes.length ? "toutes" : "certaines";
 }
 
 /* =============================================
@@ -71,24 +88,29 @@ function casDuMois(varietes, cle, num) {
    ============================================= */
 function recalculerPlantes() {
   const aRevoir = aRevoirVide();
-  const moisInconnus = new Set();     // Set : chaque valeur n'y est gardée qu'une fois
+  const moisInconnus = new Set(); // Set : chaque valeur n'y est gardée qu'une fois
   const typesDifferents = new Set();
 
   // Regroupe par plante (Varietes.Nom) les variétés qui ont au moins un sachet
-  const parNom = new Map();   // nom → { nom, type, varietes: Map id → variété }
+  const parNom = new Map(); // nom → { nom, type, varietes: Map id → variété }
   for (const r of recordsParId.millesimes.values()) {
-    if (!r.Nb_sachets) continue;                // sachet épuisé : absent du calendrier
+    if (!r.Nb_sachets) continue; // sachet épuisé : absent du calendrier
     const v = varieteReferencee(recordsParId.varietes, r.NomVariete);
-    if (!v || !v.Nom) continue;                 // pas de variété liée
+    if (!v || !v.Nom) continue; // pas de variété liée
 
-    if (!parNom.has(v.Nom)) parNom.set(v.Nom, { nom: v.Nom, type: v.Type || '', varietes: new Map() });
+    if (!parNom.has(v.Nom))
+      parNom.set(v.Nom, {
+        nom: v.Nom,
+        type: v.Type || "",
+        varietes: new Map(),
+      });
     const plante = parNom.get(v.Nom);
-    if (plante.varietes.has(v.id)) continue;    // variété déjà comptée (plusieurs millésimes)
-    if ((v.Type || '') !== plante.type) typesDifferents.add(v.Nom);   // type de la première variété gardé
+    if (plante.varietes.has(v.id)) continue; // variété déjà comptée (plusieurs millésimes)
+    if ((v.Type || "") !== plante.type) typesDifferents.add(v.Nom); // type de la première variété gardé
     plante.varietes.set(v.id, {
       nom: v.Variete || v.Nom,
       abri: moisDe(v.Semis_sous_abris, moisInconnus),
-      terre: moisDe(v.Semis_pleine_terre, moisInconnus)
+      terre: moisDe(v.Semis_pleine_terre, moisInconnus),
     });
   }
 
@@ -101,16 +123,16 @@ function recalculerPlantes() {
       if (v.abri.length || v.terre.length) varietes.push(v);
       else sansMois.push(v.nom === p.nom ? p.nom : `${p.nom} (${v.nom})`);
     }
-    const mois = LISTE_MOIS.map(m => ({
-      abri: casDuMois(varietes, 'abri', m.num),
-      terre: casDuMois(varietes, 'terre', m.num)
+    const mois = LISTE_MOIS.map((m) => ({
+      abri: casDuMois(varietes, "abri", m.num),
+      terre: casDuMois(varietes, "terre", m.num),
     }));
-    if (mois.every(c => c.abri === 'aucune' && c.terre === 'aucune')) {
-      aRevoir.plantesSansMois.push(p.nom);      // aucun mois de semis : plante absente du calendrier
+    if (mois.every((c) => c.abri === "aucune" && c.terre === "aucune")) {
+      aRevoir.plantesSansMois.push(p.nom); // aucun mois de semis : plante absente du calendrier
       continue;
     }
     aRevoir.varietesSansMois.push(...sansMois); // plante affichée, mais certaines variétés ignorées
-    plantes.push({ cle: 'plante-' + p.nom, nom: p.nom, type: p.type, mois });
+    plantes.push({ cle: "plante-" + p.nom, nom: p.nom, type: p.type, mois });
   }
 
   // Noms qui ne diffèrent que par les accents, les majuscules ou les espaces (ex. Epinard / Épinard)
@@ -120,21 +142,30 @@ function recalculerPlantes() {
     if (!parNomNormalise.has(cle)) parNomNormalise.set(cle, []);
     parNomNormalise.get(cle).push(nom);
   }
-  aRevoir.nomsProches = [...parNomNormalise.values()].filter(noms => noms.length > 1);
+  aRevoir.nomsProches = [...parNomNormalise.values()].filter(
+    (noms) => noms.length > 1,
+  );
 
-  const trier = liste => liste.sort((a, b) => a.localeCompare(b, 'fr'));
-  aRevoir.nomsEnDouble = trier([...recordsParId.varietes.doublons]);   // même NomVariete sur deux lignes de Varietes
+  const trier = (liste) => liste.sort((a, b) => a.localeCompare(b, "fr"));
+  aRevoir.nomsEnDouble = trier([...recordsParId.varietes.doublons]); // même NomVariete sur deux lignes de Varietes
   trier(aRevoir.plantesSansMois);
   trier(aRevoir.varietesSansMois);
   aRevoir.typesDifferents = trier([...typesDifferents]);
   aRevoir.moisInconnus = trier([...moisInconnus]);
-  aRevoir.total = aRevoir.nomsEnDouble.length + aRevoir.nomsProches.length + aRevoir.plantesSansMois.length
-    + aRevoir.varietesSansMois.length + aRevoir.typesDifferents.length + aRevoir.moisInconnus.length;
+  aRevoir.total =
+    aRevoir.nomsEnDouble.length +
+    aRevoir.nomsProches.length +
+    aRevoir.plantesSansMois.length +
+    aRevoir.varietesSansMois.length +
+    aRevoir.typesDifferents.length +
+    aRevoir.moisInconnus.length;
   etat.aRevoir = aRevoir;
 
   // Tri par type, puis par nom
-  plantes.sort((a, b) =>
-    a.type.localeCompare(b.type, 'fr') || a.nom.localeCompare(b.nom, 'fr'));
+  plantes.sort(
+    (a, b) =>
+      a.type.localeCompare(b.type, "fr") || a.nom.localeCompare(b.nom, "fr"),
+  );
 
   etat.plantes = plantes;
 }
@@ -145,7 +176,8 @@ function recalculerPlantes() {
 // Coupe une liste en morceaux de n éléments
 function morceaux(liste, n) {
   const resultat = [];
-  for (let i = 0; i < liste.length; i += n) resultat.push(liste.slice(i, i + n));
+  for (let i = 0; i < liste.length; i += n)
+    resultat.push(liste.slice(i, i + n));
   return resultat;
 }
 
@@ -153,8 +185,8 @@ function morceaux(liste, n) {
 function ligneVide(type, n) {
   return {
     cle: `vide-${type}-${n}`,
-    nom: '',
-    mois: LISTE_MOIS.map(() => ({ abri: 'aucune', terre: 'aucune' }))
+    nom: "",
+    mois: LISTE_MOIS.map(() => ({ abri: "aucune", terre: "aucune" })),
   };
 }
 
@@ -176,15 +208,19 @@ function recalculerPages() {
       // Nombre choisi pour que le total soit pair : les deux colonnes finissent à la même hauteur.
       if (k === morceauxDuType.length - 1) {
         const place = 2 * LIGNES_PAR_COLONNE - morceau.length;
-        let nbVides = morceau.length % 2 ? 3 : 2;   // impair : 3 ; pair : 2
-        if (nbVides > place) nbVides -= 2;           // pas assez de place : 1 (impair) ou 0 (pair)
-        const vides = Array.from({ length: nbVides }, (_, i) => ligneVide(type, i + 1));
+        let nbVides = morceau.length % 2 ? 3 : 2; // impair : 3 ; pair : 2
+        if (nbVides > place) nbVides -= 2; // pas assez de place : 1 (impair) ou 0 (pair)
+        const vides = Array.from({ length: nbVides }, (_, i) =>
+          ligneVide(type, i + 1),
+        );
         lignes = [...morceau, ...vides];
       }
 
       // Deux colonnes : la gauche prend la moitié arrondie au-dessus, la lecture continue à droite
       const milieu = Math.ceil(lignes.length / 2);
-      const colonnes = [lignes.slice(0, milieu), lignes.slice(milieu)].filter(c => c.length);
+      const colonnes = [lignes.slice(0, milieu), lignes.slice(milieu)].filter(
+        (c) => c.length,
+      );
       pages.push({ type, suite: k > 0, colonnes });
     });
   }
@@ -197,34 +233,38 @@ function recalculerPages() {
 async function afficherMillesimes(lignes) {
   // Appelée par Grist au chargement, puis à chaque modification de Millesimes
   try {
-    const tableVarietes = await grist.docApi.fetchTable('Varietes');
+    const tableVarietes = await grist.docApi.fetchTable("Varietes");
 
     etat.colonnesManquantes = [
-      ...colonnesAbsentes(lignes[0], COLONNES_MILLESIMES).map(c => 'Millesimes.' + c),
-      ...colonnesAbsentes(tableVarietes, COLONNES_VARIETES).map(c => 'Varietes.' + c)
+      ...colonnesAbsentes(lignes[0], COLONNES_MILLESIMES).map(
+        (c) => "Millesimes." + c,
+      ),
+      ...colonnesAbsentes(tableVarietes, COLONNES_VARIETES).map(
+        (c) => "Varietes." + c,
+      ),
     ];
     if (etat.colonnesManquantes.length) {
-      etat.plantes = [];          // pas de calendrier faux : on n'affiche rien
+      etat.plantes = []; // pas de calendrier faux : on n'affiche rien
       etat.pages = [];
       etat.aRevoir = aRevoirVide();
-      etat.message = '';
+      etat.message = "";
       etat.charge = true;
       return;
     }
 
     recordsParId.varietes = indexerVarietes(tableEnLignes(tableVarietes));
-    recordsParId.millesimes = new Map(lignes.map(r => [r.id, r]));
+    recordsParId.millesimes = new Map(lignes.map((r) => [r.id, r]));
 
     recalculerPlantes();
     recalculerPages();
-    etat.message = '';
+    etat.message = "";
     etat.charge = true;
   } catch (err) {
-    console.error('❌ Erreur lors du chargement des données Grist :', err);
+    console.error("❌ Erreur lors du chargement des données Grist :", err);
     etat.message = TEXTES.erreurChargement(err.message);
   }
 }
 
-grist.ready({ requiredAccess: 'full' });
+grist.ready({ requiredAccess: "full" });
 // includeColumns : reçoit aussi les colonnes masquées dans la vue
-grist.onRecords(afficherMillesimes, { includeColumns: 'normal' });
+grist.onRecords(afficherMillesimes, { includeColumns: "normal" });

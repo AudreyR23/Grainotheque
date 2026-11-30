@@ -45,7 +45,7 @@
     <p v-if="etat.erreur"
        class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
     <p v-if="etat.succes"
-       class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>       
+       class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
   </header>
 
   <main class="page">
@@ -76,7 +76,8 @@
                 @click="enregistrerTout">{{ etat.enregistrement ? 'Enregistrement…' : 'Enregistrer' }}</button>
       </section>
     </div>
-    <section id="appASemer">
+    <section id="appASemer"
+             class="pile">
       <div class="ligne ligne--entre">
         <h2>🗓️ À semer en {{ LISTE_MOIS[etat.aSemer.mois - 1].long }} (<template v-if="etat.aSemer.filtreActif">{{ etat.aSemer.nbRetenues }} sur </template>{{ etat.aSemer.nbTotal }})</h2>
         <button type="button"
@@ -87,8 +88,10 @@
       <div v-show="etat.aSemer.ouvert">
         <div class="filtres">
           <div class="filtres__groupe">
-            <label class="texte texte--discret" for="boutonMoisASemer">Mois</label>
-            <div id="menuMoisASemer" class="menu menu--auto">
+            <label class="texte texte--discret"
+                   for="boutonMoisASemer">Mois</label>
+            <div id="menuMoisASemer"
+                 class="menu menu--auto">
               <button id="boutonMoisASemer"
                       type="button"
                       class="champ champ--bouton champ--compact"
@@ -120,8 +123,10 @@
                    class="case__saisie"
                    v-model="etat.aSemer.filtrePleineTerre"><span class="case__texte">Pleine terre</span></label>
           <div class="filtres__groupe">
-            <label class="texte texte--discret" for="boutonTriASemer">Trier par</label>
-            <div id="menuTriASemer" class="menu menu--auto">
+            <label class="texte texte--discret"
+                   for="boutonTriASemer">Trier par</label>
+            <div id="menuTriASemer"
+                 class="menu menu--auto">
               <button id="boutonTriASemer"
                       type="button"
                       class="champ champ--bouton champ--compact"
@@ -191,7 +196,7 @@
       <div id="appFiche"
            class="formulaire">
         <h2>🌱 Semis réalisés</h2>
-           <div class="bascule">
+        <div class="bascule">
 
           <button type="button"
                   class="btn btn--grand bascule__btn bascule__btn--sousabri"
@@ -234,10 +239,10 @@
             <div class="texte"> <span class="texte texte--gras">{{ etat.encart.type ? (etat.encart.type) : '—' }} ·</span>
               Germination : <template v-if="etat.encart.dureeGerm">{{ etat.encart.dureeGerm }} {{ pluriel(etat.encart.dureeGerm, 'jour') }}</template><template v-else>non renseignée</template></div>
             <div class="texte texte--discret"
-                 v-if="etat.encart.mere"> 
-                 <span class="pastille pastille--categorie pastille--plantemere">🪴 Plante mère</span> en place<template v-if="etat.encart.anneesPlantation.length"> (plantée en {{ etat.encart.anneesPlantation.join(', ') }})</template>
+                 v-if="etat.encart.mere">
+              <span class="pastille pastille--categorie pastille--plantemere">🪴 Plante mère</span> en place<template v-if="etat.encart.anneesPlantation.length"> (plantée en {{ etat.encart.anneesPlantation.join(', ') }})</template>
             </div>
-              <div class="texte texte--discret">
+            <div class="texte texte--discret">
               <template v-if="etat.encart.nbSemis">Déjà semé en {{ etat.encart.annee }} ({{ etat.encart.nbSemis }}) :</template>
               <template v-else>Pas encore semé en {{ etat.encart.annee }}.</template>
             </div>
@@ -366,7 +371,7 @@
   </main>
 
   <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
-  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+  <script src="../../script/vue-3.4.38.global.prod.js"></script>
   <script src="../../script/scriptcommun.js"></script>
   <script src="semis_realises.js"></script>
 </body>

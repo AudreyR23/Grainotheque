@@ -1,6 +1,6 @@
 // ===== Messages (erreurs) =====
 const TEXTES = {
-  erreurChargement: (detail) => `Erreur de chargement : ${detail}`
+  erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
 };
 
 /* =============================================
@@ -9,33 +9,35 @@ const TEXTES = {
 const LIGNES_PAR_COLONNE = 20;
 const COLONNES_PAR_PAGE = 3;
 const PAR_PAGE = LIGNES_PAR_COLONNE * COLONNES_PAR_PAGE;
-const NB_EMPLACEMENTS_VIDES = 10;   // emplacements à remplir à la main, après le plus grand numéro (en plus des numéros libres)
+const NB_EMPLACEMENTS_VIDES = 10; // emplacements à remplir à la main, après le plus grand numéro (en plus des numéros libres)
 // Colonnes lues : si l'une manque (renommée, supprimée), rien ne s'affiche
-const COLONNES_NECESSAIRES = ['Type', 'Nom', 'Variete', 'Num_epingle'];
+const COLONNES_NECESSAIRES = ["Type", "Nom", "Variete", "Num_epingle"];
 
 // État lu par le HTML : Vue redessine quand il change
 const etat = Vue.reactive({
-  charge: false,            // true quand les données sont chargées
-  nbNumeros: 0,             // nombre d'épingles imprimées
-  pages: [],                // [page] ; page = [colonne] (3) ; colonne = [épingle] (20 au plus)
-  zoom: 1,                  // réduction des feuilles à l'écran (1 = taille réelle ; sans effet à l'impression)
-  colonnesManquantes: [],   // colonnes nécessaires absentes (ex. 'Varietes.Num_epingle')
-  message: ''
+  charge: false, // true quand les données sont chargées
+  nbNumeros: 0, // nombre d'épingles imprimées
+  pages: [], // [page] ; page = [colonne] (3) ; colonne = [épingle] (20 au plus)
+  zoom: 1, // réduction des feuilles à l'écran (1 = taille réelle ; sans effet à l'impression)
+  colonnesManquantes: [], // colonnes nécessaires absentes (ex. 'Varietes.Num_epingle')
+  message: "",
 });
 
 Vue.createApp({
   setup() {
     return { etat, pluriel, imprimer };
-  }
-}).mount('#appEntete');
+  },
+}).mount("#appEntete");
 
 Vue.createApp({
   setup() {
     return { etat };
-  }
-}).mount('#appPages');
+  },
+}).mount("#appPages");
 
-suivreZoom('appPages', zoom => { etat.zoom = zoom; });
+suivreZoom("appPages", (zoom) => {
+  etat.zoom = zoom;
+});
 
 /* =============================================
    CALCUL DES PAGES
@@ -46,20 +48,26 @@ function epinglesTriees(lignes) {
   const epingles = [];
   for (const v of lignes) {
     const num = v.Num_epingle;
-    if (!num || num <= 0 || vus.has(num)) continue;   // doublon ignoré sans message (un autre outil s'en charge)
+    if (!num || num <= 0 || vus.has(num)) continue; // doublon ignoré sans message (un autre outil s'en charge)
     vus.add(num);
-    epingles.push({ id: v.id, type: v.Type || '', nom: v.Nom || '', variete: v.Variete || '', num });
+    epingles.push({
+      id: v.id,
+      type: v.Type || "",
+      nom: v.Nom || "",
+      variete: v.Variete || "",
+      num,
+    });
   }
   return epingles.sort((a, b) => a.num - b.num);
 }
 // Emplacement à remplir à la main : seul le numéro est écrit
 function emplacementVide(num) {
-  return { id: `vide-${num}`, type: '', nom: '', variete: '', num };
+  return { id: `vide-${num}`, type: "", nom: "", variete: "", num };
 }
 // Série complète, de 1 au plus grand numéro + NB_EMPLACEMENTS_VIDES : un numéro sans variété devient un emplacement vide
 function serieComplete(epingles) {
-  const parNumero = new Map(epingles.map(e => [e.num, e]));
-  const dernier = epingles.length ? epingles[epingles.length - 1].num : 0;   // liste triée : le plus grand numéro est le dernier
+  const parNumero = new Map(epingles.map((e) => [e.num, e]));
+  const dernier = epingles.length ? epingles[epingles.length - 1].num : 0; // liste triée : le plus grand numéro est le dernier
   const serie = [];
   for (let n = 1; n <= dernier + NB_EMPLACEMENTS_VIDES; n++) {
     serie.push(parNumero.get(n) || emplacementVide(n));
@@ -73,7 +81,9 @@ function enPages(epingles) {
     const morceau = epingles.slice(debut, debut + PAR_PAGE);
     const page = [];
     for (let c = 0; c < COLONNES_PAR_PAGE; c++) {
-      page.push(morceau.slice(c * LIGNES_PAR_COLONNE, (c + 1) * LIGNES_PAR_COLONNE));
+      page.push(
+        morceau.slice(c * LIGNES_PAR_COLONNE, (c + 1) * LIGNES_PAR_COLONNE),
+      );
     }
     pages.push(page);
   }
@@ -86,25 +96,27 @@ function enPages(epingles) {
 async function charger() {
   // Appelée par Grist au chargement, puis à chaque modification de Varietes
   try {
-    const table = await grist.docApi.fetchTable('Varietes');   // toute la table, sans les filtres de la vue
-    etat.colonnesManquantes = colonnesAbsentes(table, COLONNES_NECESSAIRES).map(c => 'Varietes.' + c);
+    const table = await grist.docApi.fetchTable("Varietes"); // toute la table, sans les filtres de la vue
+    etat.colonnesManquantes = colonnesAbsentes(table, COLONNES_NECESSAIRES).map(
+      (c) => "Varietes." + c,
+    );
     if (etat.colonnesManquantes.length) {
-      etat.pages = [];          // pas de liste fausse : on n'affiche rien
+      etat.pages = []; // pas de liste fausse : on n'affiche rien
       etat.nbNumeros = 0;
       etat.charge = true;
       return;
     }
     const epingles = epinglesTriees(tableEnLignes(table));
-    etat.pages = enPages(serieComplete(epingles));   // les cases vides comptent dans les pages, pas dans « N graines »
+    etat.pages = enPages(serieComplete(epingles)); // les cases vides comptent dans les pages, pas dans « N graines »
     etat.nbNumeros = epingles.length;
-    etat.message = '';
+    etat.message = "";
     etat.charge = true;
   } catch (err) {
-    console.error('❌ Erreur lors du chargement des données Grist :', err);
+    console.error("❌ Erreur lors du chargement des données Grist :", err);
     etat.message = TEXTES.erreurChargement(err.message);
   }
 }
 
-grist.ready({ requiredAccess: 'full' });
+grist.ready({ requiredAccess: "full" });
 // onRecords ne sert que de signal « Varietes a changé » ; includeColumns : réagit aussi aux colonnes masquées dans la vue
-grist.onRecords(charger, { includeColumns: 'normal' });
+grist.onRecords(charger, { includeColumns: "normal" });

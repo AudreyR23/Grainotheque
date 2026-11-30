@@ -15,7 +15,8 @@
 - `outil.html`, `outil.js`, `outil.css` + commun : `../../script/scriptcommun.js` et `../../styles/styles_communs.css`. Un outil sans règle propre n'a pas de `outil.css` (et pas de `<link>` vers un fichier absent).
 - Outils d'impression : `../../styles/styles_communs_pourimpression.css` en plus, chargé **entre** le commun et le CSS de l'outil.
 - Les outils pas encore migrés utilisent encore l'ancien `styles_commun.css`.
-- Scripts en fin de `<body>`, dans cet ordre : plugin Grist, Vue 3.4.38 (unpkg), `scriptcommun.js`, `outil.js`.
+- Scripts en fin de `<body>`, dans cet ordre : plugin Grist, Vue 3.4.38, `scriptcommun.js`, `outil.js`.
+- **Vue est une copie locale** (décision du 30/11, sécurité) : `script/vue-3.4.38.global.prod.js`, chargé par `<script src="../../script/vue-3.4.38.global.prod.js"></script>` (un `../` de plus pour le générateur de la Boîte à dons). Jamais d'unpkg. Changer de version = télécharger le nouveau fichier, changer le nom partout, tester tous les outils. Le plugin Grist reste chargé depuis `docs.getgrist.com` (c'est Grist lui-même).
 - **Exception : la page publique de la Boîte à dons** est hors de Grist : pas de plugin Grist (scripts : Vue, commun, outil), données lues dans `dons.json`, `localStorage` permis. Son générateur est un widget Grist ordinaire.
 - Les textes (`TEXTES`) sont dans `outil.js`, jamais dans un fichier à part.
 - `grist.ready({ requiredAccess: 'full' })`.
@@ -199,6 +200,8 @@ Dans cet ordre :
 
 ## Points ouverts
 - **Plan** : refonte en Vue, zone par zone (discussion à part).
+- **Sécurité, pour tous les outils** : copie locale de Vue en place et testée le 30/11 (empreinte SHA-256 identique au paquet officiel : `b50eeefe…67b9`). Reste à la pousser sur `main` si ce n'est pas fait.
+- **Sécurité GitHub** : vérifiée le 30/11 (double authentification ; seule application autorisée : Visual Studio Code, utilisée par VS Codium pour les `push` ; aucune clé SSH, aucun jeton, aucune autre application ; historique public sans donnée personnelle, l'ancien dossier `data` ne contenait que des jeux de test).
 - Boîte à dons : mise en prod (commun, page, générateur, `dons.json` régénéré au nouveau format) ; ajustements de style par moi dans `boite_a_dons.css`.
 - Achat-repro : `ajouterChoixColonne`, `existeDeja`, `sansVides` pourraient rejoindre le commun si un autre outil en a besoin.
 - Achat-repro : le doublon de **variété** garde « Créer quand même » ; la section Variété reste ouverte après une création.

@@ -9,7 +9,7 @@
   <link rel="stylesheet"
         href="../../styles/styles_communs.css">
   <link rel="stylesheet"
-        href="boite_a_dons.css">        
+        href="boite_a_dons.css">
 </head>
 
 <body>
@@ -57,7 +57,7 @@
                   @click="choisirMois(m.num)">{{ m.long }}</li>
             </ul>
           </div>
-        </div>        
+        </div>
         <span class="pastille"
               :class="{ 'pastille--etape': etat.type === '' }"
               @click="etat.type = ''">Tous ({{ etat.nbTotal }})</span>
@@ -73,7 +73,7 @@
   <main class="page">
     <div id="appListe">
       <p v-if="etat.charge && etat.affichees.length === 0"
-         class="texte texte--discret">Aucune variété ne correspond.</p>      
+         class="texte texte--discret">Aucune variété ne correspond.</p>
       <ul class="liste-carte">
         <li v-for="v in etat.affichees"
             :key="v.id"
@@ -82,7 +82,7 @@
           <div class="ligne ligne--entre">
             <div>
               <span><strong>{{ v.nom }}</strong></span><span v-if="v.variete"
-                   class="texte texte--discret"> - {{ v.variete }}</span>
+                    class="texte texte--discret"> - {{ v.variete }}</span>
             </div>
             <span class="pastille pastille--info">{{ v.sachets }} {{ pluriel(v.sachets, 'sachet') }}</span>
           </div>
@@ -196,7 +196,7 @@
                 <div><span class="pastille pastille--categorie">{{ v.temp_germ }}</span></div>
               </div>
             </div>
-          </div>               
+          </div>
         </li>
       </ul>
     </div>
@@ -258,7 +258,7 @@
       </div>
     </div>
   </div>
-  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+  <script src="../../script/vue-3.4.38.global.prod.js"></script>
   <script src="../../script/scriptcommun.js"></script>
   <script src="boite_a_dons.js"></script>
 </body>
