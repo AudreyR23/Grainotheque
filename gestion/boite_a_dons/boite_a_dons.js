@@ -27,7 +27,7 @@ const TEXTES = {
   // Message envoyé par la personne
   bonjour: (prenom) => prenom ? `Bonjour, ici ${prenom}.` : 'Bonjour,',
   demande: 'Je voudrais ces graines de ta boîte à dons :',
-  ligneDemande: (nom, n) => `- ${nom} : ${n} ${pluriel(n, 'sachet')}`,
+  ligneDemande: (id, nom, n) => `- ${nom} : ${n} ${pluriel(n, 'sachet')} (n°${id})`,
   merci: 'Merci !',
 
   // Copie
@@ -43,7 +43,7 @@ function preparerVariete(v) {
   // Une variété de dons.json + ce que la page calcule une seule fois (recherche, mois)
   return {
     ...v,
-    recherche: normaliser([v.nom, v.variete, v.description].join(' ')),
+    recherche: normaliser([v.nom, v.variete].join(' ')),
     moisSemis: [...v.semis_sous_abris, ...v.semis_pleine_terre].map(numeroMois)   // 'Mar' → 3
   };
 }
@@ -110,7 +110,7 @@ function construireMessage() {
   return [
     TEXTES.bonjour(etat.prenom.trim()),
     TEXTES.demande,
-    ...lignesSelection().map(l => TEXTES.ligneDemande(l.nom, l.nombre)),
+    ...lignesSelection().map(l => TEXTES.ligneDemande(l.id, l.nom, l.nombre)),
     TEXTES.merci
   ].join('\n');
 }

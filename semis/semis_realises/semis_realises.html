@@ -164,7 +164,7 @@
                 <span v-if="l.pleineTerre"
                       class="pastille pastille--categorie pastille--pleineterre">Pleine terre</span>
                 <span v-if="l.plant"
-                      class="pastille pastille--categorie pastille--plantemere">🌿 Plante mère</span>
+                      class="pastille pastille--categorie pastille--plantemere">🪴 Plante mère</span>
                 <span v-if="dansLaListe(l.v.id)"
                       class="pastille pastille--categorie pastille--etape">Dans ta liste</span>
               </div>
@@ -235,7 +235,7 @@
               Germination : <template v-if="etat.encart.dureeGerm">{{ etat.encart.dureeGerm }} {{ pluriel(etat.encart.dureeGerm, 'jour') }}</template><template v-else>non renseignée</template></div>
             <div class="texte texte--discret"
                  v-if="etat.encart.mere"> 
-                 <span class="pastille pastille--categorie pastille--plantemere">🌿 Plante mère</span> en place<template v-if="etat.encart.anneesPlantation.length"> (plantée en {{ etat.encart.anneesPlantation.join(', ') }})</template>
+                 <span class="pastille pastille--categorie pastille--plantemere">🪴 Plante mère</span> en place<template v-if="etat.encart.anneesPlantation.length"> (plantée en {{ etat.encart.anneesPlantation.join(', ') }})</template>
             </div>
               <div class="texte texte--discret">
               <template v-if="etat.encart.nbSemis">Déjà semé en {{ etat.encart.annee }} ({{ etat.encart.nbSemis }}) :</template>

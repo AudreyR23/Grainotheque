@@ -57,7 +57,7 @@
                       class="carte__type">{{ b.variete.type }}</span></div>
               <div class="texte texte--discret">
                 Millésime {{ b.annee }} · {{ b.origine }} · {{ b.nbSaisons === 'or.' ? 'original' : b.nbSaisons + ' ' + pluriel(Number(b.nbSaisons), 'saison') }}
-                <template v-if="b.planteMere"> · 🌿 plante mère : {{ b.nbPlants }} {{ pluriel(b.nbPlants, 'plant') }}, plantée en {{ b.anneePlantation }}</template>
+                <template v-if="b.planteMere"> · 🪴 plante mère : {{ b.nbPlants }} {{ pluriel(b.nbPlants, 'plant') }}, plantée en {{ b.anneePlantation }}</template>
                 <template v-else> · {{ b.qtte }} {{ pluriel(b.qtte, 'graine') }}</template>
                 <template v-if="b.don > 0"> · don : {{ b.don }} {{ pluriel(b.don, 'sachet') }}</template>
               </div>
@@ -283,7 +283,7 @@
             </div>
           </div>
           <div class="groupe">
-            <span class="texte texte--titre texte--discret">Semis pleine terre 🌿</span>
+            <span class="texte texte--titre texte--discret">Semis pleine terre 🪏</span>
             <div class="ligne">
               <span v-for="c in MOIS_VALEURS"
                     :key="c"
