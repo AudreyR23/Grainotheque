@@ -82,8 +82,8 @@
           <div class="ligne ligne--entre">
             <div>
               <span><strong>{{ v.nom }}</strong></span>
-            <div v-if="v.variete"
-                    class="texte label"> {{ v.variete }}</div>
+              <div v-if="v.variete"
+                   class="texte label"> {{ v.variete }}</div>
             </div>
             <span class="pastille pastille--info">{{ v.sachets }} {{ pluriel(v.sachets, 'sachet') }}</span>
           </div>
@@ -117,47 +117,17 @@
               <div v-if="v.type"
                    class="groupe">
                 <span class="texte texte--titre texte--discret">Type</span>
-                <div><span class="pastille pastille--categorie">{{ v.type }}</span></div>
-              </div>
-              <div v-if="v.famille.length"
-                   class="groupe">
-                <span class="texte texte--titre texte--discret">Famille</span>
-                <div class="ligne"><span v-for="x in v.famille"
-                        class="pastille pastille--categorie">{{ x }}</span></div>
+                <div><span class="pastille pastille--categorie pastille--neutre">{{ v.type }}</span></div>
               </div>
               <div v-if="v.exposition"
                    class="groupe">
                 <span class="texte texte--titre texte--discret">Exposition</span>
-                <div><span class="pastille pastille--categorie">{{ v.exposition }}</span></div>
+                <div><span class="pastille pastille--categorie pastille--neutre">{{ v.exposition }}</span></div>
               </div>
               <div v-if="v.arrosage"
                    class="groupe">
                 <span class="texte texte--titre texte--discret">Arrosage</span>
-                <div><span class="pastille pastille--categorie">{{ v.arrosage }}</span></div>
-              </div>
-              <div v-if="v.ou_cultiver.length"
-                   class="groupe">
-                <span class="texte texte--titre texte--discret">Où cultiver</span>
-                <div class="ligne"><span v-for="x in v.ou_cultiver"
-                        class="pastille pastille--categorie">{{ x }}</span></div>
-              </div>
-              <div v-if="v.nature_du_sol.length"
-                   class="groupe">
-                <span class="texte texte--titre texte--discret">Nature du sol</span>
-                <div class="ligne"><span v-for="x in v.nature_du_sol"
-                        class="pastille pastille--categorie">{{ x }}</span></div>
-              </div>
-              <div v-if="v.qualite_du_sol.length"
-                   class="groupe">
-                <span class="texte texte--titre texte--discret">Qualité du sol</span>
-                <div class="ligne"><span v-for="x in v.qualite_du_sol"
-                        class="pastille pastille--categorie">{{ x }}</span></div>
-              </div>
-              <div v-if="v.infos.length"
-                   class="groupe">
-                <span class="texte texte--titre texte--discret">Infos</span>
-                <div class="ligne"><span v-for="x in v.infos"
-                        class="pastille pastille--categorie">{{ x }}</span></div>
+                <div><span class="pastille pastille--categorie pastille--neutre">{{ v.arrosage }}</span></div>
               </div>
             </div>
             <h3>Semis &amp; germination</h3>
@@ -166,34 +136,19 @@
                    class="groupe">
                 <span class="texte texte--titre texte--discret">Semis sous abri</span>
                 <div class="ligne"><span v-for="x in v.semis_sous_abris"
-                        class="pastille pastille--categorie">{{ x }}</span></div>
+                        class="pastille pastille--categorie pastille--neutre">{{ x }}</span></div>
               </div>
               <div v-if="v.semis_pleine_terre.length"
                    class="groupe">
                 <span class="texte texte--titre texte--discret">Semis pleine terre</span>
                 <div class="ligne"><span v-for="x in v.semis_pleine_terre"
-                        class="pastille pastille--categorie">{{ x }}</span></div>
+                        class="pastille pastille--categorie pastille--neutre">{{ x }}</span></div>
               </div>
               <div v-if="v.recolte_floraison.length"
                    class="groupe">
                 <span class="texte texte--titre texte--discret">Récolte</span>
                 <div class="ligne"><span v-for="x in v.recolte_floraison"
-                        class="pastille pastille--categorie">{{ x }}</span></div>
-              </div>
-              <div v-if="v.semis_profondeur"
-                   class="groupe">
-                <span class="texte texte--titre texte--discret">Profondeur</span>
-                <div><span class="pastille pastille--categorie">{{ v.semis_profondeur }}</span></div>
-              </div>
-              <div v-if="v.duree_germ"
-                   class="groupe">
-                <span class="texte texte--titre texte--discret">Durée de germination</span>
-                <div><span class="pastille pastille--categorie">{{ v.duree_germ }} {{ pluriel(v.duree_germ, 'jour') }}</span></div>
-              </div>
-              <div v-if="v.temp_germ"
-                   class="groupe">
-                <span class="texte texte--titre texte--discret">T° de germination</span>
-                <div><span class="pastille pastille--categorie">{{ v.temp_germ }}</span></div>
+                        class="pastille pastille--categorie pastille--neutre">{{ x }}</span></div>
               </div>
             </div>
           </div>
