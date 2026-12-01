@@ -218,7 +218,7 @@ for (const b of lignesGermes) {
     - `x px y px` x écart vertical y écart horizontal
 
 - `flex:` 
-  - `1` S`étire pour prendre toute la place
+  - `1` S'étire pour prendre toute la place
 - `list-style:` 
   - `none` Supprime les puces de la liste
 - `max-height` 
@@ -254,7 +254,7 @@ for (const b of lignesGermes) {
   - `flex-start` Change l’alignement d’un seul élément, sans toucher aux autres.
 - `flex-direction:`  définit la façon dont les éléments flexibles sont placés dans le conteneur flexible
   - `row` : en ligne
-  - `column` : en ligne
+  - `column` : en colonne
 - `flex-wrap:` définir si les éléments flexibles enfants du conteneur flexible peuvent passer sur plusieurs lignes flexibles
     - `wrap` Les éléments flexibles peuvent passer à la ligne sur plusieurs lignes.
 

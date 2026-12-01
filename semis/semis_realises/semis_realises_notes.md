@@ -1,6 +1,6 @@
 # Granothèque Grist : widget « Semis réalisés » (avec la section « À semer »)
 
-> Dernière mise à jour : 27/11/2026
+> Dernière mise à jour : 01/12/2026
 > Statut : **dev validé** (nettoyage de l'audit, « À reproduire » sur Varietes, fusion d'À semer, navigation dans l'en-tête, menus maison). **Prod à finir.**
 > Remplace aussi les notes d'**À semer** (`a_semer_notes.md`), outil fusionné ici.
 > Outils de référence pour le style et les conventions : **À gérer**, **Achat-repro**.
@@ -131,7 +131,7 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 | Classe | Rôle |
 |---|---|
 | `.bascule`, `.bascule__btn` (+ `--sousabri`, `--pleineterre`, `--sousabri-actif`, `--pleineterre-actif`) | Bascule Sous abri / Pleine terre |
-|`.pile` |
+|`.pile` | Détache deux boutons proches (Afficher et un autre) |
 | `.carte--deja-semee` | Carte estompée (opacité 0.6) |
 
 ### Venues du commun le 26-27/11 (plus dans le CSS local)
@@ -145,9 +145,8 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 - Semis en pleine terre : `Date_p` = `Date_s` (planté le jour du semis).
 - Mélange de variétés : une variété à part entière (ex. « Tournesol - Mélange »), avec ses propres millésimes. Plus de case `Melange`.
 - **Période de semis** (`fenetreDeSemis`) : mois de `Semis_sous_abris` + `Semis_pleine_terre` regroupés en une fenêtre continue contenant le mois choisi (ex. Nov → Fév, à cheval sur deux années). « Déjà semée » s'il existe un `Date_s` dans la fenêtre (début inclus, fin exclue). Dates calculées par `dateEnSecondes`.
-- **Millésime affiché sur une carte À semer** (`millesimeAUtiliser`) : non épuisé (plante mère seulement si elle a des graines) ; le plus récent daté, sinon le meilleur `Germination_affichee`, sinon aucun (carte masquée, sauf plante mère : « Pas de graines »), phrase rouge « Conservation dépassée » si Duree_cons_ecoulee > 1
+- **Millésime affiché sur une carte À semer** (`millesimeAUtiliser`) : non épuisé (plante mère seulement si elle a des graines) ; le plus récent daté, sinon le meilleur `Germination_affichee`, sinon aucun (carte masquée, sauf plante mère : « Pas de graines »), phrase rouge « Conservation dépassée » si Duree_cons_ecoulee > 1, stock jamais sous 0, et un stock à 0 ne rend pas le sachet épuisé
 - Germination en % : une valeur ≤ 1 est multipliée par 100.
-- Conservation > 1 ; stock jamais sous 0, et un stock à 0 ne rend pas le sachet épuisé.
 
 ## 8. Pièges rencontrés
 
@@ -234,5 +233,5 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 - 01/12/2026 :
     - alerte « conservation dépassée » (Duree_cons_ecoulee > 1) sur la carte À semer et dans le menu Millésime ;
     - stock de graines : Qtte_graines diminue des graines semées à l'enregistrement (stocksApresSemis, stockDe), affiché sur la carte.
-    - ajouter le rappel « coche Sachet vidé » quand le stock tombe à 0.
+    - rappel ajouté « coche Sachet vidé » quand le stock tombe à 0.
     - etat.colonnesManquantes, comme dans les autres outils.
