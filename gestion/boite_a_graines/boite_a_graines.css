@@ -1,0 +1,20 @@
+/* Barre fixe en bas de l'écran : résumé de la sélection */
+.barre {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 10px 12px;
+  background: var(--arriere-plan);
+  border-top: 2px solid var(--orange-moyen);
+}
+/* Place laissée en bas de page : la barre ne cache pas la dernière carte */
+body {
+  padding-bottom: 80px;
+}
+.pastille--neutre {
+  background: var(--arriere-plan);
+  color: var(--gris-fonce);
+  border-color: var(--gris-clair);
+}

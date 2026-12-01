@@ -1,0 +1,6 @@
+/* Aperçu du JSON : haut, en police à chasse fixe */
+#apercu {
+  height: 55vh;
+  font-family: monospace;
+  font-size: 12px;
+}

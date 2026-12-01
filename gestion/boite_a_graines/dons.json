@@ -1,0 +1,2611 @@
+{
+  "genere_le": "2026-12-01T19:40:57.768Z",
+  "varietes": [
+    {
+      "id": 1,
+      "nom": "Agastache",
+      "variete": "A fleurs blanches",
+      "type": "🌿 Arom.Méd",
+      "exposition": "⛅☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 2,
+      "nom": "Agastache",
+      "variete": "Rugosa/Menthe Coréenne",
+      "type": "🌿 Arom.Méd",
+      "exposition": "⛅☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "sachets": 7
+    },
+    {
+      "id": 379,
+      "nom": "Amarante à grains",
+      "variete": "Aurelia Verde",
+      "type": "🌾 Lég-gra.",
+      "exposition": "",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 383,
+      "nom": "Amarante à grains",
+      "variete": "New-Mexico",
+      "type": "🌾 Lég-gra.",
+      "exposition": "",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 384,
+      "nom": "Amarante à grains",
+      "variete": "Rodale Red Leaf",
+      "type": "🌾 Lég-gra.",
+      "exposition": "",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 243,
+      "nom": "Aubergine",
+      "variete": "Diamond",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 7
+    },
+    {
+      "id": 244,
+      "nom": "Aubergine",
+      "variete": "Imperial Black Beauty",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 8
+    },
+    {
+      "id": 15,
+      "nom": "Basilic",
+      "variete": "Grec",
+      "type": "🌿 Arom.Méd",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 16,
+      "nom": "Basilic",
+      "variete": "Mammoth",
+      "type": "🌿 Arom.Méd",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 19,
+      "nom": "Basilic Tulsis",
+      "variete": "Kali",
+      "type": "🌿 Arom.Méd",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 22,
+      "nom": "Basilic Tulsis",
+      "variete": "Sacré",
+      "type": "🌿 Arom.Méd",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 110,
+      "nom": "Belles de Nuit",
+      "variete": "À Fleurs Jaunes",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 6
+    },
+    {
+      "id": 111,
+      "nom": "Belles de Nuit",
+      "variete": "À Fleurs Roses",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 478,
+      "nom": "Belles de Nuit",
+      "variete": "À Fleurs Fuschia",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 114,
+      "nom": "Bleuet",
+      "variete": "Centaure Cyanus",
+      "type": "🌼 Fleurs",
+      "exposition": "☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 116,
+      "nom": "Bourrache",
+      "variete": "À Fleurs Blanches",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 432,
+      "nom": "Carotte",
+      "variete": "de Kuttingen (Blanche)",
+      "type": "🥕 Lég-rac.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 433,
+      "nom": "Carotte",
+      "variete": "Eskimo",
+      "type": "🥕 Lég-rac.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 435,
+      "nom": "Carotte",
+      "variete": "Noire d’Espagne (Violette)",
+      "type": "🥕 Lég-rac.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 247,
+      "nom": "Concombre",
+      "variete": "à Confire",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 249,
+      "nom": "Concombre",
+      "variete": "Le Généreux",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 251,
+      "nom": "Concombre",
+      "variete": "Poona Kheera",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 253,
+      "nom": "Concombre",
+      "variete": "Sikkim",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 13
+    },
+    {
+      "id": 25,
+      "nom": "Coriandre",
+      "variete": "Coriandrum Sativum",
+      "type": "🌿 Arom.Méd",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 254,
+      "nom": "Cornichon",
+      "variete": "Amélioré de Bourbonne",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 133,
+      "nom": "Cosmos",
+      "variete": "Orange",
+      "type": "🌼 Fleurs",
+      "exposition": "☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 134,
+      "nom": "Cosmos",
+      "variete": "Versailles",
+      "type": "🌼 Fleurs",
+      "exposition": "☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 219,
+      "nom": "Côtes de Blette",
+      "variete": "Bright Lights",
+      "type": "🥬 Lég-feu.",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Déc"
+      ],
+      "sachets": 5
+    },
+    {
+      "id": 258,
+      "nom": "Courge Maxima",
+      "variete": "(Mystère sucré)",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 260,
+      "nom": "Courge Maxima",
+      "variete": "Hubbard Vert",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 264,
+      "nom": "Courge Maxima",
+      "variete": "Potimarron (Hokkhaido) Vert",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 7
+    },
+    {
+      "id": 273,
+      "nom": "Courge Pepo",
+      "variete": "Baby Boo",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 6
+    },
+    {
+      "id": 275,
+      "nom": "Courge Pepo",
+      "variete": "Jack Be Little",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 277,
+      "nom": "Courge Pepo",
+      "variete": "Melonnette Jaspee de Vendee",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 279,
+      "nom": "Courge Pepo",
+      "variete": "Spaghetti Végétal",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 282,
+      "nom": "Courgette",
+      "variete": "Bou Tozzina",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 287,
+      "nom": "Courgette",
+      "variete": "Ronde de Piacenza",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 290,
+      "nom": "Courgette",
+      "variete": "Sélection Sativa",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 222,
+      "nom": "Cresson de Pará",
+      "variete": "Lemon Drops",
+      "type": "🥬 Lég-feu.",
+      "exposition": "⛅",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 33,
+      "nom": "Guimauve",
+      "variete": "Althea Officinalis",
+      "type": "🌿 Arom.Méd",
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "semis_pleine_terre": [
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 4
+    },
+    {
+      "id": 296,
+      "nom": "Haricot à écosser",
+      "variete": "Midnight Black Turtle",
+      "type": "🍅 Lég-fru.",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 297,
+      "nom": "Haricot Mangetout",
+      "variete": "Blauhilde",
+      "type": "🍅 Lég-fru.",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 302,
+      "nom": "Haricot Mangetout",
+      "variete": "Major",
+      "type": "🍅 Lég-fru.",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 305,
+      "nom": "Haricot Mangetout",
+      "variete": "Roi des Belges",
+      "type": "🍅 Lég-fru.",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 147,
+      "nom": "Ipomée",
+      "variete": "Star Of Yelta",
+      "type": "🌼 Fleurs",
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 391,
+      "nom": "Maïs Doux",
+      "variete": "Martian Purple",
+      "type": "🌾 Lég-gra.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 393,
+      "nom": "Maïs Doux",
+      "variete": "Puget Gold",
+      "type": "🌾 Lég-gra.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 42,
+      "nom": "Mélisse",
+      "variete": "Orange",
+      "type": "🌿 Arom.Méd",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 309,
+      "nom": "Melon",
+      "variete": "Petit Gris de Rennes",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 6
+    },
+    {
+      "id": 310,
+      "nom": "Melon",
+      "variete": "Vert d’Espagne",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 49,
+      "nom": "Menthe",
+      "variete": "Fraise",
+      "type": "🌿 Arom.Méd",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Jan",
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 57,
+      "nom": "Menthe",
+      "variete": "Pomme",
+      "type": "🌿 Arom.Méd",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Jan",
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 158,
+      "nom": "Oeillet de Chine",
+      "variete": "Siberian Blues",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 62,
+      "nom": "Origan",
+      "variete": "Commun",
+      "type": "🌿 Arom.Méd",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 4
+    },
+    {
+      "id": 437,
+      "nom": "Panais",
+      "variete": "De Guernesey",
+      "type": "🥕 Lég-rac.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jan",
+        "Fév",
+        "Mar",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Déc"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 315,
+      "nom": "Physalis",
+      "variete": "Coqueret du Pérou",
+      "type": "🍅 Lég-fru.",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Déc"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 318,
+      "nom": "Physalis",
+      "variete": "Purple Milpa",
+      "type": "🍅 Lég-fru.",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Déc"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 404,
+      "nom": "Pois Chiche",
+      "variete": "Pascia",
+      "type": "🌾 Lég-gra.",
+      "exposition": "☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 165,
+      "nom": "Pois de cœur",
+      "variete": "Coeur des Indes",
+      "type": "🌼 Fleurs",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 321,
+      "nom": "Pois gourmand",
+      "variete": "Géant Suisse",
+      "type": "🍅 Lég-fru.",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "recolte_floraison": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 322,
+      "nom": "Poivron",
+      "variete": "(Chocolat)",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 5
+    },
+    {
+      "id": 325,
+      "nom": "Poivron",
+      "variete": "(Orange)",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 565,
+      "nom": "Poivron",
+      "variete": "Corne de Taureau",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 6
+    },
+    {
+      "id": 68,
+      "nom": "Réglisse",
+      "variete": "Yunnanensis",
+      "type": "🌿 Arom.Méd",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 8
+    },
+    {
+      "id": 73,
+      "nom": "Sarriette",
+      "variete": "Des Montagnes",
+      "type": "🌿 Arom.Méd",
+      "exposition": "☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 169,
+      "nom": "Scabieuse",
+      "variete": "Black Knight",
+      "type": "🌼 Fleurs",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 415,
+      "nom": "Sorgho",
+      "variete": "Black Amber Cane",
+      "type": "🌾 Lég-gra.",
+      "exposition": "☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 6
+    },
+    {
+      "id": 416,
+      "nom": "Sorgho",
+      "variete": "Dwarf Mayo",
+      "type": "🌾 Lég-gra.",
+      "exposition": "☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 418,
+      "nom": "Sorgho",
+      "variete": "Tarahumara Popping",
+      "type": "🌾 Lég-gra.",
+      "exposition": "☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 173,
+      "nom": "Souci",
+      "variete": "Calendula officinalis",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 174,
+      "nom": "Souci",
+      "variete": "Flashback Mix",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 571,
+      "nom": "Souci",
+      "variete": "Mélange",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil"
+      ],
+      "recolte_floraison": [
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 178,
+      "nom": "Stachys",
+      "variete": "Byzantina",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Sep"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "sachets": 8
+    },
+    {
+      "id": 182,
+      "nom": "Tagète",
+      "variete": "Jack’s Crakers",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 184,
+      "nom": "Tagète",
+      "variete": "Shades Of Gold Mix",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 185,
+      "nom": "Tagète",
+      "variete": "Sparkler Marigold",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Avr",
+        "Mai",
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "sachets": 7
+    },
+    {
+      "id": 341,
+      "nom": "Tomate",
+      "variete": "Bosque Blue",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 342,
+      "nom": "Tomate",
+      "variete": "Caro Rich (Orange)",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 6
+    },
+    {
+      "id": 344,
+      "nom": "Tomate",
+      "variete": "Cornue des Andes",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 345,
+      "nom": "Tomate",
+      "variete": "Esmeralda Golosina (Verte)",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 4
+    },
+    {
+      "id": 347,
+      "nom": "Tomate",
+      "variete": "Grégori Altaï (Rose)",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 6
+    },
+    {
+      "id": 348,
+      "nom": "Tomate",
+      "variete": "Indigo Apple",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 350,
+      "nom": "Tomate",
+      "variete": "Noire de Crimée",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 352,
+      "nom": "Tomate",
+      "variete": "Pêche Blanche",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 354,
+      "nom": "Tomate",
+      "variete": "Petite coeur de bœuf",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 5
+    },
+    {
+      "id": 355,
+      "nom": "Tomate",
+      "variete": "Russe",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 357,
+      "nom": "Tomate",
+      "variete": "Yellow perfection",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 7
+    },
+    {
+      "id": 358,
+      "nom": "Tomate-cerise",
+      "variete": "Black Cherry",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 359,
+      "nom": "Tomate-cerise",
+      "variete": "Blush Tiger (Bigarée)",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 361,
+      "nom": "Tomate-cerise",
+      "variete": "Cocktail",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 9
+    },
+    {
+      "id": 362,
+      "nom": "Tomate-cerise",
+      "variete": "Cocktail Clémentine",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 2
+    },
+    {
+      "id": 363,
+      "nom": "Tomate-cerise",
+      "variete": "Dattorange",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 365,
+      "nom": "Tomate-cerise",
+      "variete": "Gold Nugget",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 370,
+      "nom": "Tomate-cerise",
+      "variete": "Helsing Junction Blues",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 5
+    },
+    {
+      "id": 371,
+      "nom": "Tomate-cerise",
+      "variete": "Isis Candy Cherry (Bigarée)",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 6
+    },
+    {
+      "id": 372,
+      "nom": "Tomate-cerise",
+      "variete": "Jaune-noire",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 6
+    },
+    {
+      "id": 373,
+      "nom": "Tomate-cerise",
+      "variete": "Madagascar (Bigarée)",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 7
+    },
+    {
+      "id": 375,
+      "nom": "Tomate-cerise",
+      "variete": "Olivette",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 5
+    },
+    {
+      "id": 376,
+      "nom": "Tomate-cerise",
+      "variete": "Piennolo Del Vesuvio",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 4
+    },
+    {
+      "id": 377,
+      "nom": "Tomate-cerise",
+      "variete": "Poire Jaune",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 8
+    },
+    {
+      "id": 378,
+      "nom": "Tomate-cerise",
+      "variete": "Trilly",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 4
+    },
+    {
+      "id": 189,
+      "nom": "Tournesol",
+      "variete": "Irish Eyes",
+      "type": "🌼 Fleurs",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 191,
+      "nom": "Tournesol",
+      "variete": "Selma Sun",
+      "type": "🌼 Fleurs",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 192,
+      "nom": "Tournesol",
+      "variete": "Velvet Queen",
+      "type": "🌼 Fleurs",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    },
+    {
+      "id": 422,
+      "nom": "Tournesol à grains",
+      "variete": "Lyng’s California Greystripe",
+      "type": "🌾 Lég-gra.",
+      "exposition": "☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 4
+    },
+    {
+      "id": 197,
+      "nom": "Vesce",
+      "variete": "d’Hiver",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [],
+      "semis_pleine_terre": [
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "recolte_floraison": [
+        "Jan",
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 198,
+      "nom": "Zinnia",
+      "variete": "Élégant double varié",
+      "type": "🌼 Fleurs",
+      "exposition": "☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 3
+    },
+    {
+      "id": 202,
+      "nom": "Zinnia",
+      "variete": "Red Spider",
+      "type": "🌼 Fleurs",
+      "exposition": "☀️",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "sachets": 1
+    }
+  ]
+}
