@@ -1,6 +1,6 @@
 # Mémo : conventions de mes outils Grist (à ne pas réexpliquer)
 
-> Mis à jour le 29/11/2026 après l'audit (commun, styles, messages, filtres) et la refonte de la Boîte à dons. Le « pourquoi » des notions est dans `Comprendre_le_code.md`.
+> Mis à jour le 01/12/2026 après l'audit (commun, styles, messages, filtres) et la refonte de la Boîte à dons. Le « pourquoi » des notions est dans `Comprendre_le_code.md`.
 
 ## Contexte
 - Widgets Grist en HTML/CSS/JS hébergés sur GitHub (branche de dev `Vue`, branche en ligne `main`).
@@ -14,9 +14,8 @@
 ## Fichiers et chargement
 - `outil.html`, `outil.js`, `outil.css` + commun : `../../script/scriptcommun.js` et `../../styles/styles_communs.css`. Un outil sans règle propre n'a pas de `outil.css` (et pas de `<link>` vers un fichier absent).
 - Outils d'impression : `../../styles/styles_communs_pourimpression.css` en plus, chargé **entre** le commun et le CSS de l'outil.
-- Les outils pas encore migrés utilisent encore l'ancien `styles_commun.css`.
-- Scripts en fin de `<body>`, dans cet ordre : plugin Grist, Vue 3.4.38, `scriptcommun.js`, `outil.js`.
-- **Vue est une copie locale** (décision du 30/11, sécurité) : `script/vue-3.4.38.global.prod.js`, chargé par `<script src="../../script/vue-3.4.38.global.prod.js"></script>` (un `../` de plus pour le générateur de la Boîte à dons). Jamais d' ../../script/vue-3.4.38.global.prod.js. Changer de version = télécharger le nouveau fichier, changer le nom partout, tester tous les outils. Le plugin Grist reste chargé depuis `docs.getgrist.com` (c'est Grist lui-même).
+- Scripts en fin de `<body>`, dans cet ordre : plugin Grist, Vue, `scriptcommun.js`, `outil.js`.
+- **Vue est une copie locale** (décision du 30/11, sécurité) : `script/vue-3.4.38.global.prod.js`, chargé par `<script src="../../script/vue-3.4.38.global.prod.js"></script>` (un `../` de plus pour le générateur de la Boîte à dons). Jamais d'unpkg (Vue chargé depuis Internet) ../../script/vue-3.4.38.global.prod.js. Changer de version = télécharger le nouveau fichier, changer le nom partout, tester tous les outils. Le plugin Grist reste chargé depuis `docs.getgrist.com` (c'est Grist lui-même).
 - **Exception : la page publique de la Boîte à dons** est hors de Grist : pas de plugin Grist (scripts : Vue, commun, outil), données lues dans `dons.json`, `localStorage` permis. Son générateur est un widget Grist ordinaire.
 - Les textes (`TEXTES`) sont dans `outil.js`, jamais dans un fichier à part.
 - `grist.ready({ requiredAccess: 'full' })`.
@@ -42,6 +41,7 @@
 
 ## Structure d'une page (modèle : Semis réalisés, Achat-repro, À gérer)
 > Exception : le **Plan** est un outil plein écran (pas de `<main class="page">`). L'en-tête est `<header id="appBarre" class="entete barre">` ; le succès s'affiche dans le statut (« ✅ Sauvegardé ») pour ne pas décaler le plan ; le statut indique le nombre de plantes (« ✓ 12 plantes »).
+> Exception : le Plan » : écouteurs pointer* et wheel sur #viewport et #plan, getElementById pour ces deux éléments seulement, @pointerdown dans le SVG (pas de liste qui défile). Sans ça, le Plan semble enfreindre deux règles du mémo.
 
 ### En-tête (`#appEntete`, collé en haut)
 Dans cet ordre :

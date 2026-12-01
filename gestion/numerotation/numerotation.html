@@ -25,9 +25,11 @@
               type="button"
               class="btn btn--etape"
               @click="aller('appAttentes')">En cours ({{ nombreAttentes() }})</button>
-      <button type="button"
+      <button v-if="etat.reutilisables.length"
+              type="button"
               class="btn"
-              @click="aller('appReutilisables')">Réutilisables</button>
+              :class="{ 'btn--etape': etat.reutilisablesOuvert }"
+              @click="ouvrirReutilisables()">Réutilisables ({{ etat.reutilisables.length }})</button>
       <button type="button"
               class="btn"
               @click="aller('appFiche')">Attribuer</button>
@@ -92,8 +94,7 @@
       </section>
     </div>
 
-    <div id="appReutilisables"
-        >
+    <div id="appReutilisables">
       <section v-if="etat.charge && etat.reutilisables.length">
         <div class="ligne ligne--entre">
           <h2>Numéros réutilisables ({{ etat.reutilisables.length }})</h2>

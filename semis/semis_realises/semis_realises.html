@@ -40,6 +40,8 @@
         Semis réalisés
       </button>
     </nav>
+    <p v-if="etat.colonnesManquantes.length"
+       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} dans Varietes : {{ etat.colonnesManquantes.join(', ') }}.</p>
     <p v-if="etat.message"
        class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
     <p v-if="etat.erreur"
@@ -268,7 +270,7 @@
                     class="champ champ--bouton"
                     :disabled="etat.millesimes.length === 0"
                     @click="basculerListeMillesime">
-              <template v-if="millesimeChoisi()">{{ libelleMillesime(millesimeChoisi()) }}<template v-if="millesimeChoisi().depassee"> · ⚠ conservation dépassée</template></template>
+              <template v-if="millesimeChoisi()">{{ libelleMillesime(millesimeChoisi()) }}<template v-if="millesimeChoisi().conservationDepassee"> · ⚠ conservation dépassée</template></template>
               <template v-else-if="etat.varieteId">Aucun millésime disponible pour cette variété</template>
               <template v-else>— choisir une variété d'abord —</template>
             </button>
@@ -279,12 +281,12 @@
                   :key="m.id"
                   class="menu__item"
                   :class="{ 'menu__item--choisi': m.id === etat.millesimeId }"
-                  @click="choisirMillesime(m.id)">{{ libelleMillesime(m) }}<template v-if="m.depassee"> · ⚠ conservation dépassée</template></li>
+                  @click="choisirMillesime(m.id)">{{ libelleMillesime(m) }}<template v-if="m.conservationDepassee"> · ⚠ conservation dépassée</template></li>
             </ul>
           </div>
-        </div>
-          <div v-if="millesimeChoisi() && millesimeChoisi().depassee"
+          <div v-if="millesimeChoisi() && millesimeChoisi().conservationDepassee"
                class="texte texte--erreur">⚠ Germination peut-être faible : sachet à retirer de ta boîte ?</div>
+        </div>
         <div class="groupe">
           <label class="texte texte--titre texte--discret"
                  for="dateSemis">Date du semis</label>

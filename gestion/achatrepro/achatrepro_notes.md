@@ -25,7 +25,7 @@ Usage : PC et tablette. Pas d'impression depuis cet outil.
 | Fichier | Rôle |
 |---|---|
 | `achatrepro.html` | Structure : `<main class="page">` avec 4 zones Vue dans l'ordre de la page : `#appEntete` (le `<header>`), `#appEnCours`, `#appVariete`, `#appMillesime`. Aucun composant |
-| `achatrepro.js` | Toute la logique (Vue 3.4.38 par  ../../script/vue-3.4.38.global.prod.js) et l'objet `TEXTES` (section 3 du fichier) |
+| `achatrepro.js` | Toute la logique (Vue par ../../script/vue-3.4.38.global.prod.js) et l'objet `TEXTES` (section 3 du fichier) |
 | `achatrepro.css` | Uniquement ce qui n'est pas dans le commun |
 | `../../styles/styles_communs.css` | Styles communs (BEM) |
 | `../../script/scriptcommun.js` | Fonctions communes |
@@ -53,7 +53,7 @@ Accès : `grist.ready({ requiredAccess: 'full' })` (nécessaire aussi pour modif
 | `Semis` | `Note_attente` | Texte, **colonne de données** : libellé d'une ligne sans variété, saisi à la main dans Semis |
 | `Semis` | `Germes_attente` | Booléen (utilisé par `a_gerer`) |
 
-**Fonctions du commun utilisées** : `tableEnLignes`, `listeChoix`, `enListeChoix`, `normaliser`, `anneeDepuisDate`, `dateEnSecondes`, `lieuxFiltres` (pour les Infos d'une variété), `correspondRecherche`, `lireChoixColonnes`, `colonneGrist`, `creerMessageTemporaire`, `effacerAuClic`, `entierOuNull`, `libelle`, `pluriel`, `aller`, `LISTE_MOIS`.
+**Fonctions du commun utilisées** : `tableEnLignes`, `listeChoix`, `enListeChoix`, `normaliser`, `anneeDepuisDate`, `dateEnSecondes`, `lieuxFiltres` (pour les Infos d'une variété), `correspondRecherche`, `lireChoixColonnes`, `colonneGrist`, `creerMessageTemporaire`, `effacerAuClic`, `entierOuNull`, `libelle`, `pluriel`, `aller`, `LISTE_MOIS`, `chercher`, `basculerDans`, `donnerLeFocus`.
 
 ## 3. Fonctionnalités
 
@@ -139,7 +139,7 @@ Tous dans l'en-tête (comme Semis réalisés) : succès `etat.succes` (4 s, `aff
 - **Validations** : `entierOuNull`, `anneeValide`, `nettoyerProfondeur`, `MOTIF_PROFONDEUR`, `erreurChampsCommuns`.
 - **Origine de production** : `ORIGINE_PRODUCTION = 'Monjardin'` (affiché « AR » sur l'étiquette).
 - **Sachets et plants** : `NB_SACHETS = 1` dans `Nb_sachets` pour un sachet ; `Nb_plants` et `Type_plant` pour une plante mère. `Epuise` teste `Plante_mere` : une plante mère n'est jamais « épuisée ».
-- **Styles** : pastille choisie = `pastille--etape` (commun), non choisie = `pastille--choix:not(.pastille--etape)` (local). Bouton principal = `btn--enregistrer`. Rangée de pastilles posée sur un champ = `ligne--sur-champ` (commun). Locaux : `.groupe` (marge basse), `.badge`, `.encart--cote`, `.champ--vide`, `.pastille--choix`.
+- **Styles** : pastille choisie = `pastille--etape` (commun), non choisie = `pastille--choix:not(.pastille--etape)` (local). Bouton principal = `btn--enregistrer`. Rangée de pastilles posée sur un champ = `ligne--sur-champ` (commun). Locaux : `.badge`, `.encart--cote`, `.champ--vide`, `.pastille--choix`.
 - **Espacement dans une section** : une `<section>` n'a pas de `gap` entre ses blocs. Dans une ligne `ligne--entre`, **deux** enfants seulement (sinon le 2ᵉ se retrouve au milieu) : regrouper libellé et champ dans une `<div class="ligne">`.
 
 ### Contrat entre les deux outils (achatrepro ↔ étiquettes)
@@ -173,7 +173,7 @@ Un seul Ctrl+Z dans Grist défait toute la série.
 
 ### Dépendances avec les formules Grist
 - `a_gerer` reconnaît une ligne de plante mère avec `millesimeId > 0`, godets = 0 et graines = 0 ; il la crée lui-même (avec `Ou` et `Plantes`) et lit `Nb_plants` pour l'effectif.
-- Une ligne `Semis` sans `Date_s` ne perturbe pas `Germination_2026`, `Annees_sans_test`, `Dernier_semis`, `Deja_seme_cette_annee` ni `En_production`.
+- Une ligne `Semis` sans `Date_s` ne perturbe pas `Annees_sans_test`, `Dernier_semis`, `Deja_seme_cette_annee`.
 - L'outil « Semis réalisés » écrit aussi dans `Millesimes` (case « Sachet vidé » : `Qtte_graines` et `Nb_sachets` à `null`).
 
 ## 5. Pièges rencontrés

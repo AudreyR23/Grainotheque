@@ -5,7 +5,7 @@ Plan du jardin en SVG. Il affiche des zones (formes, rotation) et des étiquette
 
 ## Fichiers
 - `plan.html`, `plan.js`, `plan.css` + commun `../../script/scriptcommun.js` et `../../styles/styles_communs.css` (GitHub, branche `Vue` en dev, `main` en ligne).
-- Scripts en fin de `<body>` : plugin Grist, Vue 3.4.38 (copie locale `../../script/vue-3.4.38.global.prod.js`), `scriptcommun.js`, `plan.js`.
+- Scripts en fin de `<body>` : plugin Grist, Vue (copie locale `../../script/vue-3.4.38.global.prod.js`), `scriptcommun.js`, `plan.js`.
 - Widget personnalisé, accès `requiredAccess: 'full'`.
 
 ## Ajouter un lieu ou une zone (modifs dans `plan.js`)
@@ -75,7 +75,7 @@ Zones prévues : `#appBarre`, `#appPanneau`, `#appZones`, `#appCoupures`, `#appP
 - Une zone qui bouge ou tourne : changer `etat.zonePos[id]` (nouvel objet) ; la zone et son nom suivent.
 - Une constante lue par un `Vue.computed` affiché dès le montage se déclare **avant** les `createApp`.
 - Événements `pointer*` (souris et tactile), `capturer(e)` pour le tactile, `touch-action: none` en CSS.
-- FACTEUR_PLAN = 1.6 (zoom des zones par rapport aux coordonnées enregistrées).
+- FACTEUR_PLAN = 1.3 et 1,5 (zoom des zones par rapport aux coordonnées enregistrées).
 
 ## Pièges rencontrés
 - Une accolade ou un `else if` en trop casse tout le fichier : vérifier la console F12.

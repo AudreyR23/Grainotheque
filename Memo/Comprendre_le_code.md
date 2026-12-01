@@ -3,7 +3,7 @@
 > Fusion du 29/11/2026 de « Lire une fonction JS » et de « Notions à comprendre ». Complété le 29/11 avec les notions de la refonte de la Boîte à dons (marquées 🆕 📦).
 > Les notions de l'ancienne version (avant Vue : `createElement`, `className`, `sessionStorage`, `BroadcastChannel`…) ont été retirées : elles ne servent plus dans les outils.
 > 🔁 = notion qui a demandé plusieurs explications, à relire jusqu'à ce que ce soit clair. 🆕 = appris le 29/11. 📦 = vu avec la Boîte à dons.
-> À relire avec le code sous les yeux. Les règles de mes outils sont dans `memo_des conventions.md` ; ici, c'est le « pourquoi ».
+> À relire avec le code sous les yeux. Les règles de mes outils sont dans `memo_des_conventions.md` ; ici, c'est le « pourquoi ».
 
 ---
 
@@ -76,7 +76,6 @@ chercher(optionsVarietes.value, saisie, o => o.libelle);
 
 - [ ] **`&&` s'arrête au premier faux.**
 - [ ] **`||` remplace aussi un 0 ou un texte vide ; `??` seulement l'absence.** Pour un nombre où 0 a un sens, préférer `??`.
-- [ ] 🔁 **`a.mil?.germination ?? -1`** : « la germination de `mil` ; si `mil` n'existe pas ou si la valeur est vide, -1 ». Sans `?.`, une variété sans graines fait planter.
 - [ ] 🆕 📦 **`!!x`** (deux points d'exclamation) : transforme n'importe quoi en vrai ou faux. `!!navigator.share` = « le téléphone sait-il partager ? » → `true` ou `false`.
 
 ### Choisir en une ligne : le ternaire
@@ -215,7 +214,6 @@ for (const b of lignesGermes) {
   - `relative` La liste reste dans le flux de la page : elle occupe sa place et pousse vers le bas ce qui la suit.
 - `z-index:` Ordre d’empilement : une valeur haute passe devant les éléments voisins. Utile surtout avec absolute.
 - `margin:` Marge extérieur
-- `padding:` Supprime le retrait par défaut de la ul / Marge intérieur
 - `gap:` Ecart entre éléments
     - `x px y px` x écart vertical y écart horizontal
 
@@ -238,7 +236,7 @@ for (const b of lignesGermes) {
   - `pan-y`   Au doigt, seul le glissement vertical est autorisé sur la liste
 - `overscroll-behavior:`
  - `contain` Quand on arrive en bout de liste, le défilement ne se transmet pas à la page derrière.
-- `webkit-overflow-scrolling:` 
+- `-webkit-overflow-scrolling:` 
   - `touch` Défilement fluide avec inertie sur d’anciens iOS
 - `cursor:` 
   - `pointer` La main au survol
@@ -269,7 +267,7 @@ for (const b of lignesGermes) {
 
 ### Ranger les éléments : flex et grille
 
-- [ ] **`display: flex`** met les enfants côte à côte (`ligne`) ; avec `flex-direction: column`, l'un sous l'autre (`groupe`, `formulaire`, `page`).
+- [ ] **`display: flex`** met les enfants côte à côte (`ligne`) ; avec `flex-direction: column`, en colonne l'un sous l'autre (`groupe`, `formulaire`, `page`).
 - [ ] **`gap`** = l'écart entre les enfants, posé sur le **parent**. C'est pourquoi mes classes de mise en page n'ont pas de marge.
 - [ ] 🆕 🔁 **Dans une colonne flex, chaque enfant s'étire sur toute la largeur.** C'est pourquoi la pastille « N° 12 » prenait toute la largeur dans un `groupe`. Solution : la mettre dans un simple `<div>`. C'est le `div` qui s'étire, la pastille garde sa taille. (Dans une `ligne`, au contraire, chaque enfant garde sa largeur.) 📦 Même chose pour le bouton « Voir la fiche » dans une `carte--colonne`.
 - [ ] **`flex: none`** : l'élément ne se compresse pas (la ✕ garde sa taille). `flex: 1` : il prend la place restante (`champ--flexible`).

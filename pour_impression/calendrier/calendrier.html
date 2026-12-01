@@ -32,7 +32,9 @@
     </nav>
     <p v-if="etat.colonnesManquantes.length"
        class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie qu'elle existe dans Grist sous ce nom (et que le widget est lié à Millesimes) : sans elle, le calendrier serait faux.</p>
-    <details v-if="etat.aRevoir.total"
+    <p v-if="etat.message"
+       class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
+       <details v-if="etat.aRevoir.total"
              class="a-revoir">
       <summary class="texte texte--gras a-revoir__resume">⚠ {{ etat.aRevoir.total }} {{ pluriel(etat.aRevoir.total, 'point') }} à revoir dans Grist (sans effet sur l'impression)</summary>
       <p v-if="etat.aRevoir.nomsEnDouble.length"
@@ -48,8 +50,7 @@
       <p v-if="etat.aRevoir.moisInconnus.length"
          class="texte texte--discret a-revoir__ligne"><span class="texte texte--gras">Mois non reconnus</span> dans Semis_sous_abris / Semis_pleine_terre : {{ etat.aRevoir.moisInconnus.join(', ') }}</p>
     </details>
-    <p v-if="etat.message"
-       class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
+
   </header>
 
   <div id="appPages"

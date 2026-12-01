@@ -22,9 +22,9 @@
 | `../../styles/styles_communs.css` | Socle CSS partagé (BEM) |
 | `../../script/scriptcommun.js` | Fonctions communes |
 
-- Scripts en fin de `<body>` : plugin Grist, Vue 3.4.38 ( ../../script/vue-3.4.38.global.prod.js), `scriptcommun.js`, `semis_realises.js`.
+- Scripts en fin de `<body>` : plugin Grist, Vue (../../script/vue-3.4.38.global.prod.js), `scriptcommun.js`, `semis_realises.js`.
 - Grist : widget personnalisé, accès **complet** (`grist.ready({ requiredAccess: 'full' })`).
-- Fonctions du commun utilisées : `tableEnLignes`, `listeChoix`, `enListeChoix`, `normaliser`, `correspondRecherche`, `libelle`, `lieuxFiltres`, `lireChoixColonnes`, `colonnesAbsentes`, `anneeDepuisDate`, `dateAffichee`, `dateDuJour`, `dateEnSecondes`, `LISTE_MOIS`, `numeroMois`, `entierOuNull`, `pluriel`, `creerMessageTemporaire`, `effacerAuClic`, `aller`.
+- Fonctions du commun utilisées : `tableEnLignes`, `listeChoix`, `enListeChoix`, `normaliser`, `correspondRecherche`, `libelle`, `lieuxFiltres`, `lireChoixColonnes`, `colonnesAbsentes`, `anneeDepuisDate`, `dateAffichee`, `dateDuJour`, `dateEnSecondes`, `LISTE_MOIS`, `numeroMois`, `entierOuNull`, `pluriel`, `creerMessageTemporaire`, `effacerAuClic`, `aller`, `chercher`, `evolution`, `donnerLeFocus`.
 
 ## 3. Données
 
@@ -131,7 +131,7 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 | Classe | Rôle |
 |---|---|
 | `.bascule`, `.bascule__btn` (+ `--sousabri`, `--pleineterre`, `--sousabri-actif`, `--pleineterre-actif`) | Bascule Sous abri / Pleine terre |
-| `.filtres__groupe` | Filtres de la section À semer (complètent `.ligne`) |
+|`.pile` |
 | `.carte--deja-semee` | Carte estompée (opacité 0.6) |
 
 ### Venues du commun le 26-27/11 (plus dans le CSS local)
@@ -147,7 +147,7 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 - **Période de semis** (`fenetreDeSemis`) : mois de `Semis_sous_abris` + `Semis_pleine_terre` regroupés en une fenêtre continue contenant le mois choisi (ex. Nov → Fév, à cheval sur deux années). « Déjà semée » s'il existe un `Date_s` dans la fenêtre (début inclus, fin exclue). Dates calculées par `dateEnSecondes`.
 - **Millésime affiché sur une carte À semer** (`millesimeAUtiliser`) : non épuisé (plante mère seulement si elle a des graines) ; le plus récent daté, sinon le meilleur `Germination_affichee`, sinon aucun (carte masquée, sauf plante mère : « Pas de graines »), phrase rouge « Conservation dépassée » si Duree_cons_ecoulee > 1
 - Germination en % : une valeur ≤ 1 est multipliée par 100.
-- Conservation > 1 ; stock jamais sous 0, et un stock à 0 ne rend pas le sachet épuisé
+- Conservation > 1 ; stock jamais sous 0, et un stock à 0 ne rend pas le sachet épuisé.
 
 ## 8. Pièges rencontrés
 
@@ -231,6 +231,7 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
   - encart : type seul en gras, plante mère en pastille, lignes de semis en `texte--info` ;
   - plantes mères : « 🪴 Plante mère » partout, `Type_plant` plus lu ; `meresDe(varieteId)` partagée par l'encart et la section ; `typePlant` et la Map `plants` supprimés ;
   - pleine terre : `Date_p` = `Date_s` à l'enregistrement.
-  01/12/2026 :
+- 01/12/2026 :
     - alerte « conservation dépassée » (Duree_cons_ecoulee > 1) sur la carte À semer et dans le menu Millésime ;
     - stock de graines : Qtte_graines diminue des graines semées à l'enregistrement (stocksApresSemis, stockDe), affiché sur la carte.
+    - ajouter le rappel « coche Sachet vidé » quand le stock tombe à 0.

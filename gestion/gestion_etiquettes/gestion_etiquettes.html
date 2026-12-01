@@ -26,7 +26,7 @@
       <button v-if="nombreSaisies() > 0"
               type="button"
               class="btn btn--etape"
-              @click="aller('etapeIntermediaire')">
+              @click="aller('appEnCours')">
         En cours ({{ nombreSaisies() }})
       </button>
       <button type="button"
@@ -85,7 +85,7 @@
   </header>
   <main class="page">
     <div id="appEnCours">
-      <section id="etapeIntermediaire"
+      <section id="appEnCours"
                v-show="recapAjouts().length > 0">
         <h2>À enregistrer ({{ recapAjouts().length }})</h2>
         <ul class="liste-carte grille">
