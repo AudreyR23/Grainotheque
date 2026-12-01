@@ -143,7 +143,7 @@ async function chargerDonnees() {
           ? m.Germination_affichee
           : null,
       avecGraines: m.Qtte_graines > 0 || m.Nb_sachets > 0,
-      conservationDepassee: m.Duree_cons_ecoulee >= 1, // formule Grist : vide (épuisé, plante mère, sans conservation) → faux
+      conservationDepassee: m.Duree_cons_ecoulee > 1, // formule Grist : vide (épuisé, plante mère, sans conservation) → faux
       qtte: typeof m.Qtte_graines === "number" ? m.Qtte_graines : null, // graines restantes (null = inconnu)
     });
   }
@@ -437,7 +437,7 @@ async function enregistrerTout() {
         { Qtte_graines: null, Nb_sachets: null },
       ]);
     }
-        // Stock de graines : quantité chargée moins les graines semées (sauf sachet vidé, déjà mis à vide)
+    // Stock de graines : quantité chargée moins les graines semées (sauf sachet vidé, déjà mis à vide)
     for (const [id, s] of stocksApresSemis(liste)) {
       if (!millesimesVides.includes(id) && s.apres !== s.avant) {
         actions.push(["UpdateRecord", "Millesimes", id, { Qtte_graines: s.apres }]);
