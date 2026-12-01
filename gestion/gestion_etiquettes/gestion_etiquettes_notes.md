@@ -8,7 +8,7 @@ Refonte du 24/11/2026 : nettoyage selon le mémo des conventions (plus de `sessi
 28/11/2026 : cases « Semis » et « Masquer les clôturées ».
 
 ## Fichiers
-- `gestion_etiquettes.html`, `gestion_etiquettes.js`, `gestion_etiquettes.css`
+- `gestion_etiquettes.html`, `gestion_etiquettes.js`
 - Commun : `../../script/scriptcommun.js`, `../../styles/styles_communs.css`
 - Fonctions communes utilisées : `tableEnLignes`, `listeChoix`, `normaliser`, `correspondRecherche`, `libelle`,
   `dateAffichee`, `creerMessageTemporaire`, `pluriel`, `entierOuNull`, `aller`, `estLigneMere`, `effacerAuClic`.
@@ -57,7 +57,7 @@ Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_
 - Messages dans le bloc `TEXTES` en haut du JS (chargement, échec, rechargement échoué, succès).
 
 ## Choix techniques
-- Zones Vue : `#appEntete`, `#appRecherche`, `#appAjouts`, `#appSelection` ; un seul `etat`.
+- Zones Vue : `#appEntete`, `#appEnCours`, `#appSelection` ; un seul `etat`.
 - Données dans `recordsParId.semis` (Map) ; listes affichées copiées dans `etat` par `afficherSelection()`.
   Un seul `Vue.watch` (recherche + 3 filtres + case clôturées) : pas de `watch` en chaîne.
 - Chaque info d'une carte est un `<span>` avec son « · » final ; pastille verte « 🪴 Plante mère » comme dans a_gerer.
@@ -76,7 +76,7 @@ Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_
 ## Points de vigilance
 - Chaque zone Vue a son propre `return` : toute fonction utilisée dans le HTML (`pluriel`, `saisieInvalide`…) doit y figurer.
 - Dans `#appAjouts` la ligne Semis s'appelle `b.s` (boucle `b`), dans `#appSelection` elle s'appelle `s`.
-- Ne jamais lancer « Mettre en forme le document » sur le HTML (peut couper une chaîne dans un `{{ }}`, et le retour à la ligne
+- Ne jamais lancer « Mettre en forme le document » sur le HTML peut couper une chaîne dans un `{{ }}`, et le retour à la ligne
   ajoute une espace visible, par ex. dans le titre « À étiqueter (… »). Le titre doit rester sur une seule ligne.
 - Dans Grist, une cellule en cours d'édition n'est pas écrite : valider (Entrée) avant de tester.
 - La ligne vide du bas de la table Semis crée une vraie ligne dès qu'on y saisit quelque chose.

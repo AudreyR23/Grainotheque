@@ -50,13 +50,15 @@
         À clôturer ({{ etat.totalFinSaison }})
       </button>
     </nav>
+    <p v-if="etat.colonnesManquantes.length"
+       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Rien n'est affiché ni enregistré.</p>    
     <p v-if="etat.message"
        class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
     <p v-if="etat.erreurs.general"
        class="texte texte--erreur texte--gras entete__message">
       {{ etat.erreurs.general }}
     </p>
-            <p v-if="etat.succes"
+    <p v-if="etat.succes"
        class="encart encart--succes texte texte--succes entete__message">
       {{ etat.succes }}
     </p>
@@ -67,33 +69,33 @@
              placeholder="Filtrer par nom de variété…"
              autocomplete="off"
              v-model="etat.recherche" />
-       <div class="filtres">      
-      <div class="filtres__groupe">
-        <label class="texte texte--discret"
-               for="boutonTri">Trier par</label>
-        <div class="menu menu--auto">
-          <button id="boutonTri"
-                  type="button"
-                  class="champ champ--bouton champ--compact"
-                  @click="basculerTri()">
-            {{ etat.tri === 'nom' ? 'Nom' : 'Plus en retard - Plus ancien' }}
-            <span class="reserve"
-                  aria-hidden="true">Plus en retard - Plus ancien</span>
-          </button>
-          <ul class="menu__liste"
-              v-show="etat.listeTriOuverte"
-              @mousedown.prevent>
-            <li class="menu__item"
-                :class="{ 'menu__item--choisi': etat.tri === 'defaut' }"
-                @click="choisirTri('defaut')">
-              Plus en retard - Plus ancien
-            </li>
-            <li class="menu__item"
-                :class="{ 'menu__item--choisi': etat.tri === 'nom' }"
-                @click="choisirTri('nom')">
-              Nom
-            </li>
-          </ul>
+      <div class="filtres">
+        <div class="filtres__groupe">
+          <label class="texte texte--discret"
+                 for="boutonTri">Trier par</label>
+          <div class="menu menu--auto">
+            <button id="boutonTri"
+                    type="button"
+                    class="champ champ--bouton champ--compact"
+                    @click="basculerTri()">
+              {{ etat.tri === 'nom' ? 'Nom' : 'Plus en retard - Plus ancien' }}
+              <span class="reserve"
+                    aria-hidden="true">Plus en retard - Plus ancien</span>
+            </button>
+            <ul class="menu__liste"
+                v-show="etat.listeTriOuverte"
+                @mousedown.prevent>
+              <li class="menu__item"
+                  :class="{ 'menu__item--choisi': etat.tri === 'defaut' }"
+                  @click="choisirTri('defaut')">
+                Plus en retard - Plus ancien
+              </li>
+              <li class="menu__item"
+                  :class="{ 'menu__item--choisi': etat.tri === 'nom' }"
+                  @click="choisirTri('nom')">
+                Nom
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -256,13 +258,13 @@
             </li>
           </ul>
         </div>
-          <button type="button"
-                  class="btn btn--enregistrer btn--grand"
-                  v-show="nombreSaisies() > 0"
-                  :disabled="etat.enregistrement"
-                  @click="enregistrerTout">
-            {{ etat.enregistrement ? 'Enregistrement…' : 'Enregistrer' }}
-          </button>
+        <button type="button"
+                class="btn btn--enregistrer btn--grand"
+                v-show="nombreSaisies() > 0"
+                :disabled="etat.enregistrement"
+                @click="enregistrerTout">
+          {{ etat.enregistrement ? 'Enregistrement…' : 'Enregistrer' }}
+        </button>
       </section>
     </div>
 
@@ -352,7 +354,8 @@
         🪏 À planter (<template v-if="etat.recherche.trim()">{{ etat.listePlanter.length }} sur </template>{{ etat.totalPlanter }})
       </h2>
       <div class="groupe">
-      <label class="texte texte--titre texte--discret" for="datePlantation">Date de plantation</label>
+        <label class="texte texte--titre texte--discret"
+               for="datePlantation">Date de plantation</label>
         <input id="datePlantation"
                class="champ"
                type="date"
@@ -419,7 +422,7 @@
                  class="ligne ligne--sur-champ">
               <span v-for="lieu in lieuxChoisis('semis', s.id)"
                     :key="lieu"
-                    class="pastille pastille--lieu"
+                    class="pastille pastille--choix pastille--lieu"
                     @click="retirerLieu('semis', s.id, lieu)">{{ lieu }} ✕</span>
             </div>
             <div class="menu">
@@ -464,18 +467,22 @@
       </ul>
     </div>
 
-    <div id="appMeres">
-<div class="ligne ligne--entre">      
-      <h2>
-        🪴 À contrôler (<template v-if="etat.recherche.trim()">{{ etat.listeMeres.length }} sur </template>{{ etat.totalMeres }})
-      </h2>
-        <button type="button" class="btn" @click="etat.controleMeres = !etat.controleMeres">{{ etat.controleMeres ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span></button>
-</div>
-        <p v-if="etat.erreurs.meres"
-           id="erreur-meres"
-           class="texte texte--erreur texte--gras">
-          {{ etat.erreurs.meres }}
-        </p>
+    <div id="appMeres"
+        >
+      <div class="ligne ligne--entre">
+        <h2>
+          🪴 À contrôler (<template v-if="etat.recherche.trim()">{{ etat.listeMeres.length }} sur </template>{{ etat.totalMeres }})
+        </h2>
+        <button type="button"
+                class="btn"
+                @click="etat.controleMeres = !etat.controleMeres">{{ etat.controleMeres ? 'Masquer' : 'Afficher' }}<span class="reserve"
+                aria-hidden="true">Masquer</span></button>
+      </div>
+      <p v-if="etat.erreurs.meres"
+         id="erreur-meres"
+         class="texte texte--erreur texte--gras">
+        {{ etat.erreurs.meres }}
+      </p>
       <section v-if="etat.controleMeres">
         <div class="ligne">
           <label class="case">
@@ -532,7 +539,7 @@
                       title="Touche un lieu pour le cocher s'il est mort">Morte à :</span>
                 <span v-for="lieu in m.ou"
                       :key="lieu"
-                      class="pastille pastille--lieu"
+                      class="pastille pastille--choix pastille--lieu"
                       :class="{ 'pastille--morte': lieuMort(m.id, lieu) }"
                       @click="basculerLieuMort(m.id, lieu)">{{ lieu }}</span>
               </template>
@@ -556,7 +563,7 @@
                    class="ligne ligne--sur-champ">
                 <span v-for="lieu in lieuxChoisis('mere', m.id)"
                       :key="lieu"
-                      class="pastille pastille--lieu"
+                      class="pastille pastille--choix pastille--lieu"
                       @click="retirerLieu('mere', m.id, lieu)">{{ lieu }} ✕</span>
               </div>
               <div class="menu">
@@ -597,24 +604,28 @@
         Aucune plante mère à contrôler cette année.
       </p>
     </div>
-    <div id="appFinSaison">
-      <div class="ligne ligne--entre">      
-      <h2>🧹 Fin de saison</h2>
-  <button type="button" class="btn" @click="etat.finSaison = !etat.finSaison">{{ etat.finSaison ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span></button>
-</div>
+    <div id="appFinSaison"
+        >
+      <div class="ligne ligne--entre">
+        <h2>🧹 Fin de saison</h2>
+        <button type="button"
+                class="btn"
+                @click="etat.finSaison = !etat.finSaison">{{ etat.finSaison ? 'Masquer' : 'Afficher' }}<span class="reserve"
+                aria-hidden="true">Masquer</span></button>
+      </div>
       <p v-if="etat.erreurs.saison"
          id="erreur-saison"
          class="texte texte--erreur texte--gras">
         {{ etat.erreurs.saison }}
       </p>
       <section v-if="etat.finSaison">
- <div class="ligne">
+        <div class="ligne">
 
-        <p v-if="etat.totalClotures"
-         class="texte texte--discret">
-        {{ etat.totalClotures }} {{ pluriel(etat.totalClotures, 'ligne clôturée', 'lignes clôturées') }}, à supprimer dans Grist (filtre Cloture).
-      </p>
-            </div>
+          <p v-if="etat.totalClotures"
+             class="texte texte--discret">
+            {{ etat.totalClotures }} {{ pluriel(etat.totalClotures, 'ligne clôturée', 'lignes clôturées') }}, à supprimer dans Grist (filtre Cloture).
+          </p>
+        </div>
 
         <h3>Au jardin, à décider ({{ etat.listeAuJardin.length }})</h3>
         <ul class="liste-carte grille">
@@ -671,19 +682,19 @@
                 <span class="texte texte--discret">Type de plant :</span>
                 <span v-for="t in etat.typesPlant"
                       :key="t"
-                      class="pastille"
+                      class="pastille pastille--choix"
                       :class="{ 'pastille--etape': etat.devenirMere[s.id].typePlant === t }"
                       @click="choisirTypePlant(s.id, t)">{{ t }}</span>
               </div>
               <span v-if="!s.ou.length"
                     class="texte texte--erreur texte--gras">⚠ Pas d'emplacement : ajoute-le dans Grist (colonne Où).</span>
             </template>
-            
+
           </li>
         </ul>
         <h3>Sans plant au jardin</h3>
         <div class="ligne">
-            <span class="texte texte--discret">{{ etat.idsSansPlant.length }} <template v-if="etat.recherche.trim()">sur {{ etat.totalSansPlant }} </template>{{ pluriel(etat.idsSansPlant.length, 'ligne sans plant au jardin', 'lignes sans plant au jardin') }}</span>          <button v-if="etat.idsSansPlant.length"
+          <span class="texte texte--discret">{{ etat.idsSansPlant.length }} <template v-if="etat.recherche.trim()">sur {{ etat.totalSansPlant }} </template>{{ pluriel(etat.idsSansPlant.length, 'ligne sans plant au jardin', 'lignes sans plant au jardin') }}</span> <button v-if="etat.idsSansPlant.length"
                   type="button"
                   class="btn"
                   :class="{ 'btn--etape': sansPlantTousChoisis() }"
@@ -697,7 +708,7 @@
   </main>
 
   <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
-  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+  <script src="../../script/vue-3.4.38.global.prod.js"></script>
   <script src="../../script/scriptcommun.js"></script>
   <script src="a_gerer.js"></script>
 </body>

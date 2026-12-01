@@ -40,15 +40,15 @@
        class="texte texte--erreur texte--gras entete__message">
       {{ etat.message }}
     </p>
-            <p v-if="etat.erreur"
-           class="texte texte--erreur texte--gras entete__message">
-          {{ etat.erreur }}
-        </p>
-            <p v-if="etat.succes"
+    <p v-if="etat.erreur"
+       class="texte texte--erreur texte--gras entete__message">
+      {{ etat.erreur }}
+    </p>
+    <p v-if="etat.succes"
        class="encart encart--succes texte texte--succes entete__message">
       {{ etat.succes }}
     </p>
-        <div class="entete__filtres">
+    <div class="entete__filtres">
       <input id="recherche"
              class="champ champ--compact"
              type="search"
@@ -63,9 +63,11 @@
           <span class="case__texte">Plantes mères</span>
         </label>
         <label class="case">
-          <input type="checkbox" class="case__saisie" v-model="etat.filtreSemis" />
+          <input type="checkbox"
+                 class="case__saisie"
+                 v-model="etat.filtreSemis" />
           <span class="case__texte">Semis</span>
-        </label>        
+        </label>
         <label class="case">
           <input type="checkbox"
                  class="case__saisie"
@@ -73,7 +75,9 @@
           <span class="case__texte">Déjà des étiquettes</span>
         </label>
         <label class="case">
-          <input type="checkbox" class="case__saisie" v-model="etat.masquerCloturees" />
+          <input type="checkbox"
+                 class="case__saisie"
+                 v-model="etat.masquerCloturees" />
           <span class="case__texte">Masquer les clôturées</span>
         </label>
       </div>
@@ -212,7 +216,7 @@
     </div>
   </main>
   <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
-  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+  <script src="../../script/vue-3.4.38.global.prod.js"></script>
   <script src="../../script/scriptcommun.js"></script>
   <script src="gestion_etiquettes.js"></script>
 </body>

@@ -45,7 +45,7 @@
     <p v-if="etat.erreur"
        class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
     <p v-if="etat.succes"
-       class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>       
+       class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
   </header>
 
   <main class="page">
@@ -61,7 +61,7 @@
                       class="carte__type">{{ b.variete.type }}</span></div>
               <div><span class="pastille pastille--categorie"
                       :class="b.mode === 'pleine_terre' ? 'pastille--pleineterre' : 'pastille--sousabri'">{{ b.mode === 'pleine_terre' ? 'Pleine terre' : 'Sous abri' }}</span></div>
-              <div class="texte texte--discret">{{ libelleMillesime(b.millesime) }} · {{ dateAffichee(dateEnSecondes(b.date)) }} · <template v-if="b.mode === 'pleine_terre'">{{ b.graines }} {{ pluriel(b.graines, 'graine') }}</template><template v-else>{{ b.godets }} {{ pluriel(b.godets, 'godet') }} × {{ b.graines }} {{ pluriel(b.graines, 'graine') }}</template><template v-if="b.ou.length"> · {{ b.ou.join(', ') }}</template><template v-if="b.sachetVide"> · sachet vidé</template><template v-if="b.reproduire === true"> · à reproduire</template><template v-else-if="b.reproduire === false"> · ne plus reproduire</template></div>
+              <div class="texte texte--discret">{{ libelleMillesime(b.millesime) }} · {{ dateAffichee(dateEnSecondes(b.date)) }} · <template v-if="b.mode === 'pleine_terre'">{{ b.graines }} {{ pluriel(b.graines, 'graine') }}</template><template v-else>{{ b.godets }} {{ pluriel(b.godets, 'godet') }} × {{ b.graines }} {{ pluriel(b.graines, 'graine') }}</template><template v-if="b.ou.length"> · {{ b.ou.join(', ') }}</template><template v-if="b.sachetVide"> · sachet vidé</template><template v-else-if="stockDe(b)"> · stock {{ evolution(stockDe(b).avant, stockDe(b).apres, 'graine') }}<template v-if="stockDe(b).apres === 0"> (coche « Sachet vidé » si le sachet est vide)</template></template><template v-if="b.reproduire === true"> · à reproduire</template><template v-else-if="b.reproduire === false"> · ne plus reproduire</template></div>
             </div>
             <button type="button"
                     class="btn btn--suppr carte__action"
@@ -76,7 +76,8 @@
                 @click="enregistrerTout">{{ etat.enregistrement ? 'Enregistrement…' : 'Enregistrer' }}</button>
       </section>
     </div>
-    <section id="appASemer">
+    <section id="appASemer"
+             class="pile">
       <div class="ligne ligne--entre">
         <h2>🗓️ À semer en {{ LISTE_MOIS[etat.aSemer.mois - 1].long }} (<template v-if="etat.aSemer.filtreActif">{{ etat.aSemer.nbRetenues }} sur </template>{{ etat.aSemer.nbTotal }})</h2>
         <button type="button"
@@ -87,8 +88,10 @@
       <div v-show="etat.aSemer.ouvert">
         <div class="filtres">
           <div class="filtres__groupe">
-            <label class="texte texte--discret" for="boutonMoisASemer">Mois</label>
-            <div id="menuMoisASemer" class="menu menu--auto">
+            <label class="texte texte--discret"
+                   for="boutonMoisASemer">Mois</label>
+            <div id="menuMoisASemer"
+                 class="menu menu--auto">
               <button id="boutonMoisASemer"
                       type="button"
                       class="champ champ--bouton champ--compact"
@@ -120,8 +123,10 @@
                    class="case__saisie"
                    v-model="etat.aSemer.filtrePleineTerre"><span class="case__texte">Pleine terre</span></label>
           <div class="filtres__groupe">
-            <label class="texte texte--discret" for="boutonTriASemer">Trier par</label>
-            <div id="menuTriASemer" class="menu menu--auto">
+            <label class="texte texte--discret"
+                   for="boutonTriASemer">Trier par</label>
+            <div id="menuTriASemer"
+                 class="menu menu--auto">
               <button id="boutonTriASemer"
                       type="button"
                       class="champ champ--bouton champ--compact"
@@ -172,6 +177,8 @@
                 <template v-if="!l.mil">Pas de graines</template>
                 <template v-else><template v-if="l.mil.annee !== null">Millésime {{ l.mil.annee }}</template><template v-else>Millésime sans date</template> · <template v-if="l.germination !== null">germination {{ l.germination }} %</template><template v-else>germination inconnue</template> · <template v-if="l.v.anneesSansTest === null">jamais testé</template><template v-else-if="l.v.anneesSansTest === 0">testé cette année</template><template v-else>testé il y a {{ l.v.anneesSansTest }} {{ pluriel(l.v.anneesSansTest, 'an') }}</template></template>
               </div>
+              <div v-if="l.mil && l.mil.conservationDepassee"
+                   class="texte texte--erreur">⚠ Conservation dépassée : germination peut-être faible, sachet à retirer de ta boîte ?</div>
               <div class="texte texte--discret">Semis {{ LISTE_MOIS[l.fenetre.debutMois - 1].court }} → {{ LISTE_MOIS[l.fenetre.finMois - 1].court }}</div>
               <div class="ligne"
                    v-if="l.semisFait"><span class="pastille pastille--categorie pastille--info texte texte--info">Déjà semée</span>
@@ -191,7 +198,7 @@
       <div id="appFiche"
            class="formulaire">
         <h2>🌱 Semis réalisés</h2>
-           <div class="bascule">
+        <div class="bascule">
 
           <button type="button"
                   class="btn btn--grand bascule__btn bascule__btn--sousabri"
@@ -234,10 +241,10 @@
             <div class="texte"> <span class="texte texte--gras">{{ etat.encart.type ? (etat.encart.type) : '—' }} ·</span>
               Germination : <template v-if="etat.encart.dureeGerm">{{ etat.encart.dureeGerm }} {{ pluriel(etat.encart.dureeGerm, 'jour') }}</template><template v-else>non renseignée</template></div>
             <div class="texte texte--discret"
-                 v-if="etat.encart.mere"> 
-                 <span class="pastille pastille--categorie pastille--plantemere">🪴 Plante mère</span> en place<template v-if="etat.encart.anneesPlantation.length"> (plantée en {{ etat.encart.anneesPlantation.join(', ') }})</template>
+                 v-if="etat.encart.mere">
+              <span class="pastille pastille--categorie pastille--plantemere">🪴 Plante mère</span> en place<template v-if="etat.encart.anneesPlantation.length"> (plantée en {{ etat.encart.anneesPlantation.join(', ') }})</template>
             </div>
-              <div class="texte texte--discret">
+            <div class="texte texte--discret">
               <template v-if="etat.encart.nbSemis">Déjà semé en {{ etat.encart.annee }} ({{ etat.encart.nbSemis }}) :</template>
               <template v-else>Pas encore semé en {{ etat.encart.annee }}.</template>
             </div>
@@ -261,7 +268,7 @@
                     class="champ champ--bouton"
                     :disabled="etat.millesimes.length === 0"
                     @click="basculerListeMillesime">
-              <template v-if="millesimeChoisi()">{{ libelleMillesime(millesimeChoisi()) }}</template>
+              <template v-if="millesimeChoisi()">{{ libelleMillesime(millesimeChoisi()) }}<template v-if="millesimeChoisi().depassee"> · ⚠ conservation dépassée</template></template>
               <template v-else-if="etat.varieteId">Aucun millésime disponible pour cette variété</template>
               <template v-else>— choisir une variété d'abord —</template>
             </button>
@@ -272,11 +279,12 @@
                   :key="m.id"
                   class="menu__item"
                   :class="{ 'menu__item--choisi': m.id === etat.millesimeId }"
-                  @click="choisirMillesime(m.id)">{{ libelleMillesime(m) }}</li>
+                  @click="choisirMillesime(m.id)">{{ libelleMillesime(m) }}<template v-if="m.depassee"> · ⚠ conservation dépassée</template></li>
             </ul>
           </div>
         </div>
-
+          <div v-if="millesimeChoisi() && millesimeChoisi().depassee"
+               class="texte texte--erreur">⚠ Germination peut-être faible : sachet à retirer de ta boîte ?</div>
         <div class="groupe">
           <label class="texte texte--titre texte--discret"
                  for="dateSemis">Date du semis</label>
@@ -366,7 +374,7 @@
   </main>
 
   <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
-  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+  <script src="../../script/vue-3.4.38.global.prod.js"></script>
   <script src="../../script/scriptcommun.js"></script>
   <script src="semis_realises.js"></script>
 </body>

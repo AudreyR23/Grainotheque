@@ -81,8 +81,6 @@
   display: block;
   padding-bottom: 1px;
 }
-
-
 /* Légende en bas de chaque feuille */
 .legende {
   margin-top: 2mm;
@@ -91,7 +89,6 @@
   color: var(--gris-moyen);
   text-align: left;
 }
-
 /* ----- Largeurs des colonnes ----- */
 .col-type { width: 6.52%; }
 .col-nom { width: 10.85%; }

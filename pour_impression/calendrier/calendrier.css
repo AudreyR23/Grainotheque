@@ -1,13 +1,13 @@
 /* =============================================
    CALENDRIER DES SEMIS : styles propres à l'outil
-   Chargé après styles_communs.css et styles_communs_pourimpression.css
+   À jour après styles_communs.css et styles_communs_pourimpression.css
    (qui fournissent .entete, .btn, .feuille, .zone-feuilles et @media print)
    Feuille A4 paysage : zone utile 277 x 185 mm (padding de .feuille : 15/10/10/10 mm)
    ============================================= */
 
 /* ----- Points à revoir dans Grist (en-tête : masqué à l'impression par le commun) ----- */
 .a-revoir {
-  flex-basis: 100%;                 /* toute la largeur de l'en-tête */
+  flex-basis: 100%; /* toute la largeur de l'en-tête */
 }
 .a-revoir__resume {
   cursor: pointer;
@@ -16,7 +16,6 @@
 .a-revoir__ligne {
   margin: 4px 0 0;
 }
-
 /* ----- Haut de feuille : titre et légende ----- */
 .calendrier__haut {
   display: flex;
@@ -46,20 +45,20 @@
   align-items: center;
   gap: 1.5mm;
 }
-
 /* ----- Tableaux côte à côte (2 par feuille) ----- */
 .calendrier__colonnes {
   display: flex;
   align-items: flex-start;
   gap: 8mm;
 }
-
 /* ----- Tableau plante x mois ----- */
 .tableau-semis {
-  width: calc((100% - 8mm) / 2);   /* moitié de la feuille, même s'il n'y a qu'un tableau */
+  width: calc(
+    (100% - 8mm) / 2
+  ); /* moitié de la feuille, même s'il n'y a qu'un tableau */
 }
 .tableau-semis__col-nom {
-  width: 30mm;                      /* les 12 mois se partagent le reste (environ 8 mm chacun) */
+  width: 30mm; /* les 12 mois se partagent le reste (environ 8 mm chacun) */
 }
 .tableau-semis__titre {
   padding: 0.8mm 0;
@@ -75,7 +74,6 @@
 .tableau-semis__ligne {
   height: 6.5mm;
 }
-
 .tableau-semis__nom {
   padding: 0 1mm;
   font-size: 12px;
@@ -87,7 +85,6 @@
   border-bottom: 0.5px solid var(--gris-bordure);
   border-left: 0.5px solid var(--gris-clair);
 }
-
 /* ----- Barres de semis : verte = sous abri, marron = pleine terre ----- */
 .barre {
   display: block;
@@ -103,10 +100,18 @@
 }
 /* Hachurée : seulement certaines variétés de la plante (après la barre pleine : elle la remplace) */
 .barre--abri-partielle {
-  background: repeating-linear-gradient(45deg, var(--sousabri-moyen) 0 0.5mm, var(--sousabri-clair) 0.5mm 1mm);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--sousabri-moyen) 0 0.5mm,
+    var(--sousabri-clair) 0.5mm 1mm
+  );
 }
 .barre--terre-partielle {
-  background: repeating-linear-gradient(45deg, var(--pleineterre-moyen) 0 0.5mm, var(--pleineterre-clair) 0.5mm 1mm);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--pleineterre-moyen) 0 0.5mm,
+    var(--pleineterre-clair) 0.5mm 1mm
+  );
 }
 /* Pas de semis : la place reste réservée pour que l'autre barre ne bouge pas */
 .barre--vide {
@@ -117,4 +122,3 @@
   width: 6mm;
   margin: 0;
 }
-

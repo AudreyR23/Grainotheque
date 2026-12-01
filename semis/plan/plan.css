@@ -8,7 +8,6 @@ body {
   overflow: hidden;
   user-select: none;
 }
-
 /* ===== Barre d'outils (#appBarre) ===== */
 .barre {
   flex-shrink: 0;
@@ -29,11 +28,17 @@ body {
   padding: 4px 8px;
   font-size: 0.8rem;
 }
-
 /* LAYOUT */
-.app { display: flex; flex: 1; overflow: hidden; }
-
+.app {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
 /* ===== Panneau de gauche (#appPanneau) ===== */
+/* La zone Vue montée est un simple conteneur : elle donne toute la hauteur à l'aside */
+#appPanneau {
+  display: flex;
+}
 .panneau {
   width: 180px;
   min-width: 180px;
@@ -110,7 +115,6 @@ body {
   padding: 6px;
   text-align: center;
 }
-
 /* PLAN */
 .plan-wrap {
   flex: 1;
@@ -125,81 +129,176 @@ body {
   cursor: grab;
   position: relative;
 }
-.plan-viewport.grabbing { cursor: grabbing; }
-.plan-viewport.edit-mode { cursor: default; }
-
+.plan-viewport.grabbing {
+  cursor: grabbing;
+}
+.plan-viewport.edit-mode {
+  cursor: default;
+}
 svg#plan {
   background: #faf8f4;
   display: block;
   transform-origin: 0 0;
 }
-
-/* ZONES SVG */
-.zone-shape {
-  stroke-width: 1.5;
-  transition: opacity 0.1s;
+/* ===== Zones du jardin (#appZones) =====
+   Couleurs de la zone dans --fond / --bord (attribut style) ; les variantes changent
+   les variables, la forme les lit : un seul niveau de classe. */
+.zone {
+  cursor: pointer;
 }
-.zone-group { cursor: pointer; }
-.zone-group.selected .zone-shape {
-  stroke-width: 3 !important;
-  filter: drop-shadow(0 0 4px rgba(45,106,79,0.6));
+.zone--edition {
+  cursor: move;
+  --pointilles: 4, 2;
 }
-.zone-group.edit-handle { cursor: move; }
-.zone-group.edit-handle .zone-shape { stroke-dasharray: 4,2; }
-
-/* Étiquettes placées */
-.placed-label { cursor: move; }
-.placed-label rect {
-  fill: var(--fond, #eeeeee);
-  stroke: var(--bord, #9e9e9e);
-  stroke-width: 1;
+.zone--active {
+  --epaisseur: 3;
+  --ombre: drop-shadow(0 0 4px rgba(45, 106, 79, 0.6));
 }
-.placed-label text { font-family: Arial, sans-serif; }
-
-/* Rotation handle */
-.rot-handle {
+.zone--selection {
+  --epaisseur: 3;
+  --bord-selection: #1565c0;
+}
+.zone__forme {
+  fill: var(--fond);
+  stroke: var(--bord-selection, var(--bord));
+  stroke-width: var(--epaisseur, 1.5);
+  stroke-dasharray: var(--pointilles, none);
+  filter: var(--ombre, none);
+}
+.zone__grille {
+  stroke: var(--bord);
+  stroke-width: 0.7;
+  stroke-opacity: 0.5;
+}
+.zone__case {
+  font-family: Arial, sans-serif;
+  font-size: 7px;
+  fill: #bbb;
+  stroke: none;
+}
+.zone__poignee {
   cursor: crosshair;
   fill: #1565c0;
   stroke: white;
   stroke-width: 1;
 }
-
-/* Lignes de coupe A3 (écran seulement) */
+/* ===== Noms des zones (#appNoms) : couleur du bord de la zone, halo blanc ===== */
+.nom-zone {
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  fill: var(--bord);
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+}
+/* ===== Étiquettes posées (#appPlantes) =====
+   Même principe que les zones : couleurs dans --fond / --bord, la variante change les variables. */
+.etiquette {
+  cursor: move;
+}
+.etiquette--selection {
+  --epaisseur: 2;
+  --bord-selection: #1565c0;
+}
+.etiquette__fond {
+  fill: var(--fond);
+  stroke: var(--bord-selection, var(--bord));
+  stroke-width: var(--epaisseur, 1);
+}
+.etiquette__nom {
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  font-weight: bold;
+  fill: var(--noir-clair);
+}
+.etiquette__variete {
+  font-family: Arial, sans-serif;
+  font-size: 7px;
+  font-style: italic;
+  fill: var(--gris-fonce);
+}
+/* Croix de suppression (mode Placer plantes) : la cible transparente agrandit la surface à toucher */
+.etiquette__suppr {
+  cursor: pointer;
+}
+.etiquette__cible {
+  fill: transparent;
+}
+.etiquette__croix {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  fill: var(--erreur-fonce);
+  pointer-events: none;
+}
+.etiquette__pastille {
+  fill: var(--noir-intense);
+}
+.etiquette__pieds {
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  font-weight: bold;
+  fill: var(--blanc);
+  text-anchor: middle;
+  pointer-events: none;
+}
+/* ===== Lignes de coupe A3, écran seulement (#appCoupures) ===== */
 .coupure {
   stroke: #e53935;
   stroke-width: 1.5;
   stroke-dasharray: 8, 6;
   pointer-events: none;
 }
-
-.coupure-label {
+.coupure__numero {
   font-family: Arial, sans-serif;
   font-size: 10px;
   fill: #e53935;
   pointer-events: none;
 }
-
-/* Contenu d'impression A3 : caché à l'écran */
-#print-root {
+/* ===== Cadre du mode Sélection (#appSelection) : rectangle tracé (fond léger) ou boîte du groupe ===== */
+.cadre {
+  fill: none;
+  stroke: #1565c0;
+  stroke-width: 1.5;
+  stroke-dasharray: 6, 4;
+  pointer-events: none;
+}
+.cadre--trace {
+  fill: rgba(21, 101, 192, 0.1);
+}
+#viewport,
+#plan,
+#plan *,
+.plan-wrap {
+  touch-action: none;
+}
+/* ===== Impression A3 (#appImpression) : cachée à l'écran ===== */
+.impression {
   display: none;
 }
-
 @media print {
+  /* A3 paysage ; marge = MARGE_MM du JS */
+  @page {
+    size: 420mm 297mm;
+    margin: 10mm;
+  }
+
   /* Le plan a une hauteur fixe et un overflow caché à l'écran :
      on les neutralise pour que plusieurs pages puissent s'imprimer */
-  body.imprimer-a3 {
+  body {
     display: block;
     height: auto;
     overflow: visible;
     background: white;
   }
 
-  body.imprimer-a3 .barre,
-  body.imprimer-a3 .app {
+  .barre,
+  .app {
     display: none !important;
   }
 
-  body.imprimer-a3 #print-root {
+  .impression {
     display: block;
   }
 
@@ -221,35 +320,27 @@ svg#plan {
   .page-a3 svg {
     display: block;
   }
-}
 
-/* Sélection groupée */
-.rect-selection {
-  fill: rgba(21, 101, 192, 0.10);
-  stroke: #1565c0;
-  stroke-width: 1.5;
-  stroke-dasharray: 6, 4;
-  pointer-events: none;
-}
+  .page-a3__repere {
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    fill: var(--gris-bordure);
+  }
 
-.boite-selection {
-  fill: none;
-  stroke: #1565c0;
-  stroke-width: 1.5;
-  stroke-dasharray: 6, 4;
-  pointer-events: none;
-}
+  /* Sur papier : ni poignées, ni croix, ni contours d'édition ou de sélection.
+     « initial » efface la variable : la forme reprend sa valeur par défaut. */
+  .zone__poignee,
+  .etiquette__suppr {
+    display: none;
+  }
 
-.zone-group.en-selection .zone-shape {
-  stroke: #1565c0;
-  stroke-width: 3;
-}
-
-.placed-label.en-selection rect {
-  stroke: #1565c0;
-  stroke-width: 2;
-}
-
-#viewport, #plan, #plan *, .plan-wrap {
-  touch-action: none;
+  .zone--active,
+  .zone--edition,
+  .zone--selection,
+  .etiquette--selection {
+    --epaisseur: initial;
+    --ombre: initial;
+    --pointilles: initial;
+    --bord-selection: initial;
+  }
 }

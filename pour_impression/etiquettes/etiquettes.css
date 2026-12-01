@@ -4,8 +4,6 @@
 .feuille {
   padding: 10mm; /* propre aux étiquettes (tableau et épingles : 15mm 10mm 10mm 10mm) */
 }
-
-
 /* ----- Rangée : 5 étiquettes, 4 rangées par feuille (190mm / 4 = 47mm) ----- */
 .rangee {
   display: flex;
@@ -14,7 +12,6 @@
   height: 47mm;
   margin: 0;
 }
-
 /* ----- Étiquette (trapèze 69 × 47 mm) ----- */
 .etiquette {
   width: 69mm;
@@ -98,7 +95,6 @@
   font-size: 11pt;
   padding-left: 10mm;
 }
-
 /* ----- Aide repliable « Quelle ligne créer ? » (écran seulement) ----- */
 #aide {
   margin-bottom: 12px;

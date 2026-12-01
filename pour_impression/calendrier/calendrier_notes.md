@@ -57,7 +57,7 @@ Volume : environ 143 plantes affichées.
   légende sur chaque feuille : « Sous abri (barre du haut) », « Pleine terre (barre du bas) », « Certaines variétés seulement ».
 
 ## Fonctionnement
-- **En-tête collé** (masqué à l'impression) : statut (Chargement… / ✓ Chargé), bouton Imprimer, « N plantes · P pages »,
+- **En-tête collé** (masqué à l'impression) : statut (Chargement… / ✓ À jour), bouton Imprimer, « N plantes · P pages »,
   colonnes introuvables, points à revoir, erreur de chargement.
 - **Colonnes introuvables** : message rouge (`entete__message`), aucun calendrier, Imprimer grisé.
 - **Erreur de chargement** : `TEXTES.erreurChargement(detail)` dans `etat.message`, affichée dans l'en-tête (`entete__message`).

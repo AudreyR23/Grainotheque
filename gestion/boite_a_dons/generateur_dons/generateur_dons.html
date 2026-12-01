@@ -25,7 +25,7 @@
        class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
     <p v-if="etat.succes"
        class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
-      </header>
+  </header>
 
   <main class="page">
     <div id="appDemande"
@@ -63,7 +63,7 @@
                  class="texte texte--erreur texte--gras">Plus aucun sachet en don pour cette variété</div>
             <div v-else-if="l.cas === 'doublon'"
                  class="texte texte--erreur texte--gras">Variété déjà demandée plus haut dans le message</div>
-                 <div v-else
+            <div v-else
                  class="texte texte--erreur texte--gras">Ligne illisible : numéro de variété ou nombre de sachets introuvable</div>
           </div>
         </li>
@@ -105,7 +105,7 @@
   </main>
 
   <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
-  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+  <script src="../../../script/vue-3.4.38.global.prod.js"></script>
   <script src="../../../script/scriptcommun.js"></script>
   <script src="generateur_dons.js"></script>
 </body>

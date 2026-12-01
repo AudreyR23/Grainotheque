@@ -79,7 +79,7 @@ Volume : environ 449 variétés affichées (558 dans Varietes).
   `nom` et `variete` contiennent une espace insécable (` `) : sans texte, leurs `<span>` n'ont aucune hauteur et la ligne
   ne ferait que la moitié d'une variété à 1 sachet (mesuré : 15 contre 29). Avec elle, la ligne fait 2 lignes, comme le compte
   de `recalculerPages`. Colonne Type pré-remplie. Elles comptent dans le nombre de pages mais pas dans « N variétés ».
-- **Plantes mères** (`Plante_mere`) : chaque millésime a sa ligne dans la variété. Un sachet affiche `Qtte_graines` dans « Qté » ;
+- **Plantes mères** (`Plante_mere`) : chaque millésime a sa ligne dans la variété. Un sachet affiche `Qtte_graines` dans « Qté » , c'est la quantité restantes approximative ;
   une plante mère affiche à la place la liste de ses lieux (`Lieu_cahier`) sur les deux cases « Qté » et « Germ. » fusionnées
   (« Germ. » n'a pas de sens pour une mère : `Germination_cahier` vaut `""`).
   La fusion se fait seulement pour les variétés qui contiennent au moins une mère (`avecMere`, calculé par `buildGrainesMap`) :
@@ -98,7 +98,7 @@ Volume : environ 449 variétés affichées (558 dans Varietes).
 - **Légende** en bas de chaque feuille (texte dans le HTML, classe `legende`). Pas de phrase sur les initiales des mois (voulu).
 
 ## Fonctionnement
-- **En-tête collé** (masqué à l'impression) : statut (Chargement / ✓ Chargé), bouton Imprimer,
+- **En-tête collé** (masqué à l'impression) : statut (Chargement / ✓ À jour), bouton Imprimer,
   « N variétés · N pages » (`etat.pages.length`), avertissement de colonnes introuvables, erreur.
 - **Colonnes introuvables** : si une colonne des deux listes manque, avertissement rouge, aucun tableau, Imprimer grisé
   (pas de cahier faux).

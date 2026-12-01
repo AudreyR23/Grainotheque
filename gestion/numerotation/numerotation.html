@@ -1,112 +1,174 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Numérotation des variétés</title>
-    <link rel="stylesheet" href="../../styles/styles_communs.css" />
-  </head>
-  <body>
-    <header id="appEntete" class="entete">
-      <h1>Numérotation des variétés</h1>
-      <span class="statut" :class="{ 'statut--non-sauvegarde': nombreAttentes() > 0 }">
-        <template v-if="!etat.charge">Chargement…</template>
-        <template v-else-if="nombreAttentes() > 0">● Non sauvegardé ({{ nombreAttentes() }})</template>
-        <template v-else>✓ À jour</template>
-      </span>
-      <nav class="ligne ligne--pleine"> 
-        <button v-if="nombreAttentes() > 0" type="button" class="btn btn--etape" @click="aller('appAttentes')">En cours ({{ nombreAttentes() }})</button>
-        <button type="button" class="btn" @click="aller('appReutilisables')">Réutilisables</button>
-        <button type="button" class="btn" @click="aller('appFiche')">Attribuer</button>
-      </nav>
-      <p v-if="etat.colonnesManquantes.length" class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie qu'elle existe dans Grist sous ce nom : sans elle, l'outil se tromperait.</p>
-      <p v-if="etat.message" class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
-      <p v-if="etat.erreur" class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
-      <p v-if="etat.succes" class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
-    </header>
 
-    <main class="page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1" />
+  <title>Numérotation des variétés</title>
+  <link rel="stylesheet"
+        href="../../styles/styles_communs.css" />
+</head>
 
-      <div id="appAttentes">
-        <section v-if="etat.charge && nombreAttentes() > 0">
-          <h2>À enregistrer ({{ nombreAttentes() }})</h2>
-          <ul class="liste-carte">
-            <li v-for="a in etat.attentes" :key="a.id" class="carte carte--etape">
+<body>
+  <header id="appEntete"
+          class="entete">
+    <h1>Numérotation des variétés</h1>
+    <span class="statut"
+          :class="{ 'statut--non-sauvegarde': nombreAttentes() > 0 }">
+      <template v-if="!etat.charge">Chargement…</template>
+      <template v-else-if="nombreAttentes() > 0">● Non sauvegardé ({{ nombreAttentes() }})</template>
+      <template v-else>✓ À jour</template>
+    </span>
+    <nav class="ligne ligne--pleine">
+      <button v-if="nombreAttentes() > 0"
+              type="button"
+              class="btn btn--etape"
+              @click="aller('appAttentes')">En cours ({{ nombreAttentes() }})</button>
+      <button type="button"
+              class="btn"
+              @click="aller('appReutilisables')">Réutilisables</button>
+      <button type="button"
+              class="btn"
+              @click="aller('appFiche')">Attribuer</button>
+    </nav>
+    <p v-if="etat.colonnesManquantes.length"
+       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie qu'elle existe dans Grist sous ce nom : sans elle, l'outil se tromperait.</p>
+    <p v-if="etat.message"
+       class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
+    <p v-if="etat.erreur"
+       class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
+    <p v-if="etat.succes"
+       class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
+  </header>
+
+  <main class="page">
+
+    <div id="appAttentes">
+      <section v-if="etat.charge && nombreAttentes() > 0">
+        <h2>À enregistrer ({{ nombreAttentes() }})</h2>
+        <ul class="liste-carte">
+          <li v-for="a in etat.attentes"
+              :key="a.id"
+              class="carte carte--etape">
+            <div class="carte__contenu">
+              <div><strong v-if="a.action === 'liberer'">N° {{ a.numero }} libéré : {{ a.nom }}</strong><strong v-else>N° {{ a.numero }} : {{ a.nom }}</strong><span v-if="a.type"
+                      class="carte__type">{{ a.type }}</span></div>
+              <div v-if="a.action === 'liberer'"
+                   class="texte texte--discret">Épingle à refaire, liste à réimprimer (Numéros d'épingle).</div>
+            </div>
+            <button type="button"
+                    class="btn btn--suppr carte__action"
+                    title="Retirer de la liste"
+                    :aria-label="'Retirer ' + a.nom"
+                    @click="retirer(a.id)">✕</button>
+          </li>
+        </ul>
+        <button type="button"
+                class="btn btn--enregistrer btn--grand"
+                :disabled="etat.enCours"
+                @click="enregistrer">{{ etat.enCours ? 'Enregistrement…' : 'Enregistrer' }}</button>
+      </section>
+    </div>
+
+    <div id="appAnomalies">
+      <section v-if="etat.doublons.length || etat.invalides.length">
+        <h2>Anomalies</h2>
+        <div class="encart encart--alerte">
+          <div class="texte texte--discret">À corriger dans les tables</div>
+          <template v-if="etat.doublons.length">
+            <div class="texte texte--gras">⚠ {{ pluriel(etat.doublons.length, 'Doublon') }} ({{ etat.doublons.length }})</div>
+            <div v-for="d in etat.doublons"
+                 :key="d.numero"
+                 class="texte texte--erreur texte--gras">N° {{ d.numero }} : {{ d.noms.join('  |  ') }}</div>
+          </template>
+          <template v-if="etat.invalides.length">
+            <div class="texte texte--gras">⚠ {{ pluriel(etat.invalides.length, 'Numéro invalide', 'Numéros invalides') }} ({{ etat.invalides.length }})</div>
+            <div v-for="i in etat.invalides"
+                 :key="i.id"
+                 class="texte texte--erreur texte--gras">{{ i.nom }} : valeur « {{ i.valeur }} »</div>
+          </template>
+        </div>
+      </section>
+    </div>
+
+    <div id="appReutilisables"
+        >
+      <section v-if="etat.charge && etat.reutilisables.length">
+        <div class="ligne ligne--entre">
+          <h2>Numéros réutilisables ({{ etat.reutilisables.length }})</h2>
+          <button type="button"
+                  class="btn"
+                  @click="etat.reutilisablesOuvert = !etat.reutilisablesOuvert">{{ etat.reutilisablesOuvert ? 'Masquer' : 'Afficher' }}<span class="reserve"
+                  aria-hidden="true">Masquer</span></button>
+        </div>
+        <div v-show="etat.reutilisablesOuvert">
+          <p class="texte texte--discret">Variétés numérotées qui n'ont plus rien de disponible (aucun millésime, ou que des millésimes épuisés). « Libérer » vide leur numéro à l'enregistrement : il servira ensuite à une autre variété.</p>
+          <ul class="liste-carte grille">
+            <li v-for="r in etat.reutilisables"
+                :key="r.id"
+                class="carte">
               <div class="carte__contenu">
-                <div><strong v-if="a.action === 'liberer'">N° {{ a.numero }} libéré : {{ a.nom }}</strong><strong v-else>N° {{ a.numero }} : {{ a.nom }}</strong><span v-if="a.type" class="carte__type">{{ a.type }}</span></div>
-                <div v-if="a.action === 'liberer'" class="texte texte--discret">Épingle à refaire, liste à réimprimer (Numéros d'épingle).</div>
+                <div><strong>N° {{ r.numero }} : {{ r.nom }}</strong><span v-if="r.type"
+                        class="carte__type">{{ r.type }}</span></div>
               </div>
-              <button type="button" class="btn btn--suppr carte__action" title="Retirer de la liste" :aria-label="'Retirer ' + a.nom" @click="retirer(a.id)">✕</button>
+              <button type="button"
+                      class="btn carte__action"
+                      :class="{ 'btn--etape': enLiberation(r.id) }"
+                      @click="basculerLiberation(r)">Libérer</button>
             </li>
           </ul>
-          <button type="button" class="btn btn--enregistrer btn--grand" :disabled="etat.enCours" @click="enregistrer">{{ etat.enCours ? 'Enregistrement…' : 'Enregistrer' }}</button>
-        </section>
-      </div>
+        </div>
+      </section>
+    </div>
 
-      <div id="appAnomalies">
-        <section v-if="etat.doublons.length || etat.invalides.length">
-          <h2>Anomalies</h2>
-          <div class="encart encart--alerte">
-            <div class="texte texte--discret">À corriger dans les tables</div>
-            <template v-if="etat.doublons.length">
-              <div class="texte texte--gras">⚠ {{ pluriel(etat.doublons.length, 'Doublon') }} ({{ etat.doublons.length }})</div>
-              <div v-for="d in etat.doublons" :key="d.numero" class="texte texte--erreur texte--gras">N° {{ d.numero }} : {{ d.noms.join('  |  ') }}</div>
-            </template>
-            <template v-if="etat.invalides.length">
-              <div class="texte texte--gras">⚠ {{ pluriel(etat.invalides.length, 'Numéro invalide', 'Numéros invalides') }} ({{ etat.invalides.length }})</div>
-              <div v-for="i in etat.invalides" :key="i.id" class="texte texte--erreur texte--gras">{{ i.nom }} : valeur « {{ i.valeur }} »</div>
-            </template>
-          </div>
-        </section>
-      </div>
-
-      <div id="appReutilisables">
-        <section v-if="etat.charge && etat.reutilisables.length">
-          <div class="ligne ligne--entre">
-            <h2>Numéros réutilisables ({{ etat.reutilisables.length }})</h2>
-            <button type="button" class="btn" @click="etat.reutilisablesOuvert = !etat.reutilisablesOuvert">{{ etat.reutilisablesOuvert ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span></button>
-          </div>
-          <div v-show="etat.reutilisablesOuvert">
-            <p class="texte texte--discret">Variétés numérotées qui n'ont plus rien de disponible (aucun millésime, ou que des millésimes épuisés). « Libérer » vide leur numéro à l'enregistrement : il servira ensuite à une autre variété.</p>
-            <ul class="liste-carte grille">
-              <li v-for="r in etat.reutilisables" :key="r.id" class="carte">
-                <div class="carte__contenu">
-                  <div><strong>N° {{ r.numero }} : {{ r.nom }}</strong><span v-if="r.type" class="carte__type">{{ r.type }}</span></div>
-                </div>
-                <button type="button" class="btn carte__action" :class="{ 'btn--etape': enLiberation(r.id) }" @click="basculerLiberation(r)">Libérer</button>
-              </li>
-            </ul>
-          </div>
-        </section>
-      </div>
-
-      <div id="appFiche">
-        <section class="formulaire" v-if="etat.charge && !etat.colonnesManquantes.length">
-          <h2>Prochain numéro à attribuer</h2>
-          <div class="groupe">
+    <div id="appFiche">
+      <section class="formulaire"
+               v-if="etat.charge && !etat.colonnesManquantes.length">
+        <h2>Prochain numéro à attribuer</h2>
+        <div class="groupe">
           <span class="texte texte--titre texte--discret">Numéro</span>
           <div><span class="pastille pastille--info">N° {{ etat.prochain.numero }}<template v-if="etat.prochain.nouveau"> (nouveau)</template></span></div>
-          </div>
-          <div class="groupe">
-          <label class="texte texte--titre texte--discret" for="recherche"> Variété sans numéro</label>
-          <label class="case"><input type="checkbox" class="case__saisie" v-model="etat.seulementDisponibles" /><span class="case__texte">Seulement les variétés disponibles</span></label>
+        </div>
+        <div class="groupe">
+          <label class="texte texte--titre texte--discret"
+                 for="recherche"> Variété sans numéro</label>
+          <label class="case"><input type="checkbox"
+                   class="case__saisie"
+                   v-model="etat.seulementDisponibles" /><span class="case__texte">Seulement les variétés disponibles</span></label>
           <div class="menu">
-            <input id="recherche" type="search" class="champ" placeholder="Taper pour chercher…" autocomplete="off" v-model="etat.recherche" @focus="surFocus" @input="ouvrirMenu" @blur="fermerMenu" />
-            <ul class="menu__liste" v-show="menuVisible()" @mousedown.prevent>
-              <li v-for="v in etat.correspondances" :key="v.id" class="menu__item" @click="attribuer(v.id)">{{ v.nom }}</li>
-              <li v-if="!etat.correspondances.length" class="menu__item menu__item--vide"><template v-if="etat.seulementDisponibles">Aucune variété disponible trouvée (décoche la case pour voir les autres)</template><template v-else>Aucune variété trouvée</template></li>
-              <li v-else-if="etat.nbAutres" class="menu__item menu__item--vide">… {{ etat.nbAutres }} {{ pluriel(etat.nbAutres, 'autre') }}, précise ta recherche</li>
+            <input id="recherche"
+                   type="search"
+                   class="champ"
+                   placeholder="Taper pour chercher…"
+                   autocomplete="off"
+                   v-model="etat.recherche"
+                   @focus="surFocus"
+                   @input="ouvrirMenu"
+                   @blur="fermerMenu" />
+            <ul class="menu__liste"
+                v-show="menuVisible()"
+                @mousedown.prevent>
+              <li v-for="v in etat.correspondances"
+                  :key="v.id"
+                  class="menu__item"
+                  @click="attribuer(v.id)">{{ v.nom }}</li>
+              <li v-if="!etat.correspondances.length"
+                  class="menu__item menu__item--vide"><template v-if="etat.seulementDisponibles">Aucune variété disponible trouvée (décoche la case pour voir les autres)</template><template v-else>Aucune variété trouvée</template></li>
+              <li v-else-if="etat.nbAutres"
+                  class="menu__item menu__item--vide">… {{ etat.nbAutres }} {{ pluriel(etat.nbAutres, 'autre') }}, précise ta recherche</li>
             </ul>
           </div>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
+    </div>
 
-    </main>
+  </main>
 
-    <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
-    <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
-    <script src="../../script/scriptcommun.js"></script>
-    <script src="numerotation.js"></script>
-  </body>
+  <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+  <script src="../../script/vue-3.4.38.global.prod.js"></script>
+  <script src="../../script/scriptcommun.js"></script>
+  <script src="numerotation.js"></script>
+</body>
+
 </html>
