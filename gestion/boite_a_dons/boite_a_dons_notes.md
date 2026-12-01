@@ -32,7 +32,7 @@ dons.json ──(dépôt manuel sur GitHub)──► GitHub Pages
 | `gestion/boite_a_dons/boite_a_dons.html` / `.js` | Page publique (Vue, zones `#appEntete`, `#appListe`, `#appBarre`, `#appPanneau`) |
 | `gestion/boite_a_dons/boite_a_dons.css` | Seulement la barre fixe du bas (`.barre`) et la place laissée en bas de page. Le reste vient de `styles_communs.css`. |
 | `gestion/boite_a_dons/dons.json` | Données publiées, à côté du HTML |
-| `gestion/boite_a_dons/generateur_dons/generateur_dons.html` / `.js` / `.css` | Widget Grist (accès complet), zones `#appEntete`, `#appDemande`, `#appGenerateur`. Le CSS ne règle que la hauteur et la police de l'aperçu (`#apercu`). |
+| `gestion/boite_a_dons/generateur_dons/generateur_dons.html` / `.js` / `.css` | Widget Grist (accès complet), zones `#appEntete`, `#appDemande`, `#appGenerateur`. Le CSS ne règle que la hauteur et la police de l'aperçu (`#apercu`), et le bouton voir la fiche  + et - `pastille--neutre` |
 
 Chemins : la page charge `../../script/scriptcommun.js` et `../../styles/styles_communs.css` ; le générateur, un niveau plus bas, `../../../…`. GitHub Pages publie tout le dépôt (vérifié le 29/11).
 
@@ -49,19 +49,11 @@ Scripts de la page : Vue, commun, outil (pas de plugin Grist). Scripts du géné
       "nom": "Agapanthe",
       "variete": "Bleue",
       "type": "🌼 Fleurs",
-      "famille": ["Florales"],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": ["tout"],
-      "qualite_du_sol": ["drainé", "riche"],
-      "ou_cultiver": ["PT"],
-      "infos": [],
       "semis_sous_abris": ["Jan", "Fév", "Déc"],
       "semis_pleine_terre": ["Sep", "Oct", "Nov"],
       "recolte_floraison": [],
-      "semis_profondeur": "0.5",
-      "duree_germ": 21,
-      "temp_germ": "18°",
       "sachets": 9
     }
   ]
