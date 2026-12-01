@@ -24,6 +24,7 @@ const etat = Vue.reactive({
   nbGodets: "",
   nbGraines: "",
   message: "",
+  colonnesManquantes: [], // colonnes de Varietes introuvables (ex. 'A_reproduire')  
   charge: false, // devient vrai à la fin du chargement
 
   // Section « À semer » (ancien widget À semer)
@@ -60,13 +61,14 @@ const TEXTES = {
   erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   choixIntrouvables: (noms) => "Choix introuvables dans Grist : " + noms,
   choixNonCharges: (detail) => "Choix (Où) non chargés : " + detail,
-  colonnesManquantes: (noms) => "Colonnes introuvables dans Varietes : " + noms,
 
   // Enregistrement
   succes: (n) =>
     `✓ ${n} ${pluriel(n, "semis enregistré", "semis enregistrés")} dans Semis.`,
   echecEnregistrement: (detail) =>
     "Échec de l'enregistrement : " + detail + " — tes lignes sont conservées.",
+  echecRechargement: (detail) =>
+    "Enregistré, mais le rechargement a échoué : " + detail + " — recharge le widget.",  
 };
 
 // ===== État global =====
@@ -108,8 +110,7 @@ async function chargerDonnees() {
   recordsParId.millesimes.clear();
 
   const manquantes = colonnesAbsentes(tabVarietes, COLONNES_VARIETES);
-  if (manquantes.length)
-    etat.message = TEXTES.colonnesManquantes(manquantes.join(", "));
+  etat.colonnesManquantes = manquantes;
 
   for (const v of tableEnLignes(tabVarietes)) {
     recordsParId.varietes.set(v.id, {
@@ -226,7 +227,7 @@ function remplirMillesimes(varieteId) {
     annee: m.annee,
     origine: m.origine,
     saisons: m.estOriginal ? null : Number(m.saisonsManuel) || null,
-    depassee: m.conservationDepassee,
+    conservationDepassee: m.conservationDepassee,
   }));
   if (liste.length) etat.millesimeId = liste[0].id; // le plus récent (ou « or. » s'il est seul)
 }
@@ -460,6 +461,7 @@ async function enregistrerTout() {
       afficherASemer();
     } catch (e) {
       console.error("Rechargement des données impossible :", e);
+      etat.erreur = TEXTES.echecRechargement(e.message);
     }
   } catch (err) {
     console.error(err);
@@ -727,7 +729,7 @@ function semer(l) {
 
 Vue.createApp({
   setup() {
-    return { etat, nombreAEnregistrer, aller };
+    return { etat, nombreAEnregistrer, aller, pluriel };
   },
 }).mount("#appEntete");
 Vue.createApp({

@@ -19,8 +19,8 @@ Prévu pour PC et tablette. Pas d'impression (la liste s'imprime avec **Numéros
 | `../../styles/styles_communs.css` | Tout le CSS : l'outil n'a **pas** de CSS propre (`numerotation.css` supprimé) |
 | `../../script/scriptcommun.js` | Fonctions communes |
 
-- Scripts en fin de `<body>` : plugin Grist, Vue 3.4.38 ( ../../script/vue-3.4.38.global.prod.js), `scriptcommun.js`, `numerotation.js`. Accès Grist : `full`.
-- Fonctions du commun utilisées : `tableEnLignes`, `colonnesAbsentes`, `libelle`, `normaliser`, `correspondRecherche`, `pluriel`, `creerMessageTemporaire`, `effacerAuClic`.
+- Scripts en fin de `<body>` : plugin Grist, Vue (../../script/vue-3.4.38.global.prod.js), `scriptcommun.js`, `numerotation.js`. Accès Grist : `full`.
+- Fonctions du commun utilisées : `tableEnLignes`, `colonnesAbsentes`, `libelle`, `normaliser`, `correspondRecherche`, `pluriel`, `creerMessageTemporaire`, `effacerAuClic`, `chercher`, `aller`, `donnerLeFocus`.
 
 ## 3. Configuration dans Grist
 - Widget personnalisé posé sur une vue de **`Varietes`** : elle prévient l'outil d'un changement (`onRecords` ne sert que de signal).

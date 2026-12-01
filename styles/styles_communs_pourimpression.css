@@ -10,12 +10,15 @@
   padding: 15mm 10mm 10mm 10mm; /* cahier et numéros ; les étiquettes le remplacent par 10mm dans leur CSS */
   background: white;
   border: 0.5px solid #ddd;
-  font-family: Arial, 'Liberation Sans', Helvetica, sans-serif;
+  font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
   font-size: 9px;
   color: var(--noir);
-  -webkit-print-color-adjust: exact; 
+  -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
-  zoom: var(--zoom-ecran, 1); /* aperçu réduit à l'écran, facteur calculé par le JS de l'outil (1 sinon) */
+  zoom: var(
+    --zoom-ecran,
+    1
+  ); /* aperçu réduit à l'écran, facteur calculé par le JS de l'outil (1 sinon) */
 }
 
 /* ----- Zone qui contient les feuilles (à l'écran) ----- */
@@ -26,10 +29,10 @@
 }
 
 /* ----- Texte coupé par ----- */
-.tronque { 
-  overflow: hidden; 
-  white-space: nowrap; 
-  text-overflow: ellipsis; 
+.tronque {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* ----- Tableau ----- */
@@ -50,11 +53,11 @@
     padding: 0;
     background: white;
   }
-    .entete, 
-    .confirmation, 
-    .ecran-seulement { 
-      display: none; 
-    }
+  .entete,
+  .confirmation,
+  .ecran-seulement {
+    display: none;
+  }
   /* La zone ne doit pas défiler à l'impression : sinon Firefox n'imprime que la première feuille */
   .zone-feuilles {
     overflow: visible;
@@ -71,8 +74,8 @@
     page-break-after: avoid;
     break-after: avoid;
   }
-  .insecable { 
-    break-inside: avoid; 
-    page-break-inside: avoid; 
+  .insecable {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

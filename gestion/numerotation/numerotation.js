@@ -210,6 +210,12 @@ function retirer(id) {
   recalculerSaisies();
 }
 
+// Bouton « Réutilisables » de l'en-tête : ouvre la section et descend dessus
+function ouvrirReutilisables() {
+  etat.reutilisablesOuvert = true;
+  aller("appReutilisables");
+}
+
 // ----- Liste déroulante -----
 function menuVisible() {
   return etat.menuOuvert && etat.recherche.trim() !== "";
@@ -291,7 +297,7 @@ effacerAuClic(() => {
 
 Vue.createApp({
   setup() {
-    return { etat, pluriel, nombreAttentes, aller };
+    return { etat, pluriel, nombreAttentes, aller, ouvrirReutilisables };
   },
 }).mount("#appEntete");
 Vue.createApp({

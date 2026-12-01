@@ -31,7 +31,7 @@ Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_
 
 ## Quelles cartes apparaissent (« À étiqueter »)
 - Plante mère : seulement sa ligne « mère » (`estLigneMere`, dans le commun : millésime plante mère, sans godets ni graines,
-  créée par achat-repro). Année de plantation facultative (« année de plantation inconnue »).
+  créée par À gérer). Année de plantation facultative (« année de plantation inconnue »).
 - Autres : lignes avec `Plantes > 0`.
 - **Lignes clôturées** (`Semis.Cloture`, cochée par À gérer en fin de saison) : masquées par défaut (case « Masquer les clôturées »,
   `etat.masquerCloturees`, cochée au démarrage). Décochée, elles reviennent. Appliqué dans `entreesEtiquetables()` : le nombre de
@@ -48,11 +48,11 @@ Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_
   `type="number"` n'est pas utilisé : il renvoie une chaîne vide pour un texte invalide, donc impossible de signaler l'erreur.
 - **À ajouter** : récapitulatif trié par nom ; clic sur une carte = défilement jusqu'à sa carte (recherche, filtres et case
   « Masquer les clôturées » remis à zéro si elle est masquée) ; ✕ retire la saisie (`@click.stop`). Alerte si la ligne a déjà des étiquettes à imprimer ou en attente.
-- **En-tête collé** : statut (Chargement / À jour / Non sauvegardé (n) / Erreur de chargement), boutons « À ajouter » et « À étiqueter »,
+- **En-tête collé** : statut (Chargement / À jour / Non sauvegardé (n)), boutons « En cours » et « À étiqueter »,
   message de succès (4 s) et message d'erreur de chargement (`entete__message`).
 - **Enregistrer** : calcule `Nb_etiquettes + saisie` sur les valeurs chargées (rafraîchies après chaque enregistrement) et écrit
   (un seul `applyUserActions`). Puis rechargement de Semis (met à jour les pastilles « N à imprimer »).
-  Si l'écriture échoue : message d'échec sous la liste « À ajouter », saisies conservées à l'écran.
+  Si l'écriture échoue : message d'échec dans l'en-tête.
 - **Erreur d'enregistrement** : reste affichée jusqu'au prochain clic (`effacerAuClic`, commun).
 - Messages dans le bloc `TEXTES` en haut du JS (chargement, échec, rechargement échoué, succès).
 
@@ -62,8 +62,6 @@ Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_
   Un seul `Vue.watch` (recherche + 3 filtres + case clôturées) : pas de `watch` en chaîne.
 - Chaque info d'une carte est un `<span>` avec son « · » final ; pastille verte « 🪴 Plante mère » comme dans a_gerer.
 - Orange = saisie en cours (À ajouter) ; gris gras = information de Grist importante (à imprimer, en attente) ; rouge = alerte.
-- CSS local : marge de `#appRecherche` et `#etapeIntermediaire`, largeur du champ « Nb » (`.champ--court`, avec `champ--compact` du commun).
-  Pas de `scroll-margin-top` : `aller()` (commun) tient compte de la hauteur de l'en-tête.
 - `.carte__contenu` (commun) est en colonne avec `gap: 6px` : le bloc à droite (✕, champ Nb) est centré par `.carte`.
 
 ## Décisions du 23/11 (maintenant dans le mémo, valables pour tous les outils)
@@ -75,7 +73,7 @@ Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_
 
 ## Points de vigilance
 - Chaque zone Vue a son propre `return` : toute fonction utilisée dans le HTML (`pluriel`, `saisieInvalide`…) doit y figurer.
-- Dans `#appAjouts` la ligne Semis s'appelle `b.s` (boucle `b`), dans `#appSelection` elle s'appelle `s`.
+- Dans `#appEnCours` la ligne Semis s'appelle `b.s` (boucle `b`), dans `#appSelection` elle s'appelle `s`.
 - Ne jamais lancer « Mettre en forme le document » sur le HTML peut couper une chaîne dans un `{{ }}`, et le retour à la ligne
   ajoute une espace visible, par ex. dans le titre « À étiqueter (… »). Le titre doit rester sur une seule ligne.
 - Dans Grist, une cellule en cours d'édition n'est pas écrite : valider (Entrée) avant de tester.
@@ -87,19 +85,7 @@ Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_
 - Lignes mères : à la mort totale, À gérer décoche `Plante_mere` (la ligne sort de cette liste). achat-repro peut supprimer une ligne
   `Plantes = 0` sans `Date_s` comme ligne de transit : la ligne est alors inutile, risque accepté.
 
-## CSS du commun non utilisé par cet outil
-(établi le 21/11/2026, à revérifier : le commun et le HTML ont changé depuis)
-
-**Mise en page** : `.ligne--entre`, `.ligne--sur-champ`, `.zone-transparente`, `.groupe`, `.page`, `.reserve`, `h3` (balise)
-**Champ, case** : `.champ--flexible`, `.champ--bouton`, `.champ--deroulant`, `.case__saisie:disabled`
-**Menu déroulant (bloc entier)** : `.menu`, `.menu__liste`, `.menu__item`, `.menu__item--choisi`, `.menu__item--vide`
-**Pastille** : `.pastille--lieu`, `.pastille--info`, `.pastille--sousabri`, `.pastille--pleineterre`, `.pastille--etape`
-**Carte** : `.carte--colonne`, `.carte--sousabri`, `.carte--pleineterre`, `.carte--sousabri-pleineterre`
-**Encart** : `.encart--alerte`, `.encart--info`
-**Texte** : `.texte--titre`, `.texte--morte`, `.texte--plantemere`
-**Bouton** : `.btn--actif`, `.btn--danger`, `.btn--collant`
-**Confirmation (bloc entier)** : `.confirmation`, `.confirmation__boite`, `.confirmation__boutons`
-**Variables de couleur** : `--erreur-clair`, `--erreur-moyen`, `--sousabri-*`, `--pleineterre-*`, `--ici-clair`, `--ici-moyen`
+## CSS du commun
 
 **Utilisé ici (pour mémoire)**
 `entete` (+ `__message`), `statut` (+ `--non-sauvegarde`), `ligne` (+ `--pleine`), `grille`, `champ` (+ `--compact`), `case` (+ `__saisie`, `__texte`),
