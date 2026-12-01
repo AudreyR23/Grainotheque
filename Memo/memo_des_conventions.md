@@ -16,7 +16,7 @@
 - Outils d'impression : `../../styles/styles_communs_pourimpression.css` en plus, chargé **entre** le commun et le CSS de l'outil.
 - Les outils pas encore migrés utilisent encore l'ancien `styles_commun.css`.
 - Scripts en fin de `<body>`, dans cet ordre : plugin Grist, Vue 3.4.38, `scriptcommun.js`, `outil.js`.
-- **Vue est une copie locale** (décision du 30/11, sécurité) : `script/vue-3.4.38.global.prod.js`, chargé par `<script src="../../script/vue-3.4.38.global.prod.js"></script>` (un `../` de plus pour le générateur de la Boîte à dons). Jamais d'unpkg. Changer de version = télécharger le nouveau fichier, changer le nom partout, tester tous les outils. Le plugin Grist reste chargé depuis `docs.getgrist.com` (c'est Grist lui-même).
+- **Vue est une copie locale** (décision du 30/11, sécurité) : `script/vue-3.4.38.global.prod.js`, chargé par `<script src="../../script/vue-3.4.38.global.prod.js"></script>` (un `../` de plus pour le générateur de la Boîte à dons). Jamais d' ../../script/vue-3.4.38.global.prod.js. Changer de version = télécharger le nouveau fichier, changer le nom partout, tester tous les outils. Le plugin Grist reste chargé depuis `docs.getgrist.com` (c'est Grist lui-même).
 - **Exception : la page publique de la Boîte à dons** est hors de Grist : pas de plugin Grist (scripts : Vue, commun, outil), données lues dans `dons.json`, `localStorage` permis. Son générateur est un widget Grist ordinaire.
 - Les textes (`TEXTES`) sont dans `outil.js`, jamais dans un fichier à part.
 - `grist.ready({ requiredAccess: 'full' })`.
@@ -202,6 +202,7 @@ Dans cet ordre :
 - Messages de la console qui ne sont pas des erreurs du code : « Erreur de sécurité … file:/// » (Live Server), « accès partitionné à un cookie », messages RPC de Grist.
 - Vue du code de Grist (menu de gauche) : toutes les formules sur une page.
 - Après une série de changements, redéposer dans le projet Claude les fichiers modifiés (HTML et CSS compris).
+- Télécharger le document .grist une fois par mois, et avant chaque mise en prod
 
 ## Points ouverts
 - **Plan** : refonte en Vue terminée le 01/12. Reste dans sa discussion : `prompt()` / `confirm()` à remplacer.

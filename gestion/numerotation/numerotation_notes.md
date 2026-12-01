@@ -19,7 +19,7 @@ Prévu pour PC et tablette. Pas d'impression (la liste s'imprime avec **Numéros
 | `../../styles/styles_communs.css` | Tout le CSS : l'outil n'a **pas** de CSS propre (`numerotation.css` supprimé) |
 | `../../script/scriptcommun.js` | Fonctions communes |
 
-- Scripts en fin de `<body>` : plugin Grist, Vue 3.4.38 (unpkg), `scriptcommun.js`, `numerotation.js`. Accès Grist : `full`.
+- Scripts en fin de `<body>` : plugin Grist, Vue 3.4.38 ( ../../script/vue-3.4.38.global.prod.js), `scriptcommun.js`, `numerotation.js`. Accès Grist : `full`.
 - Fonctions du commun utilisées : `tableEnLignes`, `colonnesAbsentes`, `libelle`, `normaliser`, `correspondRecherche`, `pluriel`, `creerMessageTemporaire`, `effacerAuClic`.
 
 ## 3. Configuration dans Grist
@@ -47,7 +47,7 @@ Prévu pour PC et tablette. Pas d'impression (la liste s'imprime avec **Numéros
 - Numéro libéré : **refaire l'épingle physique** et réimprimer la liste (Numéros d'épingle).
 
 ## 6. Fonctionnement
-**En-tête** collé : titre ; statut « Chargement… », « ⚠ Erreur de chargement », « ● Non sauvegardé (N) » ou « ✓ À jour » ; alerte des colonnes manquantes ; message de succès (4 s) ; erreur de chargement (jusqu'au prochain chargement réussi) ; erreur d'enregistrement (jusqu'au prochain clic). Tous portent `entete__message`.
+**En-tête** collé : titre ; statut « Chargement… », « ● Non sauvegardé (N) » ou « ✓ À jour » ; alerte des colonnes manquantes ; message de succès (4 s) ; erreur d'enregistrement (jusqu'au prochain clic). Tous portent `entete__message`.
 
 **Anomalies** (`encart--alerte`, visible seulement s'il y en a) : consigne « À corriger dans Grist… », doublons (« N° 12 : Nom | Nom ») et numéros invalides (« Nom : valeur « 2.5 » »). Lecture seule.
 

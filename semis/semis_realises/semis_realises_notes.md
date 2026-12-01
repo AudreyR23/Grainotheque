@@ -22,7 +22,7 @@
 | `../../styles/styles_communs.css` | Socle CSS partagé (BEM) |
 | `../../script/scriptcommun.js` | Fonctions communes |
 
-- Scripts en fin de `<body>` : plugin Grist, Vue 3.4.38 (unpkg), `scriptcommun.js`, `semis_realises.js`.
+- Scripts en fin de `<body>` : plugin Grist, Vue 3.4.38 ( ../../script/vue-3.4.38.global.prod.js), `scriptcommun.js`, `semis_realises.js`.
 - Grist : widget personnalisé, accès **complet** (`grist.ready({ requiredAccess: 'full' })`).
 - Fonctions du commun utilisées : `tableEnLignes`, `listeChoix`, `enListeChoix`, `normaliser`, `correspondRecherche`, `libelle`, `lieuxFiltres`, `lireChoixColonnes`, `colonnesAbsentes`, `anneeDepuisDate`, `dateAffichee`, `dateDuJour`, `dateEnSecondes`, `LISTE_MOIS`, `numeroMois`, `entierOuNull`, `pluriel`, `creerMessageTemporaire`, `effacerAuClic`, `aller`.
 
@@ -129,10 +129,8 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 ### Local (`semis_realises.css`)
 | Classe | Rôle |
 |---|---|
-| `.fiche` | Formulaire en colonne, `gap: 12px` |
-| `.fiche__label` | Taille des libellés (`groupe` du commun ne la règle pas) |
 | `.bascule`, `.bascule__btn` (+ `--sousabri`, `--pleineterre`, `--sousabri-actif`, `--pleineterre-actif`) | Bascule Sous abri / Pleine terre |
-| `.filtres`, `.filtres__groupe` | Filtres de la section À semer (complètent `.ligne`) |
+| `.filtres__groupe` | Filtres de la section À semer (complètent `.ligne`) |
 | `.carte--deja-semee` | Carte estompée (opacité 0.6) |
 
 ### Venues du commun le 26-27/11 (plus dans le CSS local)
@@ -159,8 +157,7 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 - Deux variantes qui fixent la même propriété (`btn--etape` / `btn--enregistrer`) : c'est l'ordre du commun qui gagne.
 - Remplacement d'un bout de HTML : une balise de l'ancien texte peut rester (`</template>` orphelin après `libelleMillesime(m)`, 25/11). Relire la ligne entière après le collage.
 - **Fonction appelée par un bouton absente du `return` de sa zone** : le clic ne fait rien. Arrivé deux fois : `aller` (navigation de l'en-tête, il faut le `return` de `#appEntete`, pas seulement le commun) et `enregistrerTout` (bouton revenu dans `#appEnCours` sans la fonction dans son `return`, 27/11 : « on ne peut plus enregistrer »).
-- `aller` sur une `zone-transparente` (`display: contents`) : pas de cadre, pas de défilement. D'où `#appEnCours` sans `zone-transparente`.
-- Bouton `btn--collant` dans une section : il ne reste collé que dans cette section (le placer dans une `zone-transparente` enfant direct de `<main>`, comme À gérer). Non utilisé ici depuis le 27/11.
+- `aller` : pas de cadre, pas de défilement. D'où `#appEnCours` sans `zone-transparente`.
 - Un `<label>` qui entoure un bouton et sa liste : un clic dans la liste est transmis au bouton, qui rouvre la liste. Le groupe est un `<div>`, seul le mot est un `<label for>`.
 - Code mort après le retrait d'une colonne (`typePlant` encore calculé alors que `Type_plant` n'était plus lu) : Ctrl+Maj+F sur le nom du champ JS **et** de la colonne.
 - Ancien JS en cache : Ctrl+F5.

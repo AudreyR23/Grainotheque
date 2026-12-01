@@ -169,7 +169,7 @@ Fonctions du commun utilisées : `normaliser`, `correspondRecherche`, `numeroMoi
 - Vérifier avant publication qu'aucune variété de test n'a un `Don` > 0 (« GRaines de pimthe », 29/11).
 - La page publique n'a aucun accès à Grist ; la sélection et le prénom restent dans le navigateur du visiteur.
 - Le message collé ne peut changer que `Don`, dans la limite du disponible, et seulement après vérification des cartes (Ctrl+Z possible).
-- Le vrai point sensible est commun à tous les widgets : ils ont l'accès complet au document et leur code est sur GitHub. Double authentification sur le compte GitHub ; Vue chargé depuis unpkg (version figée) ; copie du document Grist de temps en temps.
+- Le vrai point sensible est commun à tous les widgets : ils ont l'accès complet au document et leur code est sur GitHub. Double authentification sur le compte GitHub ; Vue chargé depuis  ../../script/vue-3.4.38.global.prod.js ; copie du document Grist de temps en temps.
 - Les anciennes versions de `dons.json` (avec descriptions) restent dans l'historique Git public. Les retirer demanderait de réécrire l'historique (à traiter à part si besoin).
 
 ## 11. Limites connues
@@ -186,4 +186,3 @@ Fonctions du commun utilisées : `normaliser`, `correspondRecherche`, `numeroMoi
 
 - [ ] Afficher les mois en clair dans la fiche (« Juin » au lieu de « Jui ») avec `LISTE_MOIS`.
 - [ ] Ajustements de style dans `boite_a_dons.css` (police du `<textarea>`, curseur des pastilles de type…).
-- [ ] Copie locale de `vue.global.prod.js` dans le dépôt, pour tous les outils (discussion à part).

@@ -33,6 +33,7 @@ const etat = Vue.reactive({
   totalClotures: 0, // lignes déjà clôturées dans Grist, pas encore supprimées
   devenirMere: {}, // idSemis → { plants, typePlant } : lignes plantées qui deviendront plantes mères
   typesPlant: [], // choix de Millesimes.Type_plant (pieds, rhizome…)
+  colonnesManquantes: [], // ex. 'Millesimes.Variete' : colonnes introuvables dans Grist
 });
 
 // ===== Textes des messages (erreurs, succès) =====
@@ -86,6 +87,30 @@ const TEXTES = {
 // ===== État global =====
 let LIEUX = []; // lus depuis Grist (choix de la colonne Ou)
 const ORIGINE_PRODUCTION = "Monjardin"; // origine d'une plante mère issue de mon jardin (comme Achat-repro)
+// Colonnes lues ou écrites par l'outil. Une colonne absente (renommée, formule supprimée) ne donne aucune erreur :
+// la valeur vaut undefined et les cartes sont fausses. On vérifie donc après chaque lecture.
+const COLONNES_SEMIS = [
+  "Cloture", "Date_p", "Date_s", "Don_p", "Etiq_en_attente", "Germes",
+  "Germes_attente", "Germination_duree", "Graines_semees", "Info_germination",
+  "Millesime", "Nb_etiquettes", "Nb_godets", "Nb_graines", "Nom", "NomVariete",
+  "Ou", "Oups", "Plante_mere", "Plantes", "Positions", "Reste_a_planter",
+  "Type", "Variete",
+];
+const COLONNES_MILLESIMES = [
+  "Annee_germination_ref", "Annee_plantation", "Controle_mere",
+  "Germination_historique", "Germination_semis", "Millesime", "Nb_plants",
+  "Nb_saisons_manuel", "Nb_sachets", "Nom", "NomVariete", "Origine",
+  "Plante_mere", "Qtte_graines", "Statut_mere", "Type", "Type_plant", "Variete",
+];
+
+function verifierColonnes(tab, nomTable, colonnes) {
+  // Remplace, dans etat.colonnesManquantes, les colonnes absentes de cette table (ex. 'Semis.Ou')
+  const absentes = colonnesAbsentes(tab, colonnes).map((c) => nomTable + "." + c);
+  etat.colonnesManquantes = [
+    ...etat.colonnesManquantes.filter((c) => !c.startsWith(nomTable + ".")),
+    ...absentes,
+  ];
+}
 const recordsParId = {
   semis: new Map(),
   millesimes: new Map(),
@@ -286,6 +311,7 @@ async function refuser(section, texte) {
 // ===== Chargement =====
 async function chargerSemis() {
   const tab = await grist.docApi.fetchTable("Semis");
+  verifierColonnes(tab, "Semis", COLONNES_SEMIS);
   recordsParId.semis.clear();
   let clotures = 0;
   for (const s of tableEnLignes(tab)) {
@@ -325,6 +351,7 @@ async function chargerSemis() {
 // ===== Plantes mères (table Millesimes) =====
 async function chargerMillesimes() {
   const tab = await grist.docApi.fetchTable("Millesimes");
+  verifierColonnes(tab, "Millesimes", COLONNES_MILLESIMES);
   recordsParId.millesimes.clear();
   for (const m of tableEnLignes(tab)) {
     recordsParId.millesimes.set(m.id, {
@@ -513,6 +540,11 @@ function recalculerMeres() {
 }
 
 function recalculerTout() {
+  // Une colonne manque (dans l'une ou l'autre table) : on ne garde rien, pour ne rien afficher ni enregistrer de faux
+  if (etat.colonnesManquantes.length) {
+    recordsParId.semis.clear();
+    recordsParId.millesimes.clear();
+  }
   recalculerVerifier();
   recalculerPlanter();
   recalculerMeres();
@@ -984,7 +1016,8 @@ async function enregistrerTout() {
       lignesMeres.length === 0 &&
       lignesClotures.length === 0 &&
       lignesDevenir.length === 0) ||
-    etat.enregistrement
+    etat.enregistrement ||
+    etat.colonnesManquantes.length
   )
     return;
   effacerErreurs();
@@ -1304,7 +1337,7 @@ async function chargerChoix() {
 // ===== Vue =====
 Vue.createApp({
   setup() {
-    return { etat, nombreSaisies, aller, basculerTri, choisirTri };
+    return { etat, nombreSaisies, aller, basculerTri, choisirTri, pluriel };
   },
 }).mount("#appEntete");
 Vue.createApp({

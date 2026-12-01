@@ -98,7 +98,7 @@ Volume : environ 449 variétés affichées (558 dans Varietes).
 - **Légende** en bas de chaque feuille (texte dans le HTML, classe `legende`). Pas de phrase sur les initiales des mois (voulu).
 
 ## Fonctionnement
-- **En-tête collé** (masqué à l'impression) : statut (Chargement / ✓ Chargé), bouton Imprimer,
+- **En-tête collé** (masqué à l'impression) : statut (Chargement / ✓ À jour), bouton Imprimer,
   « N variétés · N pages » (`etat.pages.length`), avertissement de colonnes introuvables, erreur.
 - **Colonnes introuvables** : si une colonne des deux listes manque, avertissement rouge, aucun tableau, Imprimer grisé
   (pas de cahier faux).

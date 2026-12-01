@@ -25,7 +25,7 @@ Usage : PC et tablette. Pas d'impression depuis cet outil.
 | Fichier | Rôle |
 |---|---|
 | `achatrepro.html` | Structure : `<main class="page">` avec 4 zones Vue dans l'ordre de la page : `#appEntete` (le `<header>`), `#appEnCours`, `#appVariete`, `#appMillesime`. Aucun composant |
-| `achatrepro.js` | Toute la logique (Vue 3.4.38 par unpkg) et l'objet `TEXTES` (section 3 du fichier) |
+| `achatrepro.js` | Toute la logique (Vue 3.4.38 par  ../../script/vue-3.4.38.global.prod.js) et l'objet `TEXTES` (section 3 du fichier) |
 | `achatrepro.css` | Uniquement ce qui n'est pas dans le commun |
 | `../../styles/styles_communs.css` | Styles communs (BEM) |
 | `../../script/scriptcommun.js` | Fonctions communes |
@@ -128,7 +128,7 @@ Tous dans l'en-tête (comme Semis réalisés) : succès `etat.succes` (4 s, `aff
 - **État** : un objet `etat` réactif. Formulaires `etat.variete`, `etat.millesime` ; fabriques `champsVides()` et `millesimeVide()` pour les réinitialiser. Listes : `especes`, `varietes`, `millesimesExistants`, `semisEnAttente`, `aEnregistrer`. Choix Grist : `choixVariete`, `choixOrigine`, `choixTypePlant`. Indicateurs : `varieteOuverte`, `charge`, `enregistrement`, `menuOuvert`, `parcoursLigne`.
 - **Menus et choix écrits à la main** (fonctions en section 4 du JS) :
   - **choix unique** (Nb saisons, Type, Exposition, Arrosage, origine « autres », type de plant, ligne d'étiquettes) : `<div class="menu">` + bouton + `<ul class="menu__liste">`. `etat.menuOuvert` donne le nom du menu ouvert (un seul à la fois) ; `basculerMenu(nom)`, `choisir(objet, cle, valeur)`, `libelleDe(options, valeur)`. Un écouteur sur `document` ferme le menu au clic ailleurs ;
-  - **champ avec recherche** (variété du millésime, modèle de base, infos) : texte tapé dans `etat.recherches[nom]` ; `ouvrirRecherche`, `saisirRecherche`, `fermerRecherche`, `choisirRecherche`. Résultats par `chercher(options, saisie)` (40 au plus, `LIMITE_RECHERCHE` ; valeurs calculées `resultatsVariete`, `resultatsEspece`) ou `lieuxFiltres` (valeur calculée `infosProposees`) ;
+  - **champ avec recherche** (variété du millésime, modèle de base, infos) : texte tapé dans `etat.recherches[nom]` ; `ouvrirRecherche`, `saisirRecherche`, `fermerRecherche`, `choisirRecherche`. Résultats par `chercher(options, saisie)` (valeurs calculées `resultatsVariete`, `resultatsEspece`) ou `lieuxFiltres` (valeur calculée `infosProposees`) ;
   - **pastilles** : `v-for` + `basculerDans(liste, valeur)` (modifie la liste sur place) ; pour les Infos (liste avec recherche), `ajouterDans(nom, liste, valeur)` ;
   - **ajout d'un choix** (origine, info) : `etat.ajout = { cible, texte, enCours }`, `ouvrirAjout(cible)`, `annulerAjout`, `validerAjout` ;
   - `sansVides(liste)` ignore les choix vides de Grist, appliqué au chargement dans `demarrer`.
@@ -140,7 +140,7 @@ Tous dans l'en-tête (comme Semis réalisés) : succès `etat.succes` (4 s, `aff
 - **Origine de production** : `ORIGINE_PRODUCTION = 'Monjardin'` (affiché « AR » sur l'étiquette).
 - **Sachets et plants** : `NB_SACHETS = 1` dans `Nb_sachets` pour un sachet ; `Nb_plants` et `Type_plant` pour une plante mère. `Epuise` teste `Plante_mere` : une plante mère n'est jamais « épuisée ».
 - **Styles** : pastille choisie = `pastille--etape` (commun), non choisie = `pastille--choix:not(.pastille--etape)` (local). Bouton principal = `btn--enregistrer`. Rangée de pastilles posée sur un champ = `ligne--sur-champ` (commun). Locaux : `.groupe` (marge basse), `.badge`, `.encart--cote`, `.champ--vide`, `.pastille--choix`.
-- **Espacement dans une section** : une `<section>` n'a pas de `gap` entre ses blocs. L'écart vient de `.groupe { margin-bottom: 10px }` : une ligne qui doit être séparée de la suivante (titre + Masquer, « Modèle de base » + Réinitialiser) se pose dans un `<div class="groupe">`. Dans une ligne `ligne--entre`, **deux** enfants seulement (sinon le 2ᵉ se retrouve au milieu) : regrouper libellé et champ dans une `<div class="ligne">`.
+- **Espacement dans une section** : une `<section>` n'a pas de `gap` entre ses blocs. Dans une ligne `ligne--entre`, **deux** enfants seulement (sinon le 2ᵉ se retrouve au milieu) : regrouper libellé et champ dans une `<div class="ligne">`.
 
 ### Contrat entre les deux outils (achatrepro ↔ étiquettes)
 
@@ -217,7 +217,7 @@ Un seul Ctrl+Z dans Grist défait toute la série.
 - [ ] Doublon de **variété** : il garde « Créer quand même » / « Annuler » ; l'aligner sur le millésime (simple information) si ça gêne.
 - [ ] Après la création d'une variété, la section Variété reste ouverte : la refermer automatiquement si ça devient pénible.
 - [ ] Choix dupliqués entre `Especes`, `Varietes` et `Millesimes` (Famille, Infos…) : liste unique plus sûre, mais chantier Grist.
-- [ ] Rapprochements avec le commun : `ajouterChoixColonne`, `existeDeja`, `sansVides`, `basculerDans`, `chercher` ; menus d'Achat-repro (`etat.menuOuvert`, `etat.recherches`) et ceux d'À gérer (`ouvertOu`) à unifier si un outil est repris ; `.encart--cote`, `.pastille--choix`, `.badge`.
+- [ ] Rapprochements avec le commun : `ajouterChoixColonne`, `existeDeja`, `sansVides`; menus d'Achat-repro (`etat.menuOuvert`, `etat.recherches`) et ceux d'À gérer (`ouvertOu`) à unifier si un outil est repris ; `.encart--cote`, `.pastille--choix`, `.badge`.
 - Abandonné : fusionner la quantité dans un millésime existant (deux sachets = deux lignes, le second va à la boîte à dons).
 - Abandonné : plusieurs origines par millésime (une seule, décision du 25/10/2026).
 - Abandonné : créer l'espèce automatiquement à la création d'une variété ; panneau « Nouvelle espèce » (retiré le 25/11).

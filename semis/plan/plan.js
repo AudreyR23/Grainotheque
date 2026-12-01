@@ -20,6 +20,10 @@ const COLONNES_PLAN = ["Zone", "X", "Y", "Rotation", "Largeur", "Hauteur"];
 
 /* =============================================
    CORRESPONDANCE Zone → valeurs Ou dans Semis
+   Nouveau lieu dans Grist (alerte « rattaché à aucune zone ») :
+   - il fait partie d'une zone existante → l'ajouter à sa liste ci-dessous ;
+   - c'est un nouvel endroit → ajouter une zone dans ZONES_DEF ET une ligne ici
+     (clé = label exact de la zone). Détails : plan_notes.md, « Ajouter un lieu ou une zone ».
    ============================================= */
 const ZONE_MAP = {
   Serre: ["Serre", "SerreN", "SerreS", "SerreE", "SerreW", "Serre Tipi"],
@@ -476,6 +480,10 @@ const ZONES_DEF = [
     y: 500,
   },
 ];
+// Tous les lieux (choix de Semis.Ou) rattachés à une zone du plan
+const LIEUX_CONNUS = new Set(
+  ZONES_DEF.flatMap((z) => ZONE_MAP[z.label] || [z.label]),
+);
 /* =============================================
    COULEURS DES ÉTIQUETTES SELON LE TYPE DE CULTURE
    Le type est reconnu grâce à son emoji, ce qui évite les
@@ -568,6 +576,7 @@ const etat = Vue.reactive({
   modeTablette: "auto", // 'auto' | 'oui' | 'non' (option du widget)
   coupuresVisibles: false, // lignes de coupe A3 affichées
   colonnesManquantes: [], // colonnes nécessaires absentes (ex. 'Semis.Positions')
+  lieuxInconnus: [], // lieux des plantes affichées rattachés à aucune zone (à ajouter dans ZONE_MAP)
   zoneActive: null, // label de la zone cliquée (filtre du panneau), null = toutes
   recherche: "", // texte tapé dans le champ du panneau
   etiquetteChoisie: null, // id de la ligne Semis choisie dans le panneau (pose en 2 touches)
@@ -878,6 +887,17 @@ function lirePlan(tablePlan) {
   });
 }
 
+// Lieux des plantes affichées qu'aucune zone ne regroupe : leurs plantes ne sortent jamais au clic sur une zone
+function lieuxHorsZones() {
+  const inconnus = new Set();
+  records.forEach((r) =>
+    listeChoix(r.Ou).forEach((l) => {
+      if (!LIEUX_CONNUS.has(l)) inconnus.add(l);
+    }),
+  );
+  return [...inconnus].sort((a, b) => a.localeCompare(b, "fr"));
+}
+
 async function afficherSemis(recs) {
   // Appelée par Grist au chargement, puis à chaque modification de Semis
   try {
@@ -894,7 +914,10 @@ async function afficherSemis(recs) {
       signaturePositions = "";
       etat.fiches = {};
     } else {
-      records = recs.filter((r) => r.Plantes > 0 || r.A_produire);
+      // Ligne clôturée (fin de saison, « Devenir plante mère ») : plus sur le plan. Sans colonne Cloture, rien n'est masqué.
+      records = recs.filter(
+        (r) => !r.Cloture && (r.Plantes > 0 || r.A_produire),
+      );
       recordsParId = new Map(records.map((r) => [r.id, r]));
       recalculerFiches();
       // Changements en cours : on ne relit ni les étiquettes ni les zones avant la sauvegarde
@@ -904,6 +927,7 @@ async function afficherSemis(recs) {
       }
     }
     etat.nbPlantes = records.length;
+    etat.lieuxInconnus = lieuxHorsZones();
     etat.message = "";
     etat.charge = true;
   } catch (err) {

@@ -50,6 +50,8 @@
         À clôturer ({{ etat.totalFinSaison }})
       </button>
     </nav>
+    <p v-if="etat.colonnesManquantes.length"
+       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Rien n'est affiché ni enregistré.</p>    
     <p v-if="etat.message"
        class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
     <p v-if="etat.erreurs.general"
