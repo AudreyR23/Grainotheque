@@ -143,6 +143,8 @@ async function chargerDonnees() {
           ? m.Germination_affichee
           : null,
       avecGraines: m.Qtte_graines > 0 || m.Nb_sachets > 0,
+      conservationDepassee: m.Duree_cons_ecoulee >= 1, // formule Grist : vide (épuisé, plante mère, sans conservation) → faux
+      qtte: typeof m.Qtte_graines === "number" ? m.Qtte_graines : null, // graines restantes (null = inconnu)
     });
   }
 }
@@ -224,6 +226,7 @@ function remplirMillesimes(varieteId) {
     annee: m.annee,
     origine: m.origine,
     saisons: m.estOriginal ? null : Number(m.saisonsManuel) || null,
+    depassee: m.conservationDepassee,
   }));
   if (liste.length) etat.millesimeId = liste[0].id; // le plus récent (ou « or. » s'il est seul)
 }
@@ -379,6 +382,25 @@ effacerAuClic(() => {
   etat.erreurFiche = "";
 });
 
+function stocksApresSemis(liste) {
+  // Millésime → { avant, apres } : quantité chargée moins les graines semées des cartes (jamais sous 0).
+  // Plusieurs cartes sur le même sachet : on additionne. Quantité inconnue : sachet ignoré.
+  const stocks = new Map();
+  for (const b of liste) {
+    const m = recordsParId.millesimes.get(b.millesimeId);
+    if (!m || m.qtte === null) continue;
+    const s = stocks.get(b.millesimeId) || { avant: m.qtte, apres: m.qtte };
+    s.apres = Math.max(0, s.apres - b.godets * b.graines);
+    stocks.set(b.millesimeId, s);
+  }
+  return stocks;
+}
+
+function stockDe(b) {
+  // Stock du sachet de la carte, toutes cartes comprises (null si quantité inconnue)
+  return stocksApresSemis(etat.aEnregistrer).get(b.millesimeId) || null;
+}
+
 async function enregistrerTout() {
   if (etat.aEnregistrer.length === 0 || etat.enregistrement) return;
   etat.enregistrement = true;
@@ -414,6 +436,12 @@ async function enregistrerTout() {
         id,
         { Qtte_graines: null, Nb_sachets: null },
       ]);
+    }
+        // Stock de graines : quantité chargée moins les graines semées (sauf sachet vidé, déjà mis à vide)
+    for (const [id, s] of stocksApresSemis(liste)) {
+      if (!millesimesVides.includes(id) && s.apres !== s.avant) {
+        actions.push(["UpdateRecord", "Millesimes", id, { Qtte_graines: s.apres }]);
+      }
     }
     // « À reproduire » changé : une écriture par variété (si deux cartes diffèrent, la dernière gagne)
     const reproductions = new Map();
@@ -713,6 +741,7 @@ Vue.createApp({
       dateAffichee,
       dateEnSecondes,
       libelleMillesime,
+      stockDe, evolution
     };
   },
 }).mount("#appEnCours");

@@ -61,7 +61,7 @@
                       class="carte__type">{{ b.variete.type }}</span></div>
               <div><span class="pastille pastille--categorie"
                       :class="b.mode === 'pleine_terre' ? 'pastille--pleineterre' : 'pastille--sousabri'">{{ b.mode === 'pleine_terre' ? 'Pleine terre' : 'Sous abri' }}</span></div>
-              <div class="texte texte--discret">{{ libelleMillesime(b.millesime) }} · {{ dateAffichee(dateEnSecondes(b.date)) }} · <template v-if="b.mode === 'pleine_terre'">{{ b.graines }} {{ pluriel(b.graines, 'graine') }}</template><template v-else>{{ b.godets }} {{ pluriel(b.godets, 'godet') }} × {{ b.graines }} {{ pluriel(b.graines, 'graine') }}</template><template v-if="b.ou.length"> · {{ b.ou.join(', ') }}</template><template v-if="b.sachetVide"> · sachet vidé</template><template v-if="b.reproduire === true"> · à reproduire</template><template v-else-if="b.reproduire === false"> · ne plus reproduire</template></div>
+              <div class="texte texte--discret">{{ libelleMillesime(b.millesime) }} · {{ dateAffichee(dateEnSecondes(b.date)) }} · <template v-if="b.mode === 'pleine_terre'">{{ b.graines }} {{ pluriel(b.graines, 'graine') }}</template><template v-else>{{ b.godets }} {{ pluriel(b.godets, 'godet') }} × {{ b.graines }} {{ pluriel(b.graines, 'graine') }}</template><template v-if="b.ou.length"> · {{ b.ou.join(', ') }}</template><template v-if="b.sachetVide"> · sachet vidé</template><template v-else-if="stockDe(b)"> · stock {{ evolution(stockDe(b).avant, stockDe(b).apres, 'graine') }}</template><template v-if="b.reproduire === true"> · à reproduire</template><template v-else-if="b.reproduire === false"> · ne plus reproduire</template></div>
             </div>
             <button type="button"
                     class="btn btn--suppr carte__action"
@@ -177,6 +177,8 @@
                 <template v-if="!l.mil">Pas de graines</template>
                 <template v-else><template v-if="l.mil.annee !== null">Millésime {{ l.mil.annee }}</template><template v-else>Millésime sans date</template> · <template v-if="l.germination !== null">germination {{ l.germination }} %</template><template v-else>germination inconnue</template> · <template v-if="l.v.anneesSansTest === null">jamais testé</template><template v-else-if="l.v.anneesSansTest === 0">testé cette année</template><template v-else>testé il y a {{ l.v.anneesSansTest }} {{ pluriel(l.v.anneesSansTest, 'an') }}</template></template>
               </div>
+              <div v-if="l.mil && l.mil.conservationDepassee"
+                   class="texte texte--erreur">⚠ Conservation dépassée : germination peut-être faible, sachet à retirer de ta boîte ?</div>
               <div class="texte texte--discret">Semis {{ LISTE_MOIS[l.fenetre.debutMois - 1].court }} → {{ LISTE_MOIS[l.fenetre.finMois - 1].court }}</div>
               <div class="ligne"
                    v-if="l.semisFait"><span class="pastille pastille--categorie pastille--info texte texte--info">Déjà semée</span>
@@ -266,7 +268,7 @@
                     class="champ champ--bouton"
                     :disabled="etat.millesimes.length === 0"
                     @click="basculerListeMillesime">
-              <template v-if="millesimeChoisi()">{{ libelleMillesime(millesimeChoisi()) }}</template>
+              <template v-if="millesimeChoisi()">{{ libelleMillesime(millesimeChoisi()) }}<template v-if="millesimeChoisi().depassee"> · ⚠ conservation dépassée</template></template>
               <template v-else-if="etat.varieteId">Aucun millésime disponible pour cette variété</template>
               <template v-else>— choisir une variété d'abord —</template>
             </button>
@@ -277,11 +279,12 @@
                   :key="m.id"
                   class="menu__item"
                   :class="{ 'menu__item--choisi': m.id === etat.millesimeId }"
-                  @click="choisirMillesime(m.id)">{{ libelleMillesime(m) }}</li>
+                  @click="choisirMillesime(m.id)">{{ libelleMillesime(m) }}<template v-if="m.depassee"> · ⚠ conservation dépassée</template></li>
             </ul>
           </div>
         </div>
-
+          <div v-if="millesimeChoisi() && millesimeChoisi().depassee"
+               class="texte texte--erreur">⚠ Germination peut-être faible : sachet à retirer de ta boîte ?</div>
         <div class="groupe">
           <label class="texte texte--titre texte--discret"
                  for="dateSemis">Date du semis</label>
