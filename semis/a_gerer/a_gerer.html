@@ -420,7 +420,7 @@
                  class="ligne ligne--sur-champ">
               <span v-for="lieu in lieuxChoisis('semis', s.id)"
                     :key="lieu"
-                    class="pastille pastille--lieu"
+                    class="pastille pastille--choix pastille--lieu"
                     @click="retirerLieu('semis', s.id, lieu)">{{ lieu }} ✕</span>
             </div>
             <div class="menu">
@@ -466,7 +466,7 @@
     </div>
 
     <div id="appMeres"
-         class="pile">
+        >
       <div class="ligne ligne--entre">
         <h2>
           🪴 À contrôler (<template v-if="etat.recherche.trim()">{{ etat.listeMeres.length }} sur </template>{{ etat.totalMeres }})
@@ -537,7 +537,7 @@
                       title="Touche un lieu pour le cocher s'il est mort">Morte à :</span>
                 <span v-for="lieu in m.ou"
                       :key="lieu"
-                      class="pastille pastille--lieu"
+                      class="pastille pastille--choix pastille--lieu"
                       :class="{ 'pastille--morte': lieuMort(m.id, lieu) }"
                       @click="basculerLieuMort(m.id, lieu)">{{ lieu }}</span>
               </template>
@@ -561,7 +561,7 @@
                    class="ligne ligne--sur-champ">
                 <span v-for="lieu in lieuxChoisis('mere', m.id)"
                       :key="lieu"
-                      class="pastille pastille--lieu"
+                      class="pastille pastille--choix pastille--lieu"
                       @click="retirerLieu('mere', m.id, lieu)">{{ lieu }} ✕</span>
               </div>
               <div class="menu">
@@ -603,7 +603,7 @@
       </p>
     </div>
     <div id="appFinSaison"
-         class="pile">
+        >
       <div class="ligne ligne--entre">
         <h2>🧹 Fin de saison</h2>
         <button type="button"
@@ -680,7 +680,7 @@
                 <span class="texte texte--discret">Type de plant :</span>
                 <span v-for="t in etat.typesPlant"
                       :key="t"
-                      class="pastille"
+                      class="pastille pastille--choix"
                       :class="{ 'pastille--etape': etat.devenirMere[s.id].typePlant === t }"
                       @click="choisirTypePlant(s.id, t)">{{ t }}</span>
               </div>

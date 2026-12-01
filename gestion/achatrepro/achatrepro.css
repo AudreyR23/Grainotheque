@@ -4,12 +4,6 @@
 .champ--vide {
   color: var(--gris-fonce);
 }
-/* ===== Pastille cochable (choix multiple) ===== */
-.pastille--choix {
-  cursor: pointer;
-  user-select: none;
-  
-}
 /* Aspect « non choisie » seulement : une pastille choisie prend le style de .pastille--etape (commun) */
 .pastille--choix:not(.pastille--etape) {
   background: var(--blanc);

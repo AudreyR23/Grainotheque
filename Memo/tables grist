@@ -156,7 +156,6 @@ class Plan:
   Rotation = grist.Numeric()
   Largeur = grist.Numeric()
   Hauteur = grist.Numeric()
-  Visible = grist.Bool()
 
 
 @grist.UserTable

@@ -90,12 +90,6 @@ h3 {
   flex-direction: column;
   gap: 6px;
 }
-/* Blocs empilés avec un écart régulier (section À semer : ligne du titre, puis filtres et cartes) */
-.pile {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
 /* ===== Bandeau du haut, collé à l'écran ===== */
 .entete {
   flex-wrap: wrap;
@@ -297,8 +291,6 @@ h3 {
   background: var(--ici-clair);
   border-color: var(--ici-moyen);
   color: var(--ici-fonce);
-  cursor: pointer;
-  user-select: none;
 }
 .pastille--info {
   background: var(--bleu-clair);
@@ -327,7 +319,11 @@ h3 {
   background: var(--orange-clair);
   border-color: var(--orange-moyen);
 }
-
+/* ===== Pastille cochable (choix multiple) ===== */
+.pastille--choix {
+  cursor: pointer;
+  user-select: none;
+}
 /* ===== Carte ===== */
 .liste-carte {
   list-style: none;

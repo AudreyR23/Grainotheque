@@ -8,7 +8,7 @@
 - Je ne suis pas développeuse : donne des modifications précises (fichier, endroit exact, fonction complète à remplacer), avec un test après chaque étape. Je code moi-même ; tu relis les fichiers que je redépose.
 - **Une seule mécanique à comprendre** : tous les outils sont écrits de la même façon (zones Vue, pas de composants). Pas de « bonne pratique » qui ajoute une seconde mécanique.
 - Une discussion par outil. Les changements du commun (`scriptcommun.js`, CSS communs) se traitent à part.
-- Outils migrés : À gérer, Sélection pour étiquettes, Semis réalisés, Achat-repro (saisie) ; Étiquettes, Cahier, Calendrier, Numéros (impression) ; Numérotation ; Boîte à dons (page publique + générateur, 29/11). **Pas encore migré : Plan** (dans sa discussion).
+- Outils migrés : À gérer, Sélection pour étiquettes, Semis réalisés, Achat-repro (saisie) ; Étiquettes, Cahier, Calendrier, Numéros (impression) ; Numérotation ; Boîte à dons (page publique + générateur, 29/11) ; Plan (01/12).
 - Pas de Ferrari : écrire tout de suite quand l'action est petite et réversible (Ctrl+Z dans Grist) ; ne vérifier que ce qui arrive vraiment ; laisser à Grist ce qu'il sait faire (corriger une cellule, annuler, filtrer, supprimer des lignes).
 
 ## Fichiers et chargement
@@ -36,8 +36,12 @@
 - Pas de `createElement`, `innerHTML` ni `getElementById` pour écrire dans l'interface. Donner le focus : `donnerLeFocus(id)` (commun). Un fichier à télécharger : `<a :href="etat.lien" download="…">` avec `URL.createObjectURL` (générateur de la Boîte à dons).
 - Une chaîne entre apostrophes coupée sur deux lignes dans un `{{ }}` ou un `:class` fait planter toute la zone : la recoller sur une seule ligne.
 - Vue compile le HTML au `.mount()` : une erreur dans le HTML est signalée à la ligne `.mount(...)` du JS. Lire le texte de l'erreur.
+- **Zone Vue dans un SVG** (Plan) : une zone peut être montée sur un `<g id="appXxx">` à l'intérieur d'un `<svg>` ; Vue crée alors de vrais éléments SVG. Dans un `<svg>`, pas de `<template>` : regrouper avec un `<g v-if>` / `<g v-for>`.
+- Attribut SVG avec une majuscule (`viewBox`) lié par Vue dans le HTML de la page : `:view-box.camel="…"`. Sans `.camel`, le navigateur l'écrit `viewbox` et le SVG l'ignore.
+- Une `const` lue par un `Vue.computed` (ou par le `return` d'un `setup`) se déclare **avant** les `createApp` : sinon « Cannot access … before initialization » au montage, et le fichier s'arrête.
 
 ## Structure d'une page (modèle : Semis réalisés, Achat-repro, À gérer)
+> Exception : le **Plan** est un outil plein écran (pas de `<main class="page">`). L'en-tête est `<header id="appBarre" class="entete barre">` ; le succès s'affiche dans le statut (« ✅ Sauvegardé ») pour ne pas décaler le plan ; le statut indique le nombre de plantes (« ✓ 12 plantes »).
 
 ### En-tête (`#appEntete`, collé en haut)
 Dans cet ordre :
@@ -151,6 +155,7 @@ Dans cet ordre :
 ## Nommage CSS (BEM)
 - Blocs : `carte`, `btn`, `champ`, `menu`, `pastille`, `case`, `ligne`, `groupe`, `texte`, `encart`, `statut`, `entete`, `filtres`. Élément : `bloc__element`. Variante : `bloc--variante`, toujours ajoutée à la classe de base (`class="btn btn--etape"`).
 - Un seul niveau de classe (pas de `.carte .titre`) : à poids égal, c'est l'ordre dans le fichier qui décide, et le CSS de l'outil (chargé après) gagne. Une règle locale qui s'appuie sur une classe du commun se limite avec `:not(...)` (`.pastille--choix:not(.pastille--etape)`).
+- Variante qui doit changer l'apparence d'un enfant (contour d'une forme SVG, taille des éléments d'une liste) : la variante change des **variables CSS**, l'enfant les lit (`.zone--selection { --bord-selection: … }` ; `.zone__forme { stroke: var(--bord-selection, var(--bord)); }`). Couleurs propres à chaque élément : `:style="{ '--fond': …, '--bord': … }"`. Remettre une variable à `initial` la vide : la valeur de secours reprend (impression du Plan).
 - Cases à cocher : `case__saisie` sur chaque `<input type="checkbox">` (jamais un sélecteur sur la balise `input`).
 - Les classes de mise en page n'ont pas d'espacement externe : l'espacement vient de `gap` sur le parent (`page`, `formulaire`, `groupe`, `ligne`, `grille--champs`, `encart`, `carte__contenu`). Plus d'exception locale (`.groupe { margin }` d'Achat-repro retiré).
 - Une classe va dans le commun si au moins deux outils l'utilisent à l'identique ; une règle qui cite un id reste dans l'outil.
@@ -165,7 +170,7 @@ Dans cet ordre :
 - Cartes : `liste-carte`, `carte` (+ `--colonne`, `--etape`, `--cliquable`, `--plantemere`, `--sousabri`, `--pleineterre`, `--sousabri-pleineterre`), `carte__contenu`, `carte__type`, `carte__action`.
 - Encarts : `encart` (colonne, `gap: 4px` ; + `--succes`, `--alerte`, `--info`). Pastilles : `pastille` (+ `--lieu`, `--info`, `--categorie`, `--sousabri`, `--pleineterre`, `--plantemere`, `--etape`). Textes : `texte` (+ `--titre`, `--discret`, `--gras`, `--ici`, `--etape`, `--erreur`, `--morte`, `--succes`, `--info`, `--plantemere`, `--note`). Cases : `case`, `case__saisie`, `case__texte`. Statut : `statut`, `statut--non-sauvegarde`. Confirmation (aussi pour un panneau, Boîte à dons) : `confirmation`, `confirmation__boite`, `confirmation__boutons`.
 - Supprimées le 29/11 : `zone-transparente`, `btn--collant`, `champ--deroulant`.
-- Propre à la Boîte à dons : `barre` (barre fixe en bas, dans `boite_a_dons.css`).
+- Propre à la Boîte à dons : `barre` (barre fixe en bas, dans `boite_a_dons.css`). Le Plan a sa propre `barre` (barre d'outils en haut, dans `plan.css`) et `btn--compact` (à mettre dans le commun si un autre outil en a besoin).
 
 ## Outils d'impression
 - Lecture par `grist.onRecords(f, { includeColumns: 'normal' })` : toutes les colonnes, même masquées. L'ordre et le filtre d'impression sont ceux de la vue Grist. Garder l'alerte « colonnes manquantes » (`colonnesAbsentes(lignes[0], …)` ; par `fetchTable` : `colonnesAbsentes(table, …)`).
@@ -199,7 +204,7 @@ Dans cet ordre :
 - Après une série de changements, redéposer dans le projet Claude les fichiers modifiés (HTML et CSS compris).
 
 ## Points ouverts
-- **Plan** : refonte en Vue, zone par zone (discussion à part).
+- **Plan** : refonte en Vue terminée le 01/12. Reste dans sa discussion : `prompt()` / `confirm()` à remplacer.
 - **Sécurité, pour tous les outils** : copie locale de Vue en place et testée le 30/11 (empreinte SHA-256 identique au paquet officiel : `b50eeefe…67b9`). Reste à la pousser sur `main` si ce n'est pas fait.
 - **Sécurité GitHub** : vérifiée le 30/11 (double authentification ; seule application autorisée : Visual Studio Code, utilisée par VS Codium pour les `push` ; aucune clé SSH, aucun jeton, aucune autre application ; historique public sans donnée personnelle, l'ancien dossier `data` ne contenait que des jeux de test).
 - Boîte à dons : mise en prod (commun, page, générateur, `dons.json` régénéré au nouveau format) ; ajustements de style par moi dans `boite_a_dons.css`.

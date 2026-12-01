@@ -496,6 +496,59 @@ const COULEURS_TYPE = [
 // Pas de type, ou type inconnu : gris
 const COULEUR_DEFAUT = { fond: "#eeeeee", bord: "#9e9e9e" };
 
+/* =============================================
+   SURFACE DE TRAVAIL ET FEUILLES A3 (impression, lignes de coupe)
+   Déclarées avant les zones Vue : elles sont lues dès leur montage.
+   Échelle 100 % = taille de l'écran (96 px par pouce).
+   Zone utile d'une feuille : 400 x 276 mm (A3 moins 10 mm de marge,
+   1 mm de sécurité en hauteur pour éviter une page blanche).
+   Plan de 2000 x 1600 px  ->  2 colonnes x 2 lignes = 4 feuilles.
+   ============================================= */
+const A3_LARGEUR_MM = 420;
+const A3_HAUTEUR_MM = 297;
+const MARGE_MM = 10; // même valeur que la marge de @page dans plan.css
+const MM_EN_PX = 96 / 25.4;
+
+const PAGE_W_MM = A3_LARGEUR_MM - 2 * MARGE_MM; // 400
+const PAGE_H_MM = A3_HAUTEUR_MM - 2 * MARGE_MM - 1; // 276
+const PAGE_W = PAGE_W_MM * MM_EN_PX; // ~1511,8 px
+const PAGE_H = PAGE_H_MM * MM_EN_PX; // ~1043,1 px
+
+const NB_COL = 2; // 2 feuilles de large
+const NB_LIG = 2; // 2 feuilles de haut
+
+/* Agrandissement des zones par rapport aux coordonnées enregistrées.
+   1,3 : tout l'ancien plan (2000 x 1600) reste visible, avec des zones
+         30 % plus grandes.
+   1,5 : zones plus grandes encore, mais ce qui se trouvait au-delà de
+         x = 2016 ou y = 1391 (anciennes coordonnées) sort de la surface.
+   1   : aucun agrandissement.
+   Les données (Plan, Semis) ne sont jamais modifiées par ce réglage. */
+const FACTEUR_PLAN = 1.6;
+
+const LARGEUR_PX = NB_COL * PAGE_W; // surface de travail affichée, en px écran
+const HAUTEUR_PX = NB_LIG * PAGE_H;
+const PLAN_W = LARGEUR_PX / FACTEUR_PLAN; // même surface, en unités du plan
+const PLAN_H = HAUTEUR_PX / FACTEUR_PLAN;
+const TUILE_W = PAGE_W / FACTEUR_PLAN; // une feuille, en unités du plan
+const TUILE_H = PAGE_H / FACTEUR_PLAN;
+
+// Les feuilles A3 à imprimer, de gauche à droite puis de haut en bas : numéro et coin haut-gauche (unités du plan)
+const FEUILLES = [];
+for (let l = 0; l < NB_LIG; l++) {
+  for (let c = 0; c < NB_COL; c++) {
+    FEUILLES.push({
+      numero: FEUILLES.length + 1,
+      x: c * TUILE_W,
+      y: l * TUILE_H,
+    });
+  }
+}
+
+// Noms des zones : taille (en unités du plan, ≈ 14 px à l'écran à zoom 100 %) et alignement sur la boîte de la zone
+const TAILLE_NOM = 9;
+const ALIGNEMENT_NOM = "gauche"; // 'gauche' | 'centre'
+
 function couleurType(type) {
   if (!type) return COULEUR_DEFAUT;
   const t = String(type);
@@ -519,6 +572,12 @@ const etat = Vue.reactive({
   recherche: "", // texte tapé dans le champ du panneau
   etiquetteChoisie: null, // id de la ligne Semis choisie dans le panneau (pose en 2 touches)
   panneau: [], // plantes affichées dans le panneau (voir recalculerPanneau)
+  zonePos: {}, // id zone → { x, y, rot, w, h } (table Plan, puis déplacements) ; sans entrée = ZONES_DEF
+  zonesSelectionnees: [], // ids des zones prises dans la sélection (mode Sélection)
+  placements: [], // étiquettes posées : [{ uid, pid, x, y, n }]  pid = id de la ligne Semis, n = pieds
+  fiches: {}, // id de la ligne Semis → ce qu'affiche son étiquette (voir recalculerFiches)
+  etiquettesSelectionnees: [], // uid des étiquettes prises dans la sélection (mode Sélection)
+  rectangle: null, // rectangle de sélection en cours de tracé : { x0, y0, x1, y1 } (x1, y1 suivent le pointeur)
   succes: "", // message de succès (disparaît seul)
   erreur: "", // erreur de sauvegarde (jusqu'au prochain clic)
   message: "", // erreur de chargement, jusqu'au prochain chargement réussi
@@ -533,10 +592,67 @@ effacerAuClic(() => {
 // Données qui ne sont pas lues par le HTML (le panneau en reçoit une copie dans etat.panneau)
 let records = [];
 let recordsParId = new Map(); // id de la ligne Semis → enregistrement
-let placements = []; // [{ uid, pid, x, y, n }]  pid = id de la ligne Semis
 let nextUid = 1;
 let signaturePositions = "";
 let finGlissement = 0;
+
+// Zones à dessiner : ZONES_DEF (forme, couleurs) + position du moment. Recalculée seule quand etat.zonePos change.
+const zonesAffichees = Vue.computed(() =>
+  ZONES_DEF.map((z) => ({ ...z, ...getZoneState(z) })),
+);
+
+// Noms des zones : au-dessus de la boîte englobante de chaque zone (tournée comprise), jamais hors du plan.
+// Recalculés seuls quand une zone bouge ou tourne (boiteZone lit etat.zonePos).
+const nomsAffiches = Vue.computed(() =>
+  ZONES_DEF.map((z) => {
+    const b = boiteZone(z.id);
+    return {
+      id: z.id,
+      label: z.label,
+      couleur: z.stroke,
+      x: ALIGNEMENT_NOM === "centre" ? (b.x0 + b.x1) / 2 : b.x0,
+      y: Math.max(TAILLE_NOM, b.y0 - 3),
+    };
+  }),
+);
+
+// Cadre bleu du mode Sélection : le rectangle en cours de tracé, sinon la boîte autour du groupe choisi
+// (elle suit seule le groupe pendant son déplacement). null = rien à dessiner.
+const cadreSelection = Vue.computed(() => {
+  const r = etat.rectangle;
+  if (r) {
+    return {
+      x: Math.min(r.x0, r.x1),
+      y: Math.min(r.y0, r.y1),
+      largeur: Math.abs(r.x1 - r.x0),
+      hauteur: Math.abs(r.y1 - r.y0),
+      trace: true,
+    };
+  }
+  const b = boiteSelection();
+  if (!b) return null;
+  return {
+    x: b.x0 - 4,
+    y: b.y0 - 4,
+    largeur: b.x1 - b.x0 + 8,
+    hauteur: b.y1 - b.y0 + 8,
+    trace: false,
+  };
+});
+
+// Étiquettes à dessiner : position et pieds de chaque étiquette + sa fiche (nom, taille, couleurs).
+// Une étiquette dont la ligne Semis n'est plus affichée n'est pas dessinée (elle reste dans la sauvegarde).
+const etiquettesAffichees = Vue.computed(() =>
+  etat.placements
+    .filter((p) => etat.fiches[p.pid])
+    .map((p) => ({
+      ...etat.fiches[p.pid],
+      uid: p.uid,
+      x: p.x,
+      y: p.y,
+      pieds: pieds(p),
+    })),
+);
 
 /* =============================================
    ZONES VUE
@@ -557,7 +673,7 @@ Vue.createApp({
       sauverTaille,
       changerModeTablette,
       basculerCoupures,
-      imprimerA3,
+      imprimer,
     };
   },
 }).mount("#appBarre");
@@ -575,6 +691,59 @@ Vue.createApp({
   },
 }).mount("#appPanneau");
 
+Vue.createApp({
+  setup() {
+    return {
+      etat,
+      zonesAffichees,
+      tabletteActive,
+      transformZone,
+      pointsZone,
+      cheminDemiCercle,
+      onZoneMouseDown,
+      rotateZone,
+    };
+  },
+}).mount("#appZones");
+
+Vue.createApp({
+  setup() {
+    return {
+      etat,
+      etiquettesAffichees,
+      tabletteActive,
+      transformEtiquette,
+      appuyerEtiquette,
+      doubleClicEtiquette,
+      removePlacement,
+    };
+  },
+}).mount("#appPlantes");
+
+Vue.createApp({
+  setup() {
+    return { nomsAffiches, TAILLE_NOM, ALIGNEMENT_NOM };
+  },
+}).mount("#appNoms");
+
+Vue.createApp({
+  setup() {
+    return { etat, NB_COL, NB_LIG, TUILE_W, TUILE_H, PLAN_W, PLAN_H };
+  },
+}).mount("#appCoupures");
+
+Vue.createApp({
+  setup() {
+    return { cadreSelection };
+  },
+}).mount("#appSelection");
+
+Vue.createApp({
+  setup() {
+    return { FEUILLES, PAGE_W_MM, PAGE_H_MM, TUILE_W, TUILE_H };
+  },
+}).mount("#appImpression");
+
 // Le filtre du panneau change (texte tapé, zone cliquée) : la liste est recalculée
 Vue.watch(() => [etat.recherche, etat.zoneActive], recalculerPanneau);
 
@@ -587,23 +756,17 @@ function tabletteActive() {
   return matchMedia("(pointer: coarse)").matches;
 }
 
-function appliquerModeTablette() {
-  // La barre et le panneau lisent tabletteActive() eux-mêmes ; le SVG (pas encore migré) est redessiné
-  renderAll(); // la croix × et la poignée changent de taille
-}
-
 function changerModeTablette() {
   etat.modeTablette = { auto: "oui", oui: "non", non: "auto" }[
     etat.modeTablette
   ];
-  grist.setOption("modeTablette", etat.modeTablette);
-  appliquerModeTablette();
+  grist.setOption("modeTablette", etat.modeTablette); // toutes les zones lisent tabletteActive()
 }
 
 const LIMITE_PAR_PLANTES = true; // false = autant d'étiquettes qu'on veut par ligne
 
 function placementsDe(pid) {
-  return placements.filter((p) => p.pid === pid);
+  return etat.placements.filter((p) => p.pid === pid);
 }
 function pieds(p) {
   return Math.max(1, parseInt(p.n) || 1);
@@ -615,7 +778,7 @@ function piedsPlaces(pid) {
 // Total de pieds posés par plante, calculé en un seul passage
 function totauxPieds() {
   const t = new Map();
-  placements.forEach((p) => t.set(p.pid, (t.get(p.pid) || 0) + pieds(p)));
+  etat.placements.forEach((p) => t.set(p.pid, (t.get(p.pid) || 0) + pieds(p)));
   return t;
 }
 
@@ -625,7 +788,7 @@ function resteAPlacer(r) {
 
 // Double-clic sur une étiquette : change son nombre de pieds
 function modifierNombre(uid) {
-  const p = placements.find((x) => x.uid === uid);
+  const p = etat.placements.find((x) => x.uid === uid);
   const r = p && recordsParId.get(p.pid);
   if (!r) return;
   const max = maxPlacements(r) - (piedsPlaces(p.pid) - pieds(p)); // quota dispo pour cette étiquette
@@ -640,7 +803,6 @@ function modifierNombre(uid) {
   if (!(n >= 1)) return;
   p.n = Number.isFinite(max) ? Math.min(n, Math.max(1, max)) : n;
   etat.modifie = true;
-  renderPlants();
   recalculerPanneau();
 }
 
@@ -665,14 +827,6 @@ function lirePositions(r) {
   return liste;
 }
 
-function echapper(s) {
-  return String(s == null ? "" : s).replace(
-    /[&<>"]/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
-  );
-}
-
-let zonePos = {}; // id zone → {x,y,rot,w,h}  (depuis Grist Plan)
 let planRecords = []; // lignes de la table Plan
 
 // Drag état
@@ -694,10 +848,16 @@ function lirePlacements() {
     .join("|");
   if (signature === signaturePositions) return;
   signaturePositions = signature;
-  placements = [];
+  etat.placements = [];
   records.forEach((r) => {
     lirePositions(r).forEach((p) => {
-      placements.push({ uid: nextUid++, pid: r.id, x: p.x, y: p.y, n: p.n });
+      etat.placements.push({
+        uid: nextUid++,
+        pid: r.id,
+        x: p.x,
+        y: p.y,
+        n: p.n,
+      });
     });
   });
 }
@@ -708,7 +868,7 @@ function lirePlan(tablePlan) {
   planRecords.forEach((pr) => {
     const z = ZONES_DEF.find((z) => z.label === pr.Zone);
     if (!z) return;
-    zonePos[z.id] = {
+    etat.zonePos[z.id] = {
       x: pr.X || z.x,
       y: pr.Y || z.y,
       rot: pr.Rotation || 0,
@@ -730,11 +890,13 @@ async function afficherSemis(recs) {
       // Pas de plan faux : aucune étiquette (la sauvegarde est bloquée dans la barre)
       records = [];
       recordsParId = new Map();
-      placements = [];
+      etat.placements = [];
       signaturePositions = "";
+      etat.fiches = {};
     } else {
       records = recs.filter((r) => r.Plantes > 0 || r.A_produire);
       recordsParId = new Map(records.map((r) => [r.id, r]));
+      recalculerFiches();
       // Changements en cours : on ne relit ni les étiquettes ni les zones avant la sauvegarde
       if (!etat.modifie) {
         lirePlacements();
@@ -748,7 +910,7 @@ async function afficherSemis(recs) {
     console.error("❌ Erreur lors du chargement des données Grist :", err);
     etat.message = TEXTES.erreurChargement(err.message);
   }
-  renderAll();
+  recalculerPanneau();
 }
 
 grist.ready({ requiredAccess: "full" });
@@ -762,145 +924,42 @@ function choisirMode(m) {
   etat.mode = m;
   vp.classList.toggle("edit-mode", m === "edit" || m === "select");
   if (m !== "select") {
-    selection.zones.clear();
-    selection.plants.clear();
+    etat.zonesSelectionnees = [];
+    etat.etiquettesSelectionnees = [];
   }
   if (m !== "plant") etat.etiquetteChoisie = null;
-  renderAll();
 }
 
 /* =============================================
    RENDU ZONES
    ============================================= */
 function getZoneState(z) {
-  return zonePos[z.id] || { x: z.x, y: z.y, rot: 0, w: z.w, h: z.h };
+  return etat.zonePos[z.id] || { x: z.x, y: z.y, rot: 0, w: z.w, h: z.h };
 }
 
-function makeShape(z, st) {
-  const cx = st.w / 2,
-    cy = st.h / 2;
-  switch (z.shape) {
-    case "rect":
-    case "grid":
-      return `<rect x="0" y="0" width="${st.w}" height="${st.h}"
-                fill="${z.fill}" stroke="${z.stroke}" stroke-width="1.5" class="zone-shape"/>`;
-    case "ellipse":
-      return `<ellipse cx="${cx}" cy="${cy}" rx="${cx}" ry="${cy}"
-                fill="${z.fill}" stroke="${z.stroke}" stroke-width="1.5" class="zone-shape"/>`;
-    case "circle":
-      return `<circle cx="${cx}" cy="${cy}" r="${cx}"
-                fill="${z.fill}" stroke="${z.stroke}" stroke-width="1.5" class="zone-shape"/>`;
-    case "trapeze":
-      // trapèze : angles droits en haut, incliné en bas
-      return `<polygon points="0,0 ${st.w},0 ${st.w},${st.h} 0,${st.h * 0.85}"
-                fill="${z.fill}" stroke="${z.stroke}" stroke-width="1.5" class="zone-shape"/>`;
-    case "triangle":
-      return `<polygon points="0,0 ${st.w},0 0,${st.h}"
-                fill="${z.fill}" stroke="${z.stroke}" stroke-width="1.5" class="zone-shape"/>`;
-    case "semi-circle":
-      return `<path d="M0,0 A${cx},${st.h} 0 0,1 ${st.w},0 Z"
-                fill="${z.fill}" stroke="${z.stroke}" stroke-width="1.5" class="zone-shape"/>`;
-    default:
-      return `<rect x="0" y="0" width="${st.w}" height="${st.h}"
-                fill="${z.fill}" stroke="${z.stroke}" stroke-width="1.5" class="zone-shape"/>`;
-  }
+// Position d'une zone (st : x, y, rot, w, h) → attribut transform du SVG
+function transformZone(st) {
+  return `translate(${st.x},${st.y}) rotate(${st.rot},${st.w / 2},${st.h / 2})`;
 }
 
-function makeGrid(z, st) {
-  if (z.shape !== "grid") return "";
-  const cw = st.w / 4,
-    ch = st.h / 4;
-  let lines = "";
-  for (let i = 1; i < 4; i++) {
-    lines += `<line x1="${i * cw}" y1="0" x2="${i * cw}" y2="${st.h}" stroke="${z.stroke}" stroke-width="0.7" opacity="0.5"/>`;
-    lines += `<line x1="0" y1="${i * ch}" x2="${st.w}" y2="${i * ch}" stroke="${z.stroke}" stroke-width="0.7" opacity="0.5"/>`;
-  }
-  // Labels
-  const cols = ["1", "2", "3", "4"],
-    rows = ["4", "3", "2", "1"];
-  for (let r = 0; r < 4; r++)
-    for (let c = 0; c < 4; c++) {
-      lines += `<text x="${c * cw + 3}" y="${r * ch + 12}" font-size="7" fill="#bbb" font-family="Arial">${cols[c]}-${rows[r]}</text>`;
-    }
-  return lines;
+// Sommets d'un trapèze (angles droits en haut, incliné en bas) ou d'un triangle (angle droit en haut à gauche)
+function pointsZone(z) {
+  if (z.shape === "trapeze")
+    return `0,0 ${z.w},0 ${z.w},${z.h} 0,${z.h * 0.85}`;
+  return `0,0 ${z.w},0 0,${z.h}`;
 }
 
-function renderZones() {
-  const layer = document.getElementById("zones-layer");
-  layer.innerHTML = "";
-  ZONES_DEF.forEach((z) => {
-    const st = getZoneState(z);
-    const sel = etat.zoneActive === z.label;
-    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    g.id = "zg-" + z.id;
-    g.classList.add("zone-group");
-    if (sel) g.classList.add("selected");
-    if (etat.mode === "edit") g.classList.add("edit-handle");
-    if (selection.zones.has(z.id)) g.classList.add("en-selection");
-
-    g.setAttribute(
-      "transform",
-      `translate(${st.x},${st.y}) rotate(${st.rot},${st.w / 2},${st.h / 2})`,
-    );
-
-    g.innerHTML = makeShape(z, st) + makeGrid(z, st);
-
-    // Poignée de rotation (visible en mode edit)
-    if (etat.mode === "edit") {
-      const rayon = tabletteActive() ? 14 : 6;
-      g.innerHTML += `
-  <circle class="rot-handle" cx="${st.w}" cy="0" r="${rayon}" data-id="${z.id}">
-    <title>Pivoter</title>
-  </circle>`;
-    }
-
-    // Événements
-    g.addEventListener("pointerdown", (e) => onZoneMouseDown(e, z));
-    g.addEventListener("contextmenu", (e) => {
-      e.preventDefault();
-      rotateZone(z.id, 15);
-    });
-
-    layer.appendChild(g);
-  });
-  renderNoms();
+// Tracé d'un demi-cercle (côté plat en haut)
+function cheminDemiCercle(z) {
+  return `M0,0 A${z.w / 2},${z.h} 0 0,1 ${z.w},0 Z`;
 }
 
 function rotateZone(zid, deg) {
   if (etat.mode !== "edit") return;
   const z = ZONES_DEF.find((x) => x.id === zid);
   const st = getZoneState(z);
-  zonePos[zid] = { ...st, rot: (st.rot + deg) % 360 };
-  etat.modifie = true;
-  renderZones();
-}
-
-const TAILLE_NOM = 9; // en unités du plan (≈ 14 px à l'écran à zoom 100 %)
-const ALIGNEMENT_NOM = "gauche"; // 'gauche' | 'centre'
-
-function renderNoms() {
-  const layer = document.getElementById("names-layer");
-  if (!layer) return;
-  let html = "";
-  ZONES_DEF.forEach((z) => {
-    const b = boiteZone(z.id);
-    const centre = ALIGNEMENT_NOM === "centre";
-    const x = centre ? (b.x0 + b.x1) / 2 : b.x0;
-    const y = Math.max(TAILLE_NOM, b.y0 - 3); // jamais en dehors du haut du plan
-    html += `<text data-nom="${z.id}" x="${x}" y="${y}" font-size="${TAILLE_NOM}" font-weight="bold"
-  font-family="Arial" text-anchor="${centre ? "middle" : "start"}"
-  fill="${z.stroke}" stroke="#fff" stroke-width="3" stroke-linejoin="round"
-  paint-order="stroke">${echapper(z.label)}</text>`;
-  });
-  layer.innerHTML = html;
-}
-function placerNom(zid) {
-  const el = document.querySelector(`#names-layer [data-nom="${zid}"]`);
-  if (!el) return;
-  const b = boiteZone(zid);
-  const centre = ALIGNEMENT_NOM === "centre";
-  el.setAttribute("x", centre ? (b.x0 + b.x1) / 2 : b.x0);
-  el.setAttribute("y", Math.max(TAILLE_NOM, b.y0 - 3));
+  etat.zonePos[zid] = { ...st, rot: (st.rot + deg) % 360 };
+  etat.modifie = true; // Vue redessine la zone et son nom
 }
 
 function transformEtiquette(p) {
@@ -908,109 +967,74 @@ function transformEtiquette(p) {
 }
 
 /* =============================================
-   RENDU PLANTES
+   ÉTIQUETTES POSÉES (#appPlantes)
    ============================================= */
-function renderPlants() {
-  const layer = document.getElementById("plants-layer");
-  layer.innerHTML = "";
-
-  placements.forEach((p) => {
-    const r = recordsParId.get(p.pid);
-    if (!r) return;
-
+// Ce qu'affiche l'étiquette de chaque ligne Semis (copié dans etat : Vue ne suit pas recordsParId)
+function recalculerFiches() {
+  const fiches = {};
+  records.forEach((r) => {
     const { nom, var_, w, h } = dimensionsEtiquette(r);
-
-    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    g.classList.add("placed-label");
-    if (selection.plants.has(p.uid)) g.classList.add("en-selection");
     const c = couleurType(r.Type);
-    g.style.setProperty("--fond", c.fond);
-    g.style.setProperty("--bord", c.bord);
-    g.dataset.uid = p.uid;
-    g.setAttribute("transform", transformEtiquette(p));
-
-    g.innerHTML = `
-      <title>${echapper(r.Nom)} — ${echapper(r.Variete)}</title>
-      <rect x="0" y="0" width="${w}" height="${h}" rx="2" stroke-width="1"/>
-      <text x="3" y="10" font-size="8" font-weight="bold" font-family="Arial" fill="var(--noir-clair)">${echapper(nom)}</text>
-      ${var_ ? `<text x="3" y="20" font-size="7" font-style="italic" font-family="Arial" fill="var(--gris-fonce)">${echapper(var_)}</text>` : ""}
-      <g data-remove="${p.uid}" style="cursor:pointer">
-      <text x="${w - 9}" y="9" font-size="11" fill="#c62828" font-family="Arial"
-        data-remove="${p.uid}" pointer-events="none">×</text>
-      </g>
-      ${
-        pieds(p) > 1
-          ? `
-  <circle cx="${w}" cy="${h}" r="7" fill="#000000"/>
-  <text x="${w}" y="${h + 3}" font-size="8" font-weight="bold" font-family="Arial"
-        fill="#fff" text-anchor="middle" pointer-events="none">${pieds(p)}</text>`
-          : ""
-      }`;
-
-    g.addEventListener("pointerdown", (e) => {
-      if (e.target.dataset.remove) {
-        removePlacement(parseInt(e.target.dataset.remove));
-        return;
-      }
-      if (etat.mode === "select") {
-        demarrerDeplacementSelection(e, "plant", p.uid);
-        return;
-      }
-      if (etat.mode !== "plant") return;
-      onPlantMouseDown(e, p.uid);
-    });
-    g.addEventListener("dblclick", () => {
-      if (etat.mode === "plant") modifierNombre(p.uid);
-    });
-    layer.appendChild(g);
-    let minuteur = null;
-    g.addEventListener("pointerdown", (e) => {
-      if (etat.mode !== "plant" || e.pointerType !== "touch") return;
-      const x0 = e.clientX,
-        y0 = e.clientY;
-      minuteur = setTimeout(() => {
-        minuteur = null;
-        drag = null; // annule le glissement en cours
-        modifierNombre(p.uid);
-      }, 500);
-      const annuler = (ev) => {
-        if (
-          ev.type === "pointermove" &&
-          Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8
-        )
-          return;
-        clearTimeout(minuteur);
-        window.removeEventListener("pointermove", annuler);
-        window.removeEventListener("pointerup", annuler);
-      };
-      window.addEventListener("pointermove", annuler);
-      window.addEventListener("pointerup", annuler);
-    });
+    fiches[r.id] = {
+      nom,
+      variete: var_,
+      titre: libelle({ nom: r.Nom || "", variete: r.Variete || "" }),
+      w,
+      h,
+      fond: c.fond,
+      bord: c.bord,
+    };
   });
+  etat.fiches = fiches;
+}
+
+// Appui sur une étiquette : déplacement du groupe (Sélection) ou de l'étiquette (Placer plantes)
+function appuyerEtiquette(e, uid) {
+  if (etat.mode === "select") {
+    demarrerDeplacementSelection(e, "plant", uid);
+    return;
+  }
+  if (etat.mode !== "plant") return;
+  onPlantMouseDown(e, uid);
+  if (e.pointerType === "touch") attendreAppuiLong(e, uid);
+}
+
+// Double-clic (souris) : nombre de pieds
+function doubleClicEtiquette(uid) {
+  if (etat.mode === "plant") modifierNombre(uid);
+}
+
+// Appui long au doigt (500 ms sans bouger) : nombre de pieds
+function attendreAppuiLong(e, uid) {
+  const x0 = e.clientX,
+    y0 = e.clientY;
+  const minuteur = setTimeout(() => {
+    drag = null; // annule le glissement en cours
+    modifierNombre(uid);
+  }, 500);
+  const annuler = (ev) => {
+    if (
+      ev.type === "pointermove" &&
+      Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8
+    )
+      return;
+    clearTimeout(minuteur);
+    window.removeEventListener("pointermove", annuler);
+    window.removeEventListener("pointerup", annuler);
+  };
+  window.addEventListener("pointermove", annuler);
+  window.addEventListener("pointerup", annuler);
 }
 
 function removePlacement(uid) {
-  placements = placements.filter((p) => p.uid !== uid);
+  etat.placements = etat.placements.filter((p) => p.uid !== uid);
   etat.modifie = true;
-  renderPlants();
   recalculerPanneau();
-}
-
-function renderAll() {
-  renderZones();
-  renderPlants();
-  recalculerPanneau();
-  renderSelection();
 }
 
 /* =============================================
    PANNEAU (#appPanneau)
    ============================================= */
-// Lieux d'une ligne Semis (onRecords donne la ChoiceList sans le 'L')
-function lieuxDe(r) {
-  return Array.isArray(r.Ou) ? r.Ou : r.Ou ? [r.Ou] : [];
-}
-
 // Copie dans etat.panneau des plantes à afficher, filtrées par le texte tapé et la zone cliquée.
 // À appeler après chaque changement des étiquettes posées (le watch s'occupe des filtres).
 function recalculerPanneau() {
@@ -1026,7 +1050,9 @@ function recalculerPanneau() {
         saisie,
       ),
     )
-    .filter((r) => !lieuxZone || lieuxDe(r).some((l) => lieuxZone.includes(l)))
+    .filter(
+      (r) => !lieuxZone || listeChoix(r.Ou).some((l) => lieuxZone.includes(l)),
+    )
     .map((r) => {
       const places = totaux.get(r.id) || 0;
       const max = maxPlacements(r);
@@ -1035,7 +1061,7 @@ function recalculerPanneau() {
         id: r.id,
         nom: r.Nom || "",
         variete: r.Variete || "",
-        lieux: lieuxDe(r).join(", "),
+        lieux: listeChoix(r.Ou).join(", "),
         places,
         max,
         complet: max - places <= 0,
@@ -1048,7 +1074,6 @@ function recalculerPanneau() {
 // Clic sur une zone du plan (ou ✕ du panneau avec null) : filtre du panneau
 function choisirZone(label) {
   etat.zoneActive = label;
-  renderZones(); // contour de la zone choisie (calque pas encore migré)
 }
 
 // Pose en deux touches : toucher la plante, puis le plan ; re-toucher = désélectionner
@@ -1087,7 +1112,7 @@ function onZoneMouseDown(e, z) {
   e.preventDefault();
   e.stopPropagation();
   // Clic sur poignée rotation ?
-  if (e.target.classList.contains("rot-handle")) {
+  if (e.target.classList.contains("zone__poignee")) {
     rotateZone(z.id, 15);
     return;
   }
@@ -1107,15 +1132,13 @@ function onPlantMouseDown(e, uid) {
   if (etat.mode !== "plant") return;
   e.preventDefault();
   capturer(e);
-  const p = placements.find((x) => x.uid === uid);
+  const p = etat.placements.find((x) => x.uid === uid);
   if (!p) return;
   const pt = svgPoint(e, svg);
-  const el = document.querySelector(`#plants-layer [data-uid="${uid}"]`);
   drag = {
     type: "plant",
     uid,
     p,
-    el,
     startX: pt.x,
     startY: pt.y,
     origX: p.x,
@@ -1146,7 +1169,6 @@ function poserEtiquette(id, pt) {
     y: Math.round(pt.y),
     n: 1,
   };
-  placements.push(np);
   limiterAuPlan(np);
 
   if (reste > 1) {
@@ -1154,8 +1176,8 @@ function poserEtiquette(id, pt) {
     const n = parseInt(prompt("Combien de pieds à cet endroit ?" + info, 1));
     if (n >= 1) np.n = Number.isFinite(reste) ? Math.min(n, reste) : n;
   }
+  etat.placements.push(np); // une fois prête : Vue la dessine
   etat.modifie = true;
-  renderPlants();
   recalculerPanneau();
 }
 svg.addEventListener("drop", (e) => {
@@ -1167,7 +1189,7 @@ svg.addEventListener("drop", (e) => {
 });
 svg.addEventListener("click", (e) => {
   if (etat.mode !== "plant" || !etat.etiquetteChoisie) return;
-  if (e.target.closest(".placed-label")) return; // un clic sur une étiquette ne pose rien
+  if (e.target.closest(".etiquette")) return; // un clic sur une étiquette ne pose rien
   poserEtiquette(etat.etiquetteChoisie, svgPoint(e, svg));
   const r = recordsParId.get(etat.etiquetteChoisie);
   if (!r || resteAPlacer(r) <= 0) etat.etiquetteChoisie = null; // quota atteint : on désélectionne
@@ -1274,8 +1296,7 @@ function reduire() {
 
 // Pendant le glissement du curseur : redessine seulement
 function changerTaille(valeur) {
-  etat.tailleEtiquettes = valeur / 100;
-  renderPlants();
+  etat.tailleEtiquettes = valeur / 100; // Vue redessine les étiquettes
 }
 
 // Quand on relâche le curseur : mémorise la taille dans les options du widget Grist
@@ -1288,7 +1309,6 @@ grist.onOptions(function (options) {
   if (options && options.tailleEtiquettes)
     etat.tailleEtiquettes = options.tailleEtiquettes;
   if (options && options.modeTablette) etat.modeTablette = options.modeTablette;
-  appliquerModeTablette();
 });
 
 function svgPoint(e, svgEl) {
@@ -1350,7 +1370,7 @@ async function sauvegarder() {
 
     // Étiquettes des plantes → table Semis (colonne Positions)
     const parPlante = {};
-    placements.forEach((p) => {
+    etat.placements.forEach((p) => {
       (parPlante[p.pid] = parPlante[p.pid] || []).push({
         x: Math.round(p.x),
         y: Math.round(p.y),
@@ -1390,71 +1410,25 @@ async function sauvegarder() {
 }
 function reinitialiserPlantes() {
   if (!confirm("Réinitialiser les positions des plantes ?")) return;
-  placements = [];
+  etat.placements = [];
   etat.modifie = true;
-  renderPlants();
   recalculerPanneau();
 }
-/* =============================================
-   IMPRESSION A3 PAYSAGE + LIGNES DE COUPE
-   Échelle 100 % = taille de l'écran (96 px par pouce).
-   Zone utile d'une feuille : 400 x 276 mm (A3 moins 10 mm de marge,
-   1 mm de sécurité en hauteur pour éviter une page blanche).
-   Plan de 2000 x 1600 px  ->  2 colonnes x 2 lignes = 4 feuilles.
-   ============================================= */
-const A3_LARGEUR_MM = 420;
-const A3_HAUTEUR_MM = 297;
-const MARGE_MM = 10;
-const MM_EN_PX = 96 / 25.4;
-
-const PAGE_W_MM = A3_LARGEUR_MM - 2 * MARGE_MM; // 400
-const PAGE_H_MM = A3_HAUTEUR_MM - 2 * MARGE_MM - 1; // 276
-const PAGE_W = PAGE_W_MM * MM_EN_PX; // ~1511,8 px
-const PAGE_H = PAGE_H_MM * MM_EN_PX; // ~1043,1 px
-
-const NB_COL = 2; // 2 feuilles de large
-const NB_LIG = 2; // 2 feuilles de haut
-
-/* Agrandissement des zones par rapport aux coordonnées enregistrées.
-   1,3 : tout l'ancien plan (2000 x 1600) reste visible, avec des zones
-         30 % plus grandes.
-   1,5 : zones plus grandes encore, mais ce qui se trouvait au-delà de
-         x = 2016 ou y = 1391 (anciennes coordonnées) sort de la surface.
-   1   : aucun agrandissement.
-   Les données (Plan, Semis) ne sont jamais modifiées par ce réglage. */
-const FACTEUR_PLAN = 1.6;
-
-const LARGEUR_PX = NB_COL * PAGE_W; // surface de travail affichée, en px écran
-const HAUTEUR_PX = NB_LIG * PAGE_H;
-const PLAN_W = LARGEUR_PX / FACTEUR_PLAN; // même surface, en unités du plan
-const PLAN_H = HAUTEUR_PX / FACTEUR_PLAN;
-const TUILE_W = PAGE_W / FACTEUR_PLAN; // une feuille, en unités du plan
-const TUILE_H = PAGE_H / FACTEUR_PLAN;
-
 /* ---------------------------------------------
    Taille de la surface de travail (appelée au chargement)
    --------------------------------------------- */
 function initTailleDuPlan() {
-  const s = document.getElementById("plan");
-  s.setAttribute("width", LARGEUR_PX);
-  s.setAttribute("height", HAUTEUR_PX);
-  s.setAttribute("viewBox", `0 0 ${PLAN_W} ${PLAN_H}`);
-
-  // La grille de fond remplit toute la surface
-  const fond = s.querySelector('rect[fill="url(#grid)"]');
-  if (fond) {
-    fond.setAttribute("width", "100%");
-    fond.setAttribute("height", "100%");
-  }
+  svg.setAttribute("width", LARGEUR_PX);
+  svg.setAttribute("height", HAUTEUR_PX);
+  svg.setAttribute("viewBox", `0 0 ${PLAN_W} ${PLAN_H}`);
   ajusterZoom();
 }
 
 /* Zoom qui fait tenir toute la surface de travail dans la fenêtre */
 function ajusterZoom() {
-  const viewport = document.getElementById("viewport");
   scale = Math.min(
-    viewport.clientWidth / LARGEUR_PX,
-    viewport.clientHeight / HAUTEUR_PX,
+    vp.clientWidth / LARGEUR_PX,
+    vp.clientHeight / HAUTEUR_PX,
     1,
   );
   pan.x = 0;
@@ -1462,129 +1436,13 @@ function ajusterZoom() {
   applyTransform();
 }
 
-/* ---------------------------------------------
-   Lignes de coupe visibles à l'écran (bouton "Coupures A3")
-   --------------------------------------------- */
-function renderCoupures() {
-  const layer = document.getElementById("cuts-layer");
-  layer.innerHTML = "";
-  if (!etat.coupuresVisibles) return;
-
-  let html = "";
-
-  for (let c = 1; c < NB_COL; c++) {
-    const x = c * TUILE_W;
-    html += `<line class="coupure" x1="${x}" y1="0" x2="${x}" y2="${PLAN_H}"/>`;
-  }
-  for (let l = 1; l < NB_LIG; l++) {
-    const y = l * TUILE_H;
-    html += `<line class="coupure" x1="0" y1="${y}" x2="${PLAN_W}" y2="${y}"/>`;
-  }
-
-  // Numéro de chaque feuille, dans son coin haut-gauche
-  let n = 1;
-  for (let l = 0; l < NB_LIG; l++) {
-    for (let c = 0; c < NB_COL; c++) {
-      html += `<text class="coupure-label" x="${c * TUILE_W + 6}" y="${l * TUILE_H + 34}">Feuille ${n}/${NB_COL * NB_LIG}</text>`;
-      n++;
-    }
-  }
-  layer.innerHTML = html;
-}
-
+// Lignes de coupe A3 à l'écran (zone #appCoupures)
 function basculerCoupures() {
   etat.coupuresVisibles = !etat.coupuresVisibles;
-  renderCoupures();
 }
-
-/* ---------------------------------------------
-   Impression : une page A3 par feuille, chacune étant une
-   "fenêtre" sur la bonne partie du plan (un navigateur ne sait
-   pas découper un dessin large en pages sur la largeur).
-   --------------------------------------------- */
-function imprimerA3() {
-  const root = document.getElementById("print-root");
-  root.innerHTML = "";
-
-  let n = 1;
-  for (let l = 0; l < NB_LIG; l++) {
-    for (let c = 0; c < NB_COL; c++) {
-      const x0 = c * TUILE_W;
-      const y0 = l * TUILE_H;
-
-      const page = document.createElement("div");
-      page.className = "page-a3";
-
-      const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      s.setAttribute("width", PAGE_W_MM + "mm");
-      s.setAttribute("height", PAGE_H_MM + "mm");
-      s.setAttribute("viewBox", `${x0} ${y0} ${TUILE_W} ${TUILE_H}`);
-
-      // Copie des zones et des étiquettes, sans les poignées ni les croix de suppression
-      ["zones-layer", "plants-layer", "names-layer"].forEach((idCalque) => {
-        const copie = document.getElementById(idCalque).cloneNode(true);
-        copie.removeAttribute("id");
-        copie
-          .querySelectorAll("[id]")
-          .forEach((el) => el.removeAttribute("id"));
-        copie
-          .querySelectorAll(".rot-handle, [data-remove]")
-          .forEach((el) => el.remove());
-        copie
-          .querySelectorAll(".selected, .edit-handle, .en-selection")
-          .forEach((el) => {
-            el.classList.remove("selected", "edit-handle", "en-selection");
-          });
-        s.appendChild(copie);
-      });
-
-      // Repère pour assembler les feuilles
-      const repere = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "text",
-      );
-      repere.setAttribute("x", x0 + 6);
-      repere.setAttribute("y", y0 + TUILE_H - 6);
-      repere.setAttribute("font-size", "8");
-      repere.setAttribute("font-family", "Arial");
-      repere.setAttribute("fill", "var(--gris-bordure)");
-      repere.textContent = `Feuille ${n}/${NB_COL * NB_LIG}`;
-      s.appendChild(repere);
-
-      page.appendChild(s);
-      root.appendChild(page);
-      n++;
-    }
-  }
-
-  // Format de page A3 paysage, uniquement pour cette impression
-  const style = document.createElement("style");
-  style.id = "style-a3";
-  style.textContent =
-    "@page { size: 420mm 297mm; margin: " + MARGE_MM + "mm; }";
-  document.head.appendChild(style);
-  document.body.classList.add("imprimer-a3");
-
-  window.print();
-}
-
-// Nettoyage une fois l'impression terminée ou annulée
-window.addEventListener("afterprint", function () {
-  document.body.classList.remove("imprimer-a3");
-  const style = document.getElementById("style-a3");
-  if (style) style.remove();
-  const root = document.getElementById("print-root");
-  if (root) root.innerHTML = "";
-});
 
 // Mise en place de la surface de travail au chargement
 initTailleDuPlan();
-/* ---------------------------------------------
-   État de la sélection
-   --------------------------------------------- */
-let selection = { zones: new Set(), plants: new Set() }; // ids de zones, uid d'étiquettes
-let rectSel = null; // rectangle en cours de tracé
-
 /* ---------------------------------------------
    Dimensions d'une étiquette, en unités du plan
    --------------------------------------------- */
@@ -1644,9 +1502,9 @@ function boiteZone(zid) {
 
 function boiteSelection() {
   const boites = [];
-  selection.zones.forEach((zid) => boites.push(boiteZone(zid)));
-  selection.plants.forEach((uid) => {
-    const p = placements.find((x) => x.uid === uid);
+  etat.zonesSelectionnees.forEach((zid) => boites.push(boiteZone(zid)));
+  etat.etiquettesSelectionnees.forEach((uid) => {
+    const p = etat.placements.find((x) => x.uid === uid);
     if (p) {
       const t = tailleEtiquette(p);
       boites.push({ x0: p.x, y0: p.y, x1: p.x + t.w, y1: p.y + t.h });
@@ -1662,61 +1520,38 @@ function boiteSelection() {
 }
 
 /* ---------------------------------------------
-   Dessin du rectangle de sélection / de la boîte du groupe
-   --------------------------------------------- */
-function renderSelection() {
-  const layer = document.getElementById("selection-layer");
-  if (!layer) return;
-  let html = "";
-
-  if (rectSel) {
-    const x = Math.min(rectSel.x0, rectSel.x1);
-    const y = Math.min(rectSel.y0, rectSel.y1);
-    const w = Math.abs(rectSel.x1 - rectSel.x0);
-    const h = Math.abs(rectSel.y1 - rectSel.y0);
-    html = `<rect class="rect-selection" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
-  } else {
-    const b = boiteSelection();
-    if (b) {
-      html = `<rect class="boite-selection" x="${b.x0 - 4}" y="${b.y0 - 4}"
-                    width="${b.x1 - b.x0 + 8}" height="${b.y1 - b.y0 + 8}"/>`;
-    }
-  }
-  layer.innerHTML = html;
-}
-
-/* ---------------------------------------------
    Tracé du rectangle (clic sur le fond en mode Sélection)
    --------------------------------------------- */
 function demarrerRectangle(e) {
   e.preventDefault();
   const pt = svgPoint(e, svg);
-  rectSel = { x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y };
+  etat.rectangle = { x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y };
   drag = { type: "rectangle", startX: pt.x, startY: pt.y };
 }
 
 // Sont sélectionnés les éléments ENTIÈREMENT dans le rectangle
 function terminerRectangle() {
+  const t = etat.rectangle;
   const r = {
-    x0: Math.min(rectSel.x0, rectSel.x1),
-    x1: Math.max(rectSel.x0, rectSel.x1),
-    y0: Math.min(rectSel.y0, rectSel.y1),
-    y1: Math.max(rectSel.y0, rectSel.y1),
+    x0: Math.min(t.x0, t.x1),
+    x1: Math.max(t.x0, t.x1),
+    y0: Math.min(t.y0, t.y1),
+    y1: Math.max(t.y0, t.y1),
   };
-  rectSel = null;
+  etat.rectangle = null;
 
-  selection.zones.clear();
-  selection.plants.clear();
+  const zones = [];
+  const etiquettes = [];
 
   // Un simple clic (rectangle minuscule) vide la sélection
   if (r.x1 - r.x0 > 3 || r.y1 - r.y0 > 3) {
     ZONES_DEF.forEach((z) => {
       const b = boiteZone(z.id);
       if (b.x0 >= r.x0 && b.x1 <= r.x1 && b.y0 >= r.y0 && b.y1 <= r.y1) {
-        selection.zones.add(z.id);
+        zones.push(z.id);
       }
     });
-    placements.forEach((p) => {
+    etat.placements.forEach((p) => {
       const t = tailleEtiquette(p);
       if (
         p.x >= r.x0 &&
@@ -1724,11 +1559,12 @@ function terminerRectangle() {
         p.y >= r.y0 &&
         p.y + t.h <= r.y1
       ) {
-        selection.plants.add(p.uid);
+        etiquettes.push(p.uid);
       }
     });
   }
-  renderAll();
+  etat.zonesSelectionnees = zones;
+  etat.etiquettesSelectionnees = etiquettes;
 }
 
 /* ---------------------------------------------
@@ -1737,36 +1573,29 @@ function terminerRectangle() {
    --------------------------------------------- */
 function demarrerDeplacementSelection(e, type, id) {
   const dejaDedans =
-    type === "zone" ? selection.zones.has(id) : selection.plants.has(id);
+    type === "zone"
+      ? etat.zonesSelectionnees.includes(id)
+      : etat.etiquettesSelectionnees.includes(id);
   if (!dejaDedans) {
-    selection.zones.clear();
-    selection.plants.clear();
-    (type === "zone" ? selection.zones : selection.plants).add(id);
+    etat.zonesSelectionnees = type === "zone" ? [id] : [];
+    etat.etiquettesSelectionnees = type === "plant" ? [id] : [];
   }
 
   e.preventDefault();
   e.stopPropagation();
   const pt = svgPoint(e, svg);
-  renderAll();
   drag = {
     type: "groupe",
     startX: pt.x,
     startY: pt.y,
     boite: boiteSelection(),
-    zones: [...selection.zones].map((zid) => ({
+    zones: etat.zonesSelectionnees.map((zid) => ({
       zid,
       st: { ...getZoneState(ZONES_DEF.find((z) => z.id === zid)) },
-      el: document.getElementById("zg-" + zid),
     })),
-    plants: [...selection.plants].map((uid) => {
-      const p = placements.find((x) => x.uid === uid);
-      return {
-        uid,
-        p,
-        x: p ? p.x : 0,
-        y: p ? p.y : 0,
-        el: document.querySelector(`#plants-layer [data-uid="${uid}"]`),
-      };
+    plants: etat.etiquettesSelectionnees.map((uid) => {
+      const p = etat.placements.find((x) => x.uid === uid);
+      return { uid, p, x: p ? p.x : 0, y: p ? p.y : 0 };
     }),
   };
 }
@@ -1778,29 +1607,20 @@ function deplacerGroupe(dx, dy) {
   dy = Math.min(Math.max(dy, -b.y0), PLAN_H - b.y1);
 
   drag.zones.forEach((z) => {
-    const s = { ...z.st, x: z.st.x + dx, y: z.st.y + dy };
-    zonePos[z.zid] = s;
-    if (z.el)
-      z.el.setAttribute(
-        "transform",
-        `translate(${s.x},${s.y}) rotate(${s.rot},${s.w / 2},${s.h / 2})`,
-      );
+    etat.zonePos[z.zid] = { ...z.st, x: z.st.x + dx, y: z.st.y + dy }; // Vue redessine la zone
   });
   drag.plants.forEach((q) => {
     if (!q.p) return;
     q.p.x = q.x + dx;
     q.p.y = q.y + dy;
-    if (q.el) q.el.setAttribute("transform", transformEtiquette(q.p));
   });
 
-  drag.zones.forEach((z) => placerNom(z.zid));
-  if (drag.plants.length || drag.zones.length) etat.modifie = true;
-  renderSelection(); // la boîte de sélection suit le groupe
+  if (drag.plants.length || drag.zones.length) etat.modifie = true; // Vue redessine, cadre compris
 }
 
 function finDeplacement() {
   if (drag && drag.type === "plant") finGlissement = Date.now();
-  if (drag && drag.type === "rectangle" && rectSel) terminerRectangle();
+  if (drag && drag.type === "rectangle" && etat.rectangle) terminerRectangle();
   drag = null;
 }
 
@@ -1811,7 +1631,7 @@ function finDeplacement() {
 // Clic sur le fond en mode Sélection : début du rectangle
 svg.addEventListener("pointerdown", (e) => {
   if (etat.mode !== "select") return;
-  if (e.target.closest(".zone-group, .placed-label")) return; // géré par la zone / l'étiquette
+  if (e.target.closest(".zone, .etiquette")) return; // géré par la zone / l'étiquette
   demarrerRectangle(e);
 });
 
@@ -1828,8 +1648,8 @@ window.addEventListener("pointermove", (e) => {
 
   if (drag.type === "zone") {
     const z = ZONES_DEF.find((x) => x.id === drag.zid);
-    const st = getZoneState(z);
-    zonePos[drag.zid] = { ...st, x: drag.origX + dx, y: drag.origY + dy };
+    const st = { ...getZoneState(z), x: drag.origX + dx, y: drag.origY + dy };
+    etat.zonePos[drag.zid] = st;
 
     // Garde la zone (tournée comprise) dans la surface de travail
     const b = boiteZone(drag.zid);
@@ -1839,34 +1659,22 @@ window.addEventListener("pointermove", (e) => {
     if (b.x1 > PLAN_W) cx = PLAN_W - b.x1;
     if (b.y0 < 0) cy = -b.y0;
     if (b.y1 > PLAN_H) cy = PLAN_H - b.y1;
-    zonePos[drag.zid].x += cx;
-    zonePos[drag.zid].y += cy;
-    etat.modifie = true;
-
-    const nst = zonePos[drag.zid];
-    const g = document.getElementById("zg-" + drag.zid);
-    if (g)
-      g.setAttribute(
-        "transform",
-        `translate(${nst.x},${nst.y}) rotate(${nst.rot},${nst.w / 2},${nst.h / 2})`,
-      );
-    placerNom(drag.zid);
+    if (cx || cy)
+      etat.zonePos[drag.zid] = { ...st, x: st.x + cx, y: st.y + cy };
+    etat.modifie = true; // Vue redessine la zone et son nom
   } else if (drag.type === "plant") {
     const p = drag.p;
     p.x = drag.origX + dx;
     p.y = drag.origY + dy;
     limiterAuPlan(p);
     etat.modifie = true;
-    if (drag.el) drag.el.setAttribute("transform", transformEtiquette(p));
   } else if (drag.type === "groupe") {
     deplacerGroupe(dx, dy);
   } else if (drag.type === "rectangle") {
-    rectSel.x1 = Math.min(Math.max(pt.x, 0), PLAN_W);
-    rectSel.y1 = Math.min(Math.max(pt.y, 0), PLAN_H);
-    renderSelection();
+    etat.rectangle.x1 = Math.min(Math.max(pt.x, 0), PLAN_W); // Vue redessine le rectangle
+    etat.rectangle.y1 = Math.min(Math.max(pt.y, 0), PLAN_H);
   }
 });
 
 window.addEventListener("pointerup", finDeplacement);
 window.addEventListener("pointercancel", finDeplacement);
-appliquerModeTablette();
