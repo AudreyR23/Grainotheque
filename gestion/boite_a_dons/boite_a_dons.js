@@ -26,7 +26,7 @@ const TEXTES = {
 
   // Message envoyé par la personne
   bonjour: (prenom) => (prenom ? `Bonjour, ici ${prenom}.` : "Bonjour,"),
-  demande: "Je voudrais ces graines de ta boîte à dons :",
+  demande: "Je voudrais ces graines de ta boîte à graines :",
   ligneDemande: (id, nom, n) =>
     `- ${nom} : ${n} ${pluriel(n, "sachet")} (n°${id})`,
   merci: "Merci !",
