@@ -1,32 +1,13 @@
 {
-  "genere_le": "2026-11-30T06:48:31.637Z",
+  "genere_le": "2026-12-01T19:40:57.768Z",
   "varietes": [
     {
       "id": 1,
       "nom": "Agastache",
       "variete": "A fleurs blanches",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique",
-        "Méllifère",
-        "Médicinale",
-        "Vivace"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "frais",
-        "léger"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -39,9 +20,6 @@
         "Aou",
         "Sep"
       ],
-      "semis_profondeur": "0",
-      "duree_germ": 21,
-      "temp_germ": "20-22°",
       "sachets": 1
     },
     {
@@ -49,27 +27,8 @@
       "nom": "Agastache",
       "variete": "Rugosa/Menthe Coréenne",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Méllifère",
-        "Médicinale",
-        "Vivace",
-        "Aromatique"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "frais",
-        "léger"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -82,9 +41,6 @@
         "Aou",
         "Sep"
       ],
-      "semis_profondeur": "0",
-      "duree_germ": 21,
-      "temp_germ": "20-22°",
       "sachets": 7
     },
     {
@@ -92,24 +48,8 @@
       "nom": "Amarante à grains",
       "variete": "Aurelia Verde",
       "type": "🌾 Lég-gra.",
-      "famille": [
-        "Légumes à grains"
-      ],
       "exposition": "",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "frais",
-        "meuble",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -125,9 +65,6 @@
         "Aou",
         "Sep"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 15,
-      "temp_germ": "21-24°",
       "sachets": 1
     },
     {
@@ -135,24 +72,8 @@
       "nom": "Amarante à grains",
       "variete": "New-Mexico",
       "type": "🌾 Lég-gra.",
-      "famille": [
-        "Légumes à grains"
-      ],
       "exposition": "",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "frais",
-        "meuble",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -168,9 +89,6 @@
         "Aou",
         "Sep"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 15,
-      "temp_germ": "21-24°",
       "sachets": 3
     },
     {
@@ -178,24 +96,8 @@
       "nom": "Amarante à grains",
       "variete": "Rodale Red Leaf",
       "type": "🌾 Lég-gra.",
-      "famille": [
-        "Légumes à grains"
-      ],
       "exposition": "",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "frais",
-        "meuble",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -211,9 +113,6 @@
         "Aou",
         "Sep"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 15,
-      "temp_germ": "21-24°",
       "sachets": 1
     },
     {
@@ -221,26 +120,8 @@
       "nom": "Aubergine",
       "variete": "Diamond",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -253,9 +134,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 30,
-      "temp_germ": "25",
       "sachets": 7
     },
     {
@@ -263,26 +141,8 @@
       "nom": "Aubergine",
       "variete": "Imperial Black Beauty",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -295,9 +155,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 30,
-      "temp_germ": "25",
       "sachets": 8
     },
     {
@@ -305,30 +162,8 @@
       "nom": "Basilic",
       "variete": "Grec",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique",
-        "Méllifère",
-        "Médicinale"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "caillouteux",
-        "humifère",
-        "sableux",
-        "terreau"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -343,9 +178,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 10,
-      "temp_germ": "20°",
       "sachets": 2
     },
     {
@@ -353,30 +185,8 @@
       "nom": "Basilic",
       "variete": "Mammoth",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique",
-        "Méllifère",
-        "Médicinale"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "caillouteux",
-        "humifère",
-        "sableux",
-        "terreau"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -391,9 +201,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 10,
-      "temp_germ": "20°",
       "sachets": 3
     },
     {
@@ -401,30 +208,8 @@
       "nom": "Basilic Tulsis",
       "variete": "Kali",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique",
-        "Méllifère",
-        "Médicinale"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "caillouteux",
-        "humifère",
-        "sableux",
-        "terreau"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -439,9 +224,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 10,
-      "temp_germ": "20°",
       "sachets": 2
     },
     {
@@ -449,30 +231,8 @@
       "nom": "Basilic Tulsis",
       "variete": "Sacré",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique",
-        "Méllifère",
-        "Médicinale"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "caillouteux",
-        "humifère",
-        "sableux",
-        "terreau"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -487,9 +247,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 10,
-      "temp_germ": "20°",
       "sachets": 1
     },
     {
@@ -497,27 +254,8 @@
       "nom": "Belles de Nuit",
       "variete": "À Fleurs Jaunes",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Médicinale",
-        "Vivace"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère",
-        "littoral",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr"
@@ -533,9 +271,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
       "sachets": 6
     },
     {
@@ -543,24 +278,8 @@
       "nom": "Belles de Nuit",
       "variete": "À Fleurs Roses",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Médicinale",
-        "Vivace"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère",
-        "littoral",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé"
-      ],
-      "ou_cultiver": [],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr"
@@ -576,9 +295,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
       "sachets": 1
     },
     {
@@ -586,29 +302,8 @@
       "nom": "Belles de Nuit",
       "variete": "À Fleurs Fuschia",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Médicinale",
-        "Vivace"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère",
-        "littoral",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [
-        "H-24 tremper dans eau tiède"
-      ],
       "semis_sous_abris": [
         "Mar",
         "Avr"
@@ -624,9 +319,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
       "sachets": 1
     },
     {
@@ -634,24 +326,8 @@
       "nom": "Bleuet",
       "variete": "Centaure Cyanus",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Médicinale"
-      ],
       "exposition": "☀️",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr"
@@ -667,9 +343,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 20,
-      "temp_germ": "18-25°",
       "sachets": 1
     },
     {
@@ -677,25 +350,8 @@
       "nom": "Bourrache",
       "variete": "À Fleurs Blanches",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Médicinale",
-        "Engrais vert"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -718,9 +374,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 15,
-      "temp_germ": "13°",
       "sachets": 1
     },
     {
@@ -728,26 +381,8 @@
       "nom": "Carotte",
       "variete": "de Kuttingen (Blanche)",
       "type": "🥕 Lég-rac.",
-      "famille": [
-        "Légumes-racines"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "caillouteux",
-        "calcaire",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "pauvre",
-        "réchauffé",
-        "sec"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [],
       "semis_pleine_terre": [
         "Fév",
@@ -765,9 +400,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 15,
-      "temp_germ": "10-30°",
       "sachets": 1
     },
     {
@@ -775,26 +407,8 @@
       "nom": "Carotte",
       "variete": "Eskimo",
       "type": "🥕 Lég-rac.",
-      "famille": [
-        "Légumes-racines"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "caillouteux",
-        "calcaire",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "pauvre",
-        "réchauffé",
-        "sec"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [],
       "semis_pleine_terre": [
         "Fév",
@@ -812,9 +426,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 15,
-      "temp_germ": "10-30°",
       "sachets": 3
     },
     {
@@ -822,26 +433,8 @@
       "nom": "Carotte",
       "variete": "Noire d’Espagne (Violette)",
       "type": "🥕 Lég-rac.",
-      "famille": [
-        "Légumes-racines"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "caillouteux",
-        "calcaire",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "pauvre",
-        "réchauffé",
-        "sec"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [],
       "semis_pleine_terre": [
         "Fév",
@@ -859,9 +452,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 15,
-      "temp_germ": "10-30°",
       "sachets": 2
     },
     {
@@ -869,26 +459,8 @@
       "nom": "Concombre",
       "variete": "à Confire",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [
-        "Précoce"
-      ],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -905,9 +477,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 10,
-      "temp_germ": "25°",
       "sachets": 2
     },
     {
@@ -915,27 +484,8 @@
       "nom": "Concombre",
       "variete": "Le Généreux",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne",
-        "Précoce"
-      ],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -952,9 +502,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 10,
-      "temp_germ": "22-25°",
       "sachets": 3
     },
     {
@@ -962,27 +509,8 @@
       "nom": "Concombre",
       "variete": "Poona Kheera",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne",
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -999,9 +527,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 10,
-      "temp_germ": "22-25°",
       "sachets": 3
     },
     {
@@ -1009,27 +534,8 @@
       "nom": "Concombre",
       "variete": "Sikkim",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne",
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -1046,9 +552,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 10,
-      "temp_germ": "22-25°",
       "sachets": 13
     },
     {
@@ -1056,27 +559,8 @@
       "nom": "Coriandre",
       "variete": "Coriandrum Sativum",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique",
-        "Médicinale"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "argileux",
-        "humifère",
-        "terreau"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger",
-        "meuble"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr"
@@ -1095,9 +579,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 30,
-      "temp_germ": "15-20°",
       "sachets": 2
     },
     {
@@ -1105,26 +586,8 @@
       "nom": "Cornichon",
       "variete": "Amélioré de Bourbonne",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "humide",
-        "meuble"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [
-        "Ancienne",
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -1142,9 +605,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 10,
-      "temp_germ": "22-25°",
       "sachets": 1
     },
     {
@@ -1152,29 +612,8 @@
       "nom": "Cosmos",
       "variete": "Orange",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Médicinale",
-        "Tinctoriale"
-      ],
       "exposition": "☀️",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "argileux",
-        "calcaire",
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr"
@@ -1192,9 +631,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 30,
-      "temp_germ": "20-25°",
       "sachets": 1
     },
     {
@@ -1202,29 +638,8 @@
       "nom": "Cosmos",
       "variete": "Versailles",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Médicinale",
-        "Tinctoriale"
-      ],
       "exposition": "☀️",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "argileux",
-        "calcaire",
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr"
@@ -1242,9 +657,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 30,
-      "temp_germ": "20-25°",
       "sachets": 3
     },
     {
@@ -1252,25 +664,8 @@
       "nom": "Côtes de Blette",
       "variete": "Bright Lights",
       "type": "🥬 Lég-feu.",
-      "famille": [
-        "Légumes-feuilles"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "argileux",
-        "calcaire",
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "frais",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -1291,9 +686,6 @@
         "Nov",
         "Déc"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 5
     },
     {
@@ -1301,25 +693,8 @@
       "nom": "Courge Maxima",
       "variete": "(Mystère sucré)",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "frais",
-        "humide",
-        "meuble",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -1339,9 +714,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
       "sachets": 3
     },
     {
@@ -1349,26 +721,8 @@
       "nom": "Courge Maxima",
       "variete": "Hubbard Vert",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "lourd",
-        "meuble",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "Ancienne",
-        "Tardive"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -1388,9 +742,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
       "sachets": 1
     },
     {
@@ -1398,26 +749,8 @@
       "nom": "Courge Maxima",
       "variete": "Potimarron (Hokkhaido) Vert",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "lourd",
-        "meuble",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "Ancienne",
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -1437,9 +770,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
       "sachets": 7
     },
     {
@@ -1447,24 +777,8 @@
       "nom": "Courge Pepo",
       "variete": "Baby Boo",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -1485,9 +799,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
       "sachets": 6
     },
     {
@@ -1495,24 +806,8 @@
       "nom": "Courge Pepo",
       "variete": "Jack Be Little",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -1533,9 +828,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
       "sachets": 2
     },
     {
@@ -1543,25 +835,8 @@
       "nom": "Courge Pepo",
       "variete": "Melonnette Jaspee de Vendee",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "Ancienne",
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -1582,9 +857,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
       "sachets": 1
     },
     {
@@ -1592,25 +864,8 @@
       "nom": "Courge Pepo",
       "variete": "Spaghetti Végétal",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "Ancienne",
-        "Précoce"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -1631,9 +886,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
       "sachets": 2
     },
     {
@@ -1641,27 +893,8 @@
       "nom": "Courgette",
       "variete": "Bou Tozzina",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "lourd",
-        "meuble",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison",
-        "Buisson."
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -1682,9 +915,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
       "sachets": 1
     },
     {
@@ -1692,27 +922,8 @@
       "nom": "Courgette",
       "variete": "Ronde de Piacenza",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "lourd",
-        "meuble",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison",
-        "Buisson."
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -1733,9 +944,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
       "sachets": 3
     },
     {
@@ -1743,27 +951,8 @@
       "nom": "Courgette",
       "variete": "Sélection Sativa",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "lourd",
-        "meuble",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [
-        "Précoce",
-        "Buisson."
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -1784,9 +973,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "2",
-      "duree_germ": 15,
-      "temp_germ": "18-20°",
       "sachets": 1
     },
     {
@@ -1794,26 +980,8 @@
       "nom": "Cresson de Pará",
       "variete": "Lemon Drops",
       "type": "🥬 Lég-feu.",
-      "famille": [
-        "Légumes-feuilles",
-        "Aromatique",
-        "Médicinale"
-      ],
       "exposition": "⛅",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "humide",
-        "léger"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -1831,9 +999,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.2",
-      "duree_germ": 5,
-      "temp_germ": "18°",
       "sachets": 1
     },
     {
@@ -1841,28 +1006,8 @@
       "nom": "Guimauve",
       "variete": "Althea Officinalis",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique",
-        "Médicinale",
-        "Vivace"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "calcaire",
-        "humifère",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -1883,9 +1028,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 25,
-      "temp_germ": "20-25°",
       "sachets": 4
     },
     {
@@ -1893,27 +1035,8 @@
       "nom": "Haricot à écosser",
       "variete": "Midnight Black Turtle",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "Nain",
-        "Ancienne",
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [],
       "semis_pleine_terre": [
         "Avr",
@@ -1928,9 +1051,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "3",
-      "duree_germ": 12,
-      "temp_germ": "16-25°",
       "sachets": 1
     },
     {
@@ -1938,26 +1058,8 @@
       "nom": "Haricot Mangetout",
       "variete": "Blauhilde",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "A Rames",
-        "Précoce"
-      ],
       "semis_sous_abris": [],
       "semis_pleine_terre": [
         "Avr",
@@ -1972,9 +1074,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "3",
-      "duree_germ": 12,
-      "temp_germ": "16-25°",
       "sachets": 3
     },
     {
@@ -1982,25 +1081,8 @@
       "nom": "Haricot Mangetout",
       "variete": "Major",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "Nain"
-      ],
       "semis_sous_abris": [],
       "semis_pleine_terre": [
         "Avr",
@@ -2015,9 +1097,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "3",
-      "duree_germ": 12,
-      "temp_germ": "16-25°",
       "sachets": 2
     },
     {
@@ -2025,27 +1104,8 @@
       "nom": "Haricot Mangetout",
       "variete": "Roi des Belges",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "Nain",
-        "Ancienne",
-        "Précoce"
-      ],
       "semis_sous_abris": [],
       "semis_pleine_terre": [
         "Avr",
@@ -2060,9 +1120,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "3",
-      "duree_germ": 12,
-      "temp_germ": "16-25°",
       "sachets": 2
     },
     {
@@ -2070,25 +1127,8 @@
       "nom": "Ipomée",
       "variete": "Star Of Yelta",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "humifère",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -2106,9 +1146,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 20,
-      "temp_germ": "18-20°",
       "sachets": 1
     },
     {
@@ -2116,23 +1153,8 @@
       "nom": "Maïs Doux",
       "variete": "Martian Purple",
       "type": "🌾 Lég-gra.",
-      "famille": [
-        "Légumes à grains"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "frais",
-        "meuble"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [],
       "semis_pleine_terre": [
         "Mar",
@@ -2146,9 +1168,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "2-3",
-      "duree_germ": 10,
-      "temp_germ": "17-20°",
       "sachets": 2
     },
     {
@@ -2156,23 +1175,8 @@
       "nom": "Maïs Doux",
       "variete": "Puget Gold",
       "type": "🌾 Lég-gra.",
-      "famille": [
-        "Légumes à grains"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "frais",
-        "meuble"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [],
       "semis_pleine_terre": [
         "Mar",
@@ -2186,9 +1190,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "2-3",
-      "duree_germ": 10,
-      "temp_germ": "17-20°",
       "sachets": 1
     },
     {
@@ -2196,25 +1197,8 @@
       "nom": "Mélisse",
       "variete": "Orange",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique",
-        "Médicinale",
-        "Vivace"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Avr",
         "Mai",
@@ -2229,9 +1213,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 15,
-      "temp_germ": "20°",
       "sachets": 3
     },
     {
@@ -2239,29 +1220,8 @@
       "nom": "Melon",
       "variete": "Petit Gris de Rennes",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "calcaire",
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne",
-        "Précoce"
-      ],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -2277,9 +1237,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1.5",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 6
     },
     {
@@ -2287,29 +1244,8 @@
       "nom": "Melon",
       "variete": "Vert d’Espagne",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "calcaire",
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne",
-        "Tardive"
-      ],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -2325,9 +1261,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1.5",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 2
     },
     {
@@ -2335,21 +1268,8 @@
       "nom": "Menthe",
       "variete": "Fraise",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [],
-      "qualite_du_sol": [
-        "drainé",
-        "léger"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Jan",
         "Fév",
@@ -2365,9 +1285,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 20,
-      "temp_germ": "20°",
       "sachets": 1
     },
     {
@@ -2375,21 +1292,8 @@
       "nom": "Menthe",
       "variete": "Pomme",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [],
-      "qualite_du_sol": [
-        "drainé",
-        "léger"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Jan",
         "Fév",
@@ -2405,9 +1309,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 20,
-      "temp_germ": "20°",
       "sachets": 1
     },
     {
@@ -2415,20 +1316,8 @@
       "nom": "Oeillet de Chine",
       "variete": "Siberian Blues",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Médicinale",
-        "Vivace"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [],
-      "qualite_du_sol": [],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -2441,9 +1330,6 @@
         "Aou",
         "Sep"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 14,
-      "temp_germ": "18-22°",
       "sachets": 3
     },
     {
@@ -2451,30 +1337,8 @@
       "nom": "Origan",
       "variete": "Commun",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique",
-        "Méllifère",
-        "Médicinale",
-        "Vivace"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "calcaire",
-        "humifère",
-        "sableux",
-        "terreau"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "riche",
-        "sec"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -2492,9 +1356,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.3",
-      "duree_germ": 20,
-      "temp_germ": "20-25°",
       "sachets": 4
     },
     {
@@ -2502,25 +1363,8 @@
       "nom": "Panais",
       "variete": "De Guernesey",
       "type": "🥕 Lég-rac.",
-      "famille": [
-        "Légumes-racines"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "argileux",
-        "calcaire",
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "frais",
-        "meuble",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -2544,9 +1388,6 @@
         "Nov",
         "Déc"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 30,
-      "temp_germ": "20°",
       "sachets": 1
     },
     {
@@ -2554,28 +1395,8 @@
       "nom": "Physalis",
       "variete": "Coqueret du Pérou",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "humide",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "A rentrer en hiver",
-        "Tardive"
-      ],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -2591,9 +1412,6 @@
         "Nov",
         "Déc"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 30,
-      "temp_germ": "18-20°",
       "sachets": 2
     },
     {
@@ -2601,29 +1419,8 @@
       "nom": "Physalis",
       "variete": "Purple Milpa",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "humide",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "A rentrer en hiver",
-        "Ancienne",
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -2639,9 +1436,6 @@
         "Nov",
         "Déc"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 30,
-      "temp_germ": "18-20°",
       "sachets": 2
     },
     {
@@ -2649,19 +1443,8 @@
       "nom": "Pois Chiche",
       "variete": "Pascia",
       "type": "🌾 Lég-gra.",
-      "famille": [
-        "Légumes à grains"
-      ],
       "exposition": "☀️",
       "arrosage": "💧",
-      "nature_du_sol": [],
-      "qualite_du_sol": [
-        "drainé"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [],
       "semis_pleine_terre": [
         "Mar",
@@ -2672,9 +1455,6 @@
         "Aou",
         "Sep"
       ],
-      "semis_profondeur": "4",
-      "duree_germ": 8,
-      "temp_germ": "10-15°",
       "sachets": 1
     },
     {
@@ -2682,21 +1462,8 @@
       "nom": "Pois de cœur",
       "variete": "Coeur des Indes",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr"
@@ -2708,9 +1475,6 @@
         "Aou",
         "Sep"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 10,
-      "temp_germ": "20°",
       "sachets": 2
     },
     {
@@ -2718,26 +1482,8 @@
       "nom": "Pois gourmand",
       "variete": "Géant Suisse",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "frais",
-        "léger",
-        "meuble"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [
-        "Ancienne",
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [],
       "semis_pleine_terre": [
         "Fév",
@@ -2751,9 +1497,6 @@
         "Jui",
         "Juil"
       ],
-      "semis_profondeur": "2-3",
-      "duree_germ": 10,
-      "temp_germ": "10-15°",
       "sachets": 1
     },
     {
@@ -2761,27 +1504,8 @@
       "nom": "Poivron",
       "variete": "(Chocolat)",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "caillouteux",
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "meuble",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -2796,9 +1520,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 15,
-      "temp_germ": "20-30",
       "sachets": 5
     },
     {
@@ -2806,27 +1527,8 @@
       "nom": "Poivron",
       "variete": "(Orange)",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "caillouteux",
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "meuble",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -2841,9 +1543,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 15,
-      "temp_germ": "20-30",
       "sachets": 2
     },
     {
@@ -2851,29 +1550,8 @@
       "nom": "Poivron",
       "variete": "Corne de Taureau",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "humifère",
-        "caillouteux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "meuble",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -2888,9 +1566,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 15,
-      "temp_germ": "20-30",
       "sachets": 6
     },
     {
@@ -2898,24 +1573,8 @@
       "nom": "Réglisse",
       "variete": "Yunnanensis",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique",
-        "Médicinale",
-        "Vivace"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "frais"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -2933,9 +1592,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 21,
-      "temp_germ": "15-18°",
       "sachets": 8
     },
     {
@@ -2943,26 +1599,8 @@
       "nom": "Sarriette",
       "variete": "Des Montagnes",
       "type": "🌿 Arom.Méd",
-      "famille": [
-        "Aromatique",
-        "Méllifère",
-        "Médicinale",
-        "Vivace"
-      ],
       "exposition": "☀️",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -2976,9 +1614,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.5",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 2
     },
     {
@@ -2986,29 +1621,8 @@
       "nom": "Scabieuse",
       "variete": "Black Knight",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Médicinale",
-        "Tinctoriale"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "argileux",
-        "calcaire",
-        "humifère"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "riche",
-        "sec"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr"
@@ -3026,9 +1640,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "0.2",
-      "duree_germ": 21,
-      "temp_germ": "15-20°",
       "sachets": 2
     },
     {
@@ -3036,27 +1647,8 @@
       "nom": "Sorgho",
       "variete": "Black Amber Cane",
       "type": "🌾 Lég-gra.",
-      "famille": [
-        "Légumes à grains",
-        "Engrais vert",
-        "Tinctoriale"
-      ],
       "exposition": "☀️",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "argileux",
-        "calcaire",
-        "humifère",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "réchauffé",
-        "sec"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Avr"
       ],
@@ -3070,9 +1662,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1-2",
-      "duree_germ": 20,
-      "temp_germ": "15-20°",
       "sachets": 6
     },
     {
@@ -3080,27 +1669,8 @@
       "nom": "Sorgho",
       "variete": "Dwarf Mayo",
       "type": "🌾 Lég-gra.",
-      "famille": [
-        "Légumes à grains",
-        "Engrais vert",
-        "Tinctoriale"
-      ],
       "exposition": "☀️",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "argileux",
-        "calcaire",
-        "humifère",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "réchauffé",
-        "sec"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Avr"
       ],
@@ -3114,9 +1684,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1-2",
-      "duree_germ": 20,
-      "temp_germ": "15-20°",
       "sachets": 1
     },
     {
@@ -3124,27 +1691,8 @@
       "nom": "Sorgho",
       "variete": "Tarahumara Popping",
       "type": "🌾 Lég-gra.",
-      "famille": [
-        "Légumes à grains",
-        "Engrais vert",
-        "Tinctoriale"
-      ],
       "exposition": "☀️",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "argileux",
-        "calcaire",
-        "humifère",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "réchauffé",
-        "sec"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Avr"
       ],
@@ -3158,9 +1706,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1-2",
-      "duree_germ": 20,
-      "temp_germ": "15-20°",
       "sachets": 1
     },
     {
@@ -3168,26 +1713,8 @@
       "nom": "Souci",
       "variete": "Calendula officinalis",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Médicinale",
-        "Tinctoriale"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar"
       ],
@@ -3207,9 +1734,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "1-2",
-      "duree_germ": 7,
-      "temp_germ": "20°",
       "sachets": 3
     },
     {
@@ -3217,26 +1741,8 @@
       "nom": "Souci",
       "variete": "Flashback Mix",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Médicinale",
-        "Tinctoriale"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar"
       ],
@@ -3256,9 +1762,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "1-2",
-      "duree_germ": 7,
-      "temp_germ": "20°",
       "sachets": 1
     },
     {
@@ -3266,26 +1769,8 @@
       "nom": "Souci",
       "variete": "Mélange",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Médicinale",
-        "Tinctoriale"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "léger"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar"
       ],
@@ -3305,9 +1790,6 @@
         "Oct",
         "Nov"
       ],
-      "semis_profondeur": "1-2",
-      "duree_germ": 7,
-      "temp_germ": "20°",
       "sachets": 2
     },
     {
@@ -3315,26 +1797,8 @@
       "nom": "Stachys",
       "variete": "Byzantina",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Vivace"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "caillouteux",
-        "calcaire"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "meuble",
-        "sec"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3347,9 +1811,6 @@
         "Aou",
         "Sep"
       ],
-      "semis_profondeur": "0.2",
-      "duree_germ": 21,
-      "temp_germ": "10-20°",
       "sachets": 8
     },
     {
@@ -3357,18 +1818,8 @@
       "nom": "Tagète",
       "variete": "Jack’s Crakers",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [],
-      "qualite_du_sol": [],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3384,9 +1835,6 @@
         "Aou",
         "Sep"
       ],
-      "semis_profondeur": "0.5-1",
-      "duree_germ": 20,
-      "temp_germ": "18-20°",
       "sachets": 2
     },
     {
@@ -3394,18 +1842,8 @@
       "nom": "Tagète",
       "variete": "Shades Of Gold Mix",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [],
-      "qualite_du_sol": [],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3421,9 +1859,6 @@
         "Aou",
         "Sep"
       ],
-      "semis_profondeur": "0.5-1",
-      "duree_germ": 20,
-      "temp_germ": "18-20°",
       "sachets": 2
     },
     {
@@ -3431,18 +1866,8 @@
       "nom": "Tagète",
       "variete": "Sparkler Marigold",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [],
-      "qualite_du_sol": [],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3458,9 +1883,6 @@
         "Aou",
         "Sep"
       ],
-      "semis_profondeur": "0.5-1",
-      "duree_germ": 20,
-      "temp_germ": "18-20°",
       "sachets": 7
     },
     {
@@ -3468,27 +1890,8 @@
       "nom": "Tomate",
       "variete": "Bosque Blue",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3502,9 +1905,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 2
     },
     {
@@ -3512,27 +1912,8 @@
       "nom": "Tomate",
       "variete": "Caro Rich (Orange)",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3546,9 +1927,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 6
     },
     {
@@ -3556,28 +1934,8 @@
       "nom": "Tomate",
       "variete": "Cornue des Andes",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison",
-        "Ancienne"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3591,9 +1949,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 2
     },
     {
@@ -3601,27 +1956,8 @@
       "nom": "Tomate",
       "variete": "Esmeralda Golosina (Verte)",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3635,9 +1971,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 4
     },
     {
@@ -3645,27 +1978,8 @@
       "nom": "Tomate",
       "variete": "Grégori Altaï (Rose)",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Précoce"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3679,9 +1993,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 6
     },
     {
@@ -3689,27 +2000,8 @@
       "nom": "Tomate",
       "variete": "Indigo Apple",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3723,9 +2015,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 2
     },
     {
@@ -3733,28 +2022,8 @@
       "nom": "Tomate",
       "variete": "Noire de Crimée",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne",
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3768,9 +2037,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 2
     },
     {
@@ -3778,28 +2044,8 @@
       "nom": "Tomate",
       "variete": "Pêche Blanche",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne",
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3813,9 +2059,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 3
     },
     {
@@ -3823,25 +2066,8 @@
       "nom": "Tomate",
       "variete": "Petite coeur de bœuf",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3855,9 +2081,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 5
     },
     {
@@ -3865,25 +2088,8 @@
       "nom": "Tomate",
       "variete": "Russe",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3897,9 +2103,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 1
     },
     {
@@ -3907,28 +2110,8 @@
       "nom": "Tomate",
       "variete": "Yellow perfection",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne",
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3942,9 +2125,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 7
     },
     {
@@ -3952,27 +2132,8 @@
       "nom": "Tomate-cerise",
       "variete": "Black Cherry",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -3986,9 +2147,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 1
     },
     {
@@ -3996,27 +2154,8 @@
       "nom": "Tomate-cerise",
       "variete": "Blush Tiger (Bigarée)",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -4030,9 +2169,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 3
     },
     {
@@ -4040,25 +2176,8 @@
       "nom": "Tomate-cerise",
       "variete": "Cocktail",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -4072,9 +2191,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 9
     },
     {
@@ -4082,25 +2198,8 @@
       "nom": "Tomate-cerise",
       "variete": "Cocktail Clémentine",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -4114,9 +2213,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 2
     },
     {
@@ -4124,25 +2220,8 @@
       "nom": "Tomate-cerise",
       "variete": "Dattorange",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -4156,9 +2235,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 1
     },
     {
@@ -4166,27 +2242,8 @@
       "nom": "Tomate-cerise",
       "variete": "Gold Nugget",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Précoce"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -4200,9 +2257,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 1
     },
     {
@@ -4210,27 +2264,8 @@
       "nom": "Tomate-cerise",
       "variete": "Helsing Junction Blues",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -4244,9 +2279,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 5
     },
     {
@@ -4254,28 +2286,8 @@
       "nom": "Tomate-cerise",
       "variete": "Isis Candy Cherry (Bigarée)",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne",
-        "Précoce"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -4289,9 +2301,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 6
     },
     {
@@ -4299,25 +2308,8 @@
       "nom": "Tomate-cerise",
       "variete": "Jaune-noire",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -4331,9 +2323,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 6
     },
     {
@@ -4341,27 +2330,8 @@
       "nom": "Tomate-cerise",
       "variete": "Madagascar (Bigarée)",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -4375,9 +2345,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 7
     },
     {
@@ -4385,25 +2352,8 @@
       "nom": "Tomate-cerise",
       "variete": "Olivette",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -4417,9 +2367,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 5
     },
     {
@@ -4427,28 +2374,8 @@
       "nom": "Tomate-cerise",
       "variete": "Piennolo Del Vesuvio",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne",
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -4462,9 +2389,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 4
     },
     {
@@ -4472,28 +2396,8 @@
       "nom": "Tomate-cerise",
       "variete": "Poire Jaune",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [
-        "Ancienne",
-        "Mi-Saison"
-      ],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -4507,9 +2411,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 8
     },
     {
@@ -4517,25 +2418,8 @@
       "nom": "Tomate-cerise",
       "variete": "Trilly",
       "type": "🍅 Lég-fru.",
-      "famille": [
-        "Légumes-fruits"
-      ],
       "exposition": "☀️☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot",
-        "Serre"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Fév",
         "Mar",
@@ -4549,9 +2433,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 10,
-      "temp_germ": "20-25°",
       "sachets": 4
     },
     {
@@ -4559,24 +2440,8 @@
       "nom": "Tournesol",
       "variete": "Irish Eyes",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Engrais vert"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -4593,9 +2458,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "3",
-      "duree_germ": 21,
-      "temp_germ": "20-25°",
       "sachets": 1
     },
     {
@@ -4603,24 +2465,8 @@
       "nom": "Tournesol",
       "variete": "Selma Sun",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Engrais vert"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -4637,9 +2483,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "3",
-      "duree_germ": 21,
-      "temp_germ": "20-25°",
       "sachets": 1
     },
     {
@@ -4647,24 +2490,8 @@
       "nom": "Tournesol",
       "variete": "Velvet Queen",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Engrais vert"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -4681,9 +2508,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "3",
-      "duree_germ": 21,
-      "temp_germ": "20-25°",
       "sachets": 1
     },
     {
@@ -4691,24 +2515,8 @@
       "nom": "Tournesol à grains",
       "variete": "Lyng’s California Greystripe",
       "type": "🌾 Lég-gra.",
-      "famille": [
-        "Légumes à grains"
-      ],
       "exposition": "☀️",
       "arrosage": "💧💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "frais",
-        "meuble",
-        "réchauffé"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -4725,9 +2533,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1-2",
-      "duree_germ": 14,
-      "temp_germ": "18-20°",
       "sachets": 4
     },
     {
@@ -4735,27 +2540,8 @@
       "nom": "Vesce",
       "variete": "d’Hiver",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Engrais vert"
-      ],
       "exposition": "⛅☀️",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "argileux",
-        "calcaire",
-        "humifère",
-        "sableux"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "frais"
-      ],
-      "ou_cultiver": [
-        "PT"
-      ],
-      "infos": [],
       "semis_sous_abris": [],
       "semis_pleine_terre": [
         "Aou",
@@ -4769,9 +2555,6 @@
         "Avr",
         "Mai"
       ],
-      "semis_profondeur": "1-3",
-      "duree_germ": 20,
-      "temp_germ": "4°",
       "sachets": 3
     },
     {
@@ -4779,26 +2562,8 @@
       "nom": "Zinnia",
       "variete": "Élégant double varié",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Tinctoriale"
-      ],
       "exposition": "☀️",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -4815,9 +2580,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 14,
-      "temp_germ": "20-25°",
       "sachets": 3
     },
     {
@@ -4825,26 +2587,8 @@
       "nom": "Zinnia",
       "variete": "Red Spider",
       "type": "🌼 Fleurs",
-      "famille": [
-        "Florales",
-        "Méllifère",
-        "Tinctoriale"
-      ],
       "exposition": "☀️",
       "arrosage": "💧",
-      "nature_du_sol": [
-        "tout"
-      ],
-      "qualite_du_sol": [
-        "drainé",
-        "réchauffé",
-        "riche"
-      ],
-      "ou_cultiver": [
-        "PT",
-        "Pot"
-      ],
-      "infos": [],
       "semis_sous_abris": [
         "Mar",
         "Avr",
@@ -4861,9 +2605,6 @@
         "Sep",
         "Oct"
       ],
-      "semis_profondeur": "1",
-      "duree_germ": 14,
-      "temp_germ": "20-25°",
       "sachets": 1
     }
   ]
