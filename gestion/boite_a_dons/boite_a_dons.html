@@ -81,29 +81,29 @@
             :class="{ 'carte--etape': etat.selection[v.id] }">
           <div class="ligne ligne--entre">
             <div>
-              <span><strong>{{ v.nom }}</strong></span><span v-if="v.variete"
-                    class="texte texte--discret"> - {{ v.variete }}</span>
+              <span><strong>{{ v.nom }}</strong></span>
+            <div v-if="v.variete"
+                    class="texte label"> {{ v.variete }}</div>
             </div>
             <span class="pastille pastille--info">{{ v.sachets }} {{ pluriel(v.sachets, 'sachet') }}</span>
           </div>
           <div class="ligne ligne--pleine">
             <button type="button"
-                    class="btn"
-                    :class="{ 'btn--etape': etat.fichesOuvertes.includes(v.id) }"
+                    class="pastille pastille--neutre"
                     @click="basculerDans(etat.fichesOuvertes, v.id)">{{ etat.fichesOuvertes.includes(v.id) ? 'Masquer la fiche' : 'Voir la fiche' }}<span class="reserve"
                     aria-hidden="true">Masquer la fiche</span></button>
             <button v-if="!etat.selection[v.id]"
                     type="button"
-                    class="btn btn--enregistrer"
+                    class="pastille pastille--info"
                     @click="changerQuantite(v, 1)">J'en veux</button>
             <template v-else>
               <button type="button"
-                      class="btn"
+                      class="pastille pastille--neutre"
                       aria-label="Un sachet de moins"
                       @click="changerQuantite(v, -1)">−</button>
               <span class="texte texte--etape">{{ etat.selection[v.id] }}</span>
               <button type="button"
-                      class="btn"
+                      class="pastille pastille--neutre"
                       aria-label="Un sachet de plus"
                       :disabled="etat.selection[v.id] >= v.sachets"
                       @click="changerQuantite(v, 1)">+</button>
