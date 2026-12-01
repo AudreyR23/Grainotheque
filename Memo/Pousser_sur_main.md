@@ -1,7 +1,7 @@
 # Mettre un outil en ligne sur main (depuis la branche de dev « Vue »)
 
 ## 0. Se placer à la racine du dépôt
-cd ~/Documents/Grist_potager/Grainotheque-widgets
+cd ~/Documents/Grist_potager/Grainotheque
 git branch --show-current          # doit afficher : Vue
 
 ## 1. Valider et pousser le travail sur Vue

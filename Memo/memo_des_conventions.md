@@ -19,7 +19,7 @@
 - **Exception : la page publique de la Boîte à dons** est hors de Grist : pas de plugin Grist (scripts : Vue, commun, outil), données lues dans `dons.json`, `localStorage` permis. Son générateur est un widget Grist ordinaire.
 - Les textes (`TEXTES`) sont dans `outil.js`, jamais dans un fichier à part.
 - `grist.ready({ requiredAccess: 'full' })`.
-- Dossier de travail : `Grist_potager/Grainotheque-widgets` seulement. Pas de npm dans ce projet.
+- Dossier de travail : `Grist_potager/Grainotheque` seulement. Pas de npm dans ce projet.
 
 ## Vue (sans compilation)
 - Une zone `<div id="appXxx">` par bloc, montée par `Vue.createApp({ setup() { return {...} } }).mount('#appXxx')`. Vue reconstruit la zone : un écouteur JS posé dessus est perdu. Un `v-show` ou un `v-if` sur le bloc se met **dans** la zone (sur un `<section>` à l'intérieur), pas sur l'élément monté. L'en-tête est sa propre zone : `<header id="appEntete" class="entete">`.
