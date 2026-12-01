@@ -108,7 +108,7 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 ### Messages
 - Succès dans l'en-tête, 4 s.
 - Erreurs de saisie (`erreurFiche`, sous la fiche) et d'enregistrement (`erreur`, en-tête) : affichées jusqu'au prochain clic (`effacerAuClic`, phase de capture).
-- Erreurs de chargement et colonnes manquantes (`message`) : dans l'en-tête, jusqu'au prochain chargement.
+- Les colonnes manquantes ont maintenant leur propre ligne, en premier dans l'en-tête, séparée de message
 
 ## 5. Choix techniques
 
@@ -235,3 +235,4 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
     - alerte « conservation dépassée » (Duree_cons_ecoulee > 1) sur la carte À semer et dans le menu Millésime ;
     - stock de graines : Qtte_graines diminue des graines semées à l'enregistrement (stocksApresSemis, stockDe), affiché sur la carte.
     - ajouter le rappel « coche Sachet vidé » quand le stock tombe à 0.
+    - etat.colonnesManquantes, comme dans les autres outils.
