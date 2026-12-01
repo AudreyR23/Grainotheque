@@ -3,7 +3,7 @@ const TEXTES = {
   erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   sauvegarde: "✅ Sauvegardé",
   erreurSauvegarde: (detail) =>
-    `❌ Sauvegarde impossible : ${detail} (voir la console)`,
+    `❌ Sauvegarde impossible : ${detail}`,
 };
 
 // Colonnes lues : si l'une manque (renommée, supprimée), aucune étiquette n'est affichée et la sauvegarde est bloquée

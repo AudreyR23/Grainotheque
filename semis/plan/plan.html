@@ -38,9 +38,9 @@
     <template v-else-if="etat.modifie">● Non sauvegardé · {{ etat.nbPlantes }} {{ pluriel(etat.nbPlantes, 'plante') }}</template>
     <template v-else>✓ {{ etat.nbPlantes }} {{ pluriel(etat.nbPlantes, 'plante') }}</template>
   </span>
-  <p v-if="etat.erreur" class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
   <p v-if="etat.colonnesManquantes.length" class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie qu'elle existe dans Grist sous ce nom (et que le widget est lié à Semis) : sans elle, le plan serait faux. Aucune étiquette n'est affichée et la sauvegarde est bloquée.</p>
   <p v-if="etat.message" class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
+  <p v-if="etat.erreur" class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
   <p v-if="etat.lieuxInconnus.length" class="texte texte--erreur entete__message">⚠ {{ pluriel(etat.lieuxInconnus.length, 'Lieu rattaché à aucune zone', 'Lieux rattachés à aucune zone') }} : {{ etat.lieuxInconnus.join(', ') }}. Leurs plantes n'apparaissent pas quand on clique sur une zone : {{ pluriel(etat.lieuxInconnus.length, 'ajoute-le', 'ajoute-les') }} à la bonne zone dans ZONE_MAP (plan.js).</p>
 </header>
 
