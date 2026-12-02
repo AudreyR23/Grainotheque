@@ -30,6 +30,10 @@ Refonte du 24/11/2026 : nettoyage selon le mémo des conventions (plus de `sessi
 ## Données (table Semis, lue par `fetchTable`)
 Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_etiquettes`, `Etiq_en_attente`,
 `Plante_mere`, `Annee_plantation_mil`, `Nb_godets`, `Nb_graines`, `Millesime`, `Cloture`.
+- **Colonnes vérifiées** : toutes les colonnes lues (`COLONNES_NECESSAIRES` dans le JS) sont contrôlées après chaque `fetchTable` par
+  `colonnesAbsentes(tab, …)`. Si l'une manque (renommée ou supprimée dans Grist), un message rouge s'affiche dans l'en-tête
+  (« Colonne absente : … ») ; la liste reste affichée mais ses cartes peuvent être fausses. `Enregistrer` n'est pas bloqué.
+  Si on ajoute une colonne lue dans `chargerSemis()`, l'ajouter aussi à `COLONNES_NECESSAIRES`.
 Écrite : `Nb_etiquettes` uniquement (un seul `BulkUpdateRecord`).
 
 ## Quelles cartes apparaissent (« À étiqueter »)
@@ -52,7 +56,7 @@ Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_
 - **À enregistrer** : récapitulatif trié par nom ; clic sur une carte = défilement jusqu'à sa carte (recherche, filtres et case
   « Masquer les clôturées » remis à zéro si elle est masquée) ; ✕ retire la saisie (`@click.stop`). Alerte si la ligne a déjà des étiquettes à imprimer ou en attente.
 - **En-tête collé** : statut (Chargement / À jour / Non sauvegardé (n)), boutons « En cours » et « À étiqueter »,
-  messages dans l'ordre du mémo (erreur de chargement, erreur d'enregistrement, succès 4 s), tous avec `entete__message`.
+  messages dans l'ordre du mémo (erreur de chargement, erreur d'enregistrement, succès 4 s), tous avec `entete__message`. Alerte de colonnes absentes » à la liste des messages de l'en-tête (avec le succès, l'erreur de chargement et l'erreur d'enregistrement)
 - **Enregistrer** : calcule `Nb_etiquettes + saisie` sur les valeurs chargées (rafraîchies après chaque enregistrement) et écrit
   (un seul `applyUserActions`). Puis rechargement de Semis (met à jour les pastilles « N à imprimer »).
   Si l'écriture échoue : message d'échec dans l'en-tête, jusqu'au prochain clic (`effacerAuClic`, commun).
@@ -82,8 +86,7 @@ Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_
 - La ligne vide du bas de la table Semis crée une vraie ligne dès qu'on y saisit quelque chose.
 - Le `Nb_etiquettes` d'une ligne est additionné : saisir 2 sur une ligne qui en a déjà 3 donne 5.
 - Si la ligne a été supprimée dans Grist depuis l'ouverture, l'enregistrement échoue (message « Échec… »), rien n'est écrit.
-- Colonne renommée dans Grist : la valeur est lue `undefined` et le `|| 0` le masque ; l'écriture de `Nb_etiquettes` donnerait `KeyError`.
-  Même effet pour `Cloture` : si elle était renommée, la case « Masquer les clôturées » ne masquerait plus rien, sans erreur.
+- Colonne renommée dans Grist : alerte de colonnes absentes » à la liste des messages de l'en-tête (avec le succès, l'erreur de chargement et l'erreur d'enregistrement).
 - Lignes mères : à la mort totale, À gérer décoche `Plante_mere` (la ligne sort de cette liste). achat-repro peut supprimer une ligne
   `Plantes = 0` sans `Date_s` comme ligne de transit : la ligne est alors inutile, risque accepté.
 
@@ -95,8 +98,3 @@ Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_
 
 ## Reste à faire
 Rien (02/12/2026).
-
-### Idées (non décidées)
-- Alerte « colonnes manquantes », comme les autres outils (`COLONNES_NECESSAIRES` + `colonnesAbsentes(tab, …)` après `fetchTable`, message
-  dans l'en-tête) : aujourd'hui une colonne renommée donne des cartes fausses sans message (voir Points de vigilance).
-- `.grille` du commun sans `align-items: start` (cartes étirées à la hauteur de la plus grande) : suivi dans `Memo/reste_a_faire.md`.

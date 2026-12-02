@@ -40,6 +40,7 @@
        class="texte texte--erreur texte--gras entete__message">
       {{ etat.message }}
     </p>
+    <p v-if="etat.colonnesManquantes.length" class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne absente', 'Colonnes absentes') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie leur nom dans la table Semis : sans elles, les cartes seraient fausses.</p>
     <p v-if="etat.erreur"
        class="texte texte--erreur texte--gras entete__message">
       {{ etat.erreur }}
@@ -85,8 +86,7 @@
   </header>
   <main class="page">
     <div id="appEnCours">
-      <section id="appEnCours"
-               v-show="recapAjouts().length > 0">
+      <section v-show="recapAjouts().length > 0">
         <h2>À enregistrer ({{ recapAjouts().length }})</h2>
         <ul class="liste-carte grille">
           <li v-for="b in recapAjouts()"
