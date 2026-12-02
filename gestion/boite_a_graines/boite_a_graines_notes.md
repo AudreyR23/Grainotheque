@@ -149,9 +149,8 @@ Fonctions du commun utilisées : `normaliser`, `correspondRecherche`, `numeroMoi
 3. Remplacer `gestion/boite_a_graines/dons.json` sur `main`, commit, push.
 4. Attendre 1 à 2 minutes, recharger la page publique (Ctrl+Maj+R).
 
-## 9. Dev / prod
+## 9. Prod
 
-- En dev, la page tourne sous Live Server (adresse différente de GitHub Pages) : le `localStorage` de dev est séparé de celui de la page publique.
 - Le widget Grist de publication pointe vers l'URL **prod** de `generateur_dons.html`, avec accès complet.
 - Le lien à partager est celui de `boite_a_graines.html`.
 - Format de `dons.json` changé : d'abord le générateur (qui écrit), régénérer, puis la page (qui lit). Une page neuve avec un ancien `dons.json` afficherait « undefined sachets ».
@@ -177,7 +176,3 @@ Fonctions du commun utilisées : `normaliser`, `correspondRecherche`, `numeroMoi
 
 ## 12. Reste à faire
 Rien (02/12/2026).
-
-### Idées (non décidées)
-- Afficher les mois en clair dans la fiche (« Juin » au lieu de « Jui ») avec `LISTE_MOIS`.
-- Ajustements de style dans `boite_a_graines.css` (police du `<textarea>`…). Le curseur « main » des pastilles de type est fait (`.pastille--choix` du commun).

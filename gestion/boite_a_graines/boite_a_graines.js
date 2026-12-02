@@ -42,11 +42,17 @@ let varietes = []; // toutes les variétés de dons.json, préparées par prepar
 let varietesParId = new Map(); // id → variété
 
 function preparerVariete(v) {
-  // Une variété de dons.json + ce que la page calcule une seule fois (recherche, mois)
+  // Une variété de dons.json + ce que la page calcule une seule fois (recherche, numéros de mois)
+  const numeros = (liste) => liste.map(numeroMois).filter((n) => n !== null); // ['Mar', 'Jui'] → [3, 6]
+  const sousAbri = numeros(v.semis_sous_abris);
+  const pleineTerre = numeros(v.semis_pleine_terre);
   return {
     ...v,
     recherche: normaliser([v.nom, v.variete].join(" ")),
-    moisSemis: [...v.semis_sous_abris, ...v.semis_pleine_terre].map(numeroMois), // 'Mar' → 3
+    moisSousAbri: sousAbri,
+    moisPleineTerre: pleineTerre,
+    moisRecolte: numeros(v.recolte_floraison),
+    moisSemis: [...sousAbri, ...pleineTerre], // pour le filtre « À semer en »
   };
 }
 
@@ -217,7 +223,7 @@ Vue.createApp({
 }).mount("#appEntete");
 Vue.createApp({
   setup() {
-    return { etat, pluriel, basculerDans, changerQuantite };
+    return { etat, pluriel, LISTE_MOIS, basculerDans, changerQuantite };
   },
 }).mount("#appListe");
 Vue.createApp({

@@ -132,23 +132,26 @@
             </div>
             <h3>Semis &amp; germination</h3>
             <div class="grille grille--champs">
-              <div v-if="v.semis_sous_abris.length"
+              <div v-if="v.moisSousAbri.length"
                    class="groupe">
                 <span class="texte texte--titre texte--discret">Semis sous abri</span>
-                <div class="ligne"><span v-for="x in v.semis_sous_abris"
-                        class="pastille pastille--categorie pastille--neutre">{{ x }}</span></div>
+                <div class="ligne"><span v-for="n in v.moisSousAbri"
+                        :key="n"
+                        class="pastille pastille--categorie pastille--neutre">{{ LISTE_MOIS[n - 1].court }}</span></div>
               </div>
-              <div v-if="v.semis_pleine_terre.length"
+              <div v-if="v.moisPleineTerre.length"
                    class="groupe">
                 <span class="texte texte--titre texte--discret">Semis pleine terre</span>
-                <div class="ligne"><span v-for="x in v.semis_pleine_terre"
-                        class="pastille pastille--categorie pastille--neutre">{{ x }}</span></div>
+                <div class="ligne"><span v-for="n in v.moisPleineTerre"
+                        :key="n"
+                        class="pastille pastille--categorie pastille--neutre">{{ LISTE_MOIS[n - 1].court }}</span></div>
               </div>
-              <div v-if="v.recolte_floraison.length"
+              <div v-if="v.moisRecolte.length"
                    class="groupe">
                 <span class="texte texte--titre texte--discret">Récolte</span>
-                <div class="ligne"><span v-for="x in v.recolte_floraison"
-                        class="pastille pastille--categorie pastille--neutre">{{ x }}</span></div>
+                <div class="ligne"><span v-for="n in v.moisRecolte"
+                        :key="n"
+                        class="pastille pastille--categorie pastille--neutre">{{ LISTE_MOIS[n - 1].court }}</span></div>
               </div>
             </div>
           </div>

@@ -18,3 +18,8 @@ body {
   color: var(--gris-fonce);
   border-color: var(--gris-clair);
 }
+/* Le message du panneau prend la police de la page (un <textarea> a sinon la sienne) */
+#texteMessage {
+  font: inherit;
+  font-size: 0.9rem;
+}
