@@ -141,7 +141,7 @@ Tous dans l'en-tête (comme Semis réalisés) : succès `etat.succes` (4 s, `aff
 - **Validations** : `entierOuNull`, `anneeValide`, `nettoyerProfondeur`, `MOTIF_PROFONDEUR`, `erreurChampsCommuns`.
 - **Origine de production** : `ORIGINE_PRODUCTION = 'Monjardin'` (affiché « AR » sur l'étiquette).
 - **Sachets et plants** : `NB_SACHETS = 1` dans `Nb_sachets` pour un sachet ; `Nb_plants` et `Type_plant` pour une plante mère. `Epuise` teste `Plante_mere` : une plante mère n'est jamais « épuisée ».
-- **Styles** : pastille choisie = `pastille--etape` (commun), non choisie = `pastille--choix:not(.pastille--etape)` (local). Bouton principal = `btn--enregistrer`. Rangée de pastilles posée sur un champ = `ligne--sur-champ` (commun). Locaux : `.badge`, `.champ--vide`, `.pastille--choix`. `.encart--cote` n'est plus utilisée depuis le 02/12 (l'encart de doublon de variété a disparu) : à retirer de `achatrepro.css` après vérification (Ctrl+Maj+F).
+- **Styles** : pastille choisie = `pastille--etape` (commun), non choisie = `pastille--choix:not(.pastille--etape)` (local). Bouton principal = `btn--enregistrer`. Rangée de pastilles posée sur un champ = `ligne--sur-champ` (commun). Locaux : `.badge`, `.champ--vide`, `.pastille--choix`. `` n'est plus utilisée depuis le 02/12 (l'encart de doublon de variété a disparu) : à retirer de `achatrepro.css` après vérification (Ctrl+Maj+F).
 - **Espacement dans une section** : une `<section>` n'a pas de `gap` entre ses blocs. Dans une ligne `ligne--entre`, **deux** enfants seulement (sinon le 2ᵉ se retrouve au milieu) : regrouper libellé et champ dans une `<div class="ligne">`.
 
 ### Contrat entre les deux outils (achatrepro ↔ étiquettes)
@@ -214,9 +214,6 @@ Un seul Ctrl+Z dans Grist défait toute la série.
 6. Supprimer les lignes de test dans Grist.
 
 ## 7. Reste à faire / idées
-
-À faire (décidé) :
-- [ ] Retirer `.encart--cote` de `achatrepro.css` si plus aucune page ne l'utilise (Ctrl+Maj+F), puis la retirer de la liste d'attente de `Memo/reste_a_faire.md`.
 
 Idée (non décidée) :
 - [ ] **Doublons de plante mère** : l'alerte « existe déjà » compare l'année du **millésime** (surtout l'année où tu ajoutes la plante), pas l'année de plantation. Un oubli (« j'ai déjà cette lavande ») n'est pas vu si les années diffèrent. Piste : une ligne bleue « cette variété a déjà une plante mère (plantée en AAAA, n plants) », quelle que soit l'année, en information seulement. À faire si l'oubli arrive.

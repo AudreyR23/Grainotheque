@@ -17,7 +17,7 @@
 
 En attente d'un deuxième outil (règle du mémo : au commun quand deux outils s'en servent à l'identique) :
 - fonctions d'Achat-repro : `ajouterChoixColonne`, `existeDeja`, `sansVides` ;
-- classes d'Achat-repro : `.encart--cote`, `.badge`, `.champ--vide` ; du Plan : `.btn--compact` ; du Calendrier : `.a-revoir` ;
+- classes d'Achat-repro : ``, `.badge`, `.champ--vide` ; du Plan : `.btn--compact` ; du Calendrier : `.a-revoir` ;
 - `.grille` sans `align-items: start` : les cartes d'une même rangée s'étirent à la hauteur de la plus grande (vu dans Sélection pour étiquettes). À changer dans le commun seulement si les autres outils le veulent aussi.
 
 ## Grist
