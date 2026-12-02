@@ -633,11 +633,6 @@ function comparerSelonTri(a, b) {
     const gb = b.germination ?? -1;
     return gb - ga || parNom;
   }
-  if (etat.aSemer.tri === "test") {
-    const ta = a.v.anneesSansTest ?? 999; // « Jamais testé » en tête
-    const tb = b.v.anneesSansTest ?? 999;
-    return tb - ta || parNom;
-  }
   return parNom;
 }
 

@@ -134,7 +134,6 @@
                       class="champ champ--bouton champ--compact"
                       @click="basculerTriASemer()">
                 <template v-if="etat.aSemer.tri === 'germination'">% de germination</template>
-                <template v-else-if="etat.aSemer.tri === 'test'">Test</template>
                 <template v-else>Nom</template>
                 <span class="reserve"
                       aria-hidden="true">% de germination</span>
@@ -148,9 +147,6 @@
                 <li class="menu__item"
                     :class="{ 'menu__item--choisi': etat.aSemer.tri === 'germination' }"
                     @click="choisirTriASemer('germination')">% de germination</li>
-                <li class="menu__item"
-                    :class="{ 'menu__item--choisi': etat.aSemer.tri === 'test' }"
-                    @click="choisirTriASemer('test')">Test</li>
               </ul>
             </div>
           </div>
