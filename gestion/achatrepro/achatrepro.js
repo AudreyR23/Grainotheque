@@ -90,7 +90,6 @@ const etat = Vue.reactive({
   varietes: [], // variétés existantes
   varieteBase: "", // id de l'espèce choisie comme modèle de base (panneau Variété)
   variete: { nom: "", variete: "", description: "", ...champsVides() },
-  doublonVarieteMasque: false,
 
   // Millésimes
   choixOrigine: [], // choix de la colonne Origine
@@ -426,14 +425,6 @@ Vue.watch(
   },
 );
 
-// Le bandeau « doublon » se rouvre dès que le nom (ou la variété) change
-Vue.watch(
-  () => [etat.variete.nom, etat.variete.variete],
-  () => {
-    etat.doublonVarieteMasque = false;
-  },
-);
-
 // Une origine choisie (pastille, menu, ajout, ligne d'étiquettes) referme le panneau « Autre origine »
 Vue.watch(
   () => etat.millesime.origine,
@@ -624,11 +615,10 @@ function reinitialiserVariete() {
     description: "",
     ...champsVides(),
   });
-  etat.doublonVarieteMasque = false;
   etat.bandeaux.variete = null;
 }
 
-async function creerVariete(forcer = false) {
+async function creerVariete() {
   if (etat.enregistrement) return;
   const f = etat.variete;
   const nom = f.nom.trim();
@@ -640,10 +630,6 @@ async function creerVariete(forcer = false) {
   const erreurNombres = erreurChampsCommuns(f);
   if (erreurNombres) {
     dire(erreurNombres, true);
-    return;
-  }
-  if (!forcer && doublonsVariete.value.length) {
-    etat.doublonVarieteMasque = false;
     return;
   }
 
@@ -680,6 +666,7 @@ async function creerVariete(forcer = false) {
     console.error("Rechargement des variétés impossible :", e);
   }
   reinitialiserVariete();
+  etat.varieteOuverte = false;
   dire(TEXTES.varieteCreee(libelleCree));
 
   // Enchaînement vers le millésime : la variété créée est présélectionnée

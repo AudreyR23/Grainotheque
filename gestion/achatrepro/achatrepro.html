@@ -416,21 +416,8 @@
                     :disabled="etat.enregistrement"
                     @click="creerVariete()"> Créer la variété</button>
 
-            <div v-if="doublonsVariete.length && !etat.doublonVarieteMasque"
-                 class="encart encart--alerte encart--cote texte texte--erreur">
-              <div>⚠️ {{ doublonsVariete.length > 1 ? doublonsVariete.length + ' variétés existent déjà' : 'Une variété existe déjà' }} :
-                <span class="texte texte--erreur texte--gras"> {{ doublonsVariete[0].nom }}{{ doublonsVariete[0].variete ? ' - ' + doublonsVariete[0].variete : '' }}.</span>
-              </div>
-              <div class="ligne">
-                <button type="button"
-                        class="btn btn--enregistrer"
-                        :disabled="etat.enregistrement"
-                        @click="creerVariete(true)">Créer quand même</button>
-                <button type="button"
-                        class="btn"
-                        @click="etat.doublonVarieteMasque = true">Annuler</button>
-              </div>
-            </div>
+            <p v-if="doublonsVariete.length"
+               class="pastille pastille--info texte texte--info"> {{ doublonsVariete.length > 1 ? doublonsVariete.length + ' variétés portent déjà' : 'Une variété porte déjà' }} ce nom : <span class="texte--gras">{{ doublonsVariete[0].nom }}{{ doublonsVariete[0].variete ? ' - ' + doublonsVariete[0].variete : '' }}.</span></p>
           </div>
         </div>
       </section>
