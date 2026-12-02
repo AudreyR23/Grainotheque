@@ -575,6 +575,7 @@ const etat = Vue.reactive({
   tailleEtiquettes: 1, // facteur de taille commun à toutes les étiquettes (option du widget)
   modeTablette: "auto", // 'auto' | 'oui' | 'non' (option du widget)
   coupuresVisibles: false, // lignes de coupe A3 affichées
+  voirClotures: false, // case « Voir les lignes clôturées » (rangée ⋯ Plus)
   outilsOuverts: false, // rangée « ⋯ Plus » de la barre ouverte
   colonnesManquantes: [], // colonnes nécessaires absentes (ex. 'Semis.Positions')
   lieuxInconnus: [], // lieux des plantes affichées rattachés à aucune zone (à ajouter dans ZONE_MAP)
@@ -601,6 +602,7 @@ effacerAuClic(() => {
 
 // Données qui ne sont pas lues par le HTML (le panneau en reçoit une copie dans etat.panneau)
 let records = [];
+let lignesRecues = []; // dernières lignes reçues de Grist : refiltrées quand la case « clôturées » change
 let recordsParId = new Map(); // id de la ligne Semis → enregistrement
 let nextUid = 1;
 let signaturePositions = "";
@@ -757,6 +759,11 @@ Vue.createApp({
 // Le filtre du panneau change (texte tapé, zone cliquée) : la liste est recalculée
 Vue.watch(() => [etat.recherche, etat.zoneActive], recalculerPanneau);
 
+// Case « Voir les lignes clôturées » : on refiltre les lignes déjà reçues (désactivée s'il y a des changements non sauvegardés)
+Vue.watch(
+  () => etat.voirClotures,
+  () => afficherSemis(lignesRecues),
+);
 /* =============================================
    MODE TABLETTE
    ============================================= */
@@ -900,7 +907,8 @@ function lieuxHorsZones() {
 }
 
 async function afficherSemis(recs) {
-  // Appelée par Grist au chargement, puis à chaque modification de Semis
+  // Appelée par Grist au chargement, puis à chaque modification de Semis (et quand la case « clôturées » change)
+  lignesRecues = recs;
   try {
     const tablePlan = await grist.docApi.fetchTable("Plan");
     etat.colonnesManquantes = [
@@ -915,9 +923,11 @@ async function afficherSemis(recs) {
       signaturePositions = "";
       etat.fiches = {};
     } else {
-      // Ligne clôturée (fin de saison, « Devenir plante mère ») : plus sur le plan. Sans colonne Cloture, rien n'est masqué.
+      // Ligne clôturée (fin de saison, « Devenir plante mère ») : masquée, sauf si la case est cochée.
+      // Sans colonne Cloture, rien n'est masqué.
       records = recs.filter(
-        (r) => !r.Cloture && (r.Plantes > 0 || r.A_produire),
+        (r) =>
+          (etat.voirClotures || !r.Cloture) && (r.Plantes > 0 || r.A_produire),
       );
       recordsParId = new Map(records.map((r) => [r.id, r]));
       recalculerFiches();
@@ -1004,6 +1014,7 @@ function recalculerFiches() {
       nom,
       variete: var_,
       titre: libelle({ nom: r.Nom || "", variete: r.Variete || "" }),
+      cloture: !!r.Cloture,
       w,
       h,
       fond: c.fond,
@@ -1090,6 +1101,7 @@ function recalculerPanneau() {
         places,
         max,
         complet: max - places <= 0,
+        cloture: !!r.Cloture,
         fond: c.fond,
         bord: c.bord,
       };

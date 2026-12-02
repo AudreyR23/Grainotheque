@@ -109,6 +109,8 @@
               :class="{ 'btn--compact': !tabletteActive() }"
               title="Interface tactile"
               @click="changerModeTablette">🖐 {{ { auto: 'Auto', oui: 'Tablette', non: 'PC' }[etat.modeTablette] }}</button>
+    <span class="barre__separateur"></span>
+    <label class="case" title="Lignes terminées (Fin de saison, Devenir plante mère). Indisponible tant qu’il y a des changements non sauvegardés."><input type="checkbox" class="case__saisie" v-model="etat.voirClotures" :disabled="etat.modifie"><span class="case__texte">Voir les lignes clôturées</span></label>              
     </nav>
     <p v-if="etat.colonnesManquantes.length"
        class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie qu'elle existe dans Grist sous ce nom (et que le widget est lié à Semis) : sans elle, le plan serait faux. Aucune étiquette n'est affichée et la sauvegarde est bloquée.</p>
@@ -151,7 +153,7 @@
           <li v-for="p in etat.panneau"
               :key="p.id"
               class="panneau__plante"
-              :class="{ 'panneau__plante--complet': p.complet, 'panneau__plante--choisie': etat.etiquetteChoisie === p.id }"
+              :class="{ 'panneau__plante--complet': p.complet, 'panneau__plante--choisie': etat.etiquetteChoisie === p.id, 'panneau__plante--cloture': p.cloture }"
               :style="{ '--fond': p.fond, '--bord': p.bord }"
               :draggable="peutGlisser(p)"
               @dragstart="commencerGlissement($event, p)"
@@ -165,6 +167,7 @@
                  class="panneau__variete">{{ p.variete }}</div>
             <div v-if="p.lieux"
                  class="panneau__lieu">📍 {{ p.lieux }}</div>
+            <div v-if="p.cloture" class="panneau__cloture">clôturée</div>                 
           </li>
           <li v-if="etat.charge && !etat.panneau.length"
               class="texte texte--discret panneau__vide">Aucune plante</li>
@@ -276,7 +279,7 @@
             <g v-for="e in etiquettesAffichees"
                :key="e.uid"
                class="etiquette"
-               :class="{ 'etiquette--selection': etat.etiquettesSelectionnees.includes(e.uid) }"
+               :class="{ 'etiquette--selection': etat.etiquettesSelectionnees.includes(e.uid), 'etiquette--cloture': e.cloture }"
                :style="{ '--fond': e.fond, '--bord': e.bord }"
                :transform="transformEtiquette(e)"
                @pointerdown="appuyerEtiquette($event, e.uid)"

@@ -111,6 +111,15 @@ body {
   font-size: 0.9em;
   color: var(--ici-fonce);
 }
+.panneau__plante--cloture {
+  border-style: dashed;
+  opacity: 0.6;
+}
+.panneau__cloture {
+  font-size: 0.9em;
+  font-style: italic;
+  color: var(--gris-fonce);
+}
 .panneau__vide {
   padding: 6px;
   text-align: center;
@@ -202,10 +211,15 @@ svg#plan {
   --epaisseur: 2;
   --bord-selection: var(--orange-fonce);
 }
+.etiquette--cloture {
+  opacity: 0.5;
+  --pointilles: 3, 2;
+}
 .etiquette__fond {
   fill: var(--fond);
   stroke: var(--bord-selection, var(--bord));
   stroke-width: var(--epaisseur, 1);
+  stroke-dasharray: var(--pointilles, none);
 }
 .etiquette__nom {
   font-family: Arial, sans-serif;
