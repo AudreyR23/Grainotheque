@@ -45,7 +45,7 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--blanc);
+  background: var(--arriere-plan);
   border-right: 1px solid var(--gris-clair);
 }
 /* Tablette : panneau plus large et plantes plus grosses (les variables passent aux plantes) */
@@ -75,9 +75,9 @@ body {
 .panneau__plante {
   background: var(--fond);
   border: 1px solid var(--bord);
-  border-radius: 4px;
+  border-radius: 6px;
   padding: var(--marge-plante, 3px 5px);
-  font-size: var(--taille-plante, 9px);
+  font-size: var(--taille-plante, 0.75rem);
   line-height: 1.3;
   cursor: grab;
 }
@@ -120,7 +120,7 @@ body {
   flex: 1;
   overflow: hidden;
   position: relative;
-  background: #e8e0d5;
+  background: var(--arriere-plan);
 }
 .plan-viewport {
   width: 100%;
@@ -136,7 +136,7 @@ body {
   cursor: default;
 }
 svg#plan {
-  background: #faf8f4;
+  background: var(--blanc);
   display: block;
   transform-origin: 0 0;
 }
@@ -152,11 +152,11 @@ svg#plan {
 }
 .zone--active {
   --epaisseur: 3;
-  --ombre: drop-shadow(0 0 4px rgba(45, 106, 79, 0.6));
+  --ombre: drop-shadow(var(--ici-moyen)); /*Pas visible*/
 }
 .zone--selection {
   --epaisseur: 3;
-  --bord-selection: #1565c0;
+  --bord-selection: var(--orange-fonce);
 }
 .zone__forme {
   fill: var(--fond);
@@ -173,13 +173,13 @@ svg#plan {
 .zone__case {
   font-family: Arial, sans-serif;
   font-size: 7px;
-  fill: #bbb;
+  fill: var(--gris-bordure);
   stroke: none;
 }
 .zone__poignee {
   cursor: crosshair;
-  fill: #1565c0;
-  stroke: white;
+  fill: var(--orange-fonce);
+  stroke: var(--orange-clair);
   stroke-width: 1;
 }
 /* ===== Noms des zones (#appNoms) : couleur du bord de la zone, halo blanc ===== */
@@ -187,7 +187,7 @@ svg#plan {
   font-family: Arial, sans-serif;
   font-weight: bold;
   fill: var(--bord);
-  stroke: #fff;
+  stroke: var(--orange-clair);
   stroke-width: 3;
   stroke-linejoin: round;
   paint-order: stroke;
@@ -200,7 +200,7 @@ svg#plan {
 }
 .etiquette--selection {
   --epaisseur: 2;
-  --bord-selection: #1565c0;
+  --bord-selection: var(--orange-fonce);
 }
 .etiquette__fond {
   fill: var(--fond);
@@ -245,7 +245,7 @@ svg#plan {
 }
 /* ===== Lignes de coupe A3, écran seulement (#appCoupures) ===== */
 .coupure {
-  stroke: #e53935;
+  stroke: var(--erreur-moyen);
   stroke-width: 1.5;
   stroke-dasharray: 8, 6;
   pointer-events: none;
@@ -253,19 +253,19 @@ svg#plan {
 .coupure__numero {
   font-family: Arial, sans-serif;
   font-size: 10px;
-  fill: #e53935;
+  fill: var(--erreur-moyen);
   pointer-events: none;
 }
 /* ===== Cadre du mode Sélection (#appSelection) : rectangle tracé (fond léger) ou boîte du groupe ===== */
 .cadre {
   fill: none;
-  stroke: #1565c0;
+  stroke: var(--orange-fonce);
   stroke-width: 1.5;
   stroke-dasharray: 6, 4;
   pointer-events: none;
 }
 .cadre--trace {
-  fill: rgba(21, 101, 192, 0.1);
+  fill: var(--orange-clair);
 }
 #viewport,
 #plan,
@@ -290,7 +290,7 @@ svg#plan {
     display: block;
     height: auto;
     overflow: visible;
-    background: white;
+    background: var(--blanc);
   }
 
   .barre,
