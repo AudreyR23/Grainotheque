@@ -22,10 +22,12 @@ function listeChoix(valeur) {
 }
 
 function normaliser(texte) {
-  // minuscules, sans accents, espaces simplifiés
+  // minuscules, sans accents, « œ » → « oe » et « æ » → « ae », espaces simplifiés
   return String(texte || '')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase().replace(/\s+/g, ' ').trim();
+    .toLowerCase()
+    .replace(/œ/g, 'oe').replace(/æ/g, 'ae')
+    .replace(/\s+/g, ' ').trim();
 }
 
 function dateAffichee(secondes) {

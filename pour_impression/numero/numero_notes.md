@@ -1,5 +1,7 @@
 # Granothèque Grist : widget « Numéros d'épingle » (numero)
 
+> Dernière mise à jour : 02/12/2026 (notes nettoyées). En prod.
+
 ## Rôle
 Imprimer la liste des numéros d'épingle : feuilles A4 paysage, 3 colonnes de 20, une case par numéro
 (type | nom et variété | numéro), en série continue de 1 au plus grand numéro, suivie de cases vides numérotées
@@ -11,7 +13,7 @@ Usage : impression A4 paysage (PC), en début de saison. Accès Grist : `full`. 
 - `numero.html`, `numero.js`, `numero.css` (mêmes noms que l'ancien outil).
 - Communs : `scriptcommun.js`, `styles_communs.css`, `styles_communs_pourimpression.css` (chargé entre les deux,
   comme dans les 3 autres outils d'impression).
-- Fonctions communes utilisées : `tableEnLignes`, `pluriel`, `colonnesAbsentes`, `facteurZoom`, `effacerAuClic`.
+- Fonctions communes utilisées : `tableEnLignes`, `pluriel`, `colonnesAbsentes`, `suivreZoom`, `imprimer`.
 
 ## Données
 - Widget **lié à Varietes, sans filtre**. `grist.onRecords(charger, { includeColumns: 'normal' })` ne sert que
@@ -25,7 +27,7 @@ Usage : impression A4 paysage (PC), en début de saison. Accès Grist : `full`. 
 ## Règles de la liste
 - Gardées : `Num_epingle` non vide et > 0.
 - Doublons de numéro : la première variété (ordre des id) est gardée, les autres ignorées **sans message**
-  (un autre outil signale les doublons).
+  (Numérotation signale les doublons).
 - **Série continue** (`serieComplete`) : une case par numéro, de 1 au plus grand numéro + `NB_EMPLACEMENTS_VIDES` (10).
   Un numéro sans variété (libre au milieu, ou après le plus grand) devient un emplacement vide (`emplacementVide`) :
   seul le numéro est écrit. Exemple : 67 rempli, 68 numéro seul, 69 rempli. Aucune épingle : cases 1 à 10.
@@ -36,17 +38,19 @@ Usage : impression A4 paysage (PC), en début de saison. Accès Grist : `full`. 
 
 ## Fonctionnement
 - **En-tête collé** (masqué à l'impression) : titre, statut, bouton Imprimer, « N graines avec numéro d'épingle · P pages »,
-  avertissement de colonnes introuvables, erreur.
+  avertissement de colonnes introuvables, erreur de chargement.
 - **Colonnes introuvables** : `colonnesAbsentes(table, COLONNES_NECESSAIRES)` sur la table entière (marche même vide) ;
-  alerte rouge, aucune feuille, Imprimer grisé.
-- Imprimer grisé aussi pendant le chargement et s'il n'y a aucune épingle. Imprimer = `window.print()`.
-- Erreur de chargement : `TEXTES.echec` dans `etat.erreur`, effacée au prochain clic (`effacerAuClic`), comme le cahier.
+  alerte rouge (`entete__message`), aucune feuille, Imprimer grisé.
+- Imprimer grisé aussi pendant le chargement et s'il n'y a aucune épingle. Imprimer = `imprimer()` du commun.
+- **Erreur de chargement** : `TEXTES.erreurChargement(detail)` dans `etat.message`, affichée dans l'en-tête jusqu'au prochain
+  chargement réussi (règle du mémo ; corrigé le 28-29/11, le `catch` appelait encore `TEXTES.echec`).
 
 ## Choix techniques
-- Zones Vue : `#appEntete`, `#appPages` ; `etat` : `charge`, `nbNumeros`, `pages`, `zoom`, `colonnesManquantes`, `erreur`.
+- Zones Vue : `#appEntete`, `#appPages` ; `etat` : `charge`, `nbNumeros`, `pages`, `zoom`, `colonnesManquantes`, `message`.
 - `epinglesTriees(lignes)` → `[{ id, type, nom, variete, num }]` triées ; `emplacementVide(num)` (id `vide-N`) ;
   `serieComplete(epingles)` (Map locale numéro → épingle, non affichée) ; `enPages(liste)` → pages → colonnes → épingles (trois `v-for`).
-- Aperçu : `ResizeObserver` sur `#appPages` → `etat.zoom = facteurZoom(largeur)` ; `:style="{ '--zoom-ecran': etat.zoom }"` sur chaque `.feuille`.
+- Aperçu : après les `createApp`, `suivreZoom('appPages', zoom => { etat.zoom = zoom; })` (commun) ;
+  `:style="{ '--zoom-ecran': etat.zoom }"` sur chaque `.feuille`.
 
 ## CSS
 - Du commun d'impression : `.feuille`, `.zone-feuilles`, `.insecable` (posée dans le HTML sur `.epingle`), `@media print`.
@@ -59,6 +63,7 @@ Usage : impression A4 paysage (PC), en début de saison. Accès Grist : `full`. 
 - 25/11 : retrait de `numeroLecture` (compteur et ses tests) et de `horsGrist` / `dansGrist`, comme dans le cahier.
   Risque accepté : deux modifications très rapprochées dans Grist (rechargement ou modification suivante).
 - 26/11 : série continue de 1 au plus grand numéro ; les numéros libres gardent leur case (ajout à la main).
+- Pas de fusion avec Numérotation.
 
 ## Points de vigilance
 - **Hauteur au plus juste** : 20 × 9,2 mm + 1 px = 184 mm pour 185 mm disponibles (210 − 15 − 10).
@@ -66,11 +71,8 @@ Usage : impression A4 paysage (PC), en début de saison. Accès Grist : `full`. 
 - **Le nombre de pages dépend du plus grand numéro**, pas du nombre de variétés : une faute de frappe (1420 au lieu de 142)
   donnerait ~1 300 cases vides, une vingtaine de pages. Visible au nombre de pages de l'en-tête.
 - Un `Num_epingle` non entier (12,5) ou en texte ne correspond à aucun numéro de la série : **il n'est pas imprimé**.
-  Sans effet si les données sont propres (un autre outil contrôle les numéros).
+  Sans effet si les données sont propres (Numérotation contrôle les numéros).
 - Noms longs coupés sans signalement (`overflow: hidden`).
 
 ## Reste à faire
-- [x] Mise en prod : communs d'abord (`styles_communs_pourimpression.css`, `scriptcommun.js`), puis les 3 fichiers ;
-      URL du widget, **lier à Varietes sans filtre**, Ctrl+F5, test d'impression.
-- [x] Supprimer `main.css` quand les anciens widgets du cahier et des étiquettes seront supprimés.
-- [x] Mise en prod de la série continue : copier `numero.js` sur `main`, Ctrl+F5, test d'impression.
+Rien (02/12/2026).

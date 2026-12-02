@@ -97,8 +97,8 @@
                        id="v-base"
                        class="champ"
                        autocomplete="off"
-                       :placeholder="etat.menuOuvert === 'v-base' && libelleDe(optionsEspeces, etat.varieteBase) ? libelleDe(optionsEspeces, etat.varieteBase) : 'Chercher un modèle…'"
-                       :value="etat.menuOuvert === 'v-base' ? etat.recherches['v-base'] : libelleDe(optionsEspeces, etat.varieteBase)"
+                       :placeholder="etat.menuOuvert === 'v-base' && libelleDe(optionsVarietes, etat.varieteBase) ? libelleDe(optionsVarietes, etat.varieteBase) : 'Chercher une variété…'"
+                       :value="etat.menuOuvert === 'v-base' ? etat.recherches['v-base'] : libelleDe(optionsVarietes, etat.varieteBase)"
                        @input="saisirRecherche('v-base', $event)"
                        @focus="ouvrirRecherche('v-base')"
                        @click="ouvrirRecherche('v-base')"
@@ -106,15 +106,15 @@
                 <ul class="menu__liste"
                     v-show="etat.menuOuvert === 'v-base'"
                     @mousedown.prevent>
-                  <li v-for="o in resultatsEspece.affiches"
+                  <li v-for="o in resultatsBase.affiches"
                       :key="o.valeur"
                       class="menu__item"
                       :class="{ 'menu__item--choisi': o.valeur === etat.varieteBase }"
                       @click="choisirRecherche('v-base', etat, 'varieteBase', o.valeur)">{{ o.libelle }}</li>
-                  <li v-if="resultatsEspece.affiches.length === 0"
+                  <li v-if="resultatsBase.affiches.length === 0"
                       class="menu__item menu__item--vide">Aucun résultat</li>
-                  <li v-else-if="resultatsEspece.autres"
-                      class="menu__item menu__item--vide">… {{ resultatsEspece.autres }} autres, précise ta recherche</li>
+                  <li v-else-if="resultatsBase.autres"
+                      class="menu__item menu__item--vide">… {{ resultatsBase.autres }} autres, précise ta recherche</li>
                 </ul>
               </div>
             </div>
@@ -416,21 +416,8 @@
                     :disabled="etat.enregistrement"
                     @click="creerVariete()"> Créer la variété</button>
 
-            <div v-if="doublonsVariete.length && !etat.doublonVarieteMasque"
-                 class="encart encart--alerte encart--cote texte texte--erreur">
-              <div>⚠️ {{ doublonsVariete.length > 1 ? doublonsVariete.length + ' variétés existent déjà' : 'Une variété existe déjà' }} :
-                <span class="texte texte--erreur texte--gras"> {{ doublonsVariete[0].nom }}{{ doublonsVariete[0].variete ? ' - ' + doublonsVariete[0].variete : '' }}.</span>
-              </div>
-              <div class="ligne">
-                <button type="button"
-                        class="btn btn--enregistrer"
-                        :disabled="etat.enregistrement"
-                        @click="creerVariete(true)">Créer quand même</button>
-                <button type="button"
-                        class="btn"
-                        @click="etat.doublonVarieteMasque = true">Annuler</button>
-              </div>
-            </div>
+            <p v-if="doublonsVariete.length"
+               class="pastille pastille--info texte texte--info"> {{ doublonsVariete.length > 1 ? doublonsVariete.length + ' variétés portent déjà' : 'Une variété porte déjà' }} ce nom : <span class="texte--gras">{{ doublonsVariete[0].nom }}{{ doublonsVariete[0].variete ? ' - ' + doublonsVariete[0].variete : '' }}.</span></p>
           </div>
         </div>
       </section>

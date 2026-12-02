@@ -18,6 +18,7 @@ const etat = Vue.reactive({
   erreur: "",
   succes: "",
   message: "",
+  colonnesManquantes: [], // colonnes de Semis introuvables (renommées ou supprimées dans Grist)
   enregistrement: false,
 });
 // ===== Messages (erreurs et succès) =====
@@ -30,9 +31,17 @@ const TEXTES = {
   succes: (n) => `✓ ${n} ${pluriel(n, "ligne mise", "lignes mises")} à jour.`,
 };
 
+// Colonnes de Semis lues par l'outil : une colonne renommée dans Grist donnerait des cartes fausses, sans erreur
+const COLONNES_NECESSAIRES = [
+  "Nom", "Variete", "Annee_graine", "Plantes", "Date_p", "Ou",
+  "Nb_etiquettes", "Etiq_en_attente", "Plante_mere", "Annee_plantation_mil",
+  "Type", "Nb_godets", "Nb_graines", "Millesime", "Cloture",
+];
+
 // ===== Chargement =====
 async function chargerSemis() {
   const tab = await grist.docApi.fetchTable("Semis");
+  etat.colonnesManquantes = colonnesAbsentes(tab, COLONNES_NECESSAIRES);
   recordsParId.semis.clear();
   for (const s of tableEnLignes(tab)) {
     recordsParId.semis.set(s.id, {
@@ -247,7 +256,7 @@ Vue.createApp({
 
 Vue.createApp({
   setup() {
-    return { etat, nombreSaisies, aller };
+    return { etat, nombreSaisies, aller, pluriel };
   },
 }).mount("#appEntete");
 

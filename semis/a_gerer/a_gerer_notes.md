@@ -1,5 +1,7 @@
 # Outil « À gérer » (`a_gerer`)
 
+> Dernière mise à jour : 02/12/2026 (notes nettoyées). En prod.
+
 ## Rôle
 Widget Grist pour le suivi de saison : noter la germination des semis, noter les plantations avec leur emplacement, contrôler et ajuster les plantes mères, préparer la fin de saison. Prévu pour PC et tablette (testé sur téléphone). Lit et écrit dans les tables `Semis` et `Millesimes`.
 
@@ -7,7 +9,7 @@ Widget Grist pour le suivi de saison : noter la germination des semis, noter les
 | Fichier | Rôle |
 |---|---|
 | `a_gerer.html` | Structure et textes, 6 zones Vue (en-tête avec filtre et tri, En cours, À vérifier, À planter, À contrôler, Fin de saison) |
-| `a_gerer.css` | Styles propres à l'outil ne contient plus que lieu mort |
+| `a_gerer.css` | Styles propres à l'outil : ne contient plus que `.pastille--morte` (lieu où la plante mère est morte) |
 | `a_gerer.js` | Données, calculs, enregistrement ; messages dans le bloc `TEXTES` en haut du fichier |
 | `../../styles/styles_communs.css` | Variables, champs, cartes, boutons (nommage BEM) |
 | `../../script/scriptcommun.js` | Fonctions communes (dont `aller`, `estLigneMere`, `effacerAuClic`, `entierOuNull`, `enListeChoix`) |
@@ -58,7 +60,7 @@ Scripts en fin de `<body>`, dans cet ordre : plugin Grist, Vue (../../script/vue
 
 **Fin de saison** (volet replié en bas, bouton Afficher / Masquer) : lignes datées, hors plantes mères, qui ne sont ni dans « À vérifier » (compté avec les semis sans durée, quelle que soit la case), ni dans « À planter », ni « En attente » de germination dans Grist. Code `casFinSaison(s)` :
 - `jardin` (`Plantes` > 0, semis en pleine terre levés compris) : carte « Au jardin, à décider » avec deux boutons exclusifs, « Clôturer » et « 🪴 Devenir plante mère » (orange quand il est choisi, second clic : annule, choisir l'un annule l'autre). Sans clic, la ligne est gardée et reviendra l'an prochain.
-- `etiquettes` (`Nb_etiquettes` ou `Etiq_en_attente` > 0) : carte dans le même groupe, sans bouton, « Étiquettes en attente : passe d'abord par Achat-repro ».
+- `etiquettes` (`Nb_etiquettes` ou `Etiq_en_attente` > 0) : carte dans le même groupe, sans bouton, « Étiquettes en attente : passe d'abord par Achat-repro ». C'est là, et seulement là, qu'arrivent les lignes créées à la main pour obtenir des étiquettes (variété découverte dans un mélange, ressemis spontané…) ; après Achat-repro, elles passent dans `sans-plant` (testé le 02/12).
 - `sans-plant` (semis ratés, NG, tout perdu ou donné) : pas de carte, une ligne « N lignes sans plant au jardin » (« N sur M » avec une recherche) et un bouton « Tout clôturer » (second clic : annule). Ce groupe **suit la recherche** : « Tout clôturer » n'agit que sur les lignes qui correspondent au filtre.
 - Rappel gris : « N lignes clôturées, à supprimer dans Grist (filtre Cloture) ».
 - Dans « En cours » : une seule carte « N lignes à clôturer · 🪴 N futures plantes mères » (clic : ouvre le volet ; ✕ : tout annuler). Compte dans « Non sauvegardé (n) ».
@@ -96,7 +98,7 @@ Scripts en fin de `<body>`, dans cet ordre : plugin Grist, Vue (../../script/vue
 - Plante mère sans `Ou` : « emplacement inconnu ».
 - Plante replantée après « Morte » : recocher `Plante_mere`, vider `Statut_mere` et `Controle_mere`, renseigner `Nb_plants`.
 - Nombre de plants d'une plante mère changé à la main dans Grist : changer aussi `Semis.Plantes` de sa ligne, ou passer par Ajuster.
-- Nombre de plants baissé : les pieds déjà posés sur le plan restent (à gérer dans l'outil Plan, à sa refonte).
+- Nombre de plants baissé : les pieds déjà posés sur le plan restent (un avertissement est prévu dans le « Reste à faire » du Plan).
 - Semis en pleine terre : des plants perdus après la germination ne font pas baisser `Plantes` ; corriger `Plantes` dans Grist. Un ancien semis en pleine terre sans `Date_p` = `Date_s` est traité comme un semis en godets (passe par « À planter »).
 - Pas d'écoute des changements faits ailleurs dans Grist : recharger le widget (l'alerte « colonnes introuvables » aussi ne change qu'au rechargement).
 - Fin de saison : les vieux restes d'« À vérifier » et d'« À planter » ne vont pas dans le volet ; les sortir d'abord par NG ou Oups.
@@ -104,25 +106,18 @@ Scripts en fin de `<body>`, dans cet ordre : plugin Grist, Vue (../../script/vue
 - Sélection pour étiquettes et le Plan masquent les lignes clôturées ; Semis réalisés ne lit pas Cloture.
 
 ## À faire
-- [x] Alerte « colonnes introuvables » (faite et testée le 01/12/2026). Origine : le 28/11, la formule `Millesimes.Variete` avait sauté dans la base de test, sans aucune erreur (cartes des plantes mères avec le nom seul).
+Rien (02/12/2026).
 
 ## Historique des données
 - 27/11/2026 : anciens semis en pleine terre mis à jour à la main dans Grist (`Date_p` = `Date_s`, puis `Plantes` = `Germes` pour ceux dont les germés étaient notés), à l'aide de colonnes formules temporaires.
-
-## Classes du commun non utilisées par cet outil
-(Relevé du 21/11/2026, `styles_communs.css`, à revérifier. À ne pas supprimer sans vérifier les autres outils.)
-- Pastilles : `pastille--info`, `pastille--sousabri`, `pastille--pleineterre`, `pastille--etape`
-- Cartes : `carte--sousabri`, `carte--pleineterre`
-- Texte : `texte--titre`, `texte--plantemere`
-- Confirmation : `confirmation`, `confirmation__boite`, `confirmation__boutons`
-- Règle `[hidden]` (aucun attribut `hidden` dans le HTML)
+- 28/11/2026 : la formule `Millesimes.Variete` avait sauté dans la base de test, sans aucune erreur (cartes des plantes mères avec le nom seul). D'où l'alerte « colonnes introuvables », faite et testée le 01/12/2026.
 
 ## Test de recette
 1. Statut « À jour » ; titres et boutons du bandeau justes ; types affichés sur les cartes. Filtre tapé depuis le bas de page : les cartes sont filtrées sans remonter ; le menu de tri s'ouvre par-dessus les cartes et se ferme au clic ailleurs.
 2. Germes, NG, « En attente » : liseré orange, ligne dans « En cours » au format « avant → après ».
 3. Germés additifs : 4 en Grist + 2 saisis → 6. Carte en attente : case cochée par défaut ; décochée → « Fin de l'attente », la carte quitte À vérifier.
 4. Plus de germés que de graines : avertissement rouge, enregistré au 1er clic.
-5. `2,5` ou `abc` dans Germes, Plantés, Oups, Don ou Nombre de plants : message rouge sous le champ ; « Enregistrer tout » refuse et nomme le semis.
+5. `2,5` ou `abc` dans Germes, Plantés, Oups, Don ou Nombre de plants : message rouge sous le champ ; « Enregistrer » refuse et nomme le semis.
 6. Plantés + lieu ; lieu manquant : refus avec message. « Tout » en orange, redevient neutre si on modifie un champ.
 7. Plante mère : « Encore là », « Ajuster » (nombre et lieu : `Nb_plants` et `Semis.Plantes` suivent), « Morte » à un lieu, mort partielle avec nouveau nombre de plants, mort totale.
 8. Erreur affichée : disparaît au clic suivant. Erreur de chargement (`fetchTable("SemisX")`) : en rouge gras dans l'en-tête.
@@ -135,3 +130,4 @@ Scripts en fin de `<body>`, dans cet ordre : plugin Grist, Vue (../../script/vue
 15. Devenir plante mère : sans type de plant → refus, le volet s'ouvre ; avec 4 plants « pieds » → nouveau millésime (`Plante_mere`, `Nb_plants` 4, `Type_plant`, `Annee_plantation`, `Monjardin`, `Nb_saisons_manuel` = source + 1), nouvelle ligne Semis (`Plantes` 4, `Ou`, `Positions` recopiées), ancienne ligne clôturée et germination copiée dans le millésime du sachet ; visible dans « À contrôler » (case « Inclure… ») et à la même place sur le Plan. « Clôturer » et « Devenir plante mère » s'excluent.
 16. Plante mère ajoutée par Achat-repro sans emplacement, plantée cette année → visible dans « À contrôler » sans cocher « Inclure… », avec « emplacement inconnu » ; « Encore là » + lieu → ligne Semis créée ou complétée, la plante sort de la liste par défaut (testé le 28/11/2026).
 17. Colonnes introuvables : `Millesimes.Variete` renommée → « ⚠ Colonne introuvable : Millesimes.Variete. Rien n'est affiché ni enregistré. », listes vides, compteurs à 0 ; nom remis + rechargement → alerte partie, cartes avec la variété. Même chose côté Semis (`Positions`) ; une colonne dans chaque table → « Colonnes introuvables » avec les deux noms (testé le 01/12/2026).
+18. Conservation dépassée : semis d'un millésime avec Duree_cons_ecoulee > 1 → NG cliqué : rappel rouge sous la carte ; second clic sur NG : rappel parti ; 0 tapé : rappel revenu ; 3 tapé : pas de rappel ; NG sur un millésime encore bon : pas de rappel ; aucune alerte de colonne dans l'en-tête (testé le 02/12/2026).
