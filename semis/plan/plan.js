@@ -1,7 +1,7 @@
 // ===== Messages (erreurs, succès) =====
 const TEXTES = {
   erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
-  sauvegarde: "✅ Sauvegardé",
+  sauvegarde: "Sauvegardé",
   erreurSauvegarde: (detail) =>
     `❌ Sauvegarde impossible : ${detail}`,
 };
@@ -94,7 +94,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 234,
     h: 312,
-    fill: "#a5d6a7",
+    fill: "#a5d6a780",
     stroke: "#00796b",
     x: 300,
     y: 100,
@@ -105,7 +105,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 234,
     h: 31,
-    fill: "#a5d6a7",
+    fill: "#a5d6a780",
     stroke: "#00796b",
     x: 300,
     y: 420,
@@ -116,7 +116,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 31,
     h: 312,
-    fill: "#a5d6a7",
+    fill: "#a5d6a780",
     stroke: "#00796b",
     x: 534,
     y: 100,
@@ -127,7 +127,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 31,
     h: 312,
-    fill: "#a5d6a7",
+    fill: "#a5d6a780",
     stroke: "#00796b",
     x: 269,
     y: 100,
@@ -138,7 +138,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 234,
     h: 39,
-    fill: "#a5d6a7",
+    fill: "#a5d6a780",
     stroke: "#00796b",
     x: 300,
     y: 55,
@@ -149,7 +149,7 @@ const ZONES_DEF = [
     shape: "ellipse",
     w: 160,
     h: 80,
-    fill: "#a5d6a7",
+    fill: "#a5d6a780",
     stroke: "#00796b",
     x: 600,
     y: 200,
@@ -160,7 +160,7 @@ const ZONES_DEF = [
     shape: "circle",
     w: 80,
     h: 80,
-    fill: "#a5d6a7",
+    fill: "#a5d6a780",
     stroke: "#00796b",
     x: 600,
     y: 100,
@@ -172,7 +172,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 507,
     h: 78,
-    fill: "#fffde7",
+    fill: "#fdf8be80",
     stroke: "#fd9c00",
     x: 600,
     y: 30,
@@ -183,7 +183,7 @@ const ZONES_DEF = [
     shape: "ellipse",
     w: 150,
     h: 100,
-    fill: "#fffde7",
+    fill: "#fdf8be80",
     stroke: "#fd9c00",
     x: 660,
     y: 250,
@@ -194,7 +194,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 218,
     h: 273,
-    fill: "#fffde7",
+    fill: "#fdf8be80",
     stroke: "#fd9c00",
     x: 873,
     y: 108,
@@ -205,7 +205,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 296,
     h: 31,
-    fill: "#fffde7",
+    fill: "#fdf8be80",
     stroke: "#fd9c00",
     x: 600,
     y: 459,
@@ -216,7 +216,7 @@ const ZONES_DEF = [
     shape: "grid",
     w: 350,
     h: 273,
-    fill: "#fffde7",
+    fill: "#fdf8be80",
     stroke: "#fd9c00",
     x: 600,
     y: 500,
@@ -227,7 +227,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 195,
     h: 195,
-    fill: "#fffde7",
+    fill: "#fdf8be80",
     stroke: "#fd9c00",
     x: 900,
     y: 400,
@@ -238,7 +238,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 78,
     h: 117,
-    fill: "#fffde7",
+    fill: "#fdf8be80",
     stroke: "#fd9c00",
     x: 900,
     y: 600,
@@ -249,7 +249,7 @@ const ZONES_DEF = [
     shape: "ellipse",
     w: 200,
     h: 120,
-    fill: "#fffde7",
+    fill: "#fdf8be80",
     stroke: "#fd9c00",
     x: 1000,
     y: 600,
@@ -261,7 +261,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 125,
     h: 125,
-    fill: "#81d4fa",
+    fill: "#81d4fa80",
     stroke: "#029ef8",
     x: 1150,
     y: 100,
@@ -272,7 +272,7 @@ const ZONES_DEF = [
     shape: "trapeze",
     w: 50,
     h: 140,
-    fill: "#81d4fa",
+    fill: "#81d4fa80",
     stroke: "#029ef8",
     x: 1150,
     y: 230,
@@ -283,7 +283,7 @@ const ZONES_DEF = [
     shape: "trapeze",
     w: 160,
     h: 150,
-    fill: "#81d4fa",
+    fill: "#81d4fa80",
     stroke: "#029ef8",
     x: 1210,
     y: 230,
@@ -294,7 +294,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 117,
     h: 78,
-    fill: "#81d4fa",
+    fill: "#81d4fa80",
     stroke: "#029ef8",
     x: 1150,
     y: 385,
@@ -305,7 +305,7 @@ const ZONES_DEF = [
     shape: "trapeze",
     w: 318,
     h: 150,
-    fill: "#81d4fa",
+    fill: "#81d4fa80",
     stroke: "#029ef8",
     x: 1150,
     y: 600,
@@ -317,7 +317,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 160,
     h: 47,
-    fill: "#bcaaa4",
+    fill: "rgba(188, 170, 164, 0.5)",
     stroke: "#795548",
     x: 50,
     y: 500,
@@ -328,7 +328,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 160,
     h: 47,
-    fill: "#bcaaa4",
+    fill: "rgba(188, 170, 164, 0.5)",
     stroke: "#795548",
     x: 50,
     y: 550,
@@ -339,7 +339,7 @@ const ZONES_DEF = [
     shape: "triangle",
     w: 120,
     h: 93,
-    fill: "#bcaaa4",
+    fill: "rgba(188, 170, 164, 0.5)",
     stroke: "#795548",
     x: 50,
     y: 547,
@@ -350,7 +350,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 160,
     h: 234,
-    fill: "#bcaaa4",
+    fill: "rgba(188, 170, 164, 0.5)",
     stroke: "#795548",
     x: 50,
     y: 650,
@@ -361,7 +361,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 155,
     h: 234,
-    fill: "#bcaaa4",
+    fill: "rgba(188, 170, 164, 0.5)",
     stroke: "#795548",
     x: 215,
     y: 650,
@@ -372,7 +372,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 320,
     h: 78,
-    fill: "#bcaaa4",
+    fill: "rgba(188, 170, 164, 0.5)",
     stroke: "#795548",
     x: 50,
     y: 547,
@@ -383,7 +383,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 234,
     h: 117,
-    fill: "#bcaaa4",
+    fill: "rgba(188, 170, 164, 0.5)",
     stroke: "#795548",
     x: 1150,
     y: 470,
@@ -394,7 +394,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 273,
     h: 30,
-    fill: "#bcaaa4",
+    fill: "rgba(188, 170, 164, 0.5)",
     stroke: "#795548",
     x: 600,
     y: 490,
@@ -407,8 +407,8 @@ const ZONES_DEF = [
     shape: "circle",
     w: 120,
     h: 120,
-    fill: "#ffe082",
-    stroke: "#f57f17",
+    fill: "rgba(248, 167, 241, 0.5)",
+    stroke: "#f517e3",
     x: 100,
     y: 400,
   },
@@ -418,8 +418,8 @@ const ZONES_DEF = [
     shape: "semi-circle",
     w: 100,
     h: 70,
-    fill: "#ffe082",
-    stroke: "#f57f17",
+    fill: "rgba(248, 167, 241, 0.5)",
+    stroke: "#f517e3",
     x: 60,
     y: 465,
   },
@@ -430,7 +430,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 31,
     h: 31,
-    fill: "#ce93d8",
+    fill: "rgba(206, 147, 216, 0.5)",
     stroke: "#6a1b9a",
     x: 873,
     y: 459,
@@ -441,7 +441,7 @@ const ZONES_DEF = [
     shape: "rect",
     w: 156,
     h: 47,
-    fill: "#80deea",
+    fill: "rgba(128, 222, 234, 0.5)",
     stroke: "#00838f",
     x: 600,
     y: 800,
@@ -452,7 +452,7 @@ const ZONES_DEF = [
     shape: "circle",
     w: 60,
     h: 60,
-    fill: "#ce93d8",
+    fill: "rgba(206, 147, 216, 0.5)",
     stroke: "#6a1b9a",
     x: 1400,
     y: 200,
@@ -463,7 +463,7 @@ const ZONES_DEF = [
     shape: "ellipse",
     w: 230,
     h: 80,
-    fill: "#ce93d8",
+    fill: "rgba(206, 147, 216, 0.5)",
     stroke: "#6a1b9a",
     x: 1380,
     y: 300,
@@ -491,18 +491,18 @@ const LIEUX_CONNUS = new Set(
    fond = pastel, bord = même teinte plus foncée
    ============================================= */
 const COULEURS_TYPE = [
-  { emoji: "🌼", nom: "Fleurs", fond: "#fff59d", bord: "#f9a825" }, // jaune
-  { emoji: "🥬", nom: "Lég-feu.", fond: "#c8e6c9", bord: "#388e3c" }, // vert
-  { emoji: "🌿", nom: "Arom.Méd", fond: "#bbdefb", bord: "#1976d2" }, // bleu
-  { emoji: "🍅", nom: "Lég-fru.", fond: "#ffcdd2", bord: "#d32f2f" }, // rouge
-  { emoji: "🌾", nom: "Lég-gra.", fond: "#ffe0b2", bord: "#f57c00" }, // orange
-  { emoji: "🥕", nom: "Lég-rac.", fond: "#e1bee7", bord: "#8e24aa" }, // violet
-  { emoji: "🫐", nom: "Petits Fruits", fond: "#fdcbdd", bord: "#f80f64" }, // rose
-  { emoji: "🧅", nom: "Tub.bul.", fond: "#d7ccc8", bord: "#6d4c41" }, // marron
+  { emoji: "🌼", nom: "Fleurs", fond: "rgba(255, 245, 157, 0.5)", bord: "#f9a825" }, // jaune
+  { emoji: "🥬", nom: "Lég-feu.", fond: "rgba(200, 230, 201, 0.5)", bord: "#388e3c" }, // vert
+  { emoji: "🌿", nom: "Arom.Méd", fond: "rgba(187, 222, 251, 0.5)", bord: "#1976d2" }, // bleu
+  { emoji: "🍅", nom: "Lég-fru.", fond: "rgba(255, 205, 210, 0.5)", bord: "#d32f2f" }, // rouge
+  { emoji: "🌾", nom: "Lég-gra.", fond: "rgba(255, 224, 178, 0.5)", bord: "#f57c00" }, // orange
+  { emoji: "🥕", nom: "Lég-rac.", fond: "rgba(225, 190, 231, 0.5)", bord: "#8e24aa" }, // violet
+  { emoji: "🫐", nom: "Petits Fruits", fond: "rgba(253, 203, 221, 0.5)", bord: "#f80f64" }, // rose
+  { emoji: "🧅", nom: "Tub.bul.", fond: "rgba(215, 204, 200, 0.5)", bord: "#6d4c41" }, // marron
 ];
 
 // Pas de type, ou type inconnu : gris
-const COULEUR_DEFAUT = { fond: "#eeeeee", bord: "#9e9e9e" };
+const COULEUR_DEFAUT = { fond: "var(--blanc)", bord: "var(--gris-clair)" };
 
 /* =============================================
    SURFACE DE TRAVAIL ET FEUILLES A3 (impression, lignes de coupe)
@@ -575,6 +575,7 @@ const etat = Vue.reactive({
   tailleEtiquettes: 1, // facteur de taille commun à toutes les étiquettes (option du widget)
   modeTablette: "auto", // 'auto' | 'oui' | 'non' (option du widget)
   coupuresVisibles: false, // lignes de coupe A3 affichées
+  outilsOuverts: false, // rangée « ⋯ Plus » de la barre ouverte
   colonnesManquantes: [], // colonnes nécessaires absentes (ex. 'Semis.Positions')
   lieuxInconnus: [], // lieux des plantes affichées rattachés à aucune zone (à ajouter dans ZONE_MAP)
   zoneActive: null, // label de la zone cliquée (filtre du panneau), null = toutes

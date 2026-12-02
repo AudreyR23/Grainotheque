@@ -61,7 +61,7 @@ Zones prévues : `#appBarre`, `#appPanneau`, `#appZones`, `#appCoupures`, `#appP
 - Noms de zones dans un calque séparé, toujours horizontaux, au-dessus et alignés à gauche de la boîte englobante, avec halo blanc.
 - Modes : Vue, Éditer zones, Placer plantes, Sélection (rectangle puis déplacement de groupe). Le mode en cours = bouton orange.
 - Couleurs d'étiquettes selon le type (reconnu par l'emoji).
-- Statut : « ● Non sauvegardé » (`etat.modifie`), « Sauvegarde… », « ✅ Sauvegardé » (4 s) ; erreur de sauvegarde dans l'en-tête jusqu'au prochain clic.
+- Statut : « ● Non sauvegardé » (`etat.modifie`), « Sauvegarde… », « Sauvegardé » (4 s) ; erreur de sauvegarde dans l'en-tête jusqu'au prochain clic.
 - Mode tablette : bouton Auto / Tablette / PC, pincement à deux doigts, pose en deux touches (toucher la plante dans la liste, puis le plan), appui long pour le nombre de pieds.
 - Impression A3 paysage, 2x2 feuilles (bouton ou Ctrl+P), sans poignées ni marques de sélection ; lignes de coupe à l'écran seulement.
 
