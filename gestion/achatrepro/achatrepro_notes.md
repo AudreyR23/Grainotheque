@@ -1,6 +1,6 @@
 # Outil Achat-repro (Granothèque Grist) — version Vue
 
-Dernière mise à jour : 28 novembre 2026 (refonte du 25/11, zones Vue sans composants du 26/11, liste « À enregistrer », section Variété repliable et plantes mères sans emplacement du 28/11, voir section 8). Version concernée : **test**. La prod (poussée le 20 novembre 2026) n'a pas encore la refonte : à pousser en suivant la section 6.
+Dernière mise à jour : 2 décembre 2026 (refonte du 25/11, zones Vue sans composants du 26/11, liste « À enregistrer », section Variété repliable et plantes mères sans emplacement du 28/11, table `Especes` retirée le 02/12, voir section 8).
 Outils liés : **Étiquettes sur sachets** (contrat en section 4), **Semis réalisés** (écrit `Nb_sachets`) et **À gérer** (choisit l'emplacement des plantes mères et crée leur ligne `Semis`). Outils de référence pour le style et les conventions : **Semis réalisés** (page, section repliable, liste « À enregistrer ») et **À gérer**.
 
 ## 1. Rôle
@@ -14,7 +14,7 @@ Une page, de haut en bas :
 3. **Nouvelle variété** : section repliable, **fermée par défaut** (bouton Masquer / Afficher). Pour créer ce qui manque en amont ; la variété est créée **tout de suite** dans Grist.
 4. **Nouveau millésime** : toujours visible (ce qu'on fait le plus souvent).
 
-Il n'y a plus d'onglets (remplacés le 28/11) ni de panneau « Nouvelle espèce » (retiré le 25/11) : une nouvelle espèce se crée directement dans la table `Especes`. La variété peut partir d'une espèce existante (« modèle de base »).
+Il n'y a plus d'onglets (remplacés le 28/11), de panneau « Nouvelle espèce » (retiré le 25/11) ni de table `Especes` (retirée le 02/12) : une variété peut partir d'une **variété existante** (« Partir d'une variété »), dont on copie les champs de culture.
 
 Le formulaire Millésime sait aussi **reprendre les sachets étiquetés** (étiquettes imprimées, sachets pas encore ajoutés dans `Millesimes`).
 
@@ -34,16 +34,15 @@ Usage : PC et tablette. Pas d'impression depuis cet outil.
 
 Accès : `grist.ready({ requiredAccess: 'full' })` (nécessaire aussi pour modifier les choix d'une colonne).
 
-**Tables** (constantes en haut du JS) : `TABLE_ESPECES = 'Especes'`, `TABLE_VARIETES`, `TABLE_MILLESIMES`, `TABLE_SEMIS`. Un renommage dans Grist impose de changer la constante. `Especes` n'est plus que **lue** (modèle de base d'une variété). `Semis` n'est lue que pour les étiquettes en attente et écrite que pour les lignes d'étiquettes (`actionLigneEtiquettes`).
-
-**Lu au démarrage** : `Especes`, `Varietes`, **`Millesimes`** (pour l'alerte « existe déjà »), choix des colonnes (`lireChoixColonnes`). `Semis` et `Millesimes` sont relus quand on coche « Issu de mes étiquettes ». Les emplacements (`Semis.Ou`) ne sont plus lus (28/11).
+**Tables** (constantes en haut du JS) : `TABLE_VARIETES`, `TABLE_MILLESIMES`, `TABLE_SEMIS`. Un renommage dans Grist impose de changer la constante. `Semis` n'est lue que pour les étiquettes en attente et écrite que pour les lignes d'étiquettes (`actionLigneEtiquettes`). **La table `Especes` n'existe plus** (02/12).
+**Lu au démarrage** : `Varietes` (avec tous les champs de culture : ils servent de modèle), **`Millesimes`** (pour l'alerte « existe déjà »), choix des colonnes (`lireChoixColonnes`). `Semis` et `Millesimes` sont relus quand on coche « Issu de mes étiquettes ». Les emplacements (`Semis.Ou`) ne sont plus lus (28/11).
 
 **Structure Grist attendue** :
 
 | Table | Colonne | Remarque |
 |---|---|---|
-| `Especes`, `Varietes` | `Semis_profondeur` | **Texte** : nombre ou fourchette, sans l'unité (`1`, `1-2`, `0,5`) |
-| `Especes`, `Varietes` | `Ou_semer` | Choix multiple. Libellé du formulaire : « Où semer ». Nom du champ dans le code : `ouSemer` |
+| `Varietes` | `Semis_profondeur` | **Texte** : nombre ou fourchette, sans l'unité (`1`, `1-2`, `0,5`) |
+| `Varietes` | `Ou_semer` | Choix multiple. Libellé du formulaire : « Où semer ». Nom du champ dans le code : `ouSemer` |
 | `Varietes` | `A_reproduire` | Booléen, **colonne de données** (voir section « À reproduire ») |
 | `Millesimes` | `Nb_sachets` | **Numérique** : 1 pour un sachet, vide pour une plante mère |
 | `Millesimes` | `Nb_plants` | Numérique : nombre de plants d'une plante mère (ajustable dans `a_gerer`) |
@@ -73,7 +72,7 @@ Accès : `grist.ready({ requiredAccess: 'full' })` (nécessaire aussi pour modif
   - le curseur retourne dans « Variété ».
   (Règle du 28/11, d'après l'audit : un Nb saisons hérité n'a pas de contrôle qui le rattrape, d'où le retour systématique à `or.`.)
 - Le bouton **« ↩ Réinitialiser »** (en haut du formulaire, à droite du titre) remet tout le formulaire à zéro et relit les étiquettes en attente. Il ne touche pas à la liste.
-- **Plante mère : pas de ligne `Semis` créée ici** (depuis le 28/11). Une plante mère = une ligne `Millesimes` (écrite par cet outil) + **une seule** ligne `Semis` sans godets ni graines (`Plantes`, `Ou`, `Date_s` au 1er janvier de l'année de plantation, `Nb_etiquettes` = 0), que **À gérer** crée quand tu choisis l'emplacement (« À contrôler », « Encore là » + lieu). En attendant, la plante mère existe dans `Millesimes` et dans le Cahier (son lieu y est vide), mais elle est **absente du Plan et de Sélection pour étiquettes** (ils lisent la ligne `Semis`). À gérer l'affiche toujours dans « À contrôler » tant qu'elle n'a pas de lieu.
+- **Plante mère : pas de ligne `Semis` créée ici** (depuis le 28/11). Une plante mère = une ligne `Millesimes` (écrite par cet outil) + **une seule** ligne `Semis` sans godets ni graines (`Plantes`, `Ou`, `Date_s` au 1er janvier de l'année de plantation, `Nb_etiquettes` = 0), que **À gérer** crée quand tu choisis l'emplacement (« À contrôler », « Encore là » + lieu). En attendant, la plante mère existe dans `Millesimes` et dans le Cahier (son lieu y est vide), mais elle est **absente du Plan et de Sélection pour étiquettes** (ils lisent la ligne `Semis`). À gérer l'affiche toujours dans « À contrôler » tant qu'elle n'a pas de lieu (règle testée le 28/11).
 - `Controle_mere` et `Statut_mere` ne sont **jamais** écrits sur `Millesimes`.
 
 ### Liste « À enregistrer »
@@ -104,7 +103,7 @@ Le nouveau millésime est toujours un **sachet**. `Nb saisons` est borné entre 
 
 - **Nb saisons d'une plante mère** : compté jusqu'à l'**année du millésime saisie** (la récolte), pas jusqu'à aujourd'hui, comme l'étiquette (`saisonsPourLigne(l, anneeRef)`). Un `watch` sur `etat.millesime.annee` recalcule `Nb saisons` quand l'année est corrigée (année valide seulement, ligne avec variété choisie). Si la récolte date de l'année précédente, **corriger l'année du millésime** (elle est préremplie avec l'année en cours).
 - **Sachets réels** : prérempli avec le nombre d'étiquettes, à corriger si tu en as imprimé trop. `Don` = sachets réels − 1 (la colonne `Don` compte des **sachets**). Si sachets réels = 1, `Don` n'est pas écrit. La quantité de graines de **ton** sachet reste obligatoire.
-- **Graines à identifier** : un seul bouton, « ➕ Créer la variété » (pour créer une espèce, passer par la table `Especes`). Il **ouvre la section Variété** et descend dessus ; la note préremplit le nom (modifiable). Le bandeau de la section indique le nombre d'étiquettes (`etat.bandeaux.variete = { nb }`). Après la création, on redescend au millésime : variété présélectionnée, `or.`, sachets réels prérempli ; reste l'origine et la quantité.
+- **Graines à identifier** : un seul bouton, « ➕ Créer la variété ». Il **ouvre la section Variété** et descend dessus ; la note préremplit le nom (modifiable). Le bandeau de la section indique le nombre d'étiquettes (`etat.bandeaux.variete = { nb }`). Après la création, on redescend au millésime : variété présélectionnée, `or.`, sachets réels prérempli ; reste l'origine et la quantité.
 - **Nettoyage à l'enregistrement** : `Etiq_en_attente` est vidé ; la ligne est **supprimée** seulement si c'est une ligne de transit (ni `Date_s`, ni `Nb_graines`, ni `Nb_godets`, ni `Germes`, ni `Plantes`, et `Nb_etiquettes` ≤ 0). Le caractère « transit » est calculé **au chargement de la liste** (`chargerSemisEnAttente`, champ `transit`), sans relecture. Un vrai semis ou la ligne d'une plante mère n'est jamais supprimé. La carte garde `{ id, transit }` de sa ligne.
 - La case reste cochée après « Ajouter » et après « Enregistrer » ; la liste des lignes est relue après Enregistrer (`rafraichirEtiquettes`).
 - **Décocher la case vide le formulaire** (`viderSaisieMillesime`, appelé par le `watch` de `etat.issuEtiquettes`) : la variété, l'origine, le Nb saisons et les sachets réels préremplis par la ligne ne doivent pas partir sur le premier achat saisi ensuite. L'année et la nature sont gardées ; le curseur va dans « Variété ». Cocher la case ne vide rien.
@@ -112,7 +111,7 @@ Le nouveau millésime est toujours un **sachet**. `Nb saisons` est borné entre 
 ### Nouvelle variété
 - Section **repliable** : `etat.varieteOuverte` (faux au chargement), bouton Masquer / Afficher (largeur fixe `.reserve`), contenu dans un `<div v-show>`. Le bouton « ➕ Nouvelle variété » de l'en-tête l'ouvre et descend dessus (`ouvrirVariete()` = ouvrir + `aller('appVariete')`) ; il est orange tant qu'elle est ouverte. La saisie d'une variété à moitié remplie reste en mémoire tant que la page n'est pas rechargée.
 - **Rien d'obligatoire sauf le nom.**
-- **Première ligne** : « Modèle de base » (libellé + champ avec recherche, groupés à gauche) et « ↩ Réinitialiser » à droite, sous « Masquer ». Copie les champs de l'**espèce** choisie, pas le nom.
+- **Première ligne** : « Partir d'une variété » (libellé + champ avec recherche, groupés à gauche) et « ↩ Réinitialiser » à droite, sous « Masquer ». Le menu liste **les variétés existantes** (« Nom - Variété ») ; en choisir une copie ses champs de culture dans le formulaire (`appliquerVariete`), **pas le nom ni la description**. On tape ensuite le nouveau nom.
 - Nom + Variété, champs communs, Description. `NomVariete` = `Nom\nVariété` (ou `Nom` seul). `Num_epingle` est envoyé à `null` (vide, pas 0). Doublon sur Nom + Variété (sans casse ni accents), affiché en direct pendant la saisie, avec « Créer quand même » / « Annuler » (`creerVariete(forcer)`).
 - **Champs communs** (écrits directement dans la section) : Type, Exposition, Arrosage, Conservation, Famille ; profondeur, durée et température de germination, mois de semis sous abri / pleine terre / récolte ; nature et qualité du sol, où cultiver, **où semer** ; Infos.
 - **Contrôles des champs numériques** (messages qui restent affichés jusqu'au prochain clic) : conservation et durée de germination = entiers ; profondeur = nombre ou fourchette, `1 cm` devient `1`, les tirets longs deviennent `-`, le point devient une virgule.
@@ -125,10 +124,11 @@ Tous dans l'en-tête (comme Semis réalisés) : succès `etat.succes` (4 s, `aff
 ## 4. Choix techniques
 
 - **Quatre zones Vue** (`#appEntete`, `#appEnCours`, `#appVariete`, `#appMillesime`), **aucun composant**, comme À gérer et Semis réalisés : une seule mécanique à comprendre (choix du 26/11). Les zones partagent le même `etat`, ce qui permet l'enchaînement de l'une à l'autre. Chaque bloc est un `<section>` **dans** sa zone ; chaque zone a son propre `return` (ne mettre que ce qu'elle utilise). `aller` et `ouvrirVariete` sont dans le `return` de `#appEntete` (boutons de navigation).
-- **État** : un objet `etat` réactif. Formulaires `etat.variete`, `etat.millesime` ; fabriques `champsVides()` et `millesimeVide()` pour les réinitialiser. Listes : `especes`, `varietes`, `millesimesExistants`, `semisEnAttente`, `aEnregistrer`. Choix Grist : `choixVariete`, `choixOrigine`, `choixTypePlant`. Indicateurs : `varieteOuverte`, `charge`, `enregistrement`, `menuOuvert`, `parcoursLigne`.
+- **État** : un objet `etat` réactif. Formulaires `etat.variete`, `etat.millesime` ; fabriques `champsVides()` et `millesimeVide()` pour les réinitialiser. Listes : `varietes`, `millesimesExistants`, `semisEnAttente`, `aEnregistrer`. Choix Grist : `choixVariete`, `choixOrigine`, `choixTypePlant`. Indicateurs : `varieteOuverte`, `charge`, `enregistrement`, `menuOuvert`, `parcoursLigne`. `etat.varieteBase` = id de la variété choisie comme point de départ.
+- **Une ligne de `etat.varietes`** vient de `varieteDepuisLigne(v)` (id, nom, type et tous les champs de culture) plus `variete` et `aReproduire`. `appliquerVariete(v, formulaire)` copie ces champs dans le formulaire « Nouvelle variété ».
 - **Menus et choix écrits à la main** (fonctions en section 4 du JS) :
   - **choix unique** (Nb saisons, Type, Exposition, Arrosage, origine « autres », type de plant, ligne d'étiquettes) : `<div class="menu">` + bouton + `<ul class="menu__liste">`. `etat.menuOuvert` donne le nom du menu ouvert (un seul à la fois) ; `basculerMenu(nom)`, `choisir(objet, cle, valeur)`, `libelleDe(options, valeur)`. Un écouteur sur `document` ferme le menu au clic ailleurs ;
-  - **champ avec recherche** (variété du millésime, modèle de base, infos) : texte tapé dans `etat.recherches[nom]` ; `ouvrirRecherche`, `saisirRecherche`, `fermerRecherche`, `choisirRecherche`. Résultats par `chercher(options, saisie)` (valeurs calculées `resultatsVariete`, `resultatsEspece`) ou `lieuxFiltres` (valeur calculée `infosProposees`) ;
+  - **champ avec recherche** (variété du millésime, « partir d'une variété », infos) : texte tapé dans `etat.recherches[nom]` ; `ouvrirRecherche`, `saisirRecherche`, `fermerRecherche`, `choisirRecherche`. Résultats par `chercher(options, saisie)` (valeurs calculées `resultatsVariete` pour le millésime, `resultatsBase` pour « partir d'une variété » ; les deux lisent `optionsVarietes`) ou `lieuxFiltres` (valeur calculée `infosProposees`) ;
   - **pastilles** : `v-for` + `basculerDans(liste, valeur)` (modifie la liste sur place) ; pour les Infos (liste avec recherche), `ajouterDans(nom, liste, valeur)` ;
   - **ajout d'un choix** (origine, info) : `etat.ajout = { cible, texte, enCours }`, `ouvrirAjout(cible)`, `annulerAjout`, `validerAjout` ;
   - `sansVides(liste)` ignore les choix vides de Grist, appliqué au chargement dans `demarrer`.
@@ -175,12 +175,14 @@ Un seul Ctrl+Z dans Grist défait toute la série.
 - `a_gerer` reconnaît une ligne de plante mère avec `millesimeId > 0`, godets = 0 et graines = 0 ; il la crée lui-même (avec `Ou` et `Plantes`) et lit `Nb_plants` pour l'effectif.
 - Une ligne `Semis` sans `Date_s` ne perturbe pas `Annees_sans_test`, `Dernier_semis`, `Deja_seme_cette_annee`.
 - L'outil « Semis réalisés » écrit aussi dans `Millesimes` (case « Sachet vidé » : `Qtte_graines` et `Nb_sachets` à `null`).
+- Aucune formule ne lit plus `Especes` (vérifié le 02/12).
 
 ## 5. Pièges rencontrés
 
 - **Copier-coller** : un `return` grignoté a supprimé un contrôle ; un bloc remplacé au mauvais endroit a laissé deux champs avec le même `id` ; un `=` à la place d'un `<=` a modifié la longueur d'une liste. Après chaque modification, relire le bloc autour.
-- **Restes après une suppression** (28/11) : une ligne `afficherMessage` et deux `<p>` de l'ancien message par panneau étaient restés, inoffensifs mais morts. Après chaque retrait, Ctrl+Maj+F sur **tous** les noms retirés (0 résultat). Pour les emplacements : `lieux` ne doit laisser que `lieuxFiltres` (utilisé par les Infos).
+- **Restes après une suppression** (28/11) : une ligne `afficherMessage` et deux `<p>` de l'ancien message par panneau étaient restés, inoffensifs mais morts. Après chaque retrait, Ctrl+Maj+F sur **tous** les noms retirés (0 résultat). Pour les emplacements : `lieux` ne doit laisser que `lieuxFiltres` (utilisé par les Infos). Pour `Especes` (02/12) : Ctrl+Maj+F sur `espece` (casse ignorée) ne doit plus rien trouver dans le code.
 - **Noms recopiés de mémoire** : un remplacement proposé avec une ancienne constante (`COLONNES_CHOIX_ESPECE` au lieu de `COLONNES_CHOIX`) ne correspond à rien dans le fichier. Toujours partir du fichier réel (redéposé dans le projet).
+- **Remplacer un nom par un autre déjà déclaré** (02/12) : remplacer `optionsEspeces` par `optionsVarietes` aurait créé deux `const optionsVarietes` (« already been declared »). On supprime d'abord la déclaration en trop, puis on remplace.
 - **Classes renommées** dans le commun : vérifier les règles locales qui s'y appuient (`achatrepro.css` est chargé après le commun).
 - **Chemins et cache** : après un déplacement de dossiers, vérifier l'URL du widget dans Grist, les chemins relatifs du HTML, puis recharger de force. `KeyError 'Sachets'` venait d'une ancienne copie encore exécutée.
 - **Champ numérique et lettres** : `type="number"` renvoie une valeur vide pour `abc`, donc aucune erreur : champ texte + contrôle.
@@ -193,6 +195,7 @@ Un seul Ctrl+Z dans Grist défait toute la série.
 - **Un seul envoi** (depuis le 28/11) : tant que cet outil créait la ligne `Semis` d'une plante mère, il lui fallait l'id du millésime tout juste créé, donc deux envois, et un état à mi-chemin à gérer (liste vidée entre les deux, message « la suite a échoué »). Cette ligne est maintenant créée par À gérer : tout part ensemble, ou rien.
 - **Plante mère sans ligne `Semis`** : normal juste après l'ajout. Elle n'est ni dans le Plan ni dans Sélection pour étiquettes, et le Cahier n'a pas son lieu, tant que À gérer n'a pas posé l'emplacement. Penser à passer par « À contrôler ».
 - **Une carte garde des copies** (nom, type de la variété, `ligne: { id, transit }`) : l'affichage ne dépend pas d'une relecture. Si une variété est modifiée ailleurs entre « Ajouter » et « Enregistrer », la carte l'ignore (limite acceptée).
+- **Partir d'une variété** copie aussi ses particularités (profondeur, durée de germination, infos…) : les corriger avant de créer si la nouvelle variété diffère.
 - `ORIGINE_PRODUCTION` doit correspondre exactement à un choix de la colonne `Origine`.
 - **`Note_attente` doit être une colonne de données** (pas une formule).
 - **Renommage global** (`modele` → `espece`, `semisGpt` → `ouSemer`) : Remplacer dans les fichiers, casse respectée, dans l'ordre `MODELE`, `Modele`, `modele` ; les textes accentués (« Modèle de base ») ne bougent pas.
@@ -201,26 +204,27 @@ Un seul Ctrl+Z dans Grist défait toute la série.
 ## 6. Procédure de passage en prod (checklist)
 
 1. Sauvegarder les fichiers prod actuels de tous les outils concernés et le document de prod.
-2. Aligner la structure Grist de prod sur celle de test (section 2) : `Especes`, `Semis_profondeur` en Texte, `Ou_semer`, `Varietes.A_reproduire`, `Nb_sachets` numérique, `Nb_plants`, `Type_plant` avec ses choix, `Etiq_en_attente` et `Note_attente` en colonnes de données.
+2. Aligner la structure Grist de prod sur celle de test (section 2) : `Semis_profondeur` en Texte, `Ou_semer`, `Varietes.A_reproduire`, `Nb_sachets` numérique, `Nb_plants`, `Type_plant` avec ses choix, `Etiq_en_attente` et `Note_attente` en colonnes de données. La table `Especes` n'est plus nécessaire : la renommer `Especes_ancien` en prod **après** avoir poussé le nouveau code (l'ancien code la lit encore).
 3. Vérifier que `scriptcommun.js` (avec `enListeChoix`, `entierOuNull`, `aller`) et `styles_communs.css` (avec `.page`, `.reserve`, `.texte--info`, `.groupe` sans marge) sont à jour en prod. Commun d'abord.
 4. Pousser **À gérer d'abord** (ou en même temps) : sa règle « plante mère sans emplacement toujours dans À contrôler » est ce qui rattrape les plantes mères ajoutées ici sans ligne `Semis`. Puis copier `achatrepro.html`, `achatrepro.js` et `achatrepro.css`, **supprimer `achatrepro_textes.js`** de la prod, puis (si l'outil d'étiquettes a changé) copier aussi ses fichiers : le contrat les lie. Vérifier l'URL du widget dans Grist.
-5. Tester : une série de 3 cartes (un sachet, une plante mère, une ligne d'étiquettes avec dons) puis Enregistrer (Millesimes, **pas de ligne Semis pour la plante mère**, `A_reproduire` décoché, ligne d'étiquettes vidée ou supprimée, un seul Ctrl+Z pour tout défaire) ; la plante mère apparaît ensuite dans « À contrôler » d'À gérer sans lieu, et « Encore là » + lieu crée sa ligne `Semis` ; l'alerte « existe déjà » (année en cours, autre année, plante mère) ; ✕ qui retire une carte (la ligne d'étiquettes revient dans le menu) ; entre deux cartes d'achat, origine vide et Nb saisons à `or.` ; décocher « Issu de mes étiquettes » vide le formulaire ; la section Variété (Afficher / Masquer, « ➕ Nouvelle variété » de l'en-tête, création puis retour au millésime, doublon « Créer quand même ») ; « Issu de mes étiquettes » (ligne de transit, vrai semis, plante mère avec changement d'année, ligne sans variété) ; des saisies non numériques dans chaque champ ; l'ajout d'une origine et d'une info (puis supprimer les valeurs de test) ; chaque menu et chaque champ de recherche.
+5. Tester : une série de 3 cartes (un sachet, une plante mère, une ligne d'étiquettes avec dons) puis Enregistrer (Millesimes, **pas de ligne Semis pour la plante mère**, `A_reproduire` décoché, ligne d'étiquettes vidée ou supprimée, un seul Ctrl+Z pour tout défaire) ; la plante mère apparaît ensuite dans « À contrôler » d'À gérer sans lieu, et « Encore là » + lieu crée sa ligne `Semis` ; l'alerte « existe déjà » (année en cours, autre année, plante mère) ; ✕ qui retire une carte (la ligne d'étiquettes revient dans le menu) ; entre deux cartes d'achat, origine vide et Nb saisons à `or.` ; décocher « Issu de mes étiquettes » vide le formulaire ; la section Variété (Afficher / Masquer, « ➕ Nouvelle variété » de l'en-tête, « Partir d'une variété », création puis retour au millésime, doublon « Créer quand même ») ; « Issu de mes étiquettes » (ligne de transit, vrai semis, plante mère avec changement d'année, ligne sans variété) ; des saisies non numériques dans chaque champ ; l'ajout d'une origine et d'une info (puis supprimer les valeurs de test) ; chaque menu et chaque champ de recherche.
 6. Supprimer les lignes de test dans Grist.
 
 ## 7. Reste à faire / idées
 
 - [x] Pousser la refonte en prod (section 6), À gérer en premier.
-- [x] `Especes.Date_creaction` : faute de frappe dans le nom de la colonne (les autres tables ont `Date_creation`).
+- [x] `Especes.Date_creaction` : faute de frappe dans le nom de la colonne (sans objet depuis le retrait de la table, 02/12).
+- [ ] Supprimer définitivement `Especes_ancien` dans Grist (test) après quelques jours sans problème ; la retirer aussi de `Memo/tables grist`.
 - [ ] Doublons de plante mère : comparer sur l'**année de plantation** plutôt que l'année du millésime, si l'usage le demande.
 - [ ] Étiquette : le texte « Récolte : » est prérempli avec l'année précédente en janvier-février, sinon l'année en cours (outil étiquettes) : cohérent avec Achat-repro tant que l'année du millésime saisie est la bonne.
 - [ ] Graines à identifier : l'origine n'est jamais devinée par la ligne ; en série elle reste celle de la carte précédente (souvent `Monjardin`). Envisager `Monjardin` par défaut pour la première carte.
 - [ ] Doublon de **variété** : il garde « Créer quand même » / « Annuler » ; l'aligner sur le millésime (simple information) si ça gêne.
 - [ ] Après la création d'une variété, la section Variété reste ouverte : la refermer automatiquement si ça devient pénible.
-- [ ] Choix dupliqués entre `Especes`, `Varietes` et `Millesimes` (Famille, Infos…) : liste unique plus sûre, mais chantier Grist.
+- [ ] Choix dupliqués entre `Varietes` et `Millesimes` (Famille, Infos…) : liste unique plus sûre, mais chantier Grist. (Le doublon avec `Especes` a disparu le 02/12.)
 - [ ] Rapprochements avec le commun : `ajouterChoixColonne`, `existeDeja`, `sansVides`; menus d'Achat-repro (`etat.menuOuvert`, `etat.recherches`) et ceux d'À gérer (`ouvertOu`) à unifier si un outil est repris ; `.encart--cote`, `.pastille--choix`, `.badge`.
 - Abandonné : fusionner la quantité dans un millésime existant (deux sachets = deux lignes, le second va à la boîte à dons).
 - Abandonné : plusieurs origines par millésime (une seule, décision du 25/10/2026).
-- Abandonné : créer l'espèce automatiquement à la création d'une variété ; panneau « Nouvelle espèce » (retiré le 25/11).
+- Abandonné : créer l'espèce automatiquement à la création d'une variété ; panneau « Nouvelle espèce » (retiré le 25/11) ; table `Especes` (retirée le 02/12, remplacée par « partir d'une variété »).
 - Abandonné : alerte de doublon qui regarde aussi les cartes de la liste (« j'ai les sachets en main », 28/11, confirmé à l'audit).
 - Abandonné : retirer toute la saisie des plantes mères d'Achat-repro (les plantes mères **achetées** passent par ici) ; seul l'emplacement a été confié à À gérer. Déplacer la transformation « semis → plante mère » dans À gérer n'allégeait pas cet outil (il n'a pas de fonction équivalente) ; À gérer l'a pourtant ajoutée le 28/11 (« Devenir plante mère »).
 - Clos : décocher `A_reproduire` seulement pour certaines origines (toujours décoché).
@@ -229,11 +233,13 @@ Un seul Ctrl+Z dans Grist défait toute la série.
 - Clos : onglets, case « Enchaîner », messages par panneau, blocage au doublon de millésime (28/11).
 - Clos : Nb saisons et origine hérités d'une carte à l'autre (audit du 28/11).
 - Clos : emplacement et ligne `Semis` des plantes mères, deux envois (28/11 : confiés à À gérer, un seul envoi).
+- Clos : table `Especes` (02/12 : le modèle d'une nouvelle variété est une variété existante).
+- Clos : `especeDepuisLigne` et `appliquerEspece` renommées `varieteDepuisLigne` et `appliquerVariete` (02/12).
 
 ### Sachets de mélange
 Décidé le 25/11 : un sachet de mélange de variétés = **une variété « Espèce - Mélange »** (ex. « Tournesol - Mélange », contenu décrit dans la Description) avec un seul millésime par sachet ; les variétés contenues restent dans `Varietes` sans sachet ; à la récolte, millésime « Monjardin » sur la variété reconnue, sinon sur le mélange. La case `Millesimes.Melange` a été supprimée le 26/11 : Achat-repro ne l'utilisait pas.
 
-## 8. Refontes des 25, 26 et 28/11/2026
+## 8. Refontes des 25, 26 et 28/11 et du 02/12/2026
 
 **25/11, « sans Ferrari »** (alignement sur le mémo, étapes testées une à une) :
 1. `creerMillesime` : plus de relecture de la ligne d'étiquettes (champ `transit` calculé au chargement, `actionLigneEtiquettes`) ni d'annulation du millésime si le second envoi échoue ; `TEXTES.suiteEchouee` dit quoi vérifier (retiré le 28/11, étape 28).
@@ -269,6 +275,11 @@ Décidé le 25/11 : un sachet de mélange de variétés = **une variété « Esp
 28. Plantes mères, étape 1 : `enregistrerTout` réécrit en **un seul envoi** (millésimes, `A_reproduire`, lignes d'étiquettes) ; plus de ligne `Semis` de plante mère (c'est À gérer qui la crée) ; `ids` / `retValues` et `TEXTES.suiteEchouee` retirés.
 29. Plantes mères, étape 2 : champ « Emplacement(s) » retiré (HTML et carte « À enregistrer »), avec `etat.lieux`, `etat.recherches['m-lieux']`, `lieuxProposes`, `lieux` dans `millesimeVide` / `viderSaisieMillesime` / `ajouterALaListe` / le `watch` de `planteMere`, `TEXTES.lieuxObligatoires`, `aucunChoixLieux`, `lieuxNonCharges`, la lecture de `Semis.Ou` dans `demarrer`, et `basculerDans` / `ajouterDans` / `lieuxProposes` du `return` de `#appMillesime`.
 30. Côté À gérer, le même jour : `meresAControler(lieux)` affiche toujours les plantes mères sans emplacement connu (voir `a_gerer.md`).
+
+**02/12, la table `Especes` disparaît** (étapes testées une à une) :
+31. Le menu « Modèle de base » lit les variétés : `chargerVarietes` ajoute `...varieteDepuisLigne(v)` à chaque ligne ; le `watch` de `etat.varieteBase` cherche dans `etat.varietes` ; `optionsEspeces` supprimée, `resultatsEspece` renommée `resultatsBase` (elle lit `optionsVarietes`) ; libellés « Partir d'une variété » et « Chercher une variété… » dans le HTML.
+32. Code retiré : `TABLE_ESPECES`, `etat.especes`, `chargerEspeces` et son appel dans `demarrer`. Dans Grist, la table est renommée `Especes_ancien`.
+33. Fonctions renommées : `especeDepuisLigne` → `varieteDepuisLigne`, `appliquerEspece` → `appliquerVariete`. Plus aucun `espece` dans le code d'Achat-repro.
 
 ## 9. Si tu veux un widget plus petit
 

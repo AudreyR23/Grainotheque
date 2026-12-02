@@ -1,7 +1,7 @@
 # Outil « Numérotation » (`numerotation`)
 
-> Dernière mise à jour : 25/11/2026
-> Statut : **dev validé** (refonte « pas de Ferrari »). **Prod et test tablette à faire.**
+> Dernière mise à jour : 02/12/2026 (notes nettoyées, page décrite comme depuis le 28/11)
+> Statut : **en prod**, testé sur tablette.
 
 ## 1. Rôle
 Widget Grist pour gérer les numéros d'épingle (`Varietes.Num_epingle`) :
@@ -47,21 +47,23 @@ Prévu pour PC et tablette. Pas d'impression (la liste s'imprime avec **Numéros
 - Numéro libéré : **refaire l'épingle physique** et réimprimer la liste (Numéros d'épingle).
 
 ## 6. Fonctionnement
-**En-tête** collé : titre ; statut « Chargement… », « ● Non sauvegardé (N) » ou « ✓ À jour » ; alerte des colonnes manquantes ; message de succès (4 s) ; erreur d'enregistrement (jusqu'au prochain clic). Tous portent `entete__message`.
+Page `<main class="page">`, de haut en bas :
 
-**Anomalies** (`encart--alerte`, visible seulement s'il y en a) : consigne « À corriger dans Grist… », doublons (« N° 12 : Nom | Nom ») et numéros invalides (« Nom : valeur « 2.5 » »). Lecture seule.
+**En-tête** collé : titre ; statut « Chargement… », « ● Non sauvegardé (N) » ou « ✓ À jour » ; navigation : « En cours (n) » (orange, seulement s'il y a des cartes), « Réutilisables (n) » (seulement s'il y en a ; ouvre la section et descend dessus, `ouvrirReutilisables()` ; orange tant qu'elle est ouverte), « Attribuer » ; messages dans l'ordre du mémo (colonnes manquantes, erreur de chargement, erreur d'enregistrement jusqu'au prochain clic, succès 4 s), tous avec `entete__message`.
 
-**Numéros réutilisables (N)** : section repliable (Afficher / Masquer, repliée au départ). Variétés numérotées dont `Disponible` est faux, « N° 12 : Nom » + type, triées par numéro. Bouton **Libérer** : 1er clic, carte en attente et bouton orange (`btn--etape`) ; 2e clic, annulé. Pas de fenêtre de confirmation.
-
-**Prochain numéro à attribuer** : pastille bleue `N° 197` ou `N° 252 (nouveau)`.
-
-**Variété sans numéro** : case « Seulement les variétés disponibles » (cochée par défaut, s'appuie sur `Disponible`) ; recherche sans accents, à plusieurs mots ; liste triée par nom, 40 au plus puis « … N autres, précise ta recherche » ; un clic met l'attribution en attente, le champ est vidé et garde le focus.
-
-**À enregistrer (N)** : une carte orange par ligne, triée par numéro, avec le type et ✕ :
+**À enregistrer (N)** (en premier, `#appAttentes`) : une carte orange par ligne, triée par numéro, avec le type et ✕ :
 - « N° 12 : Nom » : attribution ;
 - « N° 12 libéré : Nom » + « Épingle à refaire, liste à réimprimer (Numéros d'épingle). »
 
 Puis le bouton « Enregistrer ». Lignes en attente perdues au rechargement : voulu.
+
+**Anomalies** (`encart encart--alerte`, visible seulement s'il y en a) : consigne « À corriger dans les tables », doublons (« N° 12 : Nom | Nom ») et numéros invalides (« Nom : valeur « 2.5 » »). Lecture seule.
+
+**Numéros réutilisables (N)** : section repliable (bouton Afficher / Masquer à droite du titre, largeur fixe par `.reserve`, repliée au départ). Variétés numérotées dont `Disponible` est faux, « N° 12 : Nom » + type, triées par numéro, en `liste-carte grille`. Bouton **Libérer** : 1er clic, carte en attente et bouton orange (`btn--etape`) ; 2e clic, annulé. Pas de fenêtre de confirmation.
+
+**Prochain numéro à attribuer** (`#appFiche`, `formulaire`) : deux `groupe` :
+- « Numéro » : pastille bleue `N° 197` ou `N° 252 (nouveau)`, dans un `<div>` (sinon elle s'étire) ;
+- « Variété sans numéro » : case « Seulement les variétés disponibles » (cochée par défaut, s'appuie sur `Disponible`) ; recherche sans accents, à plusieurs mots ; liste triée par nom, 40 au plus puis « … N autres, précise ta recherche » ; un clic met l'attribution en attente, le champ est vidé et garde le focus.
 
 ## 7. Enregistrement
 - **Un seul `applyUserActions`**, deux `BulkUpdateRecord` au plus : libérées (`Num_epingle` vide) ; numérotées (`Num_epingle` + `Lettre` vidée). Un Ctrl+Z dans Grist annule tout l'enregistrement.
@@ -71,8 +73,8 @@ Puis le bouton « Enregistrer ». Lignes en attente perdues au rechargement : vo
 
 ## 8. Choix techniques
 - **Pas de Ferrari** : retirés à la refonte du 25/11 : `sessionStorage`, relecture avant écriture, renumérotation depuis les anomalies, libération qui libérait le numéro avant l'enregistrement (avec ses recalculs après annulation), boucle de nettoyage, relecture de `Millesimes` au clic, `numeroLecture`, `horsGrist`, rappel 📌, fenêtre de confirmation, CSS local. 480 → ≈ 230 lignes.
-- **Zones Vue** : `#appEntete`, `#appAnomalies`, `#appReutilisables`, `#appFiche`, `#appAttentes`.
-- **Un seul `etat`**. Lignes en attente : `etat.attributions` et `etat.liberations` (`{ id: numéro }`) ; une variété n'est jamais dans les deux (attributions = sans numéro, libérations = numérotées).
+- **Zones Vue**, dans l'ordre de la page : `#appEntete`, `#appAttentes`, `#appAnomalies`, `#appReutilisables`, `#appFiche`.
+- **Un seul `etat`**. Lignes en attente : `etat.attributions` et `etat.liberations` (`{ id: numéro }`) ; une variété n'est jamais dans les deux (attributions = sans numéro, libérations = numérotées). Section repliable : `etat.reutilisablesOuvert`.
 - Hors de `etat` : `recordsParId` (Map), `numerosPris` (Set), `sansNumero`.
 - `recalculer()` range les variétés, remplit `doublons`, `invalides`, `reutilisables`, retire **sans message** les cartes devenues fausses après un changement dans Grist (variété numérotée ou numéro pris ailleurs ; libération dont le numéro a changé), puis appelle `recalculerSaisies()` (prochain numéro, liste, cartes).
 - Liste déroulante : `@mousedown.prevent` garde le focus ; `@click` (pas `pointerup`) évite une attribution au défilement.
@@ -95,14 +97,10 @@ Puis le bouton « Enregistrer ». Lignes en attente perdues au rechargement : vo
 - Refonte du 25/11 : un collage a supprimé la fonction `enregistrer()` (seul son titre restait) et la dernière ligne de `recalculer()` (`recalculerSaisies();`). Effet : `enregistrer is not defined`, la suite du script ne s'exécute plus. Après un remplacement de fonction, Ctrl+Maj+F sur son nom.
 
 ## 12. Classes du commun utilisées
-`entete`, `entete__message`, `statut` (+ `--non-sauvegarde`), `texte` (+ `--erreur`, `--gras`, `--succes`, `--discret`), `encart` (+ `--succes`, `--alerte`), `ligne` (+ `--entre`, `--sur-champ`), `pastille` (+ `--info`), `case` (+ `__saisie`, `__texte`), `champ`, `menu` (+ `__liste`, `__item`, `__item--vide`), `liste-carte`, `carte` (+ `--etape`, `__contenu`, `__type`, `__action`), `btn` (+ `--etape`, `--suppr`, `--enregistrer`, `--grand`).
+`page`, `entete`, `entete__message`, `statut` (+ `--non-sauvegarde`), `texte` (+ `--erreur`, `--gras`, `--succes`, `--discret`, `--titre`), `encart` (+ `--succes`, `--alerte`), `ligne` (+ `--entre`, `--pleine`, `--sur-champ`), `formulaire`, `groupe`, `reserve`, `pastille` (+ `--info`), `case` (+ `__saisie`, `__texte`), `champ`, `menu` (+ `__liste`, `__item`, `__item--vide`), `liste-carte`, `grille`, `carte` (+ `--etape`, `__contenu`, `__type`, `__action`), `btn` (+ `--etape`, `--suppr`, `--enregistrer`, `--grand`).
 
 ## 13. Reste à faire
-- [x] Mise en prod : commun d'abord s'il a changé, puis les fichiers sur `main` (sans `numerotation.css`) ; vérifier l'URL du widget, Ctrl+F5 ; créer la colonne `Disponible` dans la base de prod.
-- [x] Test au doigt sur tablette : faire défiler la liste déroulante, aucune attribution ne doit se déclencher.
-- [x] Supprimer les anciens fichiers s'ils existent encore : `../script/numerotation.js`, `../styles/numerotation.css`, ancien mémo.
-- [x] Ancien `styles_commun.css` : `.liste-choix.integree` à supprimer, arrondi des `pastille-orga` à vérifier (reliquats de l'ancienne version).
-- [x] Pas de fusion avec Numéros d'épingle (onglets Attribuer / Imprimer).
+Rien (02/12/2026). Décision : pas de fusion avec Numéros d'épingle (onglets Attribuer / Imprimer).
 
 ## 14. Test de recette
 1. Statut « Chargement… » puis « ✓ À jour » ; aucune association demandée ; le filtre de la vue ne change pas le prochain numéro.
@@ -110,13 +108,17 @@ Puis le bouton « Enregistrer ». Lignes en attente perdues au rechargement : vo
 3. Anomalies : un doublon et une valeur `2.5` apparaissent sans recharger, avec la consigne ; vidées dans Grist, elles disparaissent et la variété repasse « sans numéro ».
 4. Recherche : accents ignorés, plusieurs mots, limite de 40 ; case cochée : une variété avec `Disponible` faux n'apparaît pas.
 5. Sachet vidé dans Semis réalisés, sans recharger : la variété quitte la recherche (case cochée) et, si elle est numérotée, entre dans « Numéros réutilisables ».
-6. Attribuer 2 variétés, en retirer une (✕) : son numéro est reproposé ; statut « ● Non sauvegardé (n) ».
-7. Libérer : bouton orange, carte « N° 12 libéré », prochain numéro inchangé ; 2e clic ou ✕ : annulé.
+6. Attribuer 2 variétés, en retirer une (✕) : son numéro est reproposé ; statut « ● Non sauvegardé (n) » ; « En cours (n) » remonte aux cartes.
+7. « Réutilisables (n) » : la section s'ouvre et la page descend dessus. Libérer : bouton orange, carte « N° 12 libéré », prochain numéro inchangé ; 2e clic ou ✕ : annulé.
 8. Enregistrer une attribution et une libération : message « Enregistré : 1 variété numérotée et 1 numéro libéré. » ; dans Grist, `Lettre` vidée pour la numérotée, inchangée pour la libérée ; un seul Ctrl+Z annule tout.
 9. Après l'enregistrement : le numéro libéré est proposé ; une attribution faite aussitôt reçoit un numéro différent de ceux qui viennent d'être écrits.
 10. Numéro tapé dans Grist sur une variété en attente : sa carte disparaît.
 11. F5 avec des cartes en attente : perdues (voulu).
+12. Tablette : faire défiler la liste déroulante au doigt, aucune attribution ne doit se déclencher.
 
 ## 15. Journal
 - 22/11/2026 : migration Vue (zones, `etat`, CSS BEM), `fetchTable`, filtre « disponibles », libération, renumérotation des anomalies, `sessionStorage`.
 - 25/11/2026 : refonte « pas de Ferrari » : retrait de la relecture avant écriture, de `sessionStorage`, de la renumérotation, de la relecture de `Millesimes`, de la confirmation et du CSS local ; colonne formule `Varietes.Disponible` (règle `Epuise`) ; section « Numéros réutilisables » ; anomalies en lecture seule ; libération en attente, numéro libre après l'enregistrement ; nom par `libelle()`.
+- 28-29/11/2026 : page alignée sur les autres outils : `<main class="page">`, navigation dans l'en-tête, « À enregistrer » en premier, ordre des messages, plus de statut « Erreur de chargement », fiche en `formulaire` avec deux `groupe` (pastille dans un `<div>`), encart des anomalies sans `carte__contenu`, `.reserve` sur Afficher / Masquer, `chercher` du commun.
+- 01/12/2026 : « Réutilisables » ouvre la section en même temps qu'il descend dessus (`ouvrirReutilisables`).
+- 02/12/2026 : en prod ; anciens fichiers supprimés ; notes nettoyées.

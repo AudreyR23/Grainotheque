@@ -1,7 +1,8 @@
-# Boîte à dons (Grainothèque Grist)
+# Boîte à graines (Grainothèque Grist)
 
 > Refaite en Vue le 29/11/2026 (page publique et générateur), aux conventions des autres outils.
 > 30/11 : descriptions retirées (droits d'auteur : textes copiés de sites de semenciers) ; section « Demande reçue » ajoutée au générateur (retrait du stock).
+> 02/12 : en prod ; notes nettoyées (chemins corrigés : les fichiers s'appellent `boite_a_graines.*`).
 
 Page publique consultable par lien, sans compte Grist, pour voir les graines données et indiquer lesquelles on veut. Elle lit un fichier `dons.json` produit par un widget Grist, qui sert aussi à retirer du stock les sachets demandés.
 
@@ -16,7 +17,7 @@ Grist (Millesimes.Don)
 dons.json ──(dépôt manuel sur GitHub)──► GitHub Pages
                                             │
                                             ▼
-                             boite_a_dons.html (page publique)
+                             boite_a_graines.html (page publique)
                                             │
                        message copié ◄──────┘ (envoyé par le canal habituel)
 ```
@@ -29,10 +30,10 @@ dons.json ──(dépôt manuel sur GitHub)──► GitHub Pages
 
 | Fichier | Rôle |
 |---|---|
-| `gestion/boite_a_dons/boite_a_dons.html` / `.js` | Page publique (Vue, zones `#appEntete`, `#appListe`, `#appBarre`, `#appPanneau`) |
-| `gestion/boite_a_dons/boite_a_dons.css` | Seulement la barre fixe du bas (`.barre`) et la place laissée en bas de page. Le reste vient de `styles_communs.css`. |
-| `gestion/boite_a_dons/dons.json` | Données publiées, à côté du HTML |
-| `gestion/boite_a_dons/generateur_dons/generateur_dons.html` / `.js` / `.css` | Widget Grist (accès complet), zones `#appEntete`, `#appDemande`, `#appGenerateur`. Le CSS ne règle que la hauteur et la police de l'aperçu (`#apercu`), et le bouton voir la fiche  + et - `pastille--neutre` |
+| `gestion/boite_a_graines/boite_a_graines.html` / `.js` | Page publique (Vue, zones `#appEntete`, `#appListe`, `#appBarre`, `#appPanneau`) |
+| `gestion/boite_a_graines/boite_a_graines.css` | Seulement la barre fixe du bas (`.barre`) et la place laissée en bas de page. Le reste vient de `styles_communs.css`. |
+| `gestion/boite_a_graines/dons.json` | Données publiées, à côté du HTML |
+| `gestion/boite_a_graines/generateur_dons/generateur_dons.html` / `.js` / `.css` | Widget Grist (accès complet), zones `#appEntete`, `#appDemande`, `#appGenerateur`. Le CSS ne règle que la hauteur et la police de l'aperçu (`#apercu`), et le bouton voir la fiche  + et - `pastille--neutre` |
 
 Chemins : la page charge `../../script/scriptcommun.js` et `../../styles/styles_communs.css` ; le générateur, un niveau plus bas, `../../../…`. GitHub Pages publie tout le dépôt (vérifié le 29/11).
 
@@ -93,7 +94,7 @@ Scripts de la page : Vue, commun, outil (pas de plugin Grist). Scripts du géné
 - **Pas de photos** : les pièces jointes Grist ne sont pas accessibles sans compte.
 - **Pas de descriptions** (30/11) : elles étaient copiées de sites de semenciers. Elles restent dans Grist (privé). Les anciennes versions de `dons.json` qui les contenaient sont encore dans l'historique Git du dépôt public.
 
-## 6. Structure de `boite_a_dons.js`
+## 6. Structure de `boite_a_graines.js`
 
 | Section | Contenu |
 |---|---|
@@ -145,15 +146,15 @@ Fonctions du commun utilisées : `normaliser`, `correspondRecherche`, `numeroMoi
 ### Publier
 1. Widget générateur (prod) → **Générer** (déjà fait après un retrait), vérifier le résumé.
 2. **Télécharger dons.json**.
-3. Remplacer `gestion/boite_a_dons/dons.json` sur `main`, commit, push.
+3. Remplacer `gestion/boite_a_graines/dons.json` sur `main`, commit, push.
 4. Attendre 1 à 2 minutes, recharger la page publique (Ctrl+Maj+R).
 
 ## 9. Dev / prod
 
 - En dev, la page tourne sous Live Server (adresse différente de GitHub Pages) : le `localStorage` de dev est séparé de celui de la page publique.
 - Le widget Grist de publication pointe vers l'URL **prod** de `generateur_dons.html`, avec accès complet.
-- Le lien à partager est celui de `boite_a_dons.html`.
-- Mise en prod : commun d'abord (`basculerDans` y est depuis le 29/11, Achat-repro l'utilise aussi), puis page, générateur, et un `dons.json` régénéré **au nouveau format** (une page neuve avec un ancien `dons.json` afficherait « undefined sachets »).
+- Le lien à partager est celui de `boite_a_graines.html`.
+- Format de `dons.json` changé : d'abord le générateur (qui écrit), régénérer, puis la page (qui lit). Une page neuve avec un ancien `dons.json` afficherait « undefined sachets ».
 
 ## 10. Confidentialité et sécurité
 
@@ -161,7 +162,7 @@ Fonctions du commun utilisées : `normaliser`, `correspondRecherche`, `numeroMoi
 - Vérifier avant publication qu'aucune variété de test n'a un `Don` > 0 (« GRaines de pimthe », 29/11).
 - La page publique n'a aucun accès à Grist ; la sélection et le prénom restent dans le navigateur du visiteur.
 - Le message collé ne peut changer que `Don`, dans la limite du disponible, et seulement après vérification des cartes (Ctrl+Z possible).
-- Le vrai point sensible est commun à tous les widgets : ils ont l'accès complet au document et leur code est sur GitHub. Double authentification sur le compte GitHub ; Vue chargé depuis ../../script/vue-3.4.38.global.prod.js ; copie du document Grist de temps en temps.
+- Le vrai point sensible est commun à tous les widgets : ils ont l'accès complet au document et leur code est sur GitHub. Double authentification sur le compte GitHub ; Vue en copie locale (`../../script/vue-3.4.38.global.prod.js`) ; copie du document Grist une fois par mois (voir « Sécurité » dans le mémo).
 - Les anciennes versions de `dons.json` (avec descriptions) restent dans l'historique Git public. Les retirer demanderait de réécrire l'historique (à traiter à part si besoin).
 
 ## 11. Limites connues
@@ -174,7 +175,9 @@ Fonctions du commun utilisées : `normaliser`, `correspondRecherche`, `numeroMoi
 - Le filtre mois ne regarde que le mois choisi.
 - Aucune notification : tu ne sais qu'une demande existe que quand la personne t'écrit.
 
-## 12. Idées
+## 12. Reste à faire
+Rien (02/12/2026).
 
-- [ ] Afficher les mois en clair dans la fiche (« Juin » au lieu de « Jui ») avec `LISTE_MOIS`.
-- [ ] Ajustements de style dans `boite_a_dons.css` (police du `<textarea>`, curseur des pastilles de type…).
+### Idées (non décidées)
+- Afficher les mois en clair dans la fiche (« Juin » au lieu de « Jui ») avec `LISTE_MOIS`.
+- Ajustements de style dans `boite_a_graines.css` (police du `<textarea>`…). Le curseur « main » des pastilles de type est fait (`.pastille--choix` du commun).

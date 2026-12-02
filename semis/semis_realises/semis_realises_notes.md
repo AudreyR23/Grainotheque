@@ -1,7 +1,7 @@
 # Granothèque Grist : widget « Semis réalisés » (avec la section « À semer »)
 
-> Dernière mise à jour : 01/12/2026
-> Statut : **dev validé** (nettoyage de l'audit, « À reproduire » sur Varietes, fusion d'À semer, navigation dans l'en-tête, menus maison). **Prod à finir.**
+> Dernière mise à jour : 02/12/2026
+> Statut : **en prod** (tout est sur `main`). Rien à faire ; une idée en fin de §10.
 > Remplace aussi les notes d'**À semer** (`a_semer_notes.md`), outil fusionné ici.
 > Outils de référence pour le style et les conventions : **À gérer**, **Achat-repro**.
 
@@ -39,7 +39,7 @@
 - Colonnes de `Varietes` vérifiées au chargement : `COLONNES_VARIETES` + `colonnesAbsentes` → message rouge dans l'en-tête si l'une manque (une colonne renommée ne donne sinon aucune erreur).
 - Mois attendus dans les ChoiceList : valeurs de `LISTE_MOIS` (`Jan`, `Fév`… `Jui`, `Juil`, `Aou`… ou noms longs), lues par `numeroMois`.
 - **`Nb_saisons_manuel`** = nombre de saisons **saisi** ; **`Nb_saisons`** = formule affichée (calculée pour une plante mère, sinon recopie `Nb_saisons_manuel`). Ne pas renommer : Achat-repro écrit `Nb_saisons_manuel`, et le Cahier lit les deux (un échange des noms le fausserait sans erreur).
-- `Type_plant` n'est plus lu : une plante mère s'affiche « 🪴 Plante mère », sans son type de plant.
+- `Type_plant` n'est plus lu : une plante mère s'affiche « 🪴 Plante mère », sans son type de plant. (Vérifié le 02/12 : aucun autre outil ne lit `Type_plant` pour l'affichage ; seul À gérer lit ses choix pour « Devenir plante mère ».)
 
 ### Écrites (un seul `applyUserActions`)
 - **`Semis`** (`BulkAddRecord`) : `NomVariete`, `Millesime`, `Date_s`, **`Date_p`** (pleine terre seulement : = `Date_s`, planté le jour du semis ; sous abri : vide), `Nb_godets`, `Nb_graines`, `Ou` (`enListeChoix` ou `null`), `Germes` (= `null` explicite, sinon Grist met 0 et `Info_germination` conclut « NG »).
@@ -108,7 +108,7 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 ### Messages
 - Succès dans l'en-tête, 4 s.
 - Erreurs de saisie (`erreurFiche`, sous la fiche) et d'enregistrement (`erreur`, en-tête) : affichées jusqu'au prochain clic (`effacerAuClic`, phase de capture).
-- Les colonnes manquantes ont maintenant leur propre ligne, en premier dans l'en-tête, séparée de message
+- Les colonnes manquantes ont leur propre ligne, en premier dans l'en-tête, séparée de `message`.
 
 ## 5. Choix techniques
 
@@ -145,7 +145,9 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 - Semis en pleine terre : `Date_p` = `Date_s` (planté le jour du semis).
 - Mélange de variétés : une variété à part entière (ex. « Tournesol - Mélange »), avec ses propres millésimes. Plus de case `Melange`.
 - **Période de semis** (`fenetreDeSemis`) : mois de `Semis_sous_abris` + `Semis_pleine_terre` regroupés en une fenêtre continue contenant le mois choisi (ex. Nov → Fév, à cheval sur deux années). « Déjà semée » s'il existe un `Date_s` dans la fenêtre (début inclus, fin exclue). Dates calculées par `dateEnSecondes`.
-- **Millésime affiché sur une carte À semer** (`millesimeAUtiliser`) : non épuisé (plante mère seulement si elle a des graines) ; le plus récent daté, sinon le meilleur `Germination_affichee`, sinon aucun (carte masquée, sauf plante mère : « Pas de graines »), phrase rouge « Conservation dépassée » si Duree_cons_ecoulee > 1, stock jamais sous 0, et un stock à 0 ne rend pas le sachet épuisé
+- **Millésime affiché sur une carte À semer** (`millesimeAUtiliser`) : non épuisé (plante mère seulement si elle a des graines) ; le plus récent daté, sinon le meilleur `Germination_affichee`, sinon aucun (carte masquée, sauf plante mère : « Pas de graines »).
+- **Conservation dépassée** : phrase rouge « Conservation dépassée » sur la carte À semer (et « ⚠ conservation dépassée » dans le menu Millésime) si `Duree_cons_ecoulee` > 1.
+- **Stock** : jamais sous 0 ; un stock à 0 ne rend pas le sachet épuisé (rappel « coche Sachet vidé »).
 - Germination en % : une valeur ≤ 1 est multipliée par 100.
 
 ## 8. Pièges rencontrés
@@ -158,7 +160,7 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 - Deux variantes qui fixent la même propriété (`btn--etape` / `btn--enregistrer`) : c'est l'ordre du commun qui gagne.
 - Remplacement d'un bout de HTML : une balise de l'ancien texte peut rester (`</template>` orphelin après `libelleMillesime(m)`, 25/11). Relire la ligne entière après le collage.
 - **Fonction appelée par un bouton absente du `return` de sa zone** : le clic ne fait rien. Arrivé deux fois : `aller` (navigation de l'en-tête, il faut le `return` de `#appEntete`, pas seulement le commun) et `enregistrerTout` (bouton revenu dans `#appEnCours` sans la fonction dans son `return`, 27/11 : « on ne peut plus enregistrer »).
-- `aller` : pas de cadre, pas de défilement. D'où `#appEnCours` sans `zone-transparente`.
+- `aller` : pas de cadre, pas de défilement. D'où `#appEnCours` sans `zone-transparente` (classe supprimée du commun depuis).
 - Un `<label>` qui entoure un bouton et sa liste : un clic dans la liste est transmis au bouton, qui rouvre la liste. Le groupe est un `<div>`, seul le mot est un `<label for>`.
 - Code mort après le retrait d'une colonne (`typePlant` encore calculé alors que `Type_plant` n'était plus lu) : Ctrl+Maj+F sur le nom du champ JS **et** de la colonne.
 - Ancien JS en cache : Ctrl+F5.
@@ -171,23 +173,14 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
 - Section À semer : Sous abri / Pleine terre regroupés dans le calcul « déjà semée » ; le mois choisi regarde l'année en cours.
 - Plante mère sans graines : variété masquée de la liste normale.
 - Contrastes non traités (texte clair sur `--sousabri-moyen` / `--pleineterre-moyen`).
+- **Tri « Test »** : il trie sur `Varietes.Annees_sans_test` (années depuis le dernier semis **de la variété** ; sans semis, `Annee_germination_ref` la plus récente des millésimes), pas sur le sachet affiché.
 
 ## 10. Reste à faire
 
-- [ ] **Mise en prod** (en même temps qu'Achat-repro ; commun d'abord : `.page`, `.reserve`, `.menu--auto`, `.texte--info`, `.groupe` sans marge) :
-  - [x] `Semis.A_produire` : « effacer et transformer en formule » → `$NomVariete.A_reproduire`.
-  - [x] `Varietes.En_production` : formule `$A_reproduire`, ou suppression si rien ne la lit.
-  - [x] Formule `Info_germination` : première ligne `if rec.Jours_ecoules == "": return ""`.
-  - [x] `Graines_exterieures` supprimée.
-  - [x] `Varietes.A_semer_bientot` supprimée.
-  - [x] Widget À semer retiré de la page Grist, dossier `a_semer` retiré du dépôt et du projet.
-  - [ ] Pousser la version du 27/11 (navigation, menus maison, `meresDe`, `Date_p`).
-  - [ ] Vérifier qu'aucun autre outil ne lit `a_semer` ni `Type_plant` pour l'affichage d'une plante mère (Étiquettes, À gérer, Achat-repro : à voir dans leurs discussions).
-- [x] Tests tablette (zones tactiles, défilement des listes, clavier numérique, section repliée).
-- [x] **Tri « Test »** : il trie sur `Varietes.Annees_sans_test` (années depuis le dernier semis **de la variété**), pas sur le sachet affiché. Formule mise à jour : sans semis, elle prend l'`Annee_germination_ref` la plus récente des millésimes. [Option : lire `Millesimes.Annees_sans_test` du millésime affiché.]
-- [x] **Sachets de mélange de variétés** : une variété « … - Mélange » par mélange (décision du 25/11), lignes regroupées.
-- [x] Case `Millesimes.Melange` supprimée (26/11).
-- [x] Discussion du commun : `.groupe` sans `margin-bottom` ; `.reserve`, `.menu--auto`, `.page`, `.texte--info` passées au commun.
+Rien (02/12/2026).
+
+### Idées (non décidées)
+- Tri « Test » sur le sachet affiché : lire `Millesimes.Annees_sans_test` du millésime de la carte plutôt que celui de la variété.
 
 ## 11. Checklist de test
 
@@ -231,7 +224,8 @@ Après « Ajouter » : conservés = mode, date, godets, graines ; vidés = vari�
   - plantes mères : « 🪴 Plante mère » partout, `Type_plant` plus lu ; `meresDe(varieteId)` partagée par l'encart et la section ; `typePlant` et la Map `plants` supprimés ;
   - pleine terre : `Date_p` = `Date_s` à l'enregistrement.
 - 01/12/2026 :
-    - alerte « conservation dépassée » (Duree_cons_ecoulee > 1) sur la carte À semer et dans le menu Millésime ;
-    - stock de graines : Qtte_graines diminue des graines semées à l'enregistrement (stocksApresSemis, stockDe), affiché sur la carte.
-    - rappel ajouté « coche Sachet vidé » quand le stock tombe à 0.
-    - etat.colonnesManquantes, comme dans les autres outils.
+  - alerte « conservation dépassée » (`Duree_cons_ecoulee` > 1) sur la carte À semer et dans le menu Millésime ;
+  - stock de graines : `Qtte_graines` diminue des graines semées à l'enregistrement (`stocksApresSemis`, `stockDe`), affiché sur la carte ;
+  - rappel « coche Sachet vidé » quand le stock tombe à 0 ;
+  - `etat.colonnesManquantes`, comme dans les autres outils.
+- 02/12/2026 : `main` à jour (tout ce qui précède est en prod) ; notes nettoyées (reste à faire de la mise en prod retiré, tri « Test » déplacé dans les Limites, règles de conservation et de stock séparées au §7).

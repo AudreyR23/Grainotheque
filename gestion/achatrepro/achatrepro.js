@@ -8,7 +8,6 @@
 //   4. Utilitaires (dont menus et choix)   8. Variétés   12. Initialisation
 
 // ===== 1. Constantes =====
-const TABLE_ESPECES = "Especes"; // identifiant de la table des espèces dans Grist
 const TABLE_VARIETES = "Varietes";
 const TABLE_MILLESIMES = "Millesimes";
 const TABLE_SEMIS = "Semis";
@@ -35,7 +34,7 @@ const COLONNES_CHOIX = [
   "Ou_semer",
 ];
 const MOIS_VALEURS = LISTE_MOIS.map((m) => m.valeurs[0]); // valeurs des listes de mois dans Grist
-// Champs communs à une espèce et à une variété : mêmes noms dans le formulaire
+// Champs communs à une variété : mêmes noms dans le formulaire
 function champsVides() {
   return {
     type: "",
@@ -85,9 +84,6 @@ const etat = Vue.reactive({
   //   variete  : { nb }
   //   millesime: { type: 'variete', nom } | { type: 'graines', nom }
   bandeaux: { millesime: null, variete: null },
-
-  // Espèces
-  especes: [], // espèces existantes
 
   // Variétés
   choixVariete: Object.fromEntries(COLONNES_CHOIX.map((c) => [c, []])),
@@ -255,7 +251,7 @@ function colonnesCommunes(f) {
   };
 }
 
-function appliquerEspece(m, formulaire) {
+function appliquerVariete(m, formulaire) {
   // Copie les champs communs d'une espèce dans un formulaire (le nom n'est pas copié)
   for (const cle of Object.keys(champsVides())) {
     const v = m[cle];
@@ -396,9 +392,7 @@ const donSachets = Vue.computed(() => {
 const optionsVarietes = Vue.computed(() =>
   etat.varietes.map((v) => ({ valeur: v.id, libelle: libelle(v) })),
 );
-const optionsEspeces = Vue.computed(() =>
-  etat.especes.map((m) => ({ valeur: m.id, libelle: m.nom })),
-);
+
 const optionsNbSaisons = NB_SAISONS.map((s) => ({
   valeur: s,
   libelle: s === "or." ? TEXTES.orOriginal : s,
@@ -410,8 +404,8 @@ const resultatsVariete = Vue.computed(() =>
     (o) => o.libelle,
   ),
 );
-const resultatsEspece = Vue.computed(() =>
-  chercher(optionsEspeces.value, etat.recherches["v-base"], (o) => o.libelle),
+const resultatsBase = Vue.computed(() =>
+  chercher(optionsVarietes.value, etat.recherches["v-base"], (o) => o.libelle),
 );
 const infosProposees = Vue.computed(() =>
   lieuxFiltres(
@@ -427,8 +421,8 @@ const infosProposees = Vue.computed(() =>
 Vue.watch(
   () => etat.varieteBase,
   (id) => {
-    const m = etat.especes.find((x) => x.id === id);
-    if (m) appliquerEspece(m, etat.variete);
+    const m = etat.varietes.find((x) => x.id === id);
+    if (m) appliquerVariete(m, etat.variete);
   },
 );
 
@@ -509,7 +503,7 @@ Vue.watch(
 );
 
 // ===== 7. Lecture des données =====
-function especeDepuisLigne(m) {
+function varieteDepuisLigne(m) {
   return {
     id: m.id,
     nom: m.Nom || "",
@@ -532,21 +526,12 @@ function especeDepuisLigne(m) {
   };
 }
 
-async function chargerEspeces() {
-  const tab = await grist.docApi.fetchTable(TABLE_ESPECES);
-  etat.especes = tableEnLignes(tab)
-    .map(especeDepuisLigne)
-    .sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
-}
-
 async function chargerVarietes() {
   const tab = await grist.docApi.fetchTable(TABLE_VARIETES);
   etat.varietes = tableEnLignes(tab)
     .map((v) => ({
-      id: v.id,
-      nom: v.Nom || "",
+      ...varieteDepuisLigne(v), // id, nom, type et tous les champs de culture
       variete: v.Variete || "",
-      type: v.Type || "",
       aReproduire: !!v.A_reproduire,
     }))
     .sort((a, b) => (a.nom + a.variete).localeCompare(b.nom + b.variete, "fr"));
@@ -1143,8 +1128,8 @@ Vue.createApp({
       doublonsVariete,
       creerVariete,
       reinitialiserVariete,
-      optionsEspeces,
-      resultatsEspece,
+      optionsVarietes,
+      resultatsBase,
       ouvrirRecherche,
       saisirRecherche,
       fermerRecherche,
@@ -1171,7 +1156,6 @@ async function demarrer() {
     const [choixVariete, choixMillesime] = await Promise.all([
       lireChoixColonnes(TABLE_VARIETES, COLONNES_CHOIX),
       lireChoixColonnes(TABLE_MILLESIMES, ["Origine", "Type_plant"]),
-      chargerEspeces(),
       chargerVarietes(),
       chargerMillesimes(),
     ]);

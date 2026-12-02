@@ -1,6 +1,6 @@
 # Mémo : conventions de mes outils Grist (à ne pas réexpliquer)
 
-> Mis à jour le 01/12/2026 après l'audit (commun, styles, messages, filtres) et la refonte de la Boîte à dons. Le « pourquoi » des notions est dans `Comprendre_le_code.md`.
+> Mis à jour le 02/12/2026 : « Points ouverts » déplacés dans `reste_a_faire.md`, notes des outils nettoyées. Le « pourquoi » des notions est dans `Comprendre_le_code.md`.
 
 ## Contexte
 - Widgets Grist en HTML/CSS/JS hébergés sur GitHub (branche de dev `Vue`, branche en ligne `main`).
@@ -170,7 +170,7 @@ Dans cet ordre :
 - Cartes : `liste-carte`, `carte` (+ `--colonne`, `--etape`, `--cliquable`, `--plantemere`, `--sousabri`, `--pleineterre`, `--sousabri-pleineterre`), `carte__contenu`, `carte__type`, `carte__action`.
 - Encarts : `encart` (colonne, `gap: 4px` ; + `--succes`, `--alerte`, `--info`). Pastilles : `pastille` (+ `--lieu`, `--info`, `--categorie`, `--sousabri`, `--pleineterre`, `--plantemere`, `--etape`). Textes : `texte` (+ `--titre`, `--discret`, `--gras`, `--ici`, `--etape`, `--erreur`, `--morte`, `--succes`, `--info`, `--plantemere`, `--note`). Cases : `case`, `case__saisie`, `case__texte`. Statut : `statut`, `statut--non-sauvegarde`. Confirmation (aussi pour un panneau, Boîte à dons) : `confirmation`, `confirmation__boite`, `confirmation__boutons`.
 - Supprimées le 29/11 : `zone-transparente`, `btn--collant`, `champ--deroulant`.
-- Propre à la Boîte à dons : `barre` (barre fixe en bas, dans `boite_a_dons.css`). Le Plan a sa propre `barre` (barre d'outils en haut, dans `plan.css`) et `btn--compact` (à mettre dans le commun si un autre outil en a besoin).
+- Propre à la Boîte à dons : `barre` (barre fixe en bas, dans `boite_a_graines.css`). Le Plan a sa propre `barre` (barre d'outils en haut, dans `plan.css`) et `btn--compact` (à mettre dans le commun si un autre outil en a besoin).
 
 ## Outils d'impression
 - Lecture par `grist.onRecords(f, { includeColumns: 'normal' })` : toutes les colonnes, même masquées. L'ordre et le filtre d'impression sont ceux de la vue Grist. Garder l'alerte « colonnes manquantes » (`colonnesAbsentes(lignes[0], …)` ; par `fetchTable` : `colonnesAbsentes(table, …)`).
@@ -202,13 +202,12 @@ Dans cet ordre :
 - Messages de la console qui ne sont pas des erreurs du code : « Erreur de sécurité … file:/// » (Live Server), « accès partitionné à un cookie », messages RPC de Grist.
 - Vue du code de Grist (menu de gauche) : toutes les formules sur une page.
 - Après une série de changements, redéposer dans le projet Claude les fichiers modifiés (HTML et CSS compris).
-- Télécharger le document .grist une fois par mois, et avant chaque mise en prod
+- Télécharger le document .grist une fois par mois, et avant chaque mise en prod.
+- **Notes d'un outil** (`*_notes.md`) : « Reste à faire » = seulement le travail décidé ; « Idées (non décidées) » en fin de note ; un point fait est retiré (le journal ou l'historique Git le garde). Ce qui touche plusieurs outils, le commun ou Grist va dans `Memo/reste_a_faire.md`.
+
+## Sécurité (vérifiée le 30/11)
+- Vue en copie locale, testée le 30/11 : empreinte SHA-256 identique au paquet officiel (`b50eeefe…67b9`).
+- GitHub : double authentification ; seule application autorisée : Visual Studio Code (utilisée par VS Codium pour les `push`) ; aucune clé SSH, aucun jeton, aucune autre application ; historique public sans donnée personnelle (l'ancien dossier `data` ne contenait que des jeux de test).
 
 ## Points ouverts
-- **Plan** : refonte en Vue terminée le 01/12. Reste dans sa discussion : `prompt()` / `confirm()` à remplacer.
-- **Sécurité, pour tous les outils** : copie locale de Vue en place et testée le 30/11 (empreinte SHA-256 identique au paquet officiel : `b50eeefe…67b9`). Reste à la pousser sur `main` si ce n'est pas fait.
-- **Sécurité GitHub** : vérifiée le 30/11 (double authentification ; seule application autorisée : Visual Studio Code, utilisée par VS Codium pour les `push` ; aucune clé SSH, aucun jeton, aucune autre application ; historique public sans donnée personnelle, l'ancien dossier `data` ne contenait que des jeux de test).
-- Boîte à dons : mise en prod (commun, page, générateur, `dons.json` régénéré au nouveau format) ; ajustements de style par moi dans `boite_a_dons.css`.
-- Achat-repro : `ajouterChoixColonne`, `existeDeja`, `sansVides` pourraient rejoindre le commun si un autre outil en a besoin.
-- Achat-repro : le doublon de **variété** garde « Créer quand même » ; la section Variété reste ouverte après une création.
-- Notes des outils (`*_notes.md`) : à reprendre dans la discussion de chaque outil (Achat-repro plante mère, Devenir plante mère, Étiquettes sans confirmation, `stylecommun.md`).
+Dans `Memo/reste_a_faire.md` (commun, Grist, ce qui touche plusieurs outils, nouveaux chantiers) et dans la section « Reste à faire » / « Idées » des notes de chaque outil.

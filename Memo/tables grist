@@ -1,33 +1,4 @@
 @grist.UserTable
-class Especes:
-  Type = grist.Choice()
-  Nom = grist.Text()
-  Conservation = grist.Numeric()
-  Infos = grist.ChoiceList()
-  Semis_profondeur = grist.Text()
-  Duree_germ = grist.Numeric()
-  Temp_germ = grist.Text()
-  Semis_sous_abris = grist.ChoiceList()
-  Semis_pleine_terre = grist.ChoiceList()
-  Recolte_floraison = grist.ChoiceList()
-  Ou_cultiver = grist.ChoiceList()
-  Exposition = grist.Choice()
-  Arrosage = grist.Choice()
-  Nature_du_sol = grist.ChoiceList()
-  Qualite_du_sol = grist.ChoiceList()
-  Famille = grist.ChoiceList()
-
-  def _default_Date_modif(rec, table, value, user):
-    return NOW()
-  Date_modif = grist.DateTime('Europe/Paris')
-
-  def _default_Date_creation(rec, table, value, user):
-    return NOW()
-  Date_creation = grist.DateTime('Europe/Paris')
-  Ou_semer = grist.ChoiceList()
-
-
-@grist.UserTable
 class Millesimes:
   NomVariete = grist.Reference('Varietes')
   Origine = grist.ChoiceList()
@@ -70,13 +41,6 @@ class Millesimes:
     if rec.Plante_mere:
         return None
     return rec.Germination_semis if rec.Germination_semis is not None else rec.Germination_historique
-
-  @grist.formulaType(grist.Bool())
-  def Millesime_recent(rec, table):
-    return max((r.Millesime.year for r in Millesimes.lookupRecords(NomVariete=rec.NomVariete) if r.Millesime), default=0) == (rec.Millesime.year if rec.Millesime else -1)
-
-  def Germes(rec, table):
-    return sum(g or 0 for g in Semis.lookupRecords(NomVariete=rec.NomVariete, Millesime=rec.id).Germes)
 
   def Plantes(rec, table):
     if rec.Plante_mere:
@@ -322,11 +286,6 @@ class Varietes:
   def Variete(rec, table):
     return rec.NomVariete.split("\n")[1] if "\n" in rec.NomVariete else ""
 
-  @grist.formulaType(grist.Bool())
-  def Deja_seme_cette_annee(rec, table):
-    annee = TODAY().year
-    return any(s.Date_s and s.Date_s.year == annee for s in Semis.lookupRecords(NomVariete=rec.id))
-
   @grist.formulaType(grist.Date())
   def Dernier_semis(rec, table):
     dates = [s.Date_s for s in Semis.lookupRecords(NomVariete=rec.id) if s.Date_s]
@@ -337,9 +296,6 @@ class Varietes:
         return TODAY().year - rec.Dernier_semis.year
     refs = [m.Annee_germination_ref for m in Millesimes.lookupRecords(NomVariete=rec.id) if m.Annee_germination_ref]
     return (TODAY().year - max(refs)) if refs else "Jamais testé"
-
-  def A_donner(rec, table):
-    return any((m.Don or 0) > 0 for m in Millesimes.lookupRecords(NomVariete=rec.id))
 
   @grist.formulaType(grist.Bool())
   def Disponible(rec, table):

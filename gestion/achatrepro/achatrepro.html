@@ -97,8 +97,8 @@
                        id="v-base"
                        class="champ"
                        autocomplete="off"
-                       :placeholder="etat.menuOuvert === 'v-base' && libelleDe(optionsEspeces, etat.varieteBase) ? libelleDe(optionsEspeces, etat.varieteBase) : 'Chercher un modèle…'"
-                       :value="etat.menuOuvert === 'v-base' ? etat.recherches['v-base'] : libelleDe(optionsEspeces, etat.varieteBase)"
+                       :placeholder="etat.menuOuvert === 'v-base' && libelleDe(optionsVarietes, etat.varieteBase) ? libelleDe(optionsVarietes, etat.varieteBase) : 'Chercher une variété…'"
+                       :value="etat.menuOuvert === 'v-base' ? etat.recherches['v-base'] : libelleDe(optionsVarietes, etat.varieteBase)"
                        @input="saisirRecherche('v-base', $event)"
                        @focus="ouvrirRecherche('v-base')"
                        @click="ouvrirRecherche('v-base')"
@@ -106,15 +106,15 @@
                 <ul class="menu__liste"
                     v-show="etat.menuOuvert === 'v-base'"
                     @mousedown.prevent>
-                  <li v-for="o in resultatsEspece.affiches"
+                  <li v-for="o in resultatsBase.affiches"
                       :key="o.valeur"
                       class="menu__item"
                       :class="{ 'menu__item--choisi': o.valeur === etat.varieteBase }"
                       @click="choisirRecherche('v-base', etat, 'varieteBase', o.valeur)">{{ o.libelle }}</li>
-                  <li v-if="resultatsEspece.affiches.length === 0"
+                  <li v-if="resultatsBase.affiches.length === 0"
                       class="menu__item menu__item--vide">Aucun résultat</li>
-                  <li v-else-if="resultatsEspece.autres"
-                      class="menu__item menu__item--vide">… {{ resultatsEspece.autres }} autres, précise ta recherche</li>
+                  <li v-else-if="resultatsBase.autres"
+                      class="menu__item menu__item--vide">… {{ resultatsBase.autres }} autres, précise ta recherche</li>
                 </ul>
               </div>
             </div>

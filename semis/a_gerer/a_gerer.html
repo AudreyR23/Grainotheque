@@ -345,6 +345,8 @@
                class="texte texte--erreur texte--gras">
             ⚠ Nombre entier attendu (ex. 3), sans virgule ni lettre.
           </div>
+          <div v-if="estNG(s.id) && conservationDepassee(s)"
+               class="texte texte--erreur">⚠ Conservation dépassée : germination peut-être faible à cause de l'âge. Sachet à retirer de ta boîte ?</div>
         </li>
       </ul>
     </div>

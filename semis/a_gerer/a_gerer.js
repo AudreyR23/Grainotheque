@@ -97,7 +97,7 @@ const COLONNES_SEMIS = [
   "Type", "Variete",
 ];
 const COLONNES_MILLESIMES = [
-  "Annee_germination_ref", "Annee_plantation", "Controle_mere",
+  "Annee_germination_ref", "Annee_plantation", "Controle_mere", "Duree_cons_ecoulee",
   "Germination_historique", "Germination_semis", "Millesime", "Nb_plants",
   "Nb_saisons_manuel", "Nb_sachets", "Nom", "NomVariete", "Origine",
   "Plante_mere", "Qtte_graines", "Statut_mere", "Type", "Type_plant", "Variete",
@@ -368,6 +368,7 @@ async function chargerMillesimes() {
       germinationSemis:
         typeof m.Germination_semis === "number" ? m.Germination_semis : null,
       saisons: m.Nb_saisons_manuel || "",
+      conservationDepassee: m.Duree_cons_ecoulee > 1, // formule Grist : vide (épuisé, plante mère, sans conservation) → faux
     });
   }
 }
@@ -575,6 +576,12 @@ function semisSaisieInvalide(cles) {
 
 function estNG(idSemis) {
   return saisieDe(idSemis).germes === 0;
+}
+
+function conservationDepassee(s) {
+  // Le millésime semé a dépassé sa durée de conservation (calculé par Grist)
+  const m = recordsParId.millesimes.get(s.millesimeId);
+  return !!m && m.conservationDepassee;
 }
 
 function plantsMereInvalide(idMillesime) {
@@ -1375,6 +1382,7 @@ Vue.createApp({
       basculerNG,
       saisieInvalide,
       estNG,
+      conservationDepassee,
       valeurAttente,
       basculerAttente,
       tropDeGermes,
