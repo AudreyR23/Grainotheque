@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-01T19:40:57.768Z",
+  "genere_le": "2026-12-03T07:08:50.388Z",
   "varietes": [
     {
       "id": 1,
@@ -89,7 +89,7 @@
         "Aou",
         "Sep"
       ],
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 384,
@@ -201,7 +201,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 19,
@@ -271,7 +271,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 6
+      "sachets": 5
     },
     {
       "id": 111,
@@ -657,7 +657,7 @@
         "Oct",
         "Nov"
       ],
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 219,
@@ -1028,7 +1028,7 @@
         "Oct",
         "Nov"
       ],
-      "sachets": 4
+      "sachets": 3
     },
     {
       "id": 296,
@@ -1412,7 +1412,7 @@
         "Nov",
         "Déc"
       ],
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 318,
@@ -1811,7 +1811,7 @@
         "Aou",
         "Sep"
       ],
-      "sachets": 8
+      "sachets": 7
     },
     {
       "id": 182,
@@ -1949,7 +1949,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 345,
@@ -1993,7 +1993,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 6
+      "sachets": 5
     },
     {
       "id": 348,
@@ -2580,7 +2580,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 202,
