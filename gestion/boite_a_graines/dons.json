@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-03T07:08:50.388Z",
+  "genere_le": "2026-12-03T07:21:28.130Z",
   "varietes": [
     {
       "id": 1,
@@ -271,7 +271,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 5
+      "sachets": 4
     },
     {
       "id": 111,
@@ -1811,7 +1811,7 @@
         "Aou",
         "Sep"
       ],
-      "sachets": 7
+      "sachets": 6
     },
     {
       "id": 182,
