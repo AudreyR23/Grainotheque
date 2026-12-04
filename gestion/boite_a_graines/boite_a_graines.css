@@ -13,8 +13,3 @@
 body {
   padding-bottom: 80px;
 }
-.pastille--neutre {
-  background: var(--arriere-plan);
-  color: var(--gris-fonce);
-  border-color: var(--gris-clair);
-}

@@ -7,18 +7,20 @@
 
 ## À faire
 
-- [x] **Dépôt** : l'ancien `semis/a_gerer/a_gerer.md` (renommé `a_gerer_notes.md` le 01/12) est peut-être encore sur `main`. Le vérifier sur GitHub ; s'il y est, sur `main` : `git rm semis/a_gerer/a_gerer.md`, commit, push.
-- [x] **Grist, colonnes qu'aucun outil ne lit** : le mémo « tables grist » montre encore `Varietes.Deja_seme_cette_annee`, `Varietes.A_donner`, `Millesimes.Millesime_recent` et `Millesimes.Germes`. Si elles existent toujours : vérifier qu'aucune vue ni formule ne s'en sert (Vue du code de Grist), puis les supprimer.
-- [x] **Mémo « tables grist »** : le réexporter après ce ménage (il sert de référence pour vérifier les colonnes lues par les outils).
+- [ ] **Notes des outils** : toutes au même modèle (chantier commencé le 04/12, après le CSS). Celles de Semis réalisés (`.pile`) et d'Achat-repro (règle `:not`, libellés « Partir d'une variété », « ➕ Nouvelle variété ») ne sont plus à jour.
 
 ## Commun (discussion du commun)
 
-- [x] `normaliser` : transformer « œ » en « oe » et « æ » en « ae » (« coeur » ne trouve pas « Cœur »). Touche toutes les recherches : tester chaque outil qui cherche (À gérer, Semis réalisés, Achat-repro, Sélection, Numérotation, Boîte à dons, Plan).
-
 En attente d'un deuxième outil (règle du mémo : au commun quand deux outils s'en servent à l'identique) :
 - fonctions d'Achat-repro : `ajouterChoixColonne`, `existeDeja`, `sansVides` ;
-- classes d'Achat-repro : ``, `.badge`, `.champ--vide` ; du Plan : `.btn--compact` ; du Calendrier : `.a-revoir` ;
+- classes d'Achat-repro : `.badge`, `.champ--vide` ; du Plan : `.btn--compact` ; du Calendrier : `.a-revoir` ;
 - `.grille` sans `align-items: start` : les cartes d'une même rangée s'étirent à la hauteur de la plus grande (vu dans Sélection pour étiquettes). À changer dans le commun seulement si les autres outils le veulent aussi.
+À regarder dans le CSS (non décidé, relevé le 04/12) :
+- outils d'impression laissés hors du chantier CSS : écarts en mm, `.aide__contenu` (Étiquettes), `.a-revoir__ligne` (Calendrier) ;
+- `.barre` a trois sens selon l'outil (barre du bas de la Boîte, barre d'outils du Plan, barre de semis du Calendrier) ;
+- contour de focus : orange 1 px sur un champ, vert 2 px sur un bouton ;
+- neuf gris dont les noms ne suivent pas clair / moyen / foncé (`--gris-moyen` #777 est plus foncé que `--gris` #aaa) ;
+- opacité d'un élément désactivé : 0,6 (champ, bouton) mais 0,4 (case).
 
 ## Grist
 

@@ -1,6 +1,6 @@
 # Mémo : conventions de mes outils Grist (à ne pas réexpliquer)
 
-> Mis à jour le 02/12/2026 : « Points ouverts » déplacés dans `reste_a_faire.md`, notes des outils nettoyées. Le « pourquoi » des notions est dans `Comprendre_le_code.md`.
+> Mis à jour le 04/12/2026 : chantier CSS (classe `pile`, plus aucune marge, pastille neutre commune). Le « pourquoi » des notions est dans `Comprendre_le_code.md`.
 
 ## Contexte
 - Widgets Grist en HTML/CSS/JS hébergés sur GitHub (branche de dev `Vue`, branche en ligne `main`).
@@ -51,20 +51,20 @@ Dans cet ordre :
 4. Filtres qui valent pour **toute la page** (voir plus bas). Un filtre qui ne vaut que pour une section va dans la section.
 
 ### Corps
-- `<main class="page">` : les blocs s'empilent avec l'écart du commun. Chaque bloc est une zone avec son `id`.
-- **« À enregistrer (n) » en premier**, zone `#appEnCours` : `<section v-show="etat.aEnregistrer.length > 0">`, `<h2>À enregistrer (n)</h2>`, `liste-carte`, `carte carte--etape`, ✕ `retirerDeLaListe(id)` (`btn btn--suppr carte__action`), puis **un seul** bouton « Enregistrer » `btn btn--enregistrer btn--grand` **dans** la section.
+- `<main class="page">` : les blocs s'empilent, 12 px entre chacun. Chaque bloc est une zone avec son `id`. **Toute section est une `pile`** (`class="pile"` sur la zone, ou sur la `<section>` qui porte le `v-if` / `v-show`) : ce qu'elle contient (titre, filtres, liste, bouton) est espacé de 12 px.
+- **« À enregistrer (n) » en premier**, zone `#appEnCours` : `<section v-show="etat.aEnregistrer.length > 0" class="pile">`, `<h2>À enregistrer (n)</h2>`, `liste-carte`, `carte carte--etape`, ✕ `retirerDeLaListe(id)` (`btn btn--suppr carte__action`), puis **un seul** bouton « Enregistrer » `btn btn--enregistrer btn--grand` **dans** la section.
 - « Ajouter à la liste » ne parle pas à Grist : il contrôle la saisie, pousse un objet dans `etat.aEnregistrer` (clé `id` = `++prochainIdCarte`, copies de ce qu'il faut pour afficher la carte), vide **une partie** de la saisie (on garde ce qui sert à enchaîner : date, origine, mode…) et redonne le focus. Ce qu'une carte « prend » (ex. une ligne d'étiquettes) est retiré des choix tant que la carte existe.
 - **Section repliable** : un booléen dans l'état ; une ligne `ligne ligne--entre` avec le `<h2>` et un bouton `{{ ouvert ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span>`, puis un `<div v-show="ouvert">` autour du contenu. **Pas de case à cocher** pour replier. Un bouton de l'en-tête peut l'ouvrir et descendre dessus (ouvrir + `aller`). Plusieurs éléments repliables dans une liste (fiches de la Boîte à dons) : une liste d'ids dans l'état (`etat.fichesOuvertes`) + `basculerDans`.
 - Emojis gardés dans les titres (`🌱 Semis réalisés`, `🧹 Fin de saison`).
 - `aller` place l'élément juste sous l'en-tête collé. Si l'écran change de hauteur juste avant, l'appeler dans `Vue.nextTick`.
 
 ### Formulaire
-- Le bloc qui contient les champs porte `class="formulaire"` (colonne, `gap: 12px`).
-- **`groupe` = un libellé + son champ**, empilés (`gap: 4px`). Pas de libellé = pas de `groupe` : des cases côte à côte → `ligne` ; l'une sous l'autre → `<div>` simple.
+- Le bloc qui contient les champs est une `pile` (colonne, `gap: 12px`), comme toute section. `formulaire` n'existe plus (04/12).
+- **`groupe` = un libellé + son champ**, empilés (`gap: 4px`). Aussi : des pastilles posées sur le champ qui les ajoute (lieux choisis + recherche Où, Infos) → les deux dans un `groupe` (plus de `ligne--sur-champ`). Ni libellé ni champ = pas de `groupe` : des cases côte à côte → `ligne` ; l'une sous l'autre → `<div>` simple.
 - Libellé au-dessus d'un champ (dans un `groupe`) : `class="texte texte--titre texte--discret"`. Libellé sur la même ligne que son champ (filtres, « Nombre de plants ») : `class="texte texte--discret"`.
 - Texte d'une case à cocher : `<span class="case__texte">` ; la case : `class="case__saisie"`, le tout dans `<label class="case">`.
 - Deux champs côte à côte : `class="grille grille--champs"` (2 colonnes, écart de 12 px entre les lignes ; 1 colonne sur écran étroit). Grille ou pas : choisi outil par outil.
-- Une pastille seule dans un `groupe` (ex. « N° 12 ») : dans un `<div>`, sinon elle s'étire sur toute la largeur. Pareil pour un bouton seul dans une `carte--colonne`.
+- Une pastille ou un bouton seul dans une colonne (`groupe`, `pile`, `carte--colonne`) : dans un `<div>`, sinon il s'étire sur toute la largeur (ex. « N° 12 », « Voir la fiche »).
 - Petit champ de nombre à droite d'une carte : `champ champ--compact champ--court`.
 
 ### Filtres
@@ -90,7 +90,7 @@ Dans cet ordre :
 - Menu à largeur fixe (tri, mois) : `menu menu--auto` + copie invisible du plus long texte (`.reserve`) dans le bouton.
 - **Deux façons de retenir le menu ouvert, toutes deux acceptées** : une seule variable `etat.menuOuvert` qui contient le nom du menu (Achat-repro, avec `basculerMenu(nom)`, `choisir(objet, cle, valeur)`, `libelleDe(options, valeur)`), ou un booléen par menu (`etat.listeTriOuverte`… dans À gérer, Semis réalisés et Boîte à dons). On ne réécrit pas un outil pour passer de l'une à l'autre.
 - **Champ avec recherche** : `<input type="search">` dans un `menu`, liste calculée par `chercher(liste, saisie, texteDe)` du commun (`{ affiches, autres }`, 40 au plus) ou `lieuxFiltres` (choix multiple). Dernière ligne de la liste : « Aucun résultat » (`affiches.length === 0`) ou « … n autres, précise ta recherche » (`autres > 0`).
-- **Pastilles** (choix multiple) : `v-for` sur la liste des choix, `:class="{ 'pastille--etape': liste.includes(c) }"`, `@click="basculerDans(liste, c)"`. Choix unique (type de la Boîte à dons) : `@click="etat.type = t"`.
+- **Pastilles** (choix multiple) : `v-for` sur la liste des choix, `class="pastille pastille--choix pastille--neutre"`, `:class="{ 'pastille--etape': liste.includes(c) }"`, `@click="basculerDans(liste, c)"`. Non choisie = neutre (fond crème, bord gris), choisie = orange : `pastille--etape` est écrite après `pastille--neutre` dans le commun, elle gagne. Choix unique (type de la Boîte à dons) : `@click="etat.type = t"`.
 - **Ajout d'un choix** (Achat-repro) : `etat.ajout = { cible, texte, enCours }`, `ouvrirAjout`, `annulerAjout`, `validerAjout`.
 - Les choix vides de Grist sont ignorés **au chargement** (`sansVides(liste)`), pas dans le HTML.
 
@@ -157,19 +157,26 @@ Dans cet ordre :
 - Un seul niveau de classe (pas de `.carte .titre`) : à poids égal, c'est l'ordre dans le fichier qui décide, et le CSS de l'outil (chargé après) gagne. Une règle locale qui s'appuie sur une classe du commun se limite avec `:not(...)` (`.pastille--choix:not(.pastille--etape)`).
 - Variante qui doit changer l'apparence d'un enfant (contour d'une forme SVG, taille des éléments d'une liste) : la variante change des **variables CSS**, l'enfant les lit (`.zone--selection { --bord-selection: … }` ; `.zone__forme { stroke: var(--bord-selection, var(--bord)); }`). Couleurs propres à chaque élément : `:style="{ '--fond': …, '--bord': … }"`. Remettre une variable à `initial` la vide : la valeur de secours reprend (impression du Plan).
 - Cases à cocher : `case__saisie` sur chaque `<input type="checkbox">` (jamais un sélecteur sur la balise `input`).
-- Les classes de mise en page n'ont pas d'espacement externe : l'espacement vient de `gap` sur le parent (`page`, `formulaire`, `groupe`, `ligne`, `grille--champs`, `encart`, `carte__contenu`). Plus d'exception locale (`.groupe { margin }` d'Achat-repro retiré).
+- **Aucune marge** (depuis le 04/12, commun compris : `h2`, `h3`, `p`, `.carte`, `.encart` sont à `margin: 0`) : l'espacement vient toujours du `gap` du parent. Échelle :
+  - **4 px** dans un `groupe`, une `case`, un `encart`, et entre le libellé et le menu d'un filtre ;
+  - **6 px** entre les cartes (`liste-carte`) et dans une carte (`carte`, `carte__contenu`) ;
+  - **8 px** entre les éléments d'une `ligne` ;
+  - **12 px** entre les blocs (`page`, `pile`, `grille`, `grille--champs`) ;
+  - 16 px entre les filtres.
+  Un écart hors de cette échelle se discute avant d'être écrit. Hors échelle : les outils d'impression (mesures en mm) et le Plan.
 - Une classe va dans le commun si au moins deux outils l'utilisent à l'identique ; une règle qui cite un id reste dans l'outil.
 - Avant de créer une variante, chercher dans le commun si elle existe, et n'ajouter que ce qui diffère.
 - Dans `carte__contenu` (colonne), deux éléments à garder sur une même ligne (nom + type) se regroupent dans un `<div>`.
 - Une règle CSS invalide casse la suivante (point en trop, commentaire sans `*/`).
 
 ### Classes du commun à connaître
-- Mise en page : `page`, `entete`, `entete__message`, `entete__filtres`, `filtres`, `filtres__groupe`, `ligne` (+ `--entre`, `--pleine`, `--sur-champ`), `grille` (+ `--champs`), `formulaire`, `groupe`, `reserve`, `menu--auto`.
-- Champs : `champ` (+ `--flexible`, `--bouton`, `--compact`, `--court`) ; `.champ:disabled` grisé.
+- Mise en page : `page`, `pile`, `entete`, `entete__message`, `entete__filtres`, `filtres`, `filtres__groupe`, `ligne` (+ `--entre`, `--pleine`), `grille` (+ `--champs`), `groupe`, `reserve`, `menu--auto`.
+- Champs : `champ` (+ `--flexible`, `--bouton`, `--compact`, `--court`) ; `.champ:disabled` grisé. `.champ` et `.pastille` prennent la police de la page (`font: inherit`) : un `<textarea>` ou un `<button class="pastille">` n'a plus besoin de règle locale. `.pastille:disabled` grisé aussi (bouton + de la Boîte).
 - Boutons : `btn` (+ `--grand`, `--etape`, `--enregistrer`, `--suppr`). `.btn` a `line-height: 1.2` (emojis).
 - Cartes : `liste-carte`, `carte` (+ `--colonne`, `--etape`, `--cliquable`, `--plantemere`, `--sousabri`, `--pleineterre`, `--sousabri-pleineterre`), `carte__contenu`, `carte__type`, `carte__action`.
-- Encarts : `encart` (colonne, `gap: 4px` ; + `--succes`, `--alerte`, `--info`). Pastilles : `pastille` (+ `--lieu`, `--info`, `--categorie`, `--sousabri`, `--pleineterre`, `--plantemere`, `--etape`). Textes : `texte` (+ `--titre`, `--discret`, `--gras`, `--ici`, `--etape`, `--erreur`, `--morte`, `--succes`, `--info`, `--plantemere`, `--note`). Cases : `case`, `case__saisie`, `case__texte`. Statut : `statut`, `statut--non-sauvegarde`. Confirmation (aussi pour un panneau, Boîte à dons) : `confirmation`, `confirmation__boite`, `confirmation__boutons`.
+- Encarts : `encart` (colonne, `gap: 4px` ; + `--succes`, `--alerte`, `--info`). Pastilles : `pastille` (+ `--neutre`, `--choix`, `--lieu`, `--info`, `--categorie`, `--sousabri`, `--pleineterre`, `--plantemere`, `--etape`). Textes : `texte` (+ `--titre`, `--discret`, `--gras`, `--ici`, `--etape`, `--erreur`, `--morte`, `--succes`, `--info`, `--plantemere`, `--note`). Cases : `case`, `case__saisie`, `case__texte`. Statut : `statut`, `statut--non-sauvegarde`. Confirmation (aussi pour un panneau, Boîte à dons) : `confirmation`, `confirmation__boite`, `confirmation__boutons`.
 - Supprimées le 29/11 : `zone-transparente`, `btn--collant`, `champ--deroulant`.
+- Supprimées le 04/12 : `formulaire` (→ `pile`), `ligne--sur-champ` (→ `groupe`) ; dans les outils, passées au commun : `.pile` (Semis réalisés), `.pastille--choix:not(.pastille--etape)` (Achat-repro), `.pastille--neutre` et `#texteMessage` (Boîte à dons).
 - Propre à la Boîte à dons : `barre` (barre fixe en bas, dans `boite_a_graines.css`). Le Plan a sa propre `barre` (barre d'outils en haut, dans `plan.css`) et `btn--compact` (à mettre dans le commun si un autre outil en a besoin).
 
 ## Outils d'impression

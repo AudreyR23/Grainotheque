@@ -288,6 +288,12 @@ p {
   font-size: 0.85rem;
   border-color: var(--gris-clair);
 }
+/* Pastille neutre : non choisie, ou bouton discret (fiche, − et +) */
+.pastille--neutre {
+  background: var(--arriere-plan);
+  border-color: var(--gris);
+  color: var(--gris-fonce);
+}
 .pastille--lieu {
   background: var(--ici-clair);
   border-color: var(--ici-moyen);
@@ -319,11 +325,16 @@ p {
 .pastille--etape {
   background: var(--orange-clair);
   border-color: var(--orange-moyen);
+  color: var(--label);
 }
 /* ===== Pastille cochable (choix multiple) ===== */
 .pastille--choix {
   cursor: pointer;
   user-select: none;
+}
+.pastille:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 /* ===== Carte ===== */
 /* Liste de cartes : 6 px entre les cartes (une colonne ; .grille en ajoute une seconde) */

@@ -267,13 +267,18 @@ for (const b of lignesGermes) {
 
 ### Ranger les éléments : flex et grille
 
-- [ ] **`display: flex`** met les enfants côte à côte (`ligne`) ; avec `flex-direction: column`, en colonne l'un sous l'autre (`groupe`, `formulaire`, `page`).
+- [ ] **`display: flex`** met les enfants côte à côte (`ligne`) ; avec `flex-direction: column`, en colonne l'un sous l'autre (`groupe`, `pile`, `page`).
 - [ ] **`gap`** = l'écart entre les enfants, posé sur le **parent**. C'est pourquoi mes classes de mise en page n'ont pas de marge.
+- [ ] 🆕 **Une marge s'ajoute au `gap`** : un titre avec `margin: 4px` dans une `pile` (gap 12) est à 16 px du bloc suivant. D'où, depuis le 04/12, `margin: 0` sur `h2`, `h3`, `p`, `.carte` et `.encart` : un seul réglage, le `gap` du parent.
+- [ ] 🆕 **Le navigateur donne des marges d'office** : un `<p>` a environ une ligne de marge au-dessus et en dessous, un `<h2>` aussi. On ne les voit pas dans le code, mais à l'écran : le commun les remet à 0.
+- [ ] 🆕 **Deux marges verticales voisines se fondent, sauf dans une grille ou une colonne flex** : deux cartes à `margin: 6px 0` étaient à 6 px l'une de l'autre dans une liste simple, mais à 12 px dans une `grille`. C'était l'écart irrégulier entre À gérer et Semis réalisés.
+- [ ] 🆕 **`gap` est un raccourci de `row-gap` + `column-gap`** : écrit dans une règle plus bas dans le fichier, il efface le `column-gap` d'une règle plus haut. D'où `row-gap: 6px` (et pas `gap`) dans `.liste-carte`, qui vient après `.grille`.
+- [ ] 🆕 **Une grille sans colonnes déclarées n'a qu'une colonne** : `.liste-carte` est une grille d'une colonne (cartes l'une sous l'autre, 6 px entre elles) ; `grille` lui donne une seconde colonne.
 - [ ] 🆕 🔁 **Dans une colonne flex, chaque enfant s'étire sur toute la largeur.** C'est pourquoi la pastille « N° 12 » prenait toute la largeur dans un `groupe`. Solution : la mettre dans un simple `<div>`. C'est le `div` qui s'étire, la pastille garde sa taille. (Dans une `ligne`, au contraire, chaque enfant garde sa largeur.) 📦 Même chose pour le bouton « Voir la fiche » dans une `carte--colonne`.
 - [ ] **`flex: none`** : l'élément ne se compresse pas (la ✕ garde sa taille). `flex: 1` : il prend la place restante (`champ--flexible`).
 - [ ] **`inline-block`** : un bloc aussi large que son contenu.
 - [ ] 🆕 🔁 **La grille a deux écarts** : `column-gap` (entre les colonnes) et `row-gap` (entre les lignes). `.grille` n'a que le premier ; `.grille--champs` ajoute le second (12 px). Les `groupe` à l'intérieur n'y peuvent rien : c'est la grille, leur parent, qui décide de l'écart.
-- [ ] 🆕 **`groupe`, `ligne` ou `div` simple ?** `groupe` = **un libellé + son champ**, empilés. Sans libellé, ce n'est pas un `groupe`. Des cases à mettre côte à côte → `ligne`. L'une sous l'autre → un `<div>` sans classe (ou un `groupe` si tu préfères leur écart de 4 px : c'est du rangement, pas un bug).
+- [ ] 🆕 **`pile`, `groupe`, `ligne` ou `div` simple ?** `pile` = les blocs d'une section (12 px). `groupe` = ce qui va ensemble : un libellé + son champ, ou des pastilles + le champ qui les ajoute (4 px). Des cases côte à côte → `ligne`. L'une sous l'autre, sans écart voulu → un `<div>` sans classe.
 - [ ] **`position: absolute` a besoin d'un repère** : la liste d'un menu se cale sur `.menu` parce qu'il est en `position: relative`.
 - [ ] **`position: sticky; top: 0`** : l'en-tête reste collé en haut pendant le défilement.
 - [ ] 🆕 📦 **`position: fixed`** : collé à l'**écran**, même quand on fait défiler (`bottom: 0` = en bas). Il passe par-dessus la page : on ajoute un `padding-bottom` au `body` pour que la dernière carte ne soit pas cachée (barre de la Boîte à dons). Le panneau `confirmation` utilise le même principe (`inset: 0` = tout l'écran).

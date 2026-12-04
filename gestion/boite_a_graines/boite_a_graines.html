@@ -58,12 +58,12 @@
             </ul>
           </div>
         </div>
-        <span class="pastille pastille--choix"
+        <span class="pastille pastille--choix pastille--neutre"
               :class="{ 'pastille--etape': etat.type === '' }"
               @click="etat.type = ''">Tous ({{ etat.nbTotal }})</span>
         <span v-for="t in etat.types"
               :key="t.type"
-              class="pastille pastille--choix"
+              class="pastille pastille--choix pastille--neutre"
               :class="{ 'pastille--etape': etat.type === t.type }"
               @click="etat.type = t.type">{{ t.type }} ({{ t.nb }})</span>
       </div>

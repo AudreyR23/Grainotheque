@@ -229,7 +229,7 @@
             <div class="ligne">
               <span v-for="c in etat.choixVariete.Famille"
                     :key="c"
-                    class="pastille pastille--choix"
+                    class="pastille pastille--choix pastille--neutre"
                     :class="{ 'pastille--etape': etat.variete.famille.includes(c) }"
                     @click="basculerDans(etat.variete.famille, c)">{{ c }}</span>
             </div>
@@ -277,7 +277,7 @@
             <div class="ligne">
               <span v-for="c in MOIS_VALEURS"
                     :key="c"
-                    class="pastille pastille--choix"
+                    class="pastille pastille--choix pastille--neutre"
                     :class="{ 'pastille--etape': etat.variete.abri.includes(c) }"
                     @click="basculerDans(etat.variete.abri, c)">{{ c }}</span>
             </div>
@@ -287,7 +287,7 @@
             <div class="ligne">
               <span v-for="c in MOIS_VALEURS"
                     :key="c"
-                    class="pastille pastille--choix"
+                    class="pastille pastille--choix pastille--neutre"
                     :class="{ 'pastille--etape': etat.variete.terre.includes(c) }"
                     @click="basculerDans(etat.variete.terre, c)">{{ c }}</span>
             </div>
@@ -297,7 +297,7 @@
             <div class="ligne">
               <span v-for="c in MOIS_VALEURS"
                     :key="c"
-                    class="pastille pastille--choix"
+                    class="pastille pastille--choix pastille--neutre"
                     :class="{ 'pastille--etape': etat.variete.recolte.includes(c) }"
                     @click="basculerDans(etat.variete.recolte, c)">{{ c }}</span>
             </div>
@@ -309,7 +309,7 @@
             <div class="ligne">
               <span v-for="c in etat.choixVariete.Nature_du_sol"
                     :key="c"
-                    class="pastille pastille--choix"
+                    class="pastille pastille--choix pastille--neutre"
                     :class="{ 'pastille--etape': etat.variete.natureSol.includes(c) }"
                     @click="basculerDans(etat.variete.natureSol, c)">{{ c }}</span>
             </div>
@@ -319,7 +319,7 @@
             <div class="ligne">
               <span v-for="c in etat.choixVariete.Qualite_du_sol"
                     :key="c"
-                    class="pastille pastille--choix"
+                    class="pastille pastille--choix pastille--neutre"
                     :class="{ 'pastille--etape': etat.variete.qualiteSol.includes(c) }"
                     @click="basculerDans(etat.variete.qualiteSol, c)">{{ c }}</span>
             </div>
@@ -330,7 +330,7 @@
               <div class="ligne">
                 <span v-for="c in etat.choixVariete.Ou_cultiver"
                       :key="c"
-                      class="pastille pastille--choix"
+                      class="pastille pastille--choix pastille--neutre"
                       :class="{ 'pastille--etape': etat.variete.ouCultiver.includes(c) }"
                       @click="basculerDans(etat.variete.ouCultiver, c)">{{ c }}</span>
               </div>
@@ -340,7 +340,7 @@
               <div class="ligne">
                 <span v-for="c in etat.choixVariete.Ou_semer"
                       :key="c"
-                      class="pastille pastille--choix"
+                      class="pastille pastille--choix pastille--neutre"
                       :class="{ 'pastille--etape': etat.variete.ouSemer.includes(c) }"
                       @click="basculerDans(etat.variete.ouSemer, c)">{{ c }}</span>
               </div>
@@ -562,10 +562,10 @@
           <div class="ligne">
             <span v-for="o in origineFavorites"
                   :key="o"
-                  class="pastille pastille--choix"
+                  class="pastille pastille--choix pastille--neutre"
                   :class="{ 'pastille--etape': etat.millesime.origine === o }"
                   @click="choisir(etat.millesime, 'origine', etat.millesime.origine === o ? '' : o)">{{ o }}</span>
-            <span class="pastille pastille--choix"
+            <span class="pastille pastille--choix pastille--neutre"
                   :class="{ 'pastille--etape': origineAutre }"
                   @click="etat.autresOrigines = !etat.autresOrigines">{{ origineAutre || 'Autre origine' }}</span>
           </div>
