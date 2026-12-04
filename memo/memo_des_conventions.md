@@ -154,7 +154,7 @@ Dans cet ordre :
 
 ## Nommage CSS (BEM)
 - Blocs : `carte`, `btn`, `champ`, `menu`, `pastille`, `case`, `ligne`, `groupe`, `texte`, `encart`, `statut`, `entete`, `filtres`. Élément : `bloc__element`. Variante : `bloc--variante`, toujours ajoutée à la classe de base (`class="btn btn--etape"`).
-- Un seul niveau de classe (pas de `.carte .titre`) : à poids égal, c'est l'ordre dans le fichier qui décide, et le CSS de l'outil (chargé après) gagne. Une règle locale qui s'appuie sur une classe du commun se limite avec `:not(...)` (`.pastille--choix:not(.pastille--etape)`).
+- Un seul niveau de classe (pas de `.carte .titre`) : à poids égal, c'est l'ordre dans le fichier qui décide, et le CSS de l'outil (chargé après) gagne. Une règle locale qui s'appuie sur une classe du commun se limite au besoin avec `:not(...)` (aucun cas depuis le 04/12).
 - Variante qui doit changer l'apparence d'un enfant (contour d'une forme SVG, taille des éléments d'une liste) : la variante change des **variables CSS**, l'enfant les lit (`.zone--selection { --bord-selection: … }` ; `.zone__forme { stroke: var(--bord-selection, var(--bord)); }`). Couleurs propres à chaque élément : `:style="{ '--fond': …, '--bord': … }"`. Remettre une variable à `initial` la vide : la valeur de secours reprend (impression du Plan).
 - Cases à cocher : `case__saisie` sur chaque `<input type="checkbox">` (jamais un sélecteur sur la balise `input`).
 - **Aucune marge** (depuis le 04/12, commun compris : `h2`, `h3`, `p`, `.carte`, `.encart` sont à `margin: 0`) : l'espacement vient toujours du `gap` du parent. Échelle :
@@ -210,7 +210,29 @@ Dans cet ordre :
 - Vue du code de Grist (menu de gauche) : toutes les formules sur une page.
 - Après une série de changements, redéposer dans le projet Claude les fichiers modifiés (HTML et CSS compris).
 - Télécharger le document .grist une fois par mois, et avant chaque mise en prod.
-- **Notes d'un outil** (`*_notes.md`) : « Reste à faire » = seulement le travail décidé ; « Idées (non décidées) » en fin de note ; un point fait est retiré (le journal ou l'historique Git le garde). Ce qui touche plusieurs outils, le commun ou Grist va dans `Memo/reste_a_faire.md`.
+- **Notes d'un outil** : voir « Notes des outils » plus bas.
+
+## Notes des outils (`*_notes.md`, modèle du 04/12)
+Exemple : `numerotation_notes.md`. Toutes les notes suivent ce plan, dans cet ordre :
+```
+# Nom de l'outil (`dossier`)
+> En prod · mis à jour le JJ/MM/AAAA
+## Rôle                          2 à 4 lignes : à quoi il sert, appareil, tables lues et écrites
+## Fichiers et données           CSS propre (ou « aucun »), réglage du widget, colonnes lues / écrites / vérifiées
+## Fonctionnalités               dans l'ordre de la page, une sous-partie par section
+## Règles métier                 seulement si l'outil en a
+## Liens avec les autres outils  qui lit ce que l'outil écrit, contrats
+## Mode d'emploi                 seulement s'il y en a un (zones du Plan, routines de la Boîte)
+## Choix techniques              seulement ce qui s'écarte du mémo ou n'y est pas
+## Points de vigilance           limites connues, pièges propres à l'outil
+## Écarté (pour ne pas y revenir) une ligne par idée écartée
+## Reste à faire                 seulement le travail décidé ; « Rien. » si vide
+## Idées (non décidées)          « Aucune. » si vide
+```
+- La note décrit le **code actuel** : on la réécrit en lisant le HTML, le JS et le CSS, pas l'ancienne note.
+- Rien de ce que dit ce mémo (scripts, zones Vue, BEM, saisies perdues, pas de relecture…). Pas de liste des fonctions ou classes du commun utilisées (Ctrl+Maj+F). Pas de journal ni de test de recette (Git garde l'historique).
+- Un piège général va dans `Comprendre_le_code.md` (§9, ou la section du thème).
+- Un point fait est retiré. Ce qui touche plusieurs outils, le commun ou Grist va dans `Memo/reste_a_faire.md`.
 
 ## Sécurité (vérifiée le 30/11)
 - Vue en copie locale, testée le 30/11 : empreinte SHA-256 identique au paquet officiel (`b50eeefe…67b9`).

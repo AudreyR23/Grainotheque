@@ -118,6 +118,7 @@ for (const b of lignesGermes) {
 ## 4. Écrire dans Grist
 
 - [ ] **Une action** est une petite liste : `["UpdateRecord", "Semis", 12, { Plantes: 5 }]` = « table Semis, ligne 12, `Plantes` = 5 ». Autres : `"BulkUpdateRecord"`, `"AddRecord"`, `"BulkAddRecord"`, `"RemoveRecord"`.
+- [ ] **Toujours `applyUserActions`, jamais `grist.selectedTable.update`** : avec `mapColumnNamesBack`, `update` donne l'erreur `Invalid column "id"` (vu dans Numérotation). `applyUserActions` + `UpdateRecord` / `BulkUpdateRecord` marche dans tous les cas.
 - [ ] **Rien n'est écrit pendant la boucle** : on remplit `actions`, puis un seul `applyUserActions(actions)`. Un envoi = un Ctrl+Z.
 - [ ] **Deux envois quand il faut un numéro** : le premier crée la ligne, Grist renvoie les numéros dans `resultat.retValues` (dans l'ordre), le second les utilise.
 - [ ] **Référence = id de ligne** : dans `Semis.Millesime`, on écrit l'**id** de la ligne de `Millesimes`, pas l'année.
