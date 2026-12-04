@@ -86,7 +86,7 @@
   </header>
   <main class="page">
     <div id="appEnCours">
-      <section v-show="recapAjouts().length > 0">
+      <section v-show="recapAjouts().length > 0" class="pile">
         <h2>À enregistrer ({{ recapAjouts().length }})</h2>
         <ul class="liste-carte grille">
           <li v-for="b in recapAjouts()"
@@ -145,7 +145,7 @@
       </section>
     </div>
 
-    <div id="appSelection">
+    <div id="appSelection" class="pile">
       <h2>À étiqueter ({{ etat.entrees.length === etat.totalEntrees ? etat.totalEntrees : etat.entrees.length + ' sur ' + etat.totalEntrees }})</h2>
       <ul class="liste-carte grille">
         <li v-for="s in etat.entrees"

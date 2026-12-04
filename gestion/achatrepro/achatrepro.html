@@ -46,7 +46,7 @@
   <main class="page">
     <!-- ===== À enregistrer ===== -->
     <div id="appEnCours">
-      <section v-show="etat.aEnregistrer.length > 0">
+      <section v-show="etat.aEnregistrer.length > 0" class="pile">
         <h2>À enregistrer ({{ etat.aEnregistrer.length }})</h2>
         <ul class="liste-carte">
           <li v-for="b in etat.aEnregistrer"
@@ -78,7 +78,7 @@
 
     <!-- ===== Variété ===== -->
     <div id="appVariete">
-      <section class="formulaire">
+      <section class="pile">
         <div class="ligne ligne--entre">
           <h2>Nouvelle variété</h2>
           <button type="button"
@@ -86,7 +86,7 @@
                   @click="etat.varieteOuverte = !etat.varieteOuverte">{{ etat.varieteOuverte ? 'Masquer' : 'Afficher' }}<span class="reserve"
                   aria-hidden="true">Masquer</span></button>
         </div>
-        <div class="formulaire"
+        <div class="pile"
              v-show="etat.varieteOuverte">
           <div class="ligne ligne--entre">
             <div class="ligne">
@@ -348,9 +348,9 @@
           </div>
           <div class="groupe">
             <span class="texte texte--titre texte--discret">Infos</span>
-            <div>
+            <div class="groupe">
               <div v-if="etat.variete.infos.length"
-                   class="ligne ligne--sur-champ">
+                   class="ligne">
                 <span v-for="c in etat.variete.infos"
                       :key="c"
                       class="pastille pastille--choix pastille--etape"
@@ -425,7 +425,7 @@
 
     <!-- ===== Millésime ===== -->
     <div id="appMillesime">
-      <section class="formulaire">
+      <section class="pile">
         <div class="ligne ligne--entre">
           <h2>Nouveau millésime</h2>
         </div>

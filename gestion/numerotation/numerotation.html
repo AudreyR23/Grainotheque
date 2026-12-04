@@ -47,7 +47,7 @@
   <main class="page">
 
     <div id="appAttentes">
-      <section v-if="etat.charge && nombreAttentes() > 0">
+      <section v-if="etat.charge && nombreAttentes() > 0" class="pile">
         <h2>À enregistrer ({{ nombreAttentes() }})</h2>
         <ul class="liste-carte">
           <li v-for="a in etat.attentes"
@@ -74,7 +74,7 @@
     </div>
 
     <div id="appAnomalies">
-      <section v-if="etat.doublons.length || etat.invalides.length">
+      <section v-if="etat.doublons.length || etat.invalides.length" class="pile">
         <h2>Anomalies</h2>
         <div class="encart encart--alerte">
           <div class="texte texte--discret">À corriger dans les tables</div>
@@ -95,7 +95,7 @@
     </div>
 
     <div id="appReutilisables">
-      <section v-if="etat.charge && etat.reutilisables.length">
+      <section v-if="etat.charge && etat.reutilisables.length" class="pile">
         <div class="ligne ligne--entre">
           <h2>Numéros réutilisables ({{ etat.reutilisables.length }})</h2>
           <button type="button"
@@ -103,7 +103,7 @@
                   @click="etat.reutilisablesOuvert = !etat.reutilisablesOuvert">{{ etat.reutilisablesOuvert ? 'Masquer' : 'Afficher' }}<span class="reserve"
                   aria-hidden="true">Masquer</span></button>
         </div>
-        <div v-show="etat.reutilisablesOuvert">
+        <div v-show="etat.reutilisablesOuvert" class="pile">
           <p class="texte texte--discret">Variétés numérotées qui n'ont plus rien de disponible. « Libérer » vide leur numéro à l'enregistrement : il servira ensuite à une autre variété.</p>
           <ul class="liste-carte grille">
             <li v-for="r in etat.reutilisables"
@@ -124,7 +124,7 @@
     </div>
 
     <div id="appFiche">
-      <section class="formulaire"
+      <section class="pile"
                v-if="etat.charge && !etat.colonnesManquantes.length">
         <h2>Prochain numéro à attribuer</h2>
         <div class="groupe">

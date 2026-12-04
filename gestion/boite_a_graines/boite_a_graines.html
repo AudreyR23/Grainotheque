@@ -71,7 +71,7 @@
   </header>
 
   <main class="page">
-    <div id="appListe">
+    <div id="appListe" class="pile">
       <p v-if="etat.charge && etat.affichees.length === 0"
          class="texte texte--discret">Aucune variété ne correspond.</p>
       <ul class="liste-carte">
@@ -111,7 +111,7 @@
             </template>
 
           </div>
-          <div v-show="etat.fichesOuvertes.includes(v.id)">
+          <div v-show="etat.fichesOuvertes.includes(v.id)" class="pile">
             <h3>Culture</h3>
             <div class="grille grille--champs">
               <div v-if="v.type"
@@ -172,7 +172,7 @@
   <div id="appPanneau">
     <div v-if="etat.panneauOuvert"
          class="confirmation">
-      <div class="confirmation__boite formulaire">
+      <div class="confirmation__boite pile">
         <h2>Ma sélection</h2>
         <div>
           <div v-for="l in lignesSelection()"
