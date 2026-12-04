@@ -40,7 +40,7 @@
 - Une `const` lue par un `Vue.computed` (ou par le `return` d'un `setup`) se déclare **avant** les `createApp` : sinon « Cannot access … before initialization » au montage, et le fichier s'arrête.
 
 ## Structure d'une page (modèle : Semis réalisés, Achat-repro, À gérer)
-> Exception : le **Plan** est un outil plein écran (pas de `<main class="page">`). L'en-tête est `<header id="appBarre" class="entete barre">` ; le succès s'affiche dans le statut (« ✅ Sauvegardé ») pour ne pas décaler le plan ; le statut indique le nombre de plantes (« ✓ 12 plantes »).
+> Exception : le **Plan** est un outil plein écran (pas de `<main class="page">`). L'en-tête est `<header id="appBarre" class="entete barre">` ; le succès s'affiche dans le statut (« Sauvegardé ») pour ne pas décaler le plan ; le statut indique le nombre de plantes (« ✓ 12 plantes »).
 > Exception du Plan (déplacement et zoom) : écouteurs pointer* et wheel posés sur #viewport et #plan, getElementById pour ces deux éléments seulement, @pointerdown dans le SVG (pas de liste qui défile).
 
 ### En-tête (`#appEntete`, collé en haut)

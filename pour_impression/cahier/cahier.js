@@ -255,7 +255,7 @@ async function afficherMillesimes(lignes) {
   // Appelée par Grist au chargement, puis à chaque modification de Millesimes
   try {
     const varietes = tableEnLignes(await grist.docApi.fetchTable("Varietes"));
-
+    etat.message = ""; // la lecture a réussi : l'ancienne erreur disparaît, même si des colonnes manquent
     etat.colonnesManquantes = [
       ...colonnesAbsentes(lignes[0], COLONNES_MILLESIMES).map(
         (c) => "Millesimes." + c,
@@ -276,7 +276,6 @@ async function afficherMillesimes(lignes) {
     for (const r of lignes) recordsParId.millesimes.set(r.id, r);
 
     recalculerPages();
-    etat.message = "";
     etat.charge = true;
   } catch (err) {
     console.error("❌ Erreur lors du chargement des données Grist :", err);

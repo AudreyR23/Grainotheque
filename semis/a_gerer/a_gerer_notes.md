@@ -1,133 +1,113 @@
-# Outil « À gérer » (`a_gerer`)
-
-> Dernière mise à jour : 02/12/2026 (notes nettoyées). En prod.
+# À gérer (`semis/a_gerer`)
+> En prod · mis à jour le 04/12/2026
 
 ## Rôle
-Widget Grist pour le suivi de saison : noter la germination des semis, noter les plantations avec leur emplacement, contrôler et ajuster les plantes mères, préparer la fin de saison. Prévu pour PC et tablette (testé sur téléphone). Lit et écrit dans les tables `Semis` et `Millesimes`.
+Suivi de la saison : noter la germination des semis, noter les plantations et leur emplacement, contrôler les plantes mères, préparer la fin de saison (clôturer les lignes Semis, faire d'une ligne plantée une plante mère). PC et tablette (testé sur téléphone). Lit et écrit `Semis` et `Millesimes`.
 
-## Fichiers
-| Fichier | Rôle |
-|---|---|
-| `a_gerer.html` | Structure et textes, 6 zones Vue (en-tête avec filtre et tri, En cours, À vérifier, À planter, À contrôler, Fin de saison) |
-| `a_gerer.css` | Styles propres à l'outil : ne contient plus que `.pastille--morte` (lieu où la plante mère est morte) |
-| `a_gerer.js` | Données, calculs, enregistrement ; messages dans le bloc `TEXTES` en haut du fichier |
-| `../../styles/styles_communs.css` | Variables, champs, cartes, boutons (nommage BEM) |
-| `../../script/scriptcommun.js` | Fonctions communes (dont `aller`, `estLigneMere`, `effacerAuClic`, `entierOuNull`, `enListeChoix`) |
+## Fichiers et données
+- CSS propre : `a_gerer.css`, une seule règle, `.pastille--morte` (lieu coché « mort » sur une carte plante mère : fond blanc, bord et texte rouges).
+- Widget posé sur une page Grist, sans colonne à associer : l'outil lit **toutes** les lignes de `Semis` et `Millesimes` par `fetchTable`, une fois au chargement et après chaque enregistrement (les filtres d'une vue n'ont aucun effet).
+- Choix lus dans les réglages des colonnes : `Semis.Ou` (emplacements proposés) et `Millesimes.Type_plant` (pastilles de « Devenir plante mère »). Lecture impossible : message dans l'en-tête, la liste « Où » est vide (« Aucun emplacement »).
+- **Semis**, colonnes lues et vérifiées (`COLONNES_SEMIS`) : `Nom`, `Variete`, `NomVariete`, `Type`, `Date_s`, `Nb_godets`, `Nb_graines`, `Graines_semees`, `Germes`, `Germes_attente`, `Germination_duree`, `Info_germination`, `Plantes`, `Oups`, `Don_p`, `Reste_a_planter`, `Date_p`, `Ou`, `Plante_mere`, `Millesime`, `Nb_etiquettes`, `Etiq_en_attente`, `Positions`, `Cloture`.
+- **Millesimes**, colonnes lues ou écrites et vérifiées (`COLONNES_MILLESIMES`) : `Nom`, `Variete`, `NomVariete`, `Type`, `Millesime`, `Origine`, `Nb_sachets`, `Qtte_graines`, `Nb_saisons_manuel`, `Plante_mere`, `Annee_plantation`, `Nb_plants`, `Type_plant`, `Statut_mere`, `Controle_mere`, `Germination_semis` et `Duree_cons_ecoulee` (formules), `Germination_historique`, `Annee_germination_ref`.
+- Une colonne absente, dans l'une ou l'autre table : « ⚠ Colonne introuvable : Table.Colonne. Rien n'est affiché ni enregistré. » dans l'en-tête, **aucune carte** (les données lues sont vidées) et « Enregistrer » ne fait rien. Une colonne ajoutée à l'outil s'ajoute aussi à la liste.
+- Colonnes écrites (données) :
+  - `Semis` : `Germes`, `Germes_attente`, `Plantes`, `Date_p`, `Ou`, `Oups`, `Don_p`, `Cloture` ; à la création d'une ligne de plante mère : `NomVariete`, `Millesime`, `Date_s`, `Plantes`, `Ou`, `Positions`, `Nb_etiquettes` (0).
+  - `Millesimes` : `Statut_mere` (Choix `Vivante` / `Morte`), `Controle_mere` (Date), `Plante_mere`, `Nb_plants`, `Germination_historique`, `Annee_germination_ref` ; à la création d'une plante mère : `NomVariete`, `Millesime`, `Nb_saisons_manuel`, `Origine`, `Plante_mere`, `Nb_plants`, `Type_plant`, `Annee_plantation`, et `Nb_sachets`, `Qtte_graines`, `Germination_historique` vides.
+- Ligne `Semis` avec `Cloture` cochée : sautée au chargement (seulement comptée), donc absente de toutes les sections.
 
-Scripts en fin de `<body>`, dans cet ordre : plugin Grist, Vue (../../script/vue-3.4.38.global.prod.js), `scriptcommun.js`, `a_gerer.js`. Accès Grist : `full`.
+## Fonctionnalités
+**En-tête** : statut ; navigation « En cours (n) » (s'il y a des saisies), « À vérifier (n) », « À planter (n) », « À contrôler (n) », « À clôturer (n) » (les nombres ne tiennent pas compte de la recherche ; les deux derniers boutons descendent sur la section sans l'ouvrir) ; messages (colonnes introuvables, erreur de chargement ou choix non lus, résumé d'un refus ou d'une erreur d'enregistrement, succès « ✓ N lignes mises à jour. ») ; recherche par nom et variété (accents ignorés, plusieurs mots) et menu « Trier par » (« Plus en retard - Plus ancien » ou « Nom »). La recherche et le tri valent pour À vérifier, À planter, À contrôler et le volet Fin de saison.
 
-## Données
-- `Semis` lues : `Nom`, `Variete`, `NomVariete`, `Type`, `Date_s`, `Nb_godets`, `Nb_graines`, `Graines_semees`, `Germes`, `Germes_attente`, `Germination_duree`, `Info_germination`, `Plantes`, `Oups`, `Don_p`, `Reste_a_planter`, `Date_p`, `Plante_mere`, `Ou`, `Millesime`, `Cloture`, `Nb_etiquettes`, `Etiq_en_attente`, `Positions`.
-- `Millesimes` lues : `Nom`, `Variete`, `Type`, `NomVariete`, `Plante_mere`, `Annee_plantation`, `Statut_mere`, `Controle_mere`, `Nb_plants`, `Nb_saisons_manuel`, `Germination_semis` (formule).
-- **Colonnes vérifiées** à chaque chargement (`COLONNES_SEMIS`, `COLONNES_MILLESIMES` : toutes les colonnes lues ou écrites ; `verifierColonnes` après chaque `fetchTable`). Sans ce contrôle, une colonne absente (renommée, formule supprimée) ne donne aucune erreur, seulement des cartes fausses. Si une colonne manque, dans l'une ou l'autre table : alerte « ⚠ Colonne introuvable : Table.Colonne » dans l'en-tête, **aucune carte** affichée (`recalculerTout` vide les données) et **rien n'est enregistré** (`enregistrerTout` s'arrête). Colonne ajoutée à l'outil : l'ajouter aussi à la liste.
-- Choix lus dans les métadonnées Grist : `Semis.Ou` (emplacements) et `Millesimes.Type_plant` (types de plant, pour « Devenir plante mère »).
-- Écrites : `Semis` (`Germes`, `Germes_attente`, `Plantes`, `Date_p`, `Ou`, `Oups`, `Don_p`, `Cloture`) ; `Millesimes` (`Statut_mere`, `Controle_mere`, `Plante_mere`, `Nb_plants`, `Germination_historique`, `Annee_germination_ref`).
-- Créées : une ligne `Semis` de plante mère (« Encore là » avec un lieu, sans ligne existante ; ou « Devenir plante mère ») ; une ligne `Millesimes` de plante mère (« Devenir plante mère » : `NomVariete`, `Millesime`, `Nb_saisons_manuel`, `Origine`, `Plante_mere`, `Nb_plants`, `Type_plant`, `Annee_plantation`, et `Nb_sachets`, `Qtte_graines`, `Germination_historique` à vide, comme Achat-repro).
-- Colonnes de **données** (pas des formules) : `Semis.Germes_attente` (case), `Semis.Cloture` (case), `Millesimes.Statut_mere` (Choix : `Vivante`, `Morte`), `Millesimes.Controle_mere` (Date), `Millesimes.Nb_plants` (Numérique), `Millesimes.Plante_mere` (case), `Millesimes.Germination_historique` et `Annee_germination_ref` (Numérique).
-- Ligne `Semis` avec `Cloture` cochée : ignorée partout dans l'outil (sautée au chargement, seulement comptée), en attendant sa suppression à la main dans Grist.
-- **Semis en pleine terre** : reconnu par `Date_p` = `Date_s` (écrite par Semis réalisés au semis ; `enPleineTerre(s)`). Il est déjà à sa place au jardin : quand ses germés sont enregistrés, `Plantes` = total des germés. `Reste_a_planter` tombe donc à 0 (il ne passe jamais par « À planter »), et il apparaît dans le Plan et dans Sélection pour étiquettes, qui ne prennent que les lignes avec `Plantes` > 0.
-- Qui lit `Semis.Plantes` : Plan (lignes affichées et nombre de pieds), Sélection pour étiquettes (lignes proposées, « N plantés »), formule `Millesimes.Plantes`, et cet outil (`Reste_a_planter`, volet Fin de saison).
-- Une plante mère = une ligne `Millesimes` (`Plante_mere` cochée, `Nb_plants`) + **une seule** ligne `Semis` sans godets ni graines (`estLigneMere`), qui porte `Ou` et `Plantes` (créée par À gérer seulement). Vérifié le 25/11/2026 : aucune plante mère n'a plus d'une ligne.
-- Plante mère : `Nb_plants` fait foi. `Semis.Plantes` de sa ligne le suit, car il est lu par le **plan** (nombre de pieds à poser) et par les **étiquettes** (« N plantés »). La formule `Millesimes.Plantes` renvoie `Nb_plants` pour une plante mère, sinon la somme des `Semis.Plantes`.
+**À enregistrer (n)** (`#appEnCours`, visible s'il y a des saisies) : cartes orange regroupées en 🔍 Germination, 🪏 Plantation, 🪴 Plantes mères, au format « avant → après », puis 🧹 Fin de saison (une seule carte : « N lignes à clôturer · 🪴 N futures plantes mères »). Un clic sur une carte descend sur la carte d'origine (en vidant la recherche si elle la masque ; pour une plante mère, ouvre aussi À contrôler et coche « Inclure… ») ; ✕ annule la saisie (pour Fin de saison : tout le volet). Avertissements rouges repris des cartes (trop de germés, trop de plants saisis, emplacement manquant, lieux morts non cochés). Puis « Enregistrer ».
 
-## Fonctionnement
-**Bandeau** collé en haut : statut (« À jour » / « Non sauvegardé (n) »), boutons de navigation (En cours, À vérifier, À planter, À contrôler, À clôturer), filtre et tri (`entete__filtres`), message de succès (4 s), colonnes introuvables, erreur de chargement et erreur d'enregistrement (`entete__message`).
+**🔍 À vérifier** : case « Inclure les semis sans durée de germination (12 derniers mois) » (cochée au départ). Ordre par défaut : semis en retard (le plus en retard d'abord), puis semis « en attente » (le plus ancien d'abord), puis semis sans durée de germination.
+- Carte : date de semis, godets × graines, durée de germination (ou « ℹ Pas de durée de germination indiquée » en gris gras), germés déjà notés, graines restantes (carte en attente seulement), « ⚠ N j de retard ».
+- Champ « Germes » (« Nouveaux germés » s'il y en a déjà), bouton **NG** (0 germé ; 2e clic : annule ; orange aussi quand 0 est tapé), case **En attente** (active dès qu'un nombre est saisi, reprend l'état de Grist ; la décocher sur une carte en attente = « Fin de l'attente »).
+- Avertissements, sans blocage : plus de germés que de graines semées ; carte NG d'un millésime dont la conservation est dépassée (« ⚠ Conservation dépassée : germination peut-être faible à cause de l'âge. Sachet à retirer de ta boîte ? »). Nombre non entier : message sous le champ et refus à l'enregistrement.
 
-**Filtrer/Trier** (dans le bandeau, donc utilisable depuis n'importe quelle section) : recherche par nom ou variété (accents ignorés, plusieurs mots), appliquée à À vérifier, À planter, À contrôler et aux cartes « Au jardin » du volet Fin de saison ; tri habituel ou par nom. Le menu de tri est géré par la zone `#appEntete` (pas de zone à part).
+**🪏 À planter** : une date de plantation pour toutes les cartes (aujourd'hui par défaut). Ordre par défaut : date de semis.
+- Carte : date de semis, germés, déjà plantés et leur date, « germination en attente » (gris gras), lieux actuels, oups, dons, restants.
+- Champs Plantés, Oups, Don, bouton **Tout** (tous les restants en plantés, oups et don vidés ; orange tant que la saisie correspond ; pas d'annulation par 2e clic).
+- Emplacement : pastilles des lieux choisis (clic : retire) + recherche « Où ». Obligatoire si des plants sont saisis et que la ligne n'a aucun lieu dans Grist ; sinon « 📍 Les plants resteront à : … ».
 
-**En cours** : récapitulatif des saisies pas encore enregistrées (germination, plantation, plantes mères, fin de saison), au format « avant → après » (`evolution()` du commun). Un clic ramène à la carte, ✕ annule. En orange : l'essentiel de l'étape (germés, plantés, statut et plants d'une plante mère) ; le reste en gris. « Fin de l'attente » quand une carte en attente est décochée.
+**🪴 À contrôler** (plantes mères, repliée au départ, bouton Afficher / Masquer) : case « Inclure aussi celles plantées ou contrôlées cette année ». Carte : année de plantation, dernier contrôle et son statut (ou « jamais contrôlée »), nombre de plants, lieux (ou « emplacement inconnu »). Liste vide : « Aucune plante mère à contrôler cette année. » (visible même section repliée).
+- **Encore là** ; **Morte** (avec plusieurs lieux, une pastille par lieu à cocher : « Morte à : ») ; **Ajuster** (marque « Encore là », ouvre le champ « Nombre de plants » prérempli et la recherche « Où » ; 2e clic : referme et abandonne les lieux ajoutés). 2e clic sur Encore là / Morte : annule.
+- « Nombre de plants » (entier, 1 au minimum) : avec Ajuster, ou quand la plante est morte à une partie de ses lieux (prérempli au premier lieu coché).
+- Plante sans lieu connu marquée « Encore là » : la recherche « Où » s'ouvre, le lieu est obligatoire.
 
-**À vérifier** : semis datés, sans germes, durée de germination dépassée, plus ceux laissés « en attente » (semis en pleine terre compris). Option pour inclure les semis sans durée de germination (12 derniers mois).
-- Champ « Germes » (« Nouveaux germés » s'il y en a déjà) : nombre **ajouté** aux germés de Grist.
-- Bouton « NG » = 0 germé ajouté ; second clic : annule. Fond orange quand il est choisi (ou quand 0 est tapé).
-- Case « En attente » : reprend l'état de Grist ; active dès qu'un nombre est saisi. Décocher une carte en attente = fin de l'attente.
-- « graines restantes » : calculé d'après Grist seulement (la saisie en cours se voit dans En cours).
-- Plus de germés que de graines semées : avertissement rouge sur la carte et dans En cours, sans blocage.
-- Semis en pleine terre : à l'enregistrement, `Plantes` = total des germés (voir Données).
+**🧹 Fin de saison** (repliée au départ, bouton Afficher / Masquer ; s'ouvre seule si un refus la concerne) : rappel gris « N lignes clôturées, à supprimer dans Grist (filtre Cloture) ».
+- **Au jardin, à décider (n)** : une carte par ligne avec des plantés (date, plantés, lieux) et deux boutons qui s'excluent, **Clôturer** et **🪴 Devenir plante mère** (orange quand choisi, 2e clic : annule). Sans clic, la ligne reste et reviendra l'an prochain. Ligne avec des étiquettes à imprimer ou en attente : pas de bouton, « ⚠ Étiquettes en attente : passe d'abord par Achat-repro. »
+- **Devenir plante mère** choisi : champ « Nombre de plants » (prérempli avec les plantés), pastilles « Type de plant » (obligatoire s'il y a des choix dans Grist), « ⚠ Pas d'emplacement : ajoute-le dans Grist (colonne Où). » si la ligne n'a aucun lieu.
+- **Sans plant au jardin** : pas de carte, « N lignes sans plant au jardin » (« N sur M » avec une recherche) et **Tout clôturer** (2e clic : annule), qui n'agit que sur les lignes qui correspondent à la recherche.
 
-**À planter** : semis avec germes et reste > 0, hors plantes mères (les semis en pleine terre n'y arrivent pas, leur reste est à 0). Champs Plantés, Oups, Don (ajoutés aux valeurs de Grist) ; « Tout » (fond orange tant que la saisie correspond à tout planter, pas d'annulation par second clic) ; emplacements (obligatoires si `Ou` est vide dans Grist). Une seule date de plantation. « germination en attente » en gris gras.
+**Enregistrer** : contrôles dans cet ordre, le premier qui échoue arrête tout (message dans la section concernée, résumé dans l'en-tête, la page descend sur le message) : germés non entiers ; quantités non entières ; date de plantation vide ; emplacement manquant ; plante mère « Encore là » sans emplacement ; plante morte à plusieurs lieux sans lieu coché ; nombre de plants invalide ; « Devenir plante mère » incomplet (plants, type, emplacement). Ensuite :
+- s'il y a des « Devenir plante mère » : **1er envoi**, un millésime par future plante mère (Grist renvoie leurs numéros) ; la saisie « Devenir plante mère » est vidée dès qu'il a réussi ;
+- **2e envoi** (ou envoi unique), tout le reste : germination, plantation, contrôles des plantes mères, nouvelles lignes Semis des plantes mères, clôtures et copie de la germination.
+- Erreur au 2e envoi après un 1er réussi : « Plantes mères créées dans Millesimes, mais la suite a échoué… » (vérifier les lignes Semis et la clôture des anciennes lignes, recharger). Sinon « Échec de l'enregistrement… tes saisies sont conservées ». Les données sont relues après l'envoi ; si cette relecture échoue : « Enregistré, mais le rechargement a échoué ».
 
-**Champs de nombre** (Germes, Plantés, Oups, Don, Nombre de plants) : champs texte (`type="text" inputmode="numeric"`), entiers seulement (`entierOuNull`). Le texte tapé est gardé dans `etat.brut` (clé « idSemis:cle ») ; s'il n'est pas un entier, message rouge sous le champ et refus à l'enregistrement.
+## Règles métier
+- **À vérifier** : ligne datée, hors ligne sans godets ni graines rattachée à un millésime (rien à faire germer), et :
+  - sans germés notés et `Info_germination` = nombre de jours de retard ;
+  - ou germés notés et `Germes_attente` cochée ;
+  - ou (case cochée) sans germés notés, sans durée de germination, semée il y a moins d'un an.
+- **Germés** : le nombre saisi s'**ajoute** aux germés de Grist (NG ajoute 0). `Germes_attente` = la case.
+- **Semis en pleine terre** : reconnu par `Date_p` = `Date_s` (écrite par Semis réalisés), hors plante mère. Il est déjà au jardin : à l'enregistrement des germés, `Plantes` = total des germés. `Reste_a_planter` reste à 0, il ne passe jamais par À planter.
+- **À planter** : germés > 0, `Reste_a_planter` > 0, hors plante mère. Plantés, Oups, Don s'ajoutent aux valeurs de Grist. Avec des plantés : `Date_p` = la date choisie (l'ancienne est remplacée) et `Ou` = lieux déjà là + lieux choisis.
+- **Plante mère** = une ligne `Millesimes` (`Plante_mere` cochée) + une ligne `Semis` sans godets ni graines (`estLigneMere`) qui porte `Ou` et `Plantes`. `Nb_plants` fait foi, `Semis.Plantes` le suit (s'il y a plusieurs lignes, seule la première est modifiée).
+- **À contrôler** par défaut : plante mère sans lieu connu (toujours), ou plantée avant cette année (ou année inconnue) et pas contrôlée cette année. Case « Inclure… » : toutes les plantes mères.
+- **Contrôle** : `Controle_mere` = aujourd'hui.
+  - Encore là : `Statut_mere` = `Vivante`. Avec des lieux choisis : ajoutés à la ligne Semis, ou ligne Semis créée s'il n'y en a pas (`Date_s` = 1er janvier de l'année de plantation, ou vide ; `Plantes` = nombre ajusté, sinon `Nb_plants`, sinon 1).
+  - Morte à un seul lieu (ou sans lieu), ou à tous ses lieux : **mort totale**, `Statut_mere` = `Morte`, `Plante_mere` décochée, `Nb_plants` = 0, ligne Semis : `Ou` vidé, `Plantes` = 0.
+  - Morte à une partie des lieux : **mort partielle**, reste `Vivante` et plante mère, lieux cochés retirés de `Ou`, nouveau nombre de plants.
+  - Nombre de plants (Ajuster, mort partielle) : `Nb_plants` et `Semis.Plantes`.
+- **Fin de saison** : lignes datées, hors plantes mères, qui ne sont ni dans À vérifier (compté avec les semis sans durée, que la case soit cochée ou non), ni dans À planter, ni « En attente » de germination (`Info_germination`). Groupes (`casFinSaison`), dans cet ordre : étiquettes à imprimer ou en attente → bloquée ; `Plantes` > 0 → au jardin ; sinon → sans plant.
+- **Clôture** : `Cloture` cochée. Dans le même envoi, pour chaque millésime d'une ligne clôturée qui a une germination calculée (`Germination_semis`) : `Germination_historique` = cette valeur (l'ancienne est remplacée), `Annee_germination_ref` = année du dernier semis de ce millésime dont les germés sont notés (lignes non clôturées).
+- **Devenir plante mère** :
+  - nouveau millésime : même variété, `Origine` = `Monjardin`, `Annee_plantation` et date du millésime (1er janvier) = année de la date de plantation, à défaut de semis ; `Nb_saisons_manuel` = celui du millésime semé + 1 (« or. » ou vide → 1, borné à 20, même règle qu'Achat-repro) ; `Nb_plants` et `Type_plant` saisis ;
+  - nouvelle ligne Semis de plante mère : `Plantes` saisi, `Ou` et `Positions` recopiés, `Date_s` au 1er janvier de l'année de plantation ;
+  - l'ancienne ligne est clôturée comme les autres (sa germination reste dans le millésime du sachet).
 
-**À contrôler** (plantes mères) : par défaut, celles plantées avant l'année en cours et pas contrôlées cette année, **plus celles sans emplacement connu, toujours affichées** (`meresAControler(lieux)` : ex. une plante mère achetée et ajoutée par Achat-repro sans lieu ; testé le 28/11/2026 avec la nouvelle saisie d'Achat-repro). Chaque carte affiche le nombre de plants et les lieux.
-- « Encore là » : `Statut_mere = Vivante`, `Controle_mere` = aujourd'hui. Sans lieu connu, le lieu devient obligatoire.
-- « Ajuster » : marque « Encore là », propose de modifier le nombre de plants (minimum 1) et d'ajouter un emplacement. Second clic : annule l'ajustement.
-- « Morte » : une pastille par lieu si plusieurs ; on coche ceux où elle est morte.
-  - Mort totale : `Plante_mere` décochée, lieux retirés de `Ou`, `Plantes` et `Nb_plants` à 0.
-  - Mort partielle : les lieux cochés sont retirés ; le champ « Nombre de plants » apparaît, prérempli avec le nombre actuel.
-- Nombre de plants (Ajuster ou mort partielle, `avecNombrePlants`) : écrit dans `Nb_plants` **et** dans `Semis.Plantes` de la ligne plante mère (la première s'il y en avait plusieurs).
-- Ligne Semis créée pour une plante mère sans ligne : `Plantes` = nombre de plants (ajusté, sinon `Nb_plants`, sinon 1).
+## Liens avec les autres outils
+- **Semis réalisés** crée les lignes Semis et écrit `Date_p` = `Date_s` pour un semis en pleine terre : c'est ce qui le fait reconnaître ici. Il ne lit pas `Cloture`.
+- **Plan** et **Sélection pour étiquettes** lisent `Semis.Plantes` (lignes affichées, nombre de pieds, « N plantés ») : d'où `Plantes` = germés en pleine terre, et `Plantes` qui suit `Nb_plants` pour une plante mère. Tous deux masquent les lignes clôturées ; le Plan les masque pour ne pas montrer deux fois une plante devenue plante mère (`Positions` recopiées).
+- **Achat-repro** : les plantes mères **achetées** y sont saisies (ligne `Millesimes` seulement ; la ligne Semis est créée ici, au premier « Encore là » avec un lieu). Une ligne bloquée par des étiquettes en fin de saison passe d'abord par Achat-repro.
+- **Cahier** : colonne « Germ. » lue dans `Germination_historique` une fois les lignes supprimées.
+- **Numérotation** : une plante mère morte (mort totale) épuise son millésime ; la variété peut devenir « réutilisable ».
 
-**Fin de saison** (volet replié en bas, bouton Afficher / Masquer) : lignes datées, hors plantes mères, qui ne sont ni dans « À vérifier » (compté avec les semis sans durée, quelle que soit la case), ni dans « À planter », ni « En attente » de germination dans Grist. Code `casFinSaison(s)` :
-- `jardin` (`Plantes` > 0, semis en pleine terre levés compris) : carte « Au jardin, à décider » avec deux boutons exclusifs, « Clôturer » et « 🪴 Devenir plante mère » (orange quand il est choisi, second clic : annule, choisir l'un annule l'autre). Sans clic, la ligne est gardée et reviendra l'an prochain.
-- `etiquettes` (`Nb_etiquettes` ou `Etiq_en_attente` > 0) : carte dans le même groupe, sans bouton, « Étiquettes en attente : passe d'abord par Achat-repro ». C'est là, et seulement là, qu'arrivent les lignes créées à la main pour obtenir des étiquettes (variété découverte dans un mélange, ressemis spontané…) ; après Achat-repro, elles passent dans `sans-plant` (testé le 02/12).
-- `sans-plant` (semis ratés, NG, tout perdu ou donné) : pas de carte, une ligne « N lignes sans plant au jardin » (« N sur M » avec une recherche) et un bouton « Tout clôturer » (second clic : annule). Ce groupe **suit la recherche** : « Tout clôturer » n'agit que sur les lignes qui correspondent au filtre.
-- Rappel gris : « N lignes clôturées, à supprimer dans Grist (filtre Cloture) ».
-- Dans « En cours » : une seule carte « N lignes à clôturer · 🪴 N futures plantes mères » (clic : ouvre le volet ; ✕ : tout annuler). Compte dans « Non sauvegardé (n) ».
-- Erreurs du volet : `etat.erreurs.saison`, affichées en haut du volet (`#erreur-saison`) ; `refuser("saison", …)` ouvre le volet.
-
-**Devenir plante mère** (bouton des cartes « Au jardin ») : pour une ligne plantée qui va rester (vivace). Saisie : nombre de plants (prérempli avec les plantés), type de plant (pastilles lues dans `Millesimes.Type_plant`, obligatoire s'il y a des choix). Les lieux sont ceux de la ligne (obligatoires : sinon message, à compléter dans Grist) ; à changer ensuite dans « À contrôler » (Ajuster).
-- 1er envoi : nouveau millésime plante mère (`champsMillesimeMere`) : même variété, origine `Monjardin` (`ORIGINE_PRODUCTION`), `Annee_plantation` et date du millésime = année de la date de plantation (à défaut, du semis), `Nb_saisons_manuel` = celui du millésime semé + 1 (`saisonsSuivantes`, même règle qu'Achat-repro, `or.` compte 0, borné à 20).
-- 2e envoi : nouvelle ligne `Semis` de plante mère (`Plantes`, `Ou`, `Positions` recopiées, `Date_s` au 1er janvier de l'année de plantation) ; l'ancienne ligne est **clôturée** comme les autres (`Cloture` + copie de la germination dans le millésime du sachet, qui garde ainsi sa germination).
-- Les plantes mères **achetées** restent saisies dans Achat-repro (ce bouton ne réduit pas son code).
-- À l'enregistrement : `Cloture` cochée, et pour chaque millésime qui a au moins une ligne clôturée et une `Germination_semis` calculée : `Germination_historique` = `Germination_semis` (écrase l'ancienne), `Annee_germination_ref` = année du dernier semis du millésime dont les germés sont notés. Dans le même `applyUserActions` : la copie ne peut pas être oubliée.
-- Suppression : à la main dans Grist (filtre `Cloture`), après avoir vérifié la colonne « Germ. » du cahier.
-- Plante mère morte (mort totale) : sa ligne Semis (`Plante_mere` décochée sur le millésime, `Ou` vide, `Plantes` = 0) n'est plus une ligne de plante mère et arrive d'elle-même dans « Sans plant au jardin » (ou « Au jardin, à décider » si elle a des étiquettes). Pas de germination copiée (`Germination_semis` vide). Le millésime est gardé (« Morte », date du contrôle, 0 plant). Mort partielle : la ligne reste plante mère, jamais clôturée.
-
-## Enregistrement
-- Bouton « Enregistrer » dans la section En cours.
-- Rien n'est enregistré tant qu'une colonne est introuvable (voir Données).
-- Contrôles avant écriture, dans l'ordre : nombres non entiers (À vérifier, puis À planter), date de plantation, lieux manquants, plante mère sans emplacement, lieux morts non cochés, nombre de plants invalide, « Devenir plante mère » incomplet (nombre de plants, type de plant, emplacement).
-- Pas de relecture avant écriture : les quantités s'ajoutent aux valeurs chargées, rafraîchies après chaque enregistrement. `Date_p` écrasée.
-- Un seul `applyUserActions`, sauf s'il y a des « Devenir plante mère » : alors **deux envois** (le premier crée les millésimes, dont les numéros servent aux nouvelles lignes Semis ; le second contient tout le reste). Après le premier, `etat.devenirMere` est vidé (pas de doublon si la suite échoue). Si le second échoue : `TEXTES.suiteMeresEchouee` (vérifier les lignes Semis et la clôture des anciennes lignes, recharger). Pas d'annulation automatique. Dans Grist, deux Ctrl+Z défont tout.
-- Une erreur reste affichée jusqu'au clic suivant (`effacerAuClic(effacerErreurs)`).
-- Tous les messages construits par le JS sont dans le bloc `TEXTES` en haut de `a_gerer.js`.
+## Mode d'emploi
+### Supprimer les lignes clôturées
+1. Dans le Cahier, vérifier que la colonne « Germ. » des millésimes concernés est remplie.
+2. Dans Grist, table Semis, filtrer `Cloture` = coché, sélectionner les lignes, les supprimer.
+3. Recharger le widget : le rappel « N lignes clôturées » disparaît.
 
 ## Choix techniques
-- **Vue 3 sans compilation** : une zone `<div id="appXxx">` par bloc, chacune montée par son `Vue.createApp(...).mount(...)`. Tout ce que le HTML appelle doit figurer dans le `return` du `setup`, et seulement ce qu'il appelle.
-- **Un seul état réactif** (`etat`). Saisies non enregistrées : `etat.saisies` (par semis), `etat.saisiesMeres` (par millésime), `etat.clotures` et `etat.devenirMere` (par semis) ; les ids des deux tables se recoupent, ils ne sont jamais mélangés.
-- **Saisies perdues au rechargement** : voulu (pas de `sessionStorage`, pas de `beforeunload`).
-- **Le JS calcule, le HTML met en forme** : le JS renvoie des valeurs ou des codes, textes et classes sont dans le HTML. Exception : les messages d'erreur et de succès, regroupés dans `TEXTES`.
-- **CSS en BEM** : `bloc`, `bloc__element`, `bloc--variante`. Le défilement sous l'en-tête est géré par `aller()` du commun (pas de `scroll-margin-top`).
-- **Pluriel et « avant → après »** : fonctions communes `pluriel()` et `evolution()`.
+- Saisies, par table : `etat.saisies`, `etat.clotures`, `etat.devenirMere` (clé = id Semis), `etat.saisiesMeres` (clé = id Millesimes). Le texte tapé dans les champs de nombre est gardé à part dans `etat.brut` (clé « idSemis:champ ») pour signaler une saisie non entière.
+- Une seule fonction pour la recherche « Où » d'À planter et d'À contrôler : premier paramètre `'semis'` ou `'mere'` (`lieuxChoisis`, `ajouterLieu`…), un seul sélecteur ouvert à la fois (`etat.ouOuvert`).
+- Deux messages d'erreur par refus : `etat.erreurs.verifier`, `.planter`, `.meres`, `.saison` dans la section (avec un `id` `erreur-…` pour y descendre) et `etat.erreurs.general` dans l'en-tête.
+- Un seul `Vue.watch` (recherche, tri, les deux cases « Inclure ») recalcule les quatre listes.
+- Une colonne manquante vide les données dans `recalculerTout` : aucune liste fausse, aucune saisie possible.
 
-## Limites
-- Pas de correction d'une valeur déjà enregistrée ni d'annulation d'un « Morte » : corriger dans Grist.
-- Valeur changée dans Grist pendant une saisie : la saisie s'ajoute à la valeur chargée (recharger le widget avant de saisir si on a modifié Grist).
-- Retirer un lieu sans « Morte » n'est pas prévu.
-- Plante mère sans `Ou` : « emplacement inconnu ».
-- Plante replantée après « Morte » : recocher `Plante_mere`, vider `Statut_mere` et `Controle_mere`, renseigner `Nb_plants`.
-- Nombre de plants d'une plante mère changé à la main dans Grist : changer aussi `Semis.Plantes` de sa ligne, ou passer par Ajuster.
-- Nombre de plants baissé : les pieds déjà posés sur le plan restent (un avertissement est prévu dans le « Reste à faire » du Plan).
-- Semis en pleine terre : des plants perdus après la germination ne font pas baisser `Plantes` ; corriger `Plantes` dans Grist. Un ancien semis en pleine terre sans `Date_p` = `Date_s` est traité comme un semis en godets (passe par « À planter »).
-- Pas d'écoute des changements faits ailleurs dans Grist : recharger le widget (l'alerte « colonnes introuvables » aussi ne change qu'au rechargement).
-- Fin de saison : les vieux restes d'« À vérifier » et d'« À planter » ne vont pas dans le volet ; les sortir d'abord par NG ou Oups.
-- Millésime dont une partie des lignes est gardée : après suppression des autres, `Germination_semis` est recalculée sur les lignes gardées seulement, et `Germination_affichee` la préfère à l'historique.
-- Sélection pour étiquettes et le Plan masquent les lignes clôturées ; Semis réalisés ne lit pas Cloture.
+## Points de vigilance
+- Pas de correction d'une valeur déjà enregistrée, ni d'annulation d'un « Morte » : corriger dans Grist. Plante replantée après « Morte » : recocher `Plante_mere`, vider `Statut_mere` et `Controle_mere`, renseigner `Nb_plants`.
+- Données lues au chargement seulement : après une modification dans Grist, recharger le widget avant de saisir (sinon la saisie s'ajoute à l'ancienne valeur, et l'alerte de colonnes ne change pas).
+- Nombre de plants d'une plante mère changé à la main dans Grist : changer aussi `Semis.Plantes` de sa ligne (ou passer par Ajuster). Nombre baissé : les pieds déjà posés sur le Plan restent.
+- Retirer un lieu sans « Morte » n'est pas prévu : le faire dans Grist.
+- Semis en pleine terre : des plants perdus après la germination ne font pas baisser `Plantes` (corriger dans Grist). Un ancien semis en pleine terre sans `Date_p` = `Date_s` passe par À planter.
+- Les vieux restes d'À vérifier et d'À planter n'arrivent pas en Fin de saison : les sortir d'abord par NG ou Oups.
+- **Une ligne sans `Date_s` n'arrive jamais en Fin de saison** : ligne « graines ramassées ailleurs » créée pour une étiquette, ligne Semis d'une plante mère créée sans année de plantation puis morte. À clôturer ou supprimer à la main dans Grist.
+- Rappel « Conservation dépassée » : seulement sur une carte NG ; jamais pour un sachet épuisé, une plante mère ou une variété sans durée de conservation (formule vide).
+- Millésime dont une partie des lignes est gardée : après suppression des autres, `Germination_semis` est recalculée sur les lignes gardées, et `Germination_affichee` la préfère à l'historique.
+- Lignes clôturées pas encore supprimées : Semis réalisés ne lit pas `Cloture` et les compte encore. Ne pas trop attendre pour les supprimer.
 
-## À faire
-Rien (02/12/2026).
+## Écarté (pour ne pas y revenir)
+- Suppression des lignes clôturées par l'outil : faite à la main dans Grist, après vérification du Cahier.
+- Annulation automatique du 1er envoi si le 2e échoue : message, puis vérification à la main (deux Ctrl+Z dans Grist défont tout).
+- Réduire Achat-repro grâce à « Devenir plante mère » : les plantes mères achetées restent saisies dans Achat-repro.
+- « Tout clôturer » sur toutes les lignes sans plant quelle que soit la recherche : il suit la recherche, comme les cartes.
 
-## Historique des données
-- 27/11/2026 : anciens semis en pleine terre mis à jour à la main dans Grist (`Date_p` = `Date_s`, puis `Plantes` = `Germes` pour ceux dont les germés étaient notés), à l'aide de colonnes formules temporaires.
-- 28/11/2026 : la formule `Millesimes.Variete` avait sauté dans la base de test, sans aucune erreur (cartes des plantes mères avec le nom seul). D'où l'alerte « colonnes introuvables », faite et testée le 01/12/2026.
+## Reste à faire
+Rien.
 
-## Test de recette
-1. Statut « À jour » ; titres et boutons du bandeau justes ; types affichés sur les cartes. Filtre tapé depuis le bas de page : les cartes sont filtrées sans remonter ; le menu de tri s'ouvre par-dessus les cartes et se ferme au clic ailleurs.
-2. Germes, NG, « En attente » : liseré orange, ligne dans « En cours » au format « avant → après ».
-3. Germés additifs : 4 en Grist + 2 saisis → 6. Carte en attente : case cochée par défaut ; décochée → « Fin de l'attente », la carte quitte À vérifier.
-4. Plus de germés que de graines : avertissement rouge, enregistré au 1er clic.
-5. `2,5` ou `abc` dans Germes, Plantés, Oups, Don ou Nombre de plants : message rouge sous le champ ; « Enregistrer » refuse et nomme le semis.
-6. Plantés + lieu ; lieu manquant : refus avec message. « Tout » en orange, redevient neutre si on modifie un champ.
-7. Plante mère : « Encore là », « Ajuster » (nombre et lieu : `Nb_plants` et `Semis.Plantes` suivent), « Morte » à un lieu, mort partielle avec nouveau nombre de plants, mort totale.
-8. Erreur affichée : disparaît au clic suivant. Erreur de chargement (`fetchTable("SemisX")`) : en rouge gras dans l'en-tête.
-9. Saisie puis F5 : la saisie disparaît (voulu).
-10. Fin de saison : aucune carte d'« À vérifier », « À planter » ou « À contrôler » dans le volet (même case « sans durée » décochée) ; « Clôturer » et « Tout clôturer » en orange, second clic annule ; carte « N lignes à clôturer » dans En cours.
-11. Enregistrement d'une clôture : `Cloture` cochée, ligne ignorée après rechargement, rappel « N lignes clôturées » ; `Germination_historique` et `Annee_germination_ref` du millésime remplis ; après suppression dans Grist, la colonne « Germ. » du cahier garde la valeur.
-12. Plante mère de test à un lieu marquée « Morte » et enregistrée : « lignes sans plant au jardin » augmente de 1 ; « Tout clôturer » coche sa `Cloture` sans toucher à `Germination_historique`.
-13. Semis en pleine terre : dans « À vérifier » tant que ses germés ne sont pas notés ; 12 germés enregistrés → `Germes` = 12, `Plantes` = 12, absent d'« À planter », visible dans le Plan et Sélection pour étiquettes ; en attente 5 puis 3 → `Plantes` = 8 ; NG → `Plantes` = 0, « Sans plant au jardin ». Un semis en godets n'a pas son `Plantes` changé par les germés.
-14. Recherche dans le volet : « N sur M lignes sans plant au jardin » ; « Tout clôturer » ne choisit que les lignes filtrées.
-15. Devenir plante mère : sans type de plant → refus, le volet s'ouvre ; avec 4 plants « pieds » → nouveau millésime (`Plante_mere`, `Nb_plants` 4, `Type_plant`, `Annee_plantation`, `Monjardin`, `Nb_saisons_manuel` = source + 1), nouvelle ligne Semis (`Plantes` 4, `Ou`, `Positions` recopiées), ancienne ligne clôturée et germination copiée dans le millésime du sachet ; visible dans « À contrôler » (case « Inclure… ») et à la même place sur le Plan. « Clôturer » et « Devenir plante mère » s'excluent.
-16. Plante mère ajoutée par Achat-repro sans emplacement, plantée cette année → visible dans « À contrôler » sans cocher « Inclure… », avec « emplacement inconnu » ; « Encore là » + lieu → ligne Semis créée ou complétée, la plante sort de la liste par défaut (testé le 28/11/2026).
-17. Colonnes introuvables : `Millesimes.Variete` renommée → « ⚠ Colonne introuvable : Millesimes.Variete. Rien n'est affiché ni enregistré. », listes vides, compteurs à 0 ; nom remis + rechargement → alerte partie, cartes avec la variété. Même chose côté Semis (`Positions`) ; une colonne dans chaque table → « Colonnes introuvables » avec les deux noms (testé le 01/12/2026).
-18. Conservation dépassée : semis d'un millésime avec Duree_cons_ecoulee > 1 → NG cliqué : rappel rouge sous la carte ; second clic sur NG : rappel parti ; 0 tapé : rappel revenu ; 3 tapé : pas de rappel ; NG sur un millésime encore bon : pas de rappel ; aucune alerte de colonne dans l'en-tête (testé le 02/12/2026).
+## Idées (non décidées)
+Aucune. (Historique des emplacements à la clôture : dans `memo/reste_a_faire.md`, il touche plusieurs outils.)

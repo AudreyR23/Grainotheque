@@ -1,178 +1,153 @@
-# Boîte à graines (Grainothèque Grist)
+# Boîte à graines (`gestion/boite_a_graines`)
+> En prod · mis à jour le 04/12/2026
 
-> Refaite en Vue le 29/11/2026 (page publique et générateur), aux conventions des autres outils.
-> 30/11 : descriptions retirées (droits d'auteur : textes copiés de sites de semenciers) ; section « Demande reçue » ajoutée au générateur (retrait du stock).
-> 02/12 : en prod ; notes nettoyées (chemins corrigés : les fichiers s'appellent `boite_a_graines.*`).
+## Rôle
+Page publique, ouverte par un lien sans compte Grist, pour voir les graines que je donne et en demander : on choisit des sachets, puis on copie un message qu'on m'envoie par le canal habituel. Surtout sur téléphone, PC aussi. Elle ne lit que `dons.json`. Un widget Grist, le **générateur**, produit ce fichier à partir de `Varietes` et `Millesimes`, et retire du stock (`Millesimes.Don`) les sachets d'une demande reçue.
 
-Page publique consultable par lien, sans compte Grist, pour voir les graines données et indiquer lesquelles on veut. Elle lit un fichier `dons.json` produit par un widget Grist, qui sert aussi à retirer du stock les sachets demandés.
+## Fichiers et données
+- **Page publique** : `boite_a_graines.html`, `boite_a_graines.js`, `boite_a_graines.css` + commun. Hors de Grist : pas de plugin Grist. CSS propre : la barre fixe du bas (`.barre`) et la place laissée sous la dernière carte (`body { padding-bottom: 80px; }`).
+- **`dons.json`** : à côté du HTML, remplacé à la main sur `main` à chaque publication. Le dépôt est public, donc ce fichier aussi.
+- **Lien à partager** : `…github.io/grainotheque/graines/`. C'est `graines/index.html`, à la racine du dépôt, qui renvoie vers `gestion/boite_a_graines/boite_a_graines.html` (l'adresse complète marche aussi).
+- **Générateur** : `generateur_dons/generateur_dons.html`, `.js`, `.css` + commun (un `../` de plus). Widget Grist avec accès complet, aucune colonne à associer : il lit les tables par `fetchTable`. Le widget de prod pointe vers l'URL prod. CSS propre : l'aperçu `#apercu` (haut de 55vh, police à chasse fixe de 12 px).
+- **Colonnes lues et vérifiées par le générateur** (`COLONNES_VARIETES`, `COLONNES_MILLESIMES`) :
+  - `Varietes` : `Nom`, `Variete`, `Type`, `Exposition`, `Arrosage`, `Semis_sous_abris`, `Semis_pleine_terre`, `Recolte_floraison` ;
+  - `Millesimes` : `NomVariete`, `Don`, `Millesime`, `Nb_saisons_manuel`.
+  
+  Une colonne absente : « Colonnes introuvables : … », et rien n'est lu ni généré.
+- **Colonne écrite** : `Millesimes.Don` (données), par « Retirer du stock ».
+- **Format de `dons.json`** :
+  ```json
+  {
+    "genere_le": "2026-11-30T13:10:12.636Z",
+    "varietes": [
+      {
+        "id": 104,
+        "nom": "Agapanthe",
+        "variete": "Bleue",
+        "type": "🌼 Fleurs",
+        "exposition": "☀️",
+        "arrosage": "💧💧",
+        "semis_sous_abris": ["Jan", "Fév", "Déc"],
+        "semis_pleine_terre": ["Sep", "Oct", "Nov"],
+        "recolte_floraison": [],
+        "sachets": 9
+      }
+    ]
+  }
+  ```
+  - Une entrée par variété qui a au moins un millésime avec `Don` > 0 ; `sachets` = somme de ses `Don`. Variétés triées par nom.
+  - Listes sans le `'L'` de Grist, sans doublons ; textes sans espaces autour (`listeNette`, `texteNet`).
+  - Mois : valeurs des listes de choix de Grist (`Jui` = juin, `Aou` = août).
 
-## 1. Vue d'ensemble
+## Fonctionnalités
 
+### Page publique
+**En-tête** (`#appEntete`) : « 📦 Boîte à graines » et statut « n variétés disponibles · type · à semer en mois · mis à jour le JJ/MM/AAAA » (date de génération du fichier). Filtres, qui se combinent :
+- recherche sur le nom et la variété (accents et majuscules ignorés, plusieurs mots dans n'importe quel ordre) ;
+- menu « À semer en » : « tous les mois » ou un mois ; le mois doit figurer en semis sous abri **ou** en pleine terre ;
+- pastilles de type avec leur nombre de variétés (compté sur la liste complète) et « Tous (n) ».
+
+Un changement de filtre remonte au début de la liste. Aucun résultat : « Aucune variété ne correspond. »
+
+**Cartes** (`#appListe`) : nom en gras, variété en gris, pastille bleue « n sachets ». Dessous, une ligne de boutons-pastilles :
+- « Voir la fiche » / « Masquer la fiche » (plusieurs fiches ouvertes à la fois) ;
+- « J'en veux » (bleue), qui devient `−` n `+` « sur n disponibles » ; le `+` se grise au maximum. Une carte choisie a un liseré orange.
+
+**Fiche** : *Culture* (type, exposition, arrosage) et *Semis & germination* (semis sous abri, semis pleine terre, récolte), en grille de 2 colonnes. Mois en clair et en court (« Juin », « Août »). Un champ vide n'est pas affiché.
+
+**Barre du bas** (`#appBarre`, fixe, seulement s'il y a une sélection) : « Ma sélection : n sachets · n variétés » + « Voir ma sélection ».
+
+**Panneau « Ma sélection »** (`#appPanneau`) : liste triée « Nom - Variété : n sachets », champ « Ton prénom (facultatif) », message à copier (modifiable), « Copier le message », « Partager » (seulement si le navigateur sait partager, en pratique un téléphone), « Fermer ». « Message copié. » (4 s) ou « Copie impossible… » (jusqu'au clic suivant) s'affichent dans le panneau.
+
+Le message :
 ```
-Grist (Millesimes.Don)
-   │  widget « générateur » :
-   │    Demande reçue : coller le message → Lire → Retirer du stock (Don baisse)
-   │    Publier : Générer → Télécharger dons.json
-   ▼
-dons.json ──(dépôt manuel sur GitHub)──► GitHub Pages
-                                            │
-                                            ▼
-                             boite_a_graines.html (page publique)
-                                            │
-                       message copié ◄──────┘ (envoyé par le canal habituel)
+Bonjour, ici Marie.            (sans prénom : « Bonjour, »)
+Je voudrais ces graines de ta boîte à graines :
+- Agapanthe - Bleue : 2 sachets (n°104)
+- Basilic - Grec : 1 sachet (n°15)
+Merci !
 ```
 
-- La page publique **ne parle jamais à Grist** (pas de plugin Grist). Seul `dons.json` est exposé.
-- Le dépôt GitHub est public, donc `dons.json` l'est aussi.
-- Aucune coordonnée personnelle dans le code : les gens te contactent par le canal où ils te connaissent.
+**Mémorisation** : la sélection et le prénom restent dans le navigateur du visiteur (`localStorage`, clé `boite_a_dons`). Au chargement, les variétés qui ne sont plus en don sont retirées et les quantités ramenées au disponible. En navigation privée, la page marche sans mémoriser.
 
-## 2. Fichiers
+### Générateur
+**En-tête** : « 📦 Générateur boîte à graines », statut « Prêt » / « Lecture des données… » / « ✓ Généré à HH:MM ». Messages : colonnes manquantes ou erreur de chargement ; échec du retrait (jusqu'au clic suivant) ; succès (4 s).
 
-| Fichier | Rôle |
-|---|---|
-| `gestion/boite_a_graines/boite_a_graines.html` / `.js` | Page publique (Vue, zones `#appEntete`, `#appListe`, `#appBarre`, `#appPanneau`) |
-| `gestion/boite_a_graines/boite_a_graines.css` | Seulement la barre fixe du bas (`.barre`) et la place laissée en bas de page. Le reste vient de `styles_communs.css`. |
-| `gestion/boite_a_graines/dons.json` | Données publiées, à côté du HTML |
-| `gestion/boite_a_graines/generateur_dons/generateur_dons.html` / `.js` / `.css` | Widget Grist (accès complet), zones `#appEntete`, `#appDemande`, `#appGenerateur`. Le CSS ne règle que la hauteur et la police de l'aperçu (`#apercu`), et le bouton voir la fiche  + et - `pastille--neutre` |
+**📩 Demande reçue** (`#appDemande`) : coller le message reçu, puis « Lire la demande ». Seules les lignes qui commencent par « - » sont lues (Bonjour, Merci… sont ignorés). Une carte par ligne :
+- orange : « n sachets demandés sur n en don » ;
+- rouge : plus de sachets demandés que de sachets en don ; plus aucun sachet en don (ou numéro inconnu) ; variété déjà demandée plus haut dans le message ; ligne illisible (numéro ou nombre de sachets absent, ou 0).
 
-Chemins : la page charge `../../script/scriptcommun.js` et `../../styles/styles_communs.css` ; le générateur, un niveau plus bas, `../../../…`. GitHub Pages publie tout le dépôt (vérifié le 29/11).
+Modifier le texte collé efface la lecture : il faut relire. Bouton « Retirer n sachets du stock » (lignes orange seulement ; « Les lignes en rouge ne seront pas retirées. » s'il y en a) → « ✓ n sachets retirés du stock. Le JSON est régénéré : télécharge-le et publie-le. », champ vidé.
 
-Scripts de la page : Vue, commun, outil (pas de plugin Grist). Scripts du générateur : plugin Grist, Vue, commun, outil.
+**📤 Publier** (`#appGenerateur`) : « Générer », lien « Télécharger dons.json », résumé « n variétés, n sachets en don. », aperçu du JSON.
 
-## 3. Format de `dons.json` (depuis le 30/11)
+## Règles métier
+- **Ordre de retrait** : du plus ancien millésime au plus récent. Les « or. » et les millésimes sans date passent en premier, puis par date, puis par id. Une demande de 2 sachets sur des millésimes à 1 + 4 + 4 vide le premier et passe le deuxième à 3.
+- Un `Don` qui tombe à 0 est **vidé**.
+- Seules les lignes reconnues sont retirées. Une ligne « trop » se corrige dans le texte collé (le bon chiffre), puis on relit.
+- **Décompte direct, pas de réservation** : les sachets sortent du stock dès la demande reçue. Si la personne ne vient pas, remettre les sachets à la main dans `Millesimes.Don` (ou Ctrl+Z tout de suite), puis republier.
 
-```json
-{
-  "genere_le": "2026-11-30T13:10:12.636Z",
-  "varietes": [
-    {
-      "id": 104,
-      "nom": "Agapanthe",
-      "variete": "Bleue",
-      "type": "🌼 Fleurs",
-      "exposition": "☀️",
-      "arrosage": "💧💧",
-      "semis_sous_abris": ["Jan", "Fév", "Déc"],
-      "semis_pleine_terre": ["Sep", "Oct", "Nov"],
-      "recolte_floraison": [],
-      "sachets": 9
-    }
-  ]
-}
-```
+## Liens avec les autres outils
+- **Contrats entre la page et le générateur** :
+  - format des lignes du message, `- … : n sachets (n°id)` : `TEXTES.ligneDemande` (page) et `lignesDuMessage` (générateur) changent ensemble ;
+  - champs de `dons.json` : écrits par `generer`, lus par `preparerVariete` et le HTML de la page. Changer d'abord le générateur, régénérer, puis la page.
+- **Achat-repro** écrit `Millesimes.Don` à la création d'un millésime (« Issu de mes étiquettes » : sachets réels − 1) : ces sachets apparaissent à la génération suivante.
+- **`Varietes.A_donner`** (formule Grist) lit `Don` : elle repasse à faux quand le dernier sachet en don est retiré.
 
-- Une entrée par variété ayant au moins un millésime avec `Don > 0`. `sachets` = somme des `Don` de ses millésimes.
-- Le générateur retire le `'L'` des ChoiceList (`listeChoix`), les doublons dans les listes et les espaces autour des textes (`listeNette`, `texteNet`).
-- Ne sont **pas** publiés : `description` (30/11, droits d'auteur), `millesimes` et `conservation` (29/11), `annee`, `origine`.
-- Les mois sont les valeurs de Grist (`Jui` = juin, `Aou` = août) ; la page les lit avec `numeroMois`.
-
-## 4. Fonctionnalités de la page publique
-
-- **Cartes** : nom, variété en gris, pastille bleue « N sachets ». Liseré orange (`carte--etape`) quand la variété est choisie.
-- **Fiche** : bouton « Voir la fiche / Masquer la fiche » (`etat.fichesOuvertes` + `basculerDans`), plusieurs fiches ouvertes possibles. Blocs *Culture* (type, famille, exposition, arrosage, où cultiver, nature et qualité du sol, infos) et *Semis & germination* (semis sous abri, pleine terre, récolte, profondeur, durée et T° de germination), en grille 2 colonnes. Un champ vide n'est pas affiché.
-- **Filtres dans l'en-tête** (ils se combinent) :
-  - recherche sur nom et variété, sans accents ni majuscules, plusieurs mots dans n'importe quel ordre (`normaliser` au chargement + `correspondRecherche`) ;
-  - menu « À semer en » (bouton + liste, `tous les mois` ou un mois) : le mois doit figurer en semis sous abri ou en pleine terre (`moisSemis` préparé au chargement) ;
-  - pastilles de type avec le nombre de variétés (compté sur la liste complète) et « Tous ».
-  - Après un changement de filtre, la page remonte au début de la liste (`aller('appListe')` dans `Vue.nextTick`).
-- **Statut** : « n variétés disponibles · type · à semer en mois · mis à jour le JJ/MM/AAAA ».
-- **Sélection** : « J'en veux », puis `− n +` (« + » grisé au maximum disponible). Barre fixe en bas : « Ma sélection : n sachets · n variétés » + « Voir ma sélection ». La sélection est gardée quand les filtres changent.
-- **Panneau « Ma sélection »** (classes `confirmation`) : liste triée (noms par `libelle` : « Agastache - A fleurs blanches »), champ prénom, message prérédigé refait à l'ouverture et quand le prénom change (une retouche à la main est alors perdue), « Copier le message », « Partager » (seulement si `navigator.share` existe, en pratique sur téléphone), « Fermer ». « Message copié. » s'affiche dans le panneau (le panneau recouvre l'en-tête) ; en cas d'échec, « Copie impossible… » jusqu'au prochain clic.
-- **Lignes du message** : `- Nom - Variété : n sachets (n°id)` (`TEXTES.ligneDemande(id, nom, n)`). Le numéro sert au générateur à retrouver la variété : ne pas changer ce format sans changer `lignesDuMessage` dans le générateur.
-- **Mémorisation** (`localStorage`, clé `boite_a_dons`, permis ici car la page est hors de Grist) : sélection et prénom. Au chargement, les variétés absentes de `dons.json` sont retirées et les quantités ramenées au disponible. Sans stockage (navigation privée), la page marche sans mémoriser. L'ancienne clé `boite_a_dons_selection` n'est plus lue.
-
-## 5. Choix techniques
-
-- **Page statique + JSON** plutôt qu'un document Grist partagé : confidentialité naturelle, rapide sur mobile, pas de compte.
-- **Publication manuelle** (dépôt du JSON sur GitHub) plutôt qu'automatique : pas de jeton GitHub stocké dans un widget.
-- **Pas de réservation partagée** : la page ne peut pas retirer des sachets pour les autres visiteurs (pas de serveur). C'est toi qui retires les sachets demandés, dans le générateur, puis qui republies. Choix du 30/11 : **décompte direct** (option A), sans table de demandes ni durée de réservation ; si la personne ne vient pas, remettre les sachets à la main dans `Millesimes.Don`.
-- **Demande par message copié** : pas de serveur, pas de formulaire externe, aucune coordonnée dans le code. Les prénoms ne sont pas enregistrés dans Grist.
-- **Sécurité du rendu** : Vue écrit les textes avec `{{ }}`, jamais en HTML brut (page et message collé dans le générateur).
-- **`fetch('./dons.json?v=' + Date.now())`** : un visiteur ne voit jamais un ancien JSON après republication.
-- **Copie** : `navigator.clipboard` seulement (l'ancienne copie de secours `execCommand` est retirée, elle est dépréciée).
-- **Pas de statut « Non sauvegardé »** : rien n'est écrit dans Grist depuis la page.
-- **Pas de photos** : les pièces jointes Grist ne sont pas accessibles sans compte.
-- **Pas de descriptions** (30/11) : elles étaient copiées de sites de semenciers. Elles restent dans Grist (privé). Les anciennes versions de `dons.json` qui les contenaient sont encore dans l'historique Git du dépôt public.
-
-## 6. Structure de `boite_a_graines.js`
-
-| Section | Contenu |
-|---|---|
-| `etat` | `charge`, `message`, `miseAJour`, `nbTotal`, `types`, `recherche`, `type`, `mois`, `listeMoisOuverte`, `affichees`, `fichesOuvertes`, `selection` (`{ id: n }`), `prenom`, `panneauOuvert`, `texteMessage`, `copie`, `erreurCopie` |
-| `TEXTES` | erreurs de chargement, phrases du message (`ligneDemande` avec le numéro), copie |
-| Données | `varietes`, `varietesParId`, `preparerVariete` (ajoute `recherche` et `moisSemis`), `compterTypes` |
-| Filtres | `recalculerListe`, `basculerMois`, `choisirMois`, fermeture du menu par un clic ailleurs |
-| Sélection | `changerQuantite`, `nbVarietesChoisies`, `nbSachetsChoisis` |
-| Panneau | `lignesSelection`, `construireMessage`, `ouvrirPanneau`, `copierMessage`, `peutPartager`, `partagerMessage` |
-| Mémorisation | `CLE_STOCKAGE`, `sauvegarder`, `restaurer` |
-| Démarrage | `charger` (dons.json → préparation → `restaurer` → `recalculerListe`), zones Vue, trois `watch` (filtres ; sélection + prénom → `sauvegarder` ; prénom → message) |
-
-Fonctions du commun utilisées : `normaliser`, `correspondRecherche`, `numeroMois`, `LISTE_MOIS`, `libelle`, `pluriel`, `dateAffichee`, `aller`, `basculerDans`, `creerMessageTemporaire`, `effacerAuClic`.
-
-## 7. Générateur (`generateur_dons.js`)
-
-### État et lecture
-- `etat` : `enCours`, `genereA`, `message`, `erreur`, `succes`, `json`, `lien`, `nbVarietes`, `nbSachets`, `texteDemande`, `lignesDemande`, `demandeLue`.
-- En-tête : statut « Prêt » / « Lecture des données… » / « ✓ Généré à HH:MM » ; messages `message` (chargement, colonnes manquantes), `erreur` (échec du retrait, effacée au clic), `succes` (4 s).
-- `chargerTables()` : `fetchTable` de `Varietes` et `Millesimes` → `tableEnLignes`, ou `null` + message si une colonne de `COLONNES_VARIETES` / `COLONNES_MILLESIMES` manque (`colonnesAbsentes`). Sert à la demande et à la génération.
-- `COLONNES_MILLESIMES` : `NomVariete`, `Don`, `Millesime`, `Nb_saisons_manuel`.
-- `sachetsEnDon(millesimes)` : id de variété → total des `Don`.
-
-### Section « 📩 Demande reçue » (`#appDemande`)
-- Champ où coller le message reçu. « Lire la demande » (`lireDemande`) ne lit que les lignes qui commencent par « - » (`lignesDuMessage` : numéro `(n°id)` en fin de ligne et `: n sachet`). Bonjour, Merci… sont ignorés.
-- Une carte par ligne, avec un code `cas` (le HTML écrit la phrase) :
-  - `ok` (carte orange) : « n sachets demandés sur n en don » ;
-  - `trop` : plus de sachets demandés que de sachets en don ;
-  - `sansDon` : la variété n'a plus de don (ou numéro inconnu) ;
-  - `doublon` : variété déjà demandée plus haut dans le message ;
-  - `illisible` : numéro ou nombre de sachets introuvable (message retouché, ancien message sans numéro).
-- Modifier le texte collé efface la lecture (`watch` sur `texteDemande`) : il faut relire.
-- **Ordre de retrait** (`retraitsPour`, calculé à la lecture) : du plus ancien millésime au plus récent ; `rangAnciennete` met d'abord les « or. » et les millésimes sans date, puis trie par date (puis par id).
-- **« Retirer n sachets du stock »** (`retirerDuStock`) : seulement les lignes `ok` (« Les lignes en rouge ne seront pas retirées »). Pour une ligne `trop`, corriger le chiffre dans le texte collé et relire. **Un seul envoi** `BulkUpdateRecord` sur `Millesimes.Don` (un seul Ctrl+Z) ; un `Don` qui tombe à 0 est vidé (`null`). Pas de relecture avant écriture. Puis : message de succès, champ vidé, JSON régénéré (`generer`).
-
-### Section « 📤 Publier » (`#appGenerateur`)
-- `generer` : total des `Don` par variété → JSON trié par nom. Les noms de colonnes Grist ne sont écrits que là.
-- Téléchargement : lien `<a :href="etat.lien" download="dons.json">` (adresse `URL.createObjectURL`, libérée à la génération suivante).
-
-## 8. Routines
+## Mode d'emploi
 
 ### Quand je reçois une demande
-1. Widget générateur → coller le message dans « Demande reçue » → **Lire la demande**.
-2. Vérifier les cartes ; corriger le texte collé si une ligne est en rouge, puis relire.
-3. **Retirer n sachets du stock** : `Don` baisse, le JSON est régénéré.
-4. Publier (ci-dessous, à partir de l'étape 2).
-5. Si la personne ne vient pas : remettre les sachets dans `Millesimes.Don` à la main (ou Ctrl+Z tout de suite), puis republier.
+1. Générateur → coller le message dans « Demande reçue » → **Lire la demande**.
+2. Vérifier les cartes ; si une ligne est en rouge, corriger le texte collé, puis relire.
+3. **Retirer n sachets du stock** : `Don` baisse et le JSON est régénéré.
+4. Publier, à partir de l'étape 2 ci-dessous.
+5. Si la personne ne vient pas : remettre les sachets dans `Millesimes.Don` à la main, puis republier.
 
 ### Publier
-1. Widget générateur (prod) → **Générer** (déjà fait après un retrait), vérifier le résumé.
+1. Générateur (prod) → **Générer** (déjà fait après un retrait), vérifier le résumé.
 2. **Télécharger dons.json**.
 3. Remplacer `gestion/boite_a_graines/dons.json` sur `main`, commit, push.
 4. Attendre 1 à 2 minutes, recharger la page publique (Ctrl+Maj+R).
 
-## 9. Prod
+## Choix techniques
+- **Page statique + `dons.json`** plutôt qu'un document Grist partagé : pas de compte, confidentialité, rapide sur téléphone.
+- **Publication manuelle** du fichier : pas de jeton GitHub dans un widget.
+- **`fetch('./dons.json?v=' + Date.now())`** : un visiteur ne reçoit jamais un ancien fichier gardé en cache.
+- **Statut de la page** : nombre de variétés et date du fichier. Rien n'est écrit dans Grist depuis la page : pas de « Non sauvegardé ».
+- **`preparerVariete`** calcule une seule fois, au chargement : `recherche` (nom + variété normalisés), `moisSousAbri`, `moisPleineTerre`, `moisRecolte` (numéros de mois, valeurs inconnues ignorées) et `moisSemis` (sous abri + pleine terre, pour le filtre).
+- **Sélection** : `etat.selection = { id: n }` (une variété à 0 n'y est pas). Fiches ouvertes : `etat.fichesOuvertes` + `basculerDans`.
+- **Message** refait à l'ouverture du panneau et à chaque changement du prénom (`watch`).
+- **Clé `boite_a_dons`** gardée malgré le renommage de l'outil : la changer viderait les sélections en cours des visiteurs.
+- **Générateur** : `chargerTables` et `sachetsEnDon` servent à la fois à la lecture de la demande et à la génération. Les retraits sont calculés à la lecture (`retraitsPour`), puis écrits sans relecture en un seul `BulkUpdateRecord` (un seul Ctrl+Z).
+- **Téléchargement** par un lien `<a download>` et `URL.createObjectURL` (libérée à la génération suivante).
 
-- Le widget Grist de publication pointe vers l'URL **prod** de `generateur_dons.html`, avec accès complet.
-- Le lien à partager est celui de `boite_a_graines.html`.
-- Format de `dons.json` changé : d'abord le générateur (qui écrit), régénérer, puis la page (qui lit). Une page neuve avec un ancien `dons.json` afficherait « undefined sachets ».
-
-## 10. Confidentialité et sécurité
-
-- `dons.json` est public : il ne contient que les variétés en don et les champs du §3.
-- Vérifier avant publication qu'aucune variété de test n'a un `Don` > 0 (« GRaines de pimthe », 29/11).
-- La page publique n'a aucun accès à Grist ; la sélection et le prénom restent dans le navigateur du visiteur.
-- Le message collé ne peut changer que `Don`, dans la limite du disponible, et seulement après vérification des cartes (Ctrl+Z possible).
-- Le vrai point sensible est commun à tous les widgets : ils ont l'accès complet au document et leur code est sur GitHub. Double authentification sur le compte GitHub ; Vue en copie locale (`../../script/vue-3.4.38.global.prod.js`) ; copie du document Grist une fois par mois (voir « Sécurité » dans le mémo).
-- Les anciennes versions de `dons.json` (avec descriptions) restent dans l'historique Git public. Les retirer demanderait de réécrire l'historique (à traiter à part si besoin).
-
-## 11. Limites connues
-
+## Points de vigilance
+- `dons.json` est public : avant de publier, vérifier qu'aucune variété de test n'a un `Don` > 0.
+- Les anciennes versions de `dons.json` (avec les descriptions copiées de sites de semenciers) restent dans l'historique Git du dépôt public.
 - Entre la réception d'un message et la republication, quelqu'un d'autre peut demander les mêmes sachets.
-- Si la personne ne vient pas, les sachets sont à remettre à la main.
-- Un message retouché (numéro effacé, quantité changée) donne des lignes en rouge, à corriger dans le texte collé.
-- Les quantités se modifient sur les cartes de la page, pas dans le panneau. Pas de « Tout vider ».
-- Les nombres des pastilles de type ne tiennent pas compte de la recherche ni du mois.
+- Un message retouché (numéro effacé, quantité changée) donne des lignes rouges. Un message écrit avant l'ajout du numéro (n°…) est illisible.
+- Une retouche à la main du message est perdue si le prénom change ensuite.
+- Les quantités se changent sur les cartes, pas dans le panneau. Pas de « Tout vider » (revenir à 0 avec les `−`).
+- Les nombres des pastilles de type comptent la liste complète (ni la recherche ni le mois).
 - Le filtre mois ne regarde que le mois choisi.
-- Aucune notification : tu ne sais qu'une demande existe que quand la personne t'écrit.
+- Une valeur de mois que `numeroMois` ne reconnaît pas (faute de frappe dans Grist) est ignorée sans message, dans la fiche et dans le filtre.
+- La copie est refusée sur une adresse non sécurisée (page ouverte par l'adresse IP du PC) : message rouge, copier à la main.
+- Pendant un retrait du stock, le statut du générateur affiche « Lecture des données… ».
+- Aucune notification : je ne sais qu'une demande existe que quand la personne m'écrit.
 
-## 12. Reste à faire
-Rien (02/12/2026).
+## Écarté (pour ne pas y revenir)
+- Réservation de 15 jours (table `Demandes`) : décompte direct choisi le 30/11.
+- Retrait des sachets par la page elle-même : impossible sans serveur.
+- Publication automatique de `dons.json` : demanderait un jeton GitHub dans un widget.
+- Retrouver la variété du message par son nom : le numéro (n°id) est plus sûr.
+- Descriptions dans `dons.json` : textes copiés de sites de semenciers (droits d'auteur, 30/11).
+- Famille, où cultiver, nature et qualité du sol, infos, profondeur, durée et T° de germination, conservation : plus publiés dans `dons.json`.
+- Photos : les pièces jointes Grist ne sont pas accessibles sans compte.
+- Copie de secours `execCommand` : dépréciée.
+- Raccourcisseur d'adresse (bit.ly…) ou renommage du HTML en `index.html` : remplacés par `graines/index.html`.
+
+## Reste à faire
+Rien.
+
+## Idées (non décidées)
+Aucune.

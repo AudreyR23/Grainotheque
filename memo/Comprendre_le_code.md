@@ -63,6 +63,7 @@ chercher(optionsVarietes.value, saisie, o => o.libelle);
 | `=` (un seul) | **range** une valeur, ne compare pas | `etat.tri = "nom"` |
 
 - [ ] 🔁 **`=` et `===` ne sont pas la même chose.** `if (a = b)` ne compare rien : ça remplace `a` par `b`, sans erreur. Relire chaque comparaison après un collage.
+- [ ] **`%`** : le **reste** de la division. `7 % 2` vaut 1, `8 % 2` vaut 0. `n % 2` sert à savoir si un nombre est impair (1, donc vrai) ou pair (0, donc faux) : c'est ainsi que le Calendrier choisit 3 ou 2 lignes vides.
 
 ### Combiner des conditions
 
@@ -104,6 +105,8 @@ for (const b of lignesGermes) {
 - [ ] **`const`** : la valeur ne change plus dans le bloc. **`let`** : elle peut changer.
 - [ ] **`[ … ]`** : une **liste** (ordonnée). **`{ Nom: valeur }`** : un **objet** (paires nom : valeur).
 - [ ] **`liste.push(x)`** ajoute à la fin. **`...autreListe`** (trois points) ajoute les éléments un par un.
+- [ ] **`liste.slice(a, b)`** : une **copie** des éléments de la position `a` jusqu'à `b` (exclu) ; la liste d'origine ne change pas. Le Calendrier coupe ainsi ses plantes en deux colonnes.
+- [ ] **`Array.from({ length: n }, (_, i) => …)`** : fabrique une liste de `n` éléments ; la petite fonction reçoit la position `i` (0, 1, 2…) et renvoie l'élément. `_` est un paramètre qu'on n'utilise pas. Exemple : les lignes vides du Calendrier.
 - [ ] 🆕 📦 **Les trois points marchent aussi pour un objet** : `{ ...v, recherche: '…' }` = « une copie de tous les champs de `v`, plus `recherche` ». C'est ainsi que `preparerVariete` garde tout ce que contient `dons.json` et y ajoute ce que la page calcule.
 - [ ] **`Map`** : un fichier rangé par numéro, `.get(12)` va chercher la fiche 12. **`Set`** : seulement « présent / absent » (`.add`, `.has`). Vue ne suit pas les `Map` : les listes affichées sont recopiées dans `etat`.
 - [ ] 🆕 📦 **`Map` ou objet ?** Pour une correspondance que l'écran doit suivre (la sélection `{ 104: 2, 15: 1 }` = « 2 sachets de la variété 104 »), un **objet** dans `etat` : Vue le suit. `etat.selection[104] = 3` change la valeur, `delete etat.selection[104]` la retire, et l'écran se redessine. Une `Map` reste pour les données qu'on ne fait que consulter (`varietesParId`).
@@ -132,6 +135,7 @@ for (const b of lignesGermes) {
 - [ ] 🔁 **`onRecords`** (Grist envoie les lignes de la vue, à chaque changement) : ChoiceList `['a', 'b']` sans le `'L'`, dates en objets `Date`. `listeChoix` et `anneeDepuisDate` acceptent les deux formes.
 - [ ] **Dates** : Grist compte en secondes depuis 1970, à minuit UTC. JavaScript compte les mois de 0 à 11, d'où `getMonth() + 1`. Une période se compare « début inclus, fin exclue ».
 - [ ] **« Données » d'un widget** = la table dont il reçoit les lignes ; **« Sélectionner par »** = le lien avec un autre widget. Deux réglages distincts, à vérifier avant de soupçonner le code.
+- [ ] **onRecords comme simple signal** (Numéros d'épingle, Numérotation) : Grist appelle la fonction quand une ligne **de la vue du widget** change, et l'outil relit alors toute la table par fetchTable. Une ligne cachée par un filtre du widget ne prévient pas : d'où « widget sans filtre ».
 
 ## 4 bis. 🆕 📦 Hors de Grist : lire un fichier, mémoriser, copier (Boîte à dons)
 
@@ -162,6 +166,8 @@ for (const b of lignesGermes) {
 
 - [ ] **Les noms de colonnes Grist ne sont écrits qu'à un endroit** (`chargerSemis`…) : c'est là qu'ils deviennent des noms de l'outil. Une colonne renommée se corrige là.
 - [ ] **Avant un renommage** : Ctrl+Maj+F sur l'ancien nom, noter le nombre. Après : 0 pour l'ancien, le même nombre pour le nouveau.
+- [ ] **Retirer une colonne Grist de l'outil** : Ctrl+Maj+F sur le nom de la colonne (`Type_plant`) **et** sur le nom que l'outil lui donne (`typePlant`). Sinon un calcul mort reste, sans erreur.
+- [ ] **Renommer vers un nom qui existe déjà** : optionsEspeces → optionsVarietes aurait créé deux const optionsVarietes (« has already been declared », tout le fichier s'arrête). Chercher d'abord le nouveau nom (Ctrl+Maj+F) : s'il existe, supprimer l'ancienne déclaration, puis remplacer.
 - [ ] 🆕 🔁 **Un nom renommé dans un `catch` plante en silence** : Cahier et Numéros appelaient encore `TEXTES.echec(...)` après le renommage en `erreurChargement`. Le `catch` (le code qui gère une erreur) plantait à son tour, et l'erreur n'apparaissait jamais : l'en-tête restait sur « Chargement… ». Un `catch` ne sert que les jours où ça va mal : c'est le code le moins testé, à relire à chaque renommage.
 
 ## 6. Le commun (`scriptcommun.js`)
@@ -184,7 +190,10 @@ for (const b of lignesGermes) {
 - [ ] **`v-show` / `v-if` / `:class` ne vont pas sur l'élément monté** lui-même : sur un élément à l'intérieur.
 - [ ] **`etat` (`Vue.reactive`)** : changer une propriété redessine l'écran. Toute propriété lue par le HTML doit exister dans `etat`.
 - [ ] **Fonction appelée par le HTML** : dans le `return` du `setup` de **sa** zone, sinon la zone disparaît (« was accessed during render »).
+- [ ] **Fonction d'un bouton absente du `return`** : la zone s'affiche quand même, c'est le **clic** qui ne fait rien (erreur dans la console au moment du clic). Vécu deux fois dans Semis réalisés : `aller` (navigation de l'en-tête) et `enregistrerTout` (« on ne peut plus enregistrer »).
+- [ ] **`v-if="nomDeFonction"` est toujours vrai** : une fonction existe, donc elle compte pour « vrai ». Tester la donnée (`v-if="l.mil"`) ou appeler la fonction (`v-if="dansLaListe(id)"`).
 - [ ] **`{{ }}`** affiche une valeur ; **`v-for`** répète ; **`v-if`** crée ou retire ; **`v-show`** cache ou montre ; **`@click`** réagit ; **`v-model`** relie un champ à une donnée dans les deux sens.
+- [ ] 📦 **`{{ }}` écrit du texte, jamais du HTML** : un `<b>` ou un `<script>` contenu dans une valeur s'affiche tel quel, il n'est pas exécuté. C'est ce qui protège la page publique (données de `dons.json`) et le générateur (message collé par quelqu'un d'autre). Vue a aussi `v-html`, qui interprète le HTML : à ne jamais utiliser avec un texte venu de l'extérieur.
 - [ ] 🆕 📦 **`@click` peut changer `etat` directement** : `@click="etat.type = t.type"` ou `@click="etat.panneauOuvert = false"`. Pas besoin d'écrire une fonction pour une seule affectation.
 - [ ] **`:attribut="..."`** (deux-points) : la valeur est du JS. Sans deux-points, c'est du texte fixe.
 - [ ] **`:value` + `@input` ou `v-model`** : `v-model` pour un champ simple ; `:value` + `@input` quand on veut garder le texte tapé à part (erreur de saisie à signaler).
@@ -207,9 +216,13 @@ for (const b of lignesGermes) {
 - [ ] **Qui gagne entre deux règles** : la plus précise (id > classe > balise), puis, à égalité, la dernière écrite. Mes outils n'ont qu'un niveau de classe : c'est l'ordre qui décide, et le CSS de l'outil (chargé après) gagne sur le commun.
 - [ ] **Inspecteur (F12, Éléments > Styles)** : une règle barrée a perdu. C'est le moyen de savoir, au lieu de deviner.
 - [ ] **Une règle CSS invalide casse la suivante** (point en trop, commentaire sans `*/`).
+- [ ] **Une valeur invalide rangée dans une variable CSS ne donne aucune erreur** : la propriété qui lit la variable revient simplement à sa valeur par défaut. `drop-shadow(var(--ici-moyen))` (sans décalage ni flou) n'affiche aucune ombre ; il faut `drop-shadow(0 0 4px var(--ici-moyen))`. L'inspecteur montre la variable, pas l'erreur.
 - [ ] **`margin` (dehors) ≠ `padding` (dedans)**. 4 valeurs : haut, droite, bas, gauche ; 2 valeurs : haut-bas, gauche-droite. Marges symétriques (`4px 0 4px`) = centré verticalement à côté d'un bouton.
 - [ ] **Unités** : `rem` = taille de base (16 px), `px` fixe, `vh` = 1 % de la hauteur d'écran.
 - [ ] **Les variables CSS** (`var(--orange-clair)`) sont définies une fois dans `:root`. `-moyen` pour un liseré, `-fonce` pour du texte, `-clair` pour un fond. 📦 Redéfinir ces variables dans le CSS d'un outil change ses couleurs sans toucher au HTML (piste pour un thème sombre).
+- [ ] **print-color-adjust: exact** : dans un PDF imprimé depuis Firefox, les textes et fonds gris sortent en noir sans cette règle. Elle est dans le commun (.feuille). Si un gris est noir à l'impression, regarder cette règle avant de soupçonner la finesse du trait.
+- [ ] 🔁 **Largeurs en % d'un tableau (table-layout: fixed)** : si le total n'est pas 100 %, le navigateur corrige sans rien dire (l'ancien total de 115 % du Cahier était réduit en silence). Un total de 100 % est la seule façon de savoir ce qu'on règle.
+- [ ] **Une cellule ou un bloc vide n'a pas de hauteur** : sans texte, un <span> ou une cellule se réduit à son padding. Une espace insécable ('\u00A0') lui donne sa hauteur de ligne (Cahier : 15 au lieu de 29 sans elle).
 - `padding:` Espace intérieur entre texte et bordure
 - `position:` 
   - `relative` La liste reste dans le flux de la page : elle occupe sa place et pousse vers le bas ce qui la suit.
@@ -285,9 +298,11 @@ for (const b of lignesGermes) {
 - [ ] 🆕 📦 **`position: fixed`** : collé à l'**écran**, même quand on fait défiler (`bottom: 0` = en bas). Il passe par-dessus la page : on ajoute un `padding-bottom` au `body` pour que la dernière carte ne soit pas cachée (barre de la Boîte à dons). Le panneau `confirmation` utilise le même principe (`inset: 0` = tout l'écran).
 - [ ] **`.reserve`** : une copie invisible du plus long texte, hauteur 0. Elle donne sa largeur au bouton, qui ne change plus de taille entre « Afficher » et « Masquer ». 📦 Pour le menu mois : « tous les mois », plus long que « septembre ».
 - [ ] **`[hidden] { display: none !important; }`** : sinon un `display` écrit dans une règle l'emporte sur `hidden`.
+- [ ] **`aller` ne peut pas défiler plus bas que la page** : vers le dernier bloc, il s'arrête au bas de la page, et le bloc reste plus bas que prévu. Normal, pas une erreur.
 
 ### Champs et boutons
 
+- [ ] **Un emoji en tête d'un bouton ou d'une pastille** paraît décollé du bord : chaque emoji est dessiné dans un carré, et un dessin étroit (📍) laisse du vide à gauche. Le retirer si la couleur dit déjà la même chose (pastille de lieu du Plan).
 - [ ] **Les éléments de formulaire suivent le thème du système** : toujours un `background` et une `color` dans `.champ` (et `color-scheme: light`).
 - [ ] **Un `<select>` natif ne se stylise pas** (sa liste est dessinée par le système) : d'où mes menus « bouton + liste ».
 - [ ] **`<input type="number">`** renvoie une valeur vide pour `abc` : il ne peut pas signaler l'erreur. D'où `type="text" inputmode="numeric"` + `entierOuNull`.
@@ -298,6 +313,9 @@ for (const b of lignesGermes) {
 - [ ] **Zones tactiles** : environ 44 px pour un doigt (30 px minimum). `:hover` n'existe quasiment pas sur tablette.
 - [ ] **Le liseré en deux couleurs** : bordure transparente + fond en dégradé net, `linear-gradient(to bottom, A 50%, B 50%)`, limité à une bande de 5 px à gauche.
 - [ ] **`opacity`** estompe tout l'élément d'un coup (texte, bouton, liseré).
+- [ ] **`visibility: hidden` ≠ `display: none`** : `visibility: hidden` rend l'élément invisible mais il **garde sa place** ; `display: none` le retire et les voisins se resserrent. Calendrier : une barre absente garde sa place, pour que la barre « pleine terre » reste toujours en bas de la case.
+- [ ] **`<details>` et `<summary>`** : un bloc repliable sans aucun JS. Seul le `<summary>` est visible (avec un petit triangle), un clic ouvre le reste. L'ouverture n'est pas dans `etat` : un bouton ne peut pas l'ouvrir et le JS ne sait pas si elle est ouverte. À réserver à une information secondaire (« points à revoir » du Calendrier).
+- [ ] **Un `<label>` qui entoure un bouton et sa liste** : un clic dans la liste est transmis au bouton, qui rouvre la liste aussitôt. Le groupe est un `<div>` ; seul le mot est un `<label for="idDuBouton">`.
 
 ### Noms de classes
 
@@ -325,7 +343,9 @@ for (const b of lignesGermes) {
 - [ ] **Donner des valeurs réelles** (copier-coller 2 ou 3 valeurs de la colonne) plutôt qu'une notation.
 - [ ] **Vérifier la configuration Grist avant le code** (Données, Sélectionner par, colonne formule ou données).
 - [ ] **Tester les cas limites** (plante mère, sans graines, période à cheval sur deux années) et **sur la tablette** (défilement, clavier numérique, contrastes). 📦 Tester un cas limite en modifiant **temporairement** une copie de dev du fichier de données (id changé, quantité réduite), puis le remettre.
+- [ ] **Simuler une tablette dans Chrome** : F12, Ctrl+Maj+M, choisir un appareil précis dans la liste, puis F5 (sans rechargement, les gestes au doigt ne sont pas émulés).
 - [ ] **Diagnostic en console** : taper le nom d'une fonction (`lireFiche()`) donne la vraie valeur.
 - [ ] 🆕 📦 **Voir ce qu'une page a mémorisé** : F12 > Application (Firefox : Stockage) > Stockage local.
 - [ ] **Dans la console, `RPC_RESULT_OK`** = Grist a accepté ; les « n cachés » sont des messages filtrés.
 - [ ] **Dev puis prod**, jamais d'essai en prod. Un commit avant chaque série de changements.
+- [ ] 🆕 **Mesurer dans l'aperçu écran** : les feuilles sont réduites par zoom, donc les mesures de l'inspecteur sont à cette échelle et seuls les rapports comptent. Dans Firefox, la console ne voit pas etat hors du contexte de l'iframe du widget : un console.log provisoire dans le code est plus sûr que de taper le nom dans la console.

@@ -22,6 +22,7 @@ En attente d'un deuxième outil (règle du mémo : au commun quand deux outils s
 - contour de focus : orange 1 px sur un champ, vert 2 px sur un bouton ;
 - neuf gris dont les noms ne suivent pas clair / moyen / foncé (`--gris-moyen` #777 est plus foncé que `--gris` #aaa) ;
 - opacité d'un élément désactivé : 0,6 (champ, bouton) mais 0,4 (case).
+- `normaliser` ne transforme pas « œ » en « oe » : « coeur » ne trouve pas « Cœur » (relevé dans le Plan, vaut pour toutes les recherches).
 
 ## Grist
 
