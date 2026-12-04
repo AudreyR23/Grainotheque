@@ -72,7 +72,7 @@ Accès : `grist.ready({ requiredAccess: 'full' })` (nécessaire aussi pour modif
   - **l'origine** est gardée seulement si « Issu de mes étiquettes » est coché (souvent `Monjardin`) ; hors étiquettes, elle est vidée pour qu'un achat n'hérite jamais de l'origine précédente (le contrôle « origine obligatoire » rattrape un oubli) ;
   - le curseur retourne dans « Variété ».
   (Règle du 28/11, d'après l'audit : un Nb saisons hérité n'a pas de contrôle qui le rattrape, d'où le retour systématique à `or.`.)
-- Le bouton **« ↩ Réinitialiser »** (en haut du formulaire, à droite du titre) remet tout le formulaire à zéro et relit les étiquettes en attente. Il ne touche pas à la liste.
+- « Réinitialiser » est sur la même ligne que « Issu de mes étiquettes », à droite. remet tout le formulaire à zéro et relit les étiquettes en attente. Il ne touche pas à la liste.
 - **Plante mère : pas de ligne `Semis` créée ici** (depuis le 28/11). Une plante mère = une ligne `Millesimes` (écrite par cet outil) + **une seule** ligne `Semis` sans godets ni graines (`Plantes`, `Ou`, `Date_s` au 1er janvier de l'année de plantation, `Nb_etiquettes` = 0), que **À gérer** crée quand tu choisis l'emplacement (« À contrôler », « Encore là » + lieu). En attendant, la plante mère existe dans `Millesimes` et dans le Cahier (son lieu y est vide), mais elle est **absente du Plan et de Sélection pour étiquettes** (ils lisent la ligne `Semis`). À gérer l'affiche toujours dans « À contrôler » tant qu'elle n'a pas de lieu (règle testée le 28/11).
 - `Controle_mere` et `Statut_mere` ne sont **jamais** écrits sur `Millesimes`.
 
@@ -142,7 +142,7 @@ Tous dans l'en-tête (comme Semis réalisés) : succès `etat.succes` (4 s, `aff
 - **Origine de production** : `ORIGINE_PRODUCTION = 'Monjardin'` (affiché « AR » sur l'étiquette).
 - **Sachets et plants** : `NB_SACHETS = 1` dans `Nb_sachets` pour un sachet ; `Nb_plants` et `Type_plant` pour une plante mère. `Epuise` teste `Plante_mere` : une plante mère n'est jamais « épuisée ».
 - **Styles** : pastille choisie = `pastille--etape` (commun), non choisie = `pastille--choix:not(.pastille--etape)` (local). Bouton principal = `btn--enregistrer`. Rangée de pastilles posée sur un champ = `ligne--sur-champ` (commun). Locaux : `.badge`, `.champ--vide`, `.pastille--choix`. `` n'est plus utilisée depuis le 02/12 (l'encart de doublon de variété a disparu) : à retirer de `achatrepro.css` après vérification (Ctrl+Maj+F).
-- **Espacement dans une section** : une `<section>` n'a pas de `gap` entre ses blocs. Dans une ligne `ligne--entre`, **deux** enfants seulement (sinon le 2ᵉ se retrouve au milieu) : regrouper libellé et champ dans une `<div class="ligne">`.
+- **Espacement dans une section** : Les sections Variété et Millésime sont des <section class="formulaire"> : le gap du .formulaire (12px) espace la ligne de titre et les blocs suivants. Dans une ligne `ligne--entre`, **deux** enfants seulement (sinon le 2ᵉ se retrouve au milieu) : regrouper libellé et champ dans une `<div class="ligne">`.
 
 ### Contrat entre les deux outils (achatrepro ↔ étiquettes)
 
@@ -289,6 +289,7 @@ Décidé le 25/11 : un sachet de mélange de variétés = **une variété « Esp
 **02/12, section Variété** (étapes testées) :
 34. Doublon de variété en simple information : `creerVariete(forcer)` devient `creerVariete()` (plus de blocage), `etat.doublonVarieteMasque` et le `watch` qui le remettait à faux supprimés, encart « Créer quand même / Annuler » remplacé par une ligne bleue `texte--info` (`doublonsVariete` est gardée).
 35. La section Variété se referme après la création d'une variété (`etat.varieteOuverte = false` dans `creerVariete`, avant le retour au millésime).
+36. « Section Variété passée en <section class="formulaire"> (espace sous le titre). Bouton Réinitialiser du Millésime déplacé sur la ligne « Issu de mes étiquettes ».
 
 ## 9. Si tu veux un widget plus petit
 

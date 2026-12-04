@@ -168,6 +168,7 @@ h3 {
 /* ===== Champ ===== */
 .champ {
   width: 100%;
+  font: inherit;
   font-size: 0.9rem;
   padding: 10px;
   border: 1px solid var(--gris);
@@ -272,7 +273,7 @@ h3 {
   text-align: center;
   cursor: default;
 }
-/* Menu aussi large que son plus long texte, sans s'étirer (même règle qu'À gérer) */
+/* Menu aussi large que son plus long texte, sans s'étirer (tri, mois) */
 .menu--auto {
   flex: 0 0 auto;
   width: max-content;
@@ -284,6 +285,7 @@ h3 {
   padding: 6px 12px;
   border: 1px solid;
   border-radius: 6px;
+  font: inherit;
   font-size: 0.85rem;
   border-color: var(--gris-clair);
 }
@@ -545,10 +547,4 @@ h3 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-}
-input,
-select,
-button,
-textarea {
-  color-scheme: light;
 }

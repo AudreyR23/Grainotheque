@@ -78,7 +78,7 @@
 
     <!-- ===== Variété ===== -->
     <div id="appVariete">
-      <section>
+      <section class="formulaire">
         <div class="ligne ligne--entre">
           <h2>Nouvelle variété</h2>
           <button type="button"
@@ -417,7 +417,7 @@
                     @click="creerVariete()"> Créer la variété</button>
 
             <p v-if="doublonsVariete.length"
-               class="pastille pastille--info texte texte--info"> {{ doublonsVariete.length > 1 ? doublonsVariete.length + ' variétés portent déjà' : 'Une variété porte déjà' }} ce nom : <span class="texte--gras">{{ doublonsVariete[0].nom }}{{ doublonsVariete[0].variete ? ' - ' + doublonsVariete[0].variete : '' }}.</span></p>
+               class="pastille pastille--info texte texte--info"> {{ doublonsVariete.length > 1 ? doublonsVariete.length + ' variétés portent déjà' : 'Une variété porte déjà' }} ce nom : <span class="texte texte--gras">{{ doublonsVariete[0].nom }}{{ doublonsVariete[0].variete ? ' - ' + doublonsVariete[0].variete : '' }}.</span></p>
           </div>
         </div>
       </section>
@@ -428,22 +428,22 @@
       <section class="formulaire">
         <div class="ligne ligne--entre">
           <h2>Nouveau millésime</h2>
-          <button type="button"
-                  class="btn"
-                  @click="reinitialiserMillesime()">Réinitialiser</button>
         </div>
         <p v-if="etat.bandeaux.millesime"
            class="encart encart--succes texte texte--succes">
           <template v-if="etat.bandeaux.millesime.type === 'graines'">🔗 Variété « {{ etat.bandeaux.millesime.nom }} » créée — choisis l'origine et la quantité de tes graines.</template>
           <template v-else>🔗 Variété « {{ etat.bandeaux.millesime.nom }} » créée — complète maintenant son millésime.</template>
         </p>
-        <div class="ligne">
+        <div class="ligne ligne--entre">
           <label class="case">
             <input type="checkbox"
                    class="case__saisie"
                    v-model="etat.issuEtiquettes" />
             <span class="case__texte">Issu de mes étiquettes</span>
           </label>
+                    <button type="button"
+                  class="btn"
+                  @click="reinitialiserMillesime()">Réinitialiser</button>
         </div>
         <div v-if="etat.issuEtiquettes"
              class="groupe">
