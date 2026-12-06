@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-01T19:40:57.768Z",
+  "genere_le": "2026-12-06T20:22:48.590Z",
   "varietes": [
     {
       "id": 1,
@@ -89,7 +89,7 @@
         "Aou",
         "Sep"
       ],
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 384,
@@ -201,7 +201,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 19,
@@ -224,7 +224,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 22,
@@ -271,7 +271,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 6
+      "sachets": 4
     },
     {
       "id": 111,
@@ -318,61 +318,6 @@
         "Aou",
         "Sep",
         "Oct"
-      ],
-      "sachets": 1
-    },
-    {
-      "id": 114,
-      "nom": "Bleuet",
-      "variete": "Centaure Cyanus",
-      "type": "🌼 Fleurs",
-      "exposition": "☀️",
-      "arrosage": "💧",
-      "semis_sous_abris": [
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [
-        "Avr",
-        "Mai"
-      ],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "sachets": 1
-    },
-    {
-      "id": 116,
-      "nom": "Bourrache",
-      "variete": "À Fleurs Blanches",
-      "type": "🌼 Fleurs",
-      "exposition": "⛅☀️",
-      "arrosage": "💧💧",
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Avr",
-        "Mai",
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct",
-        "Nov"
       ],
       "sachets": 1
     },
@@ -579,7 +524,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 254,
@@ -657,7 +602,7 @@
         "Oct",
         "Nov"
       ],
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 219,
@@ -686,7 +631,7 @@
         "Nov",
         "Déc"
       ],
-      "sachets": 5
+      "sachets": 3
     },
     {
       "id": 258,
@@ -831,35 +776,6 @@
       "sachets": 2
     },
     {
-      "id": 277,
-      "nom": "Courge Pepo",
-      "variete": "Melonnette Jaspee de Vendee",
-      "type": "🍅 Lég-fru.",
-      "exposition": "☀️",
-      "arrosage": "💧💧💧",
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct",
-        "Nov"
-      ],
-      "sachets": 1
-    },
-    {
       "id": 279,
       "nom": "Courge Pepo",
       "variete": "Spaghetti Végétal",
@@ -947,35 +863,6 @@
       "sachets": 3
     },
     {
-      "id": 290,
-      "nom": "Courgette",
-      "variete": "Sélection Sativa",
-      "type": "🍅 Lég-fru.",
-      "exposition": "☀️",
-      "arrosage": "💧💧",
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Mai",
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "sachets": 1
-    },
-    {
       "id": 222,
       "nom": "Cresson de Pará",
       "variete": "Lemon Drops",
@@ -1028,7 +915,7 @@
         "Oct",
         "Nov"
       ],
-      "sachets": 4
+      "sachets": 3
     },
     {
       "id": 296,
@@ -1237,7 +1124,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 6
+      "sachets": 5
     },
     {
       "id": 310,
@@ -1412,7 +1299,7 @@
         "Nov",
         "Déc"
       ],
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 318,
@@ -1436,7 +1323,7 @@
         "Nov",
         "Déc"
       ],
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 404,
@@ -1734,7 +1621,7 @@
         "Oct",
         "Nov"
       ],
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 174,
@@ -1811,7 +1698,7 @@
         "Aou",
         "Sep"
       ],
-      "sachets": 8
+      "sachets": 6
     },
     {
       "id": 182,
@@ -1930,28 +1817,6 @@
       "sachets": 6
     },
     {
-      "id": 344,
-      "nom": "Tomate",
-      "variete": "Cornue des Andes",
-      "type": "🍅 Lég-fru.",
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "sachets": 2
-    },
-    {
       "id": 345,
       "nom": "Tomate",
       "variete": "Esmeralda Golosina (Verte)",
@@ -1993,7 +1858,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 6
+      "sachets": 5
     },
     {
       "id": 348,
@@ -2037,7 +1902,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 352,
@@ -2323,7 +2188,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 6
+      "sachets": 5
     },
     {
       "id": 373,
@@ -2345,7 +2210,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 7
+      "sachets": 6
     },
     {
       "id": 375,
@@ -2434,31 +2299,6 @@
         "Oct"
       ],
       "sachets": 4
-    },
-    {
-      "id": 189,
-      "nom": "Tournesol",
-      "variete": "Irish Eyes",
-      "type": "🌼 Fleurs",
-      "exposition": "☀️",
-      "arrosage": "💧💧",
-      "semis_sous_abris": [
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "sachets": 1
     },
     {
       "id": 191,
@@ -2580,7 +2420,7 @@
         "Sep",
         "Oct"
       ],
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 202,
