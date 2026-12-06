@@ -223,60 +223,70 @@ for (const b of lignesGermes) {
 - [ ] **print-color-adjust: exact** : dans un PDF imprimé depuis Firefox, les textes et fonds gris sortent en noir sans cette règle. Elle est dans le commun (.feuille). Si un gris est noir à l'impression, regarder cette règle avant de soupçonner la finesse du trait.
 - [ ] 🔁 **Largeurs en % d'un tableau (table-layout: fixed)** : si le total n'est pas 100 %, le navigateur corrige sans rien dire (l'ancien total de 115 % du Cahier était réduit en silence). Un total de 100 % est la seule façon de savoir ce qu'on règle.
 - [ ] **Une cellule ou un bloc vide n'a pas de hauteur** : sans texte, un <span> ou une cellule se réduit à son padding. Une espace insécable ('\u00A0') lui donne sa hauteur de ligne (Cahier : 15 au lieu de 29 sans elle).
-- `padding:` Espace intérieur entre texte et bordure
-- `position:` 
-  - `relative` La liste reste dans le flux de la page : elle occupe sa place et pousse vers le bas ce qui la suit.
-- `z-index:` Ordre d’empilement : une valeur haute passe devant les éléments voisins. Utile surtout avec absolute.
-- `margin:` Marge extérieur
-- `gap:` Ecart entre éléments
-    - `x px y px` x écart vertical y écart horizontal
 
-- `flex:` 
-  - `1` S'étire pour prendre toute la place
-- `list-style:` 
-  - `none` Supprime les puces de la liste
-- `max-height` 
-  - `50vh` Hauteur maximale : 50 % de la hauteur de l’écran
-- `overflow-y` 
-  - `auto` Si le contenu dépasse la hauteur max, une barre de défilement verticale apparaît.
-- `font-size:` Taille du texte
-- `border:` 
-  - `1px solid` Bordure fine pleine
-- `border-radius:` 
-  - `en px` Coins arrondis.
-- `box-shadow:`   
-  - `0 4px 10px rgba(0, 0, 0, .15)` Ombre portée légère : effet de liste « posée au-dessus ».
-- `touch-action:`
-  - `pan-y`   Au doigt, seul le glissement vertical est autorisé sur la liste
-- `overscroll-behavior:`
- - `contain` Quand on arrive en bout de liste, le défilement ne se transmet pas à la page derrière.
-- `-webkit-overflow-scrolling:` 
-  - `touch` Défilement fluide avec inertie sur d’anciens iOS
-- `cursor:` 
-  - `pointer` La main au survol
-- `touch-action:` 
-  - `manipulation` Au doigt, pas de zoom par double-tap, le toucher répond tout de suite
-- `align-items:` 
-  - `center` Centre verticalement le bouton
-  - `stretch` étirés afin que la taille de la boîte de marge sur l'axe en bloc est la même que celle de la ligne sur laquelle l'élément se trouve, tout en respectant les contraintes de hauteur et de largeur.
-- `justify-content:` comment le navigateur répartit l'espace entre et autour des éléments de contenu le long de l'axe principal d'un conteneur flexible
-  - `space-between` Les éléments ont espacés équitablement selon l'axe principal. L'espace utilisé entre chaque élément est le même. Le premier élément est aligné sur le bord du conteneur et le dernier élément est aussi aligné sur le bord de l'élément.
-  - `center` Les éléments sont regroupés au centre du conteneur selon l'axe principal.
-- `border-left:`
-  - `5px solid` Liseré de couleur à gauche
-- `align-self:` 
-  - `flex-start` Change l’alignement d’un seul élément, sans toucher aux autres.
-- `flex-direction:`  définit la façon dont les éléments flexibles sont placés dans le conteneur flexible
-  - `row` : en ligne
-  - `column` : en colonne
-- `flex-wrap:` définir si les éléments flexibles enfants du conteneur flexible peuvent passer sur plusieurs lignes flexibles
-    - `wrap` Les éléments flexibles peuvent passer à la ligne sur plusieurs lignes.
+### Lexique : les propriétés CSS de mes outils
 
+Aide-mémoire, rangé par thème. Le « pourquoi » des règles est dans les sections qui suivent.
 
-- `display:`
-  - `block` L'élément génère une boîte de bloc, créant des retours à la ligne avant et après l'élément dans le flux normal.
-  - `inline-block`L'élément génère une ou plusieurs boîtes en incise (inline en anglais) qui ne créent pas de retour à la ligne avant ou après elles-mêmes. En flux normal, l'élément suivant est sur la même ligne s'il y a de la place.
-  -  `flex` L'élément se comporte comme un élément de niveau bloc et dispose son contenu selon le modèle de boîtes flexibles (pas clair)   
+**La boîte : taille, bord, intérieur, extérieur**
+
+| Propriété | Valeur | Effet | Où dans mes outils |
+|---|---|---|---|
+| `padding` | `10px` | Espace **intérieur**, entre le contenu et le bord | `.champ`, `.btn`, `.carte` |
+| `margin` | `0` | Espace **extérieur**, autour de la boîte. Depuis le 04/12 : 0 partout, l'écart vient du `gap` | `h2`, `p`, `.carte` |
+| `border` | `1px solid` | Bordure fine et pleine (la couleur suit, ou vient de `border-color`) | `.champ`, `.carte` |
+| `border-left` | `5px solid` | Liseré de couleur à gauche seulement | `.carte--plantemere`, `.carte--etape` |
+| `border-radius` | `6px` | Coins arrondis | presque partout |
+| `max-height` | `50vh` | Hauteur maximale : 50 % de la hauteur de l'écran | `.menu__liste` |
+
+**Ranger les enfants (flex)** : ces propriétés se posent sur le **parent**.
+
+| Propriété | Valeur | Effet | Où |
+|---|---|---|---|
+| `display` | `block` | Une boîte qui prend toute la largeur ; ce qui suit passe à la ligne | `.reserve` |
+| | `inline-block` | Une boîte aussi large que son contenu, qui reste dans la ligne du texte | `.pastille` |
+| | `flex` | La boîte **range ses enfants** : côte à côte par défaut, ou en colonne avec `flex-direction` | `.ligne`, `.pile`, `.carte` |
+| | `grid` | La boîte range ses enfants en colonnes et en rangées | `.grille`, `.liste-carte` |
+| `flex-direction` | `row` / `column` | Enfants côte à côte (ligne) / l'un sous l'autre (colonne). C'est l'**axe principal** | `.pile` est en `column` |
+| `flex-wrap` | `wrap` | Les enfants passent à la ligne suivante s'il n'y a plus de place | `.ligne`, `.filtres` |
+| `gap` | `12px` / `4px 8px` | Écart **entre** les enfants. Avec deux valeurs : d'abord entre les rangées, puis entre les colonnes | `.pile`, `.ligne` |
+| `justify-content` | `space-between` | Le long de l'axe principal : le premier enfant contre un bord, le dernier contre l'autre, l'espace restant réparti entre eux | `.ligne--entre` (titre à gauche, bouton à droite) |
+| | `center` | Les enfants regroupés au centre | `.confirmation` |
+| `align-items` | `center` | Sur l'autre axe : les enfants centrés (en ligne : centrés verticalement) | `.ligne`, `.carte` |
+| | `stretch` | Les enfants **étirés** pour remplir l'autre axe (en colonne : toute la largeur) | `.carte--colonne` |
+| `align-self` | `flex-start` | Même chose qu'`align-items`, mais pour **un seul** enfant | `.btn--suppr` : la ✕ reste en haut de la carte |
+| `flex` | `1` | L'enfant prend toute la place restante | `.champ--flexible` |
+| | `none` | L'enfant garde sa taille, ne se compresse pas | `.btn--suppr`, `.champ--court` |
+
+**Position et superposition**
+
+| Propriété | Valeur | Effet | Où |
+|---|---|---|---|
+| `position` | `relative` | L'élément reste à sa place normale, mais devient le **repère** de ses enfants en `absolute` | `.menu` |
+| | `absolute` | L'élément sort du flux (il ne pousse plus rien) et se place par rapport au repère le plus proche | `.menu__liste` |
+| | `sticky` + `top: 0` | Reste collé en haut pendant le défilement | `.entete` |
+| | `fixed` | Collé à l'écran, même quand on fait défiler | `.confirmation`, barre de la Boîte |
+| `z-index` | `10`, `20`, `100` | Ordre d'empilement : la valeur haute passe devant. Ne marche que sur un élément positionné (`relative`, `absolute`, `sticky`, `fixed`) | menu 10 < en-tête 20 < panneau 100 |
+
+**Défilement et doigt (tablette)**
+
+| Propriété | Valeur | Effet | Où |
+|---|---|---|---|
+| `overflow-y` | `auto` | Barre de défilement verticale seulement si le contenu dépasse | `.menu__liste` |
+| `overscroll-behavior` | `contain` | En bout de liste, le défilement ne passe pas à la page derrière | `.menu__liste` |
+| `touch-action` | `pan-y` | Au doigt, seul le glissement vertical est permis | `.menu__liste` |
+| | `manipulation` | Pas de zoom par double-tap : le toucher répond tout de suite | `.btn`, `.menu__item` |
+| | `none` | Aucun geste du navigateur : l'outil gère tout lui-même | plan du Plan |
+| `-webkit-overflow-scrolling` | `touch` | Défilement avec inertie sur les très anciens iPad ; inutile aujourd'hui | — |
+
+**Texte et apparence**
+
+| Propriété | Valeur | Effet | Où |
+|---|---|---|---|
+| `font-size` | `0.85rem` | Taille du texte (`rem` = proportion de la taille de base, 16 px) | `.texte` |
+| `list-style` | `none` | Retire les puces d'une liste | `.liste-carte`, `.menu__liste` |
+| `cursor` | `pointer` | La main au survol : « on peut cliquer » | `.btn`, `.carte--cliquable` |
+| `box-shadow` | `0 4px 10px rgba(0, 0, 0, .15)` | Ombre légère (décalage, flou, couleur transparente) : la liste paraît posée au-dessus | `.menu__liste` |
 
 
 ### Ranger les éléments : flex et grille
@@ -349,3 +359,5 @@ for (const b of lignesGermes) {
 - [ ] **Dans la console, `RPC_RESULT_OK`** = Grist a accepté ; les « n cachés » sont des messages filtrés.
 - [ ] **Dev puis prod**, jamais d'essai en prod. Un commit avant chaque série de changements.
 - [ ] 🆕 **Mesurer dans l'aperçu écran** : les feuilles sont réduites par zoom, donc les mesures de l'inspecteur sont à cette échelle et seuls les rapports comptent. Dans Firefox, la console ne voit pas etat hors du contexte de l'iframe du widget : un console.log provisoire dans le code est plus sûr que de taper le nom dans la console.
+- [ ] Une cellule Grist en cours d'édition n'est pas écrite : valider (Entrée) avant de tester un outil qui relit la table.
+- [ ] La ligne vide du bas d'une table Grist devient une vraie ligne dès qu'on y saisit quelque chose. Pour tester sans polluer la table, saisir dans une ligne existante.

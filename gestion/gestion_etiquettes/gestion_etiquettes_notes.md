@@ -1,100 +1,58 @@
-# Granothèque Grist : outil « Sélection pour étiquettes » (gestion_etiquettes)
+# Sélection pour étiquettes (`gestion/gestion_etiquettes`)
+> En prod · mis à jour le 05/12/2026
 
 ## Rôle
-Choisir, parmi les lignes de Semis déjà plantées ou plantes mères, combien d'étiquettes imprimer.
-Il n'imprime rien : il écrit seulement `Semis.Nb_etiquettes`. Migré en Vue, CSS commun BEM.
-Accès Grist : `full`. Versions dev (branche `Vue`) et prod (`main`) : en prod.
-Refonte du 24/11/2026 : nettoyage selon le mémo des conventions (plus de `sessionStorage`, de relecture avant écriture ni de `beforeunload`).
-28/11/2026 : cases « Semis » et « Masquer les clôturées ».
-02/12/2026 : notes nettoyées.
+Choisir, parmi les lignes de `Semis` où des plants sont au jardin (et les plantes mères), combien d'étiquettes imprimer : le nombre saisi s'ajoute à `Semis.Nb_etiquettes`. Lit et écrit seulement `Semis`. Pas d'impression : elle se fait avec **Étiquettes sur sachets**.
 
-## Fichiers
-- `gestion_etiquettes.html`, `gestion_etiquettes.js`
-- Commun : `../../script/scriptcommun.js`, `../../styles/styles_communs.css`
-- Fonctions communes utilisées : `tableEnLignes`, `listeChoix`, `normaliser`, `correspondRecherche`, `libelle`,
-  `dateAffichee`, `creerMessageTemporaire`, `pluriel`, `entierOuNull`, `aller`, `estLigneMere`, `effacerAuClic`.
-- Le type (`Semis.Type`, formule) est affiché tel quel : l'emoji est déjà en tête dans Grist (plus de `typeInverse`).
+## Fichiers et données
+- CSS propre : aucun (`gestion_etiquettes.html`, `gestion_etiquettes.js` + commun).
+- Accès complet. Aucune table liée, aucune colonne à associer : tout est lu par `fetchTable('Semis')`, au chargement et après chaque enregistrement. L'outil ne suit pas les changements faits ailleurs pendant qu'il est ouvert.
+- Colonnes lues et vérifiées (`COLONNES_NECESSAIRES`) : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_etiquettes`, `Etiq_en_attente`, `Plante_mere`, `Annee_plantation_mil`, `Nb_godets`, `Nb_graines`, `Millesime`, `Cloture`. Une colonne absente : message rouge dans l'en-tête, liste affichée quand même (ses cartes peuvent être fausses), **« Enregistrer » n'est pas bloqué**. Une colonne lue en plus dans `chargerSemis()` s'ajoute aussi à `COLONNES_NECESSAIRES`.
+- Colonne écrite (données) : `Nb_etiquettes`, par un seul `BulkUpdateRecord`.
 
-## Circuit des étiquettes (3 outils)
-1. **Cet outil** : `Nb_etiquettes += saisie`.
-2. **Widget d'impression** (Étiquettes) : une étiquette par unité de `Nb_etiquettes` ; « Marquer comme imprimées » fait
-   `Etiq_en_attente += Nb_etiquettes` puis `Nb_etiquettes = 0`. Il ne supprime rien.
-3. **achat-repro** (« Issu de mes étiquettes ») : vide `Etiq_en_attente` à la création du millésime et supprime
-   la ligne si c'est une ligne de transit.
-- On fait une chose à la fois : soit on édite les étiquettes (outils 1 puis 2), soit on ajoute dans la base (outil 3).
-- Fusion avec le widget d'impression : non recommandée. Le widget d'impression doit rester une page propre, triée par la vue Grist,
-  et la sélection se fait souvent à un autre moment.
-- Ligne d'étiquettes « hors semis » (variété découverte dans un mélange, ressemis spontané…) : créée à la main dans une page Grist
-  dédiée (vue de `Semis` : `NomVariete`, `Millesime`, `Date_s`, `Note_attente`, `Nb_etiquettes`), pas dans cet outil (décision du 30/11).
+## Fonctionnalités
+**En-tête** (collé) :
+- statut : « Chargement… » / « ● Non sauvegardé (n) » / « ✓ À jour » ;
+- navigation : « En cours (n) » (seulement s'il y a des saisies, orange) et « À étiqueter (n) » ;
+- messages : erreur de chargement, colonnes absentes (« Colonne absente : … »), erreur d'enregistrement (jusqu'au clic suivant), succès « ✓ n lignes mises à jour. » (4 s) ;
+- recherche (nom et variété, accents ignorés, plusieurs mots) et quatre cases : **Plantes mères**, **Semis**, **Déjà des étiquettes**, **Masquer les clôturées** (cochée au départ).
 
-## Données (table Semis, lue par `fetchTable`)
-Lues : `Nom`, `Variete`, `Type`, `Annee_graine`, `Plantes`, `Date_p`, `Ou`, `Nb_etiquettes`, `Etiq_en_attente`,
-`Plante_mere`, `Annee_plantation_mil`, `Nb_godets`, `Nb_graines`, `Millesime`, `Cloture`.
-- **Colonnes vérifiées** : toutes les colonnes lues (`COLONNES_NECESSAIRES` dans le JS) sont contrôlées après chaque `fetchTable` par
-  `colonnesAbsentes(tab, …)`. Si l'une manque (renommée ou supprimée dans Grist), un message rouge s'affiche dans l'en-tête
-  (« Colonne absente : … ») ; la liste reste affichée mais ses cartes peuvent être fausses. `Enregistrer` n'est pas bloqué.
-  Si on ajoute une colonne lue dans `chargerSemis()`, l'ajouter aussi à `COLONNES_NECESSAIRES`.
-Écrite : `Nb_etiquettes` uniquement (un seul `BulkUpdateRecord`).
+**À enregistrer (n)** (`#appEnCours`, visible s'il y a des saisies) : une carte orange par saisie, triée par nom, avec le type, la pastille « 🪴 Plante mère », le lieu, « + N étiquettes » et deux alertes rouges si la ligne a déjà « ⚠ N déjà à imprimer » ou « ⚠ N en attente ». Un clic sur la carte fait défiler jusqu'à sa carte dans « À étiqueter » ; si la recherche ou une case la masque, elles sont remises à zéro d'abord (la case « Masquer les clôturées » est alors décochée). ✕ retire la saisie. Un seul bouton « Enregistrer », grisé pendant l'écriture.
 
-## Quelles cartes apparaissent (« À étiqueter »)
-- Plante mère : seulement sa ligne « mère » (`estLigneMere`, dans le commun : millésime plante mère, sans godets ni graines,
-  créée par À gérer). Année de plantation facultative (« année de plantation inconnue »).
-- Autres : lignes avec `Plantes > 0`.
-- **Lignes clôturées** (`Semis.Cloture`, cochée par À gérer en fin de saison) : masquées par défaut (case « Masquer les clôturées »,
-  `etat.masquerCloturees`, cochée au démarrage). Décochée, elles reviennent. Appliqué dans `entreesEtiquetables()` : le nombre de
-  « À étiqueter (n) » en tient compte.
-- Tri par nom ; recherche texte ; filtres « Plantes mères », « Semis » (lignes qui ne sont pas des plantes mères) et « Déjà des étiquettes ».
-  « Plantes mères » + « Semis » cochées ensemble = les deux types (liste complète) : `if (etat.filtreMeres !== etat.filtreSemis)`.
-- Titre : « À étiqueter (y) », ou « (x sur y) » quand la liste est réduite (une seule interpolation, sans `<template>`, sur une ligne).
-- Une plante mère sans année s'imprime avec « …… saison(s) » (règle du widget d'impression et d'achat-repro).
+**À étiqueter (n)** (`#appSelection`) : une carte par ligne. Elle montre le nom, le type, la pastille « 🪴 Plante mère » avec « plantée en AAAA » ou « année de plantation inconnue », « N plantés », « le JJ/MM/AAAA » (`Date_p`), « graines AAAA », le lieu, « N à imprimer » et « N imprimées en attente ». À droite, le champ « Nb ». Titre « À étiqueter (y) », ou « (x sur y) » quand la liste est réduite.
 
-## Fonctionnement
-- **Saisie** : champ « Nb » par carte (`type="text"` + `inputmode="numeric"`), entiers > 0 seulement (`entierOuNull`).
-  `etat.saisies` (idSemis → nombre) et `etat.brut` (texte tapé). Un texte invalide (« abc », « 2,5 », « 0 », « -1 ») n'est pas pris en compte
-  et la carte affiche « ⚠ Nombre entier supérieur à 0 attendu » (`saisieInvalide`).
-  `type="number"` n'est pas utilisé : il renvoie une chaîne vide pour un texte invalide, donc impossible de signaler l'erreur.
-- **À enregistrer** : récapitulatif trié par nom ; clic sur une carte = défilement jusqu'à sa carte (recherche, filtres et case
-  « Masquer les clôturées » remis à zéro si elle est masquée) ; ✕ retire la saisie (`@click.stop`). Alerte si la ligne a déjà des étiquettes à imprimer ou en attente.
-- **En-tête collé** : statut (Chargement / À jour / Non sauvegardé (n)), boutons « En cours » et « À étiqueter »,
-  messages dans l'ordre du mémo (erreur de chargement, erreur d'enregistrement, succès 4 s), tous avec `entete__message`. Alerte de colonnes absentes » à la liste des messages de l'en-tête (avec le succès, l'erreur de chargement et l'erreur d'enregistrement)
-- **Enregistrer** : calcule `Nb_etiquettes + saisie` sur les valeurs chargées (rafraîchies après chaque enregistrement) et écrit
-  (un seul `applyUserActions`). Puis rechargement de Semis (met à jour les pastilles « N à imprimer »).
-  Si l'écriture échoue : message d'échec dans l'en-tête, jusqu'au prochain clic (`effacerAuClic`, commun).
-- Messages dans le bloc `TEXTES` en haut du JS (chargement, échec, rechargement échoué, succès).
+## Règles métier
+- **Cartes affichées** : une plante mère n'y figure que par sa ligne « mère » (`estLigneMere`, année de plantation facultative) ; les autres lignes, si `Plantes` > 0 ; les lignes clôturées (`Cloture`) sont masquées tant que la case est cochée. Le nombre entre parenthèses du titre et du bouton de l'en-tête tient compte de cette case, pas de la recherche ni des autres cases.
+- **Filtres** : « Plantes mères » seule : les mères ; « Semis » seule : les lignes qui ne sont pas des mères ; les deux cochées, ou aucune : tout. « Déjà des étiquettes » : `Nb_etiquettes` ou `Etiq_en_attente` > 0. Tri par nom, puis par id.
+- **Saisie** : entier > 0. Tout autre texte (« abc », « 2,5 », « 0 », « -1 ») n'est pas pris en compte et la carte affiche « ⚠ Nombre entier supérieur à 0 attendu ». Champ vide : rien. Une saisie reste en mémoire quand sa carte est masquée par un filtre.
+- **Écriture** : `Nb_etiquettes` actuel + saisie (2 sur une ligne qui en a déjà 3 donne 5), calculé sur les valeurs chargées. Si l'écriture échoue : message d'échec et saisies conservées. Si le rechargement qui suit échoue : « Enregistré, mais le rechargement a échoué ».
+
+## Liens avec les autres outils
+- **Étiquettes sur sachets** imprime les lignes où `Nb_etiquettes` > 0, puis remet `Nb_etiquettes` à 0 et ajoute le nombre à `Etiq_en_attente`. Il ne supprime rien. Une plante mère sans année de plantation s'imprime avec « …… saison(s) ».
+- **Achat-repro** (« Issu de mes étiquettes ») liste les lignes où `Etiq_en_attente` > 0, la vide à la création du millésime et supprime les lignes de transit (sans `Date_s` ni quantités) et les lignes sans variété. Une ligne à `Plantes` = 0 sans `Date_s` peut être supprimée comme ligne de transit : sans plants, elle n'a de toute façon plus de carte ici (risque accepté).
+- **À gérer** crée la ligne `Semis` d'une plante mère, coche `Cloture` en fin de saison, décoche `Plante_mere` à la mort totale. Une ligne qui a des étiquettes en attente ne s'y clôture pas : elle passe d'abord par Achat-repro.
+- **Lignes « hors semis »** (variété découverte dans un mélange, ressemis spontané, graines ramassées ailleurs, graines à identifier) : créées à la main dans la page Grist « Nouvelle ligne d'étiquettes ». Elles ne s'affichent pas ici (ni godets ni plants) ; la recette est dans le panneau d'aide et les notes d'Étiquettes sur sachets.
 
 ## Choix techniques
-- Zones Vue : `#appEntete`, `#appEnCours`, `#appSelection` ; un seul `etat`. Pas de CSS propre (`gestion_etiquettes.css` supprimé).
-- Données dans `recordsParId.semis` (Map) ; listes affichées copiées dans `etat` par `afficherSelection()`.
-  Un seul `Vue.watch` (recherche + 3 filtres + case clôturées) : pas de `watch` en chaîne.
-- Chaque info d'une carte est un `<span>` avec son « · » final ; pastille verte « 🪴 Plante mère » comme dans a_gerer.
-- Orange = saisie en cours (À enregistrer) ; gris gras = information de Grist importante (à imprimer, en attente) ; rouge = alerte.
-- `.carte__contenu` (commun) est en colonne avec `gap: 6px` : le bloc à droite (✕, champ Nb) est centré par `.carte`.
-
-## Décisions du 23/11 (maintenant dans le mémo, valables pour tous les outils)
-- Pas de sauvegarde des saisies dans `sessionStorage` : un rechargement du widget perd les saisies non enregistrées.
-- Pas de relecture avant écriture. Risque connu : si `Nb_etiquettes` ou `Etiq_en_attente` change dans Grist (impression marquée, achat-repro)
-  pendant que ce widget reste ouvert, il écrit « ancienne valeur + saisie ». Accepté car les outils ne sont pas utilisés en même temps.
-  En cas de doute : recharger le widget (Ctrl+F5) avant de saisir.
-- Pas de `beforeunload` : sans effet dans l'iframe de Grist.
+- Zones Vue : `#appEntete` (en-tête et filtres), `#appEnCours`, `#appSelection`.
+- `recapAjouts()` (la liste de « À enregistrer ») est recalculée à chaque affichage, appelée depuis le HTML, au lieu d'être copiée dans `etat` : la liste est courte. `afficherSelection()` copie les cartes de « À étiqueter » dans `etat.entrees`.
+- `etat.saisies` (`{ idSemis: nombre }`, saisies valides) et `etat.brut` (`{ idSemis: texte tapé }`) sont distincts : le champ garde ce qui est tapé, même invalide, et `saisieInvalide(id)` compare les deux.
+- Dans `#appEnCours`, la ligne `Semis` d'une carte s'appelle `b.s` (boucle `b`) ; dans `#appSelection`, `s`.
+- Le titre « À étiqueter (…) » est écrit sur une seule ligne dans le HTML, sans `<template>` : un retour à la ligne après la parenthèse y ajoutait une espace.
+- La recherche normalise nom et variété à chaque frappe (`afficherSelection`), pas une fois au chargement.
 
 ## Points de vigilance
-- Chaque zone Vue a son propre `return` : toute fonction utilisée dans le HTML (`pluriel`, `saisieInvalide`…) doit y figurer.
-- Dans `#appEnCours` la ligne Semis s'appelle `b.s` (boucle `b`), dans `#appSelection` elle s'appelle `s`.
-- Ne jamais lancer « Mettre en forme le document » sur le HTML peut couper une chaîne dans un `{{ }}`, et le retour à la ligne
-  ajoute une espace visible, par ex. dans le titre « À étiqueter (… »). Le titre doit rester sur une seule ligne.
-- Dans Grist, une cellule en cours d'édition n'est pas écrite : valider (Entrée) avant de tester.
-- La ligne vide du bas de la table Semis crée une vraie ligne dès qu'on y saisit quelque chose.
-- Le `Nb_etiquettes` d'une ligne est additionné : saisir 2 sur une ligne qui en a déjà 3 donne 5.
-- Si la ligne a été supprimée dans Grist depuis l'ouverture, l'enregistrement échoue (message « Échec… »), rien n'est écrit.
-- Colonne renommée dans Grist : alerte de colonnes absentes » à la liste des messages de l'en-tête (avec le succès, l'erreur de chargement et l'erreur d'enregistrement).
-- Lignes mères : à la mort totale, À gérer décoche `Plante_mere` (la ligne sort de cette liste). achat-repro peut supprimer une ligne
-  `Plantes = 0` sans `Date_s` comme ligne de transit : la ligne est alors inutile, risque accepté.
+- L'outil ne se rafraîchit pas tout seul : si Étiquettes sur sachets ou Achat-repro changent `Nb_etiquettes` ou `Etiq_en_attente` pendant qu'il est ouvert, il écrit « ancienne valeur + saisie ». Les outils ne s'utilisent pas en même temps ; au moindre doute, recharger (Ctrl+F5) avant de saisir.
+- Une ligne supprimée dans Grist depuis l'ouverture : Grist refuse l'envoi, le message « Échec… » s'affiche, rien n'est écrit et les saisies restent. Recharger, puis retirer la saisie.
+- Après un clic sur une carte de « À enregistrer » qui a remis les filtres à zéro, « Masquer les clôturées » reste décochée jusqu'à ce qu'on la recoche.
 
-## CSS du commun utilisé (pour mémoire)
-`entete` (+ `__message`), `statut` (+ `--non-sauvegarde`), `ligne` (+ `--pleine`), `grille`, `champ` (+ `--compact`, `--court`), `case` (+ `__saisie`, `__texte`),
-`liste-carte`, `carte` (+ `--etape`, `--cliquable`, `--plantemere`, `__contenu`, `__type`, `__action`), `pastille` (+ `--categorie`, `--plantemere`),
-`texte` (+ `--discret`, `--gras`, `--ici`, `--etape`, `--erreur`, `--succes`), `encart` (+ `--succes`),
-`btn` (+ `--etape`, `--suppr`, `--enregistrer`, `--grand`), `entete__filtres`, `filtres`.
+## Écarté (pour ne pas y revenir)
+- Formulaire « Nouvelle ligne d'étiquettes » dans cet outil (30/11) : une page Grist suffit.
+- Fusion avec Étiquettes sur sachets : le widget d'impression doit rester une page propre, triée par la vue Grist, et la sélection se fait souvent à un autre moment.
+- Cartes de hauteur indépendante (02/12, `align-items: start` ou `grille--haut`) : les cartes d'une rangée restent étirées à la hauteur de la plus grande.
 
 ## Reste à faire
-Rien (02/12/2026).
+Rien.
+
+## Idées (non décidées)
+Aucune.
