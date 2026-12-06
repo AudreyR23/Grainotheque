@@ -1,6 +1,6 @@
 /* =============================================
    CALENDRIER DES SEMIS : styles propres à l'outil
-   À jour après styles_communs.css et styles_communs_pourimpression.css
+   Chargé après styles_communs.css et styles_communs_pourimpression.css
    (qui fournissent .entete, .btn, .feuille, .zone-feuilles et @media print)
    Feuille A4 paysage : zone utile 277 x 185 mm (padding de .feuille : 15/10/10/10 mm)
    ============================================= */
@@ -13,18 +13,21 @@
   cursor: pointer;
   color: var(--erreur-fonce);
 }
-.a-revoir__ligne {
-  margin: 4px 0 0;
+/* Lignes de l'encart, sous le résumé : colonne espacée de 4 px (pas de flex sur <details>, peu fiable) */
+.a-revoir__lignes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
 }
 /* ----- Haut de feuille : titre et légende ----- */
 .calendrier__haut {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 3mm;
+  padding-bottom: 3mm;
 }
 .calendrier__titre {
-  margin: 0;
   font-size: 16px;
   font-weight: bold;
 }
@@ -36,7 +39,6 @@
 .calendrier__legende {
   display: flex;
   gap: 5mm;
-  margin: 0;
   font-size: 9px;
   color: var(--gris-fonce);
 }
