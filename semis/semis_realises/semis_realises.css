@@ -1,11 +1,5 @@
 /* ===== Semis réalisés : uniquement ce qui n'est pas dans styles_communs.css ===== */
 
-/* Blocs empilés avec un écart régulier (section À semer : ligne du titre, puis filtres et cartes) */
-.pile {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
 /* ===== Bascule Sous abri / Pleine terre ===== */
 .bascule {
   display: grid;

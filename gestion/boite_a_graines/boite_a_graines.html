@@ -58,12 +58,12 @@
             </ul>
           </div>
         </div>
-        <span class="pastille pastille--choix"
+        <span class="pastille pastille--choix pastille--neutre"
               :class="{ 'pastille--etape': etat.type === '' }"
               @click="etat.type = ''">Tous ({{ etat.nbTotal }})</span>
         <span v-for="t in etat.types"
               :key="t.type"
-              class="pastille pastille--choix"
+              class="pastille pastille--choix pastille--neutre"
               :class="{ 'pastille--etape': etat.type === t.type }"
               @click="etat.type = t.type">{{ t.type }} ({{ t.nb }})</span>
       </div>
@@ -71,7 +71,7 @@
   </header>
 
   <main class="page">
-    <div id="appListe">
+    <div id="appListe" class="pile">
       <p v-if="etat.charge && etat.affichees.length === 0"
          class="texte texte--discret">Aucune variété ne correspond.</p>
       <ul class="liste-carte">
@@ -83,7 +83,7 @@
             <div>
               <span><strong>{{ v.nom }}</strong></span>
               <div v-if="v.variete"
-                   class="texte label"> {{ v.variete }}</div>
+                   class="texte texte--discret"> {{ v.variete }}</div>
             </div>
             <span class="pastille pastille--info">{{ v.sachets }} {{ pluriel(v.sachets, 'sachet') }}</span>
           </div>
@@ -111,7 +111,7 @@
             </template>
 
           </div>
-          <div v-show="etat.fichesOuvertes.includes(v.id)">
+          <div v-show="etat.fichesOuvertes.includes(v.id)" class="pile">
             <h3>Culture</h3>
             <div class="grille grille--champs">
               <div v-if="v.type"
@@ -172,7 +172,7 @@
   <div id="appPanneau">
     <div v-if="etat.panneauOuvert"
          class="confirmation">
-      <div class="confirmation__boite formulaire">
+      <div class="confirmation__boite pile">
         <h2>Ma sélection</h2>
         <div>
           <div v-for="l in lignesSelection()"

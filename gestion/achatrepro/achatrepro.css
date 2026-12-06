@@ -4,12 +4,7 @@
 .champ--vide {
   color: var(--gris-fonce);
 }
-/* Aspect « non choisie » seulement : une pastille choisie prend le style de .pastille--etape (commun) */
-.pastille--choix:not(.pastille--etape) {
-  background: var(--blanc);
-  border-color: var(--gris);
-  color: var(--label);
-}
+
 /* ===== Badge « obligatoire » ===== */
 .badge {
   margin-left: 4px;
@@ -21,3 +16,4 @@
   background:var(--erreur-clair);
   color: var(--erreur-fonce);
 }
+

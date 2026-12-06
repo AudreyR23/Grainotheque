@@ -1,112 +1,94 @@
-# Granothèque Grist : widget « Calendrier des semis » (calendrier)
-
-> Dernière mise à jour : 02/12/2026 (notes nettoyées : zoom par `suivreZoom`, plus de surlignage du mois courant). En prod.
+# Calendrier des semis (`pour_impression/calendrier`)
+> En prod · mis à jour le 04/12/2026
 
 ## Rôle
-Imprimer le calendrier des semis à glisser dans le cahier papier : une page (ou plus) par type de plante,
-un tableau plante × mois où chaque case montre si l'on sème sous abri (barre du haut, verte) et/ou en pleine terre
-(barre du bas, marron). Pensé pour une impression en noir et blanc (la position de la barre suffit).
-Lecture seule : l'outil n'écrit jamais dans Grist.
-Usage : impression A4 paysage (PC). Migré en Vue, CSS commun + commun impression.
-Accès Grist : `full` (lecture de Varietes par `fetchTable`). Versions dev (branche `Vue`) et prod (`main`).
-Volume : environ 143 plantes affichées.
+Imprimer le calendrier des semis à glisser dans le cahier papier : une page (ou plus) par type de plante, avec un tableau plante × mois. Dans chaque case, la barre du haut (verte) indique un semis sous abri, la barre du bas (marron) un semis en pleine terre. On la lit en noir et blanc grâce à la position des barres. PC, impression A4 paysage. Lit `Millesimes` (lignes du widget) et `Varietes`, n'écrit rien.
 
-## Fichiers
-- `calendrier.html`, `calendrier.js`, `calendrier.css`
-- Commun : `../../script/scriptcommun.js`, `../../styles/styles_communs.css`, `../../styles/styles_communs_pourimpression.css`
-  (chargé entre le commun et le CSS de l'outil).
-- Fonctions communes utilisées : `tableEnLignes`, `listeChoix`, `normaliser`, `pluriel`, `colonnesAbsentes`, `suivreZoom`, `imprimer`,
-  `LISTE_MOIS`, `numeroMois`, `indexerVarietes`, `varieteReferencee`.
-- N'utilise plus `main.css`.
+## Fichiers et données
+- CSS propre : `calendrier.css` (encart « à revoir », haut de feuille, tableau, barres). Zone utile d'une feuille : 277 × 185 mm (padding commun de `.feuille`).
+- Widget posé sur une vue de **`Millesimes`**, avec un accès complet (pour lire `Varietes`) et aucune colonne à associer. L'outil reçoit les lignes de la vue : un filtre de la vue retire donc des plantes du calendrier. Le tri de la vue n'a pas d'effet, puisque l'outil trie lui-même.
+- `Varietes` est relue par `fetchTable` à chaque envoi de Grist (donc à chaque ouverture), puis indexée par `indexerVarietes`.
+- Colonnes lues et vérifiées :
+  - `Millesimes` (`COLONNES_MILLESIMES`, vérifiées sur la première ligne reçue) : `NomVariete`, `Nb_sachets` ;
+  - `Varietes` (`COLONNES_VARIETES`, vérifiées sur la table entière) : `Nom`, `Variete`, `Type`, `NomVariete`, `Semis_sous_abris`, `Semis_pleine_terre`.
+  Si une colonne manque, un message s'affiche dans l'en-tête, aucune feuille n'est produite et Imprimer est grisé.
+- Colonnes écrites : aucune.
 
-## Données
-- Widget lié à **Millesimes** : `grist.onRecords(afficherMillesimes, { includeColumns: 'normal' })`
-  (toutes les colonnes, même masquées dans la vue). Mise à jour en direct.
-- **Varietes** relue par `fetchTable('Varietes')` à chaque appel de `onRecords` (donc à chaque ouverture du widget),
-  puis indexée par `indexerVarietes` (commun) : `{ parId, parNom, doublons }`, rangé dans `recordsParId.varietes`.
-  Une modification faite dans Varietes pendant que le calendrier est affiché n'apparaît qu'au rechargement : jugé suffisant.
-- `NomVariete` (Millesimes) arrive en texte (`"Nom\nVariété"`) ; `varieteReferencee` (commun) gère le texte et l'id.
-  Deux variétés de même `NomVariete` : la première est gardée, les autres sont signalées dans « points à revoir ».
-- Colonnes Millesimes : `NomVariete`, `Nb_sachets` (liste `COLONNES_MILLESIMES`).
-- Colonnes Varietes : `Nom`, `Variete`, `Type`, `NomVariete`, `Semis_sous_abris`, `Semis_pleine_terre` (liste `COLONNES_VARIETES`,
-  vérifiée sur la table entière : marche même si Varietes est vide).
-- Écrites : aucune.
-- Panne déjà rencontrée : widget lié à une autre table que Millesimes → calendrier vide. L'alerte « colonnes introuvables » le signale.
+## Fonctionnalités
+**En-tête** (masqué à l'impression) :
+- statut « Chargement… » / « ✓ À jour » ;
+- bouton 🖨️ Imprimer, grisé avant le chargement, s'il n'y a aucune plante ou si une colonne manque ;
+- « N plantes · P pages » (les lignes vides ne comptent pas) ;
+- messages : colonnes introuvables, puis erreur de chargement ;
+- encart repliable « ⚠ N points à revoir dans Grist (sans effet sur l'impression) ». Fermé au départ, il liste ce qu'il trouve :
+  - variétés en double dans `Varietes` : même `NomVariete`, affiché « Nom - Variété », et seule la première est gardée ;
+  - noms presque identiques, qui ne diffèrent que par les accents, les majuscules ou les espaces (Epinard / Épinard) : ils comptent comme deux plantes ;
+  - plantes sans aucun mois de semis, absentes du calendrier ;
+  - variétés sans aucun mois de semis, ignorées ;
+  - plantes dont les variétés ont des types différents ;
+  - mois non reconnus dans `Semis_sous_abris` / `Semis_pleine_terre`.
 
-## Règles du calendrier
-- **Seuls les millésimes avec `Nb_sachets` rempli comptent** (décision confirmée le 25/11, redite le 01/12). Le Cahier, lui, filtre sur `Epuise` :
-  les plantes mères et les sachets en vrac (`Qtte_graines` sans `Nb_sachets`) sont dans le Cahier mais pas ici. Voulu : le calendrier
-  va dans le cahier des semis ; le Cahier garde les plantes mères pour décider d'un semis et de l'emplacement.
-  Le filtre est dans chaque outil, pas dans le commun : les deux choix ne se gênent pas.
-- Regroupement par **plante** = `Varietes.Nom` exact ; une variété n'est comptée qu'une fois même avec plusieurs millésimes.
-  Les noms presque identiques ne sont pas fusionnés : ils sont signalés.
-- Type de la plante = celui de la première variété rencontrée (affiché tel quel, emoji en tête).
-- Mois : valeurs de `Semis_sous_abris` / `Semis_pleine_terre` traduites par `numeroMois` (commun). Valeur inconnue : ignorée et signalée.
-- **Variété sans aucun mois renseigné** : ignorée dans le calcul (info manquante, pas « ne sème jamais ») et signalée.
-  Sans cela, toutes les cases de sa plante seraient hachurées.
-- Code de chaque case (`casDuMois`) : `'toutes'` les variétés sèment ce mois-là → barre pleine ; `'certaines'` → barre hachurée ;
-  `'aucune'` → place réservée vide (`barre--vide`, l'autre barre ne bouge pas).
-- Plante sans aucun mois de semis : non affichée, signalée.
-- Tri : type, puis nom (`localeCompare` en `'fr'`), même ordre de types que le cahier.
-- Pagination (`recalculerPages`) : un type ne partage jamais une page ; `LIGNES_PAR_COLONNE = 30` ; 2 colonnes par feuille ;
-  au-delà de 60 lignes, page « (suite) ». Lecture continue : colonne de gauche (moitié arrondie au-dessus) puis colonne de droite.
-- **Lignes vides** (à remplir à la main), dernière page de chaque type, ajoutées **après la dernière plante** (l'alphabet n'est
-  jamais coupé, elles tombent en bas de la colonne de droite). Total visé pair, pour que les deux colonnes finissent à la même
-  hauteur : 3 si le nombre de plantes est impair, 2 s'il est pair ; page presque pleine : 1 ou 0. Exemples chiffrés dans le
-  commentaire de `recalculerPages`. Fabriquées par `ligneVide` ; elles ne comptent pas dans « N plantes ».
-- Titre de chaque feuille : « 🌱 Calendrier des semis · » + type (+ « (suite) ») ;
-  légende sur chaque feuille : « Sous abri (barre du haut) », « Pleine terre (barre du bas) », « Certaines variétés seulement ».
-- Pas de surlignage du mois en cours (retiré le 28/11) : c'est un outil d'impression, et le mois en cours est déjà dans la section
-  « À semer » de Semis réalisés.
+**Feuilles** (`#appPages`) : une ou plusieurs par type, les types étant classés par ordre alphabétique.
+- En haut de chaque feuille : le titre « Calendrier des semis · type » (suivi de « (suite) » sur les feuilles suivantes d'un même type) à gauche, la légende à droite (barre du haut, barre du bas, hachures « Certaines variétés seulement »).
+- Deux tableaux côte à côte, chacun avec une colonne « Plante » de 30 mm et les 12 mois. Un tableau seul garde la largeur d'une moitié de feuille.
+- Dans chaque case, une barre par mode de semis : pleine si toutes les variétés sèment ce mois-là, hachurée si certaines seulement, place vide si aucune.
+- Des lignes vides sont ajoutées à la fin de chaque type (voir Règles métier).
 
-## Fonctionnement
-- **En-tête collé** (masqué à l'impression) : statut (Chargement… / ✓ À jour), bouton Imprimer, « N plantes · P pages »,
-  messages dans l'ordre du mémo (colonnes introuvables, erreur de chargement), puis les points à revoir.
-- **Colonnes introuvables** : message rouge (`entete__message`), aucun calendrier, Imprimer grisé.
-- **Erreur de chargement** : `TEXTES.erreurChargement(detail)` dans `etat.message`, affichée dans l'en-tête (`entete__message`)
-  jusqu'au prochain chargement réussi.
-- **Points à revoir dans Grist** : encart repliable (`<details>` / `<summary>`, sans JS) « ⚠ N points à revoir dans Grist ».
-  Contenu (`etat.aRevoir` ; listes calculées par le JS, phrases dans le HTML) : variétés en double dans Varietes (même `NomVariete`),
-  noms presque identiques (même `normaliser(Nom)`), plantes sans aucun mois, variétés sans aucun mois, types différents selon
-  les variétés, mois non reconnus. `total` calculé par le JS.
-- **Imprimer** : `imprimer()` du commun.
+## Règles métier
+- **Millésimes pris en compte : ceux dont `Nb_sachets` est rempli.** Les plantes mères et les graines en vrac sans `Nb_sachets` n'y figurent pas : c'est voulu, ce calendrier sert au cahier des semis.
+- Une plante correspond à `Varietes.Nom`, pris exactement. Une variété n'est comptée qu'une fois, même avec plusieurs millésimes. Le type d'une plante est celui de la première variété rencontrée.
+- Les mois sont lus par `numeroMois`. Une valeur inconnue est ignorée et signalée.
+- **Une variété sans aucun mois renseigné est ignorée** : il manque une information, ce n'est pas une variété qui « ne sème jamais ». Sans cette règle, toutes les cases de sa plante seraient hachurées.
+- Une plante dont aucune variété n'a de mois n'est pas affichée.
+- Tri : par type, puis par nom (`localeCompare` en `'fr'`).
+- Pagination :
+  - un type ne partage jamais une feuille avec un autre ;
+  - `LIGNES_PAR_COLONNE = 30`, soit 60 plantes par feuille ; au-delà, le type continue sur une feuille « (suite) » ;
+  - la lecture est continue : d'abord la colonne de gauche (qui prend la moitié arrondie au-dessus), puis celle de droite.
+- **Lignes vides** (à remplir à la main), sur la dernière feuille de chaque type :
+  - elles sont ajoutées après la dernière plante, ce qui les place en bas de la colonne de droite ; l'alphabet n'est jamais coupé ;
+  - on en ajoute 3 si le nombre de plantes est impair, 2 s'il est pair : le total est pair, donc les deux colonnes finissent à la même hauteur ;
+  - s'il n'y a pas la place, on en retire 2 (il en reste 1 ou 0).
+
+## Liens avec les autres outils
+- **Cahier** :
+  - il lit les mêmes tables et classe les types dans le même ordre ;
+  - il garde les millésimes non épuisés (`Epuise`), y compris plantes mères et graines en vrac, alors que le Calendrier ne garde que ceux qui ont des sachets ;
+  - les deux outils retrouvent les variétés avec `indexerVarietes` et `varieteReferencee`.
+- **Achat-repro** remplit `Nb_sachets` d'un nouveau millésime, et la plante apparaît. Un millésime dont `Nb_sachets` est vidé disparaît du calendrier.
+- Les mois de semis se saisissent dans `Varietes`, directement dans Grist.
 
 ## Choix techniques
-- Zones Vue : `#appEntete`, `#appPages` ; un seul `etat` (`charge`, `plantes`, `aRevoir`, `pages`, `zoom`, `colonnesManquantes`, `message`).
-- `recordsParId` : `varietes` (résultat de `indexerVarietes`), `millesimes` (Map id → ligne).
-- `etat.plantes` = `{ cle, nom, type, mois: [12 × { abri, terre }] }`.
-- `etat.pages` = `{ type, suite, colonnes: [[plante ou ligne vide]] }` ; clé des lignes = `cle` (`plante-…` / `vide-type-n`).
-- Le JS renvoie des codes (`'toutes' | 'certaines' | 'aucune'`) ; le HTML choisit les classes.
-- `moisDe(valeur, inconnus)` ajoute les valeurs non reconnues à un `Set`.
-- **Zoom d'aperçu** : après les `createApp`, `suivreZoom('appPages', zoom => { etat.zoom = zoom; })` (commun) ;
-  `:style="{ '--zoom-ecran': etat.zoom }"` sur `.feuille`.
-- Pas de `watch` (pas de filtre).
-
-## CSS (`calendrier.css`)
-- Du commun d'impression : `.feuille`, `.zone-feuilles`, `.tableau`, `.tronque`, `.insecable`, `@page`, sauts de page, masquage de `.entete`.
-- En-tête : `a-revoir` (pleine largeur), `__resume` (rouge, curseur main), `__ligne`.
-- Haut de feuille : `calendrier__haut`, `calendrier__titre`, `calendrier__suite`, `calendrier__legende`, `calendrier__cle`, `calendrier__colonnes`.
-- Tableau : `tableau-semis` (largeur = moitié de la feuille), `__col-nom` (30 mm), `__titre` (+ `--nom`),
-  `__ligne` (6,5 mm), `__nom` (12 px), `__case`.
-- Barres : `barre` (1,8 mm), `--abri`, `--terre`, `--abri-partielle`, `--terre-partielle` (hachures, écrites après la barre pleine
-  pour la remplacer à poids égal), `--vide`, `--legende`. Couleurs du commun : `--sousabri-*`, `--pleineterre-*`.
-- Utilisé du commun : `entete`, `entete__message`, `statut`, `ligne` (+ `--pleine`), `btn`, `texte` (+ `--discret`, `--erreur`, `--gras`), balise `h1`.
-
-## Décisions
-- 25/11 : filtre sur `Nb_sachets` gardé (pas `Epuise`, voir « Règles »).
-- 25/11 : pas de fusion avec le Cahier ; lecture de Varietes mise en commun (`indexerVarietes`, `varieteReferencee`).
-- 25/11 : retrait de la fenêtre de détails (clic sur une case hachurée) : inutile sur papier. Code récupérable dans Git.
-- 25/11 : retrait de `numeroLecture` et du message hors Grist (comme le Cahier) ; erreur de chargement selon la convention (`etat.message`).
-- 28/11 : retrait du surlignage du mois en cours (`MOIS_COURANT`, classes `--actuel`). S'il reste un `@media print` local à la fin de
-  `calendrier.css` (il servait à annuler ce surlignage), il peut partir aussi.
-- Lignes vides « à hauteur égale » gardées malgré leur subtilité (commentaire avec exemples).
+- **Encart « à revoir »** : il utilise les balises `<details>` / `<summary>`, qui se replient sans JS. Contrairement aux sections repliables du mémo, il n'y a ni booléen dans `etat` ni bouton Afficher/Masquer. C'est une information secondaire, jamais imprimée.
+- `etat.aRevoir` est reconstruit en entier à chaque chargement (`aRevoirVide`). Le JS calcule les listes et le `total`, le HTML écrit les phrases.
+- `recordsParId.varietes` contient l'index `{ parId, parNom, doublons }` renvoyé par `indexerVarietes`, et non une `Map`.
+- `etat.plantes` = `{ cle, nom, type, mois: [12 × { abri, terre }] }`, chaque case valant `'toutes' | 'certaines' | 'aucune'`. `etat.pages` = `{ type, suite, colonnes: [[plante ou ligne vide]] }`. Clé d'une ligne : `cle` (`plante-…` ou `vide-type-n`).
+- Une barre absente est masquée par `barre--vide` (`visibility: hidden`) : elle garde sa place, donc la barre « pleine terre » reste toujours en bas de la case.
+- Les hachures (`barre--abri-partielle`, `barre--terre-partielle`) sont écrites après la barre pleine dans le CSS : à poids égal, elles la remplacent.
+- Les mesures sont en mm (outil d'impression, hors de l'échelle d'espacement).
 
 ## Points de vigilance
-- Impression : tester l'aperçu en A4 paysage (noir et blanc) après toute modification (local ou commun). Vérifier qu'une
-  colonne pleine (30 lignes) ne déborde pas ; sinon baisser `LIGNES_PAR_COLONNE`.
-- Ne jamais lancer « Mettre en forme le document » sur le HTML.
-- Après un copier-coller de CSS, vérifier que le dernier bloc du fichier est complet.
-- Noms longs coupés par « … » (colonne de 30 mm) : passer à 32 mm si un nom important est illisible.
+- **Tester l'aperçu en A4 paysage et en noir et blanc** : les deux barres ne se distinguent que par leur position, et les hachures doivent rester visibles.
+- Sur le type le plus fourni, une colonne de 30 lignes (6,5 mm chacune) ne doit pas déborder. Sinon, baisser `LIGNES_PAR_COLONNE`.
+- Les noms longs sont coupés par « … » (colonne de 30 mm, texte de 12 px). Pour agrandir la colonne Plante, la largeur est prise aux mois.
+- Une modification faite seulement dans `Varietes` (des mois de semis, par exemple) n'apparaît qu'au rechargement du widget ou à la prochaine modification de `Millesimes`.
+- Un widget posé sur une autre table que `Millesimes` donne un calendrier vide. L'alerte « colonnes introuvables » le signale.
+
+## Écarté (pour ne pas y revenir)
+- Filtrer sur `Epuise` comme le Cahier : le calendrier ne montre que les sachets.
+- Fusionner le Calendrier avec le Cahier : ce sont deux widgets, seule la lecture de `Varietes` est commune.
+- Fusionner dans le code les noms presque identiques : ils sont signalés et se corrigent dans Grist.
+- Une fenêtre de détails au clic sur une case hachurée : elle ne sert à rien sur papier.
+- Surligner le mois en cours : c'est un outil d'impression, et le mois en cours figure déjà dans « À semer » (Semis réalisés).
+- Des cartes par mois (ancien rendu à 3 mois par page) : remplacées par le tableau plante × mois.
+- Afficher les points à revoir dans la console : elle n'est ouverte qu'en développement.
+- Ignorer une lecture dépassée (`numeroLecture`) et afficher un message hors de Grist : retirés, comme dans le Cahier.
+- Rafraîchir quand seule `Varietes` change : inutile, puisqu'elle est relue à chaque ouverture.
 
 ## Reste à faire
-Rien (02/12/2026). Les « points à revoir » de l'encart se corrigent dans Grist au fil de l'eau.
+Rien.
+
+## Idées (non décidées)
+.a-revoir__ligne { margin: 4px 0 0; } contredit « aucune marge » (04/12). Il faudrait un gap sur l'encart, mais un <details> en display: flex se comporte mal dans certains navigateurs. Je te propose d'en discuter avant de toucher au code.
+Des margin: 0; sont devenus inutiles dans .calendrier__titre et .calendrier__legende : le commun met déjà les <p> à 0.
+L'en-tête de calendrier.css contient « À jour après styles_communs.css », qui devrait être « Chargé après… ». C'est sans doute un remplacement global de « ✓ Chargé » en « ✓ À jour » qui a touché le commentaire.

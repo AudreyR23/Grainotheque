@@ -1,122 +1,87 @@
-# Granothèque Grist : widget « Étiquettes sur sachets » (etiquettes)
-
-> Dernière mise à jour : 02/12/2026 (notes nettoyées : plus de fenêtre de confirmation, zoom par `suivreZoom`). En prod.
+# Étiquettes sur sachets (`pour_impression/etiquettes`)
+> En prod · mis à jour le 04/12/2026
 
 ## Rôle
-Imprimer les étiquettes à coller sur les sachets, puis les marquer comme imprimées.
-Usage : impression A4 paysage (PC / tablette). Migré en Vue, CSS commun BEM.
-Accès Grist : `full`. Versions dev (branche `Vue`) et prod (`main`).
+Imprimer les étiquettes en trapèze à coller sur les sachets (A4 paysage, 20 par feuille), puis les marquer comme imprimées. PC et tablette. Lit et écrit seulement `Semis` (les colonnes qui viennent de `Millesimes` et `Varietes` sont des formules de `Semis`).
 
-## Fichiers
-- `etiquettes.html`, `etiquettes.js`, `etiquettes.css`
-- Commun : `../../script/scriptcommun.js`, `../../styles/styles_communs.css`,
-  `../../styles/styles_communs_pourimpression.css` (chargé entre le commun et `etiquettes.css`).
-- Fonctions communes utilisées : `anneeDepuisDate`, `pluriel`, `entierOuNull`, `colonnesAbsentes`, `suivreZoom`, `imprimer`,
-  `creerMessageTemporaire`, `effacerAuClic`.
+## Fichiers et données
+- CSS propre : `etiquettes.css` (formes et dimensions des étiquettes, `padding` de la feuille, panneau d'aide).
+- Widget posé sur une vue de **`Semis`**, aucune colonne à associer. Les lignes imprimées sont celles de la vue, **dans son ordre et avec ses filtres** ; l'outil ne garde que celles où `Nb_etiquettes` > 0.
+- Colonnes lues et vérifiées (`COLONNES_NECESSAIRES`) : `Nom`, `Variete`, `Date_s`, `Nb_etiquettes`, `Etiq_en_attente`, `Nb_saisons_mil`, `Origine_or`, `Origine_millesime`, `Plante_mere`, `Annee_plantation_mil`. Une colonne absente : alerte dans l'en-tête, Imprimer et Marquer grisés.
+- Colonnes écrites (données) : `Nb_etiquettes` (remis à 0) et `Etiq_en_attente` (+ `Nb_etiquettes`).
 
-## Circuit des étiquettes (3 outils)
-1. **gestion_etiquettes** : `Nb_etiquettes += saisie`.
-2. **Cet outil** : une étiquette par unité de `Nb_etiquettes` ; « Marquer comme imprimées » fait
-   `Etiq_en_attente += Nb_etiquettes` puis `Nb_etiquettes = 0`. Il ne supprime rien.
-3. **achat-repro** (« Issu de mes étiquettes ») : vide `Etiq_en_attente` à la création du millésime et supprime
-   la ligne si c'est une ligne de transit (et les lignes vierges).
+## Fonctionnalités
+**En-tête** (masqué à l'impression) :
+- statut : « Chargement… » / « Enregistrement… » / « ✓ À jour » ;
+- champ **Récolte** (année à 4 chiffres, préremplie) ; invalide : message rouge, Imprimer grisé, étiquettes recalculées sans année ;
+- **🖨️ Imprimer** (grisé s'il n'y a rien à imprimer, si une colonne manque ou si l'année est invalide) ;
+- **✅ Marquer comme imprimées** : grisé tant que rien n'a été imprimé depuis l'ouverture ; écrit tout de suite, sans confirmation. Message « ✓ N lignes passées en attente (Ctrl+Z dans Grist pour annuler). » ;
+- aperçu « N étiquettes · M lignes de Semis · P feuilles » ou « Aucune étiquette à imprimer » ;
+- « N places libres sur la dernière feuille » (gris gras), pour compléter la feuille avant d'imprimer ;
+- « 🖨️ Imprimé à HH:MM » ou « Pas encore imprimé ».
 
-## Données (table Semis)
-- Lecture : `grist.onRecords(afficherLignes, { includeColumns: 'normal' })` : lignes de la vue du widget
-  (ses filtres, son tri = ordre d'impression), **toutes les colonnes, même masquées dans la vue**.
-- Lues : `Nom`, `Variete`, `Date_s`, `Nb_etiquettes`, `Etiq_en_attente`, `Nb_saisons_mil`, `Origine_or`,
-  `Origine_millesime`, `Plante_mere`, `Annee_plantation_mil` (liste `COLONNES_NECESSAIRES`).
-- Écrites : `Nb_etiquettes` (0) et `Etiq_en_attente` (colonnes de données), un seul `BulkUpdateRecord`,
-  avec les valeurs affichées (pas de relecture avant écriture, décision du 23/11).
+**Aide** (`#aide`, repliée, écran seulement) : « ❔ Quelle ligne créer pour avoir une étiquette ? », voir « Mode d'emploi ».
 
-## Règles de l'étiquette
-- **Récolte** : année du champ « Récolte » de l'en-tête, la même pour toute l'impression. Préremplie : année
-  précédente en janvier et février (fin de saison), sinon année en cours.
-- **Origine** : si le millésime **semé** est « or. » (`Nb_saisons_mil = 0`), origine de ce millésime
-  (`Origine_millesime`) ; sinon origine du millésime « or. » de la variété (`Origine_or`).
-  « Monjardin » (première occurrence) s'affiche « AR ».
+**Feuilles** (`#appPages`) : une étiquette par unité de `Nb_etiquettes`, 5 par rangée, 4 rangées par feuille. Les 2e et 4e de chaque rangée sont retournées pour imbriquer les trapèzes. Aperçu réduit à la largeur du widget, taille réelle à l'impression.
+
+## Règles métier
+Contenu d'une étiquette : nom, variété, « Récolte : 🌱 année », « Origine : », « Semis : » ou « Plantation : », nombre de saisons.
+- **Récolte** : l'année du champ, la même pour toute l'impression. Préremplie avec l'année précédente en janvier et février (fin de saison), sinon l'année en cours.
+- **Origine** : si le millésime semé est « or. » (`Nb_saisons_mil` = 0), origine de ce millésime (`Origine_millesime`) ; sinon origine du millésime « or. » de la variété (`Origine_or`). « Monjardin » s'affiche « AR » (première occurrence seulement).
 
   | Ce qui est semé | `Nb_saisons_mil` | Origine prise | Étiquette |
   |---|---|---|---|
   | Sachet Kokopelli acheté (« or. ») | 0 | Kok (ce millésime) | Kok → AR, 1 saison |
   | Mes graines de l'année suivante (millésime 1) | 1 | Kok (millésime « or. ») | Kok → AR, 2 saisons |
 
-- **Vierge** (`!Nom && !Variete`) : origine vide, « …… saison(s) » ; l'année de semis s'affiche si la ligne a une `Date_s` (cas théorique).
-- **Plante mère** (prioritaire) : « Plantation », origine → AR ; avec année : saisons = **année de récolte** − année de plantation + 1 ;
-  sans année (ou année de récolte invalide) : « …… saison(s) ».
-- **Semé** (`Date_s`) : « Semis » + année de `Date_s`, origine → AR, saisons = `Nb_saisons_mil + 1`.
-- **Non semé** : origine seule, « …… saison(s) ».
+- Les cas, dans l'ordre où ils sont testés :
+  1. **Vierge** (ni `Nom` ni `Variete`) : origine vide, « …… saison(s) » ; l'année de semis s'affiche si la ligne a une `Date_s`.
+  2. **Plante mère** : « Plantation : » + année de plantation, origine → AR ; saisons = année de récolte − année de plantation + 1. Sans année de plantation (ou année de récolte invalide) : date vide, « …… saison(s) ».
+  3. **Semé** (`Date_s`) : « Semis : » + année de `Date_s`, origine → AR ; saisons = `Nb_saisons_mil` + 1 (1 si illisible).
+  4. **Non semé** : origine seule, « …… saison(s) ».
 - « origine → AR » devient « AR » seul si l'origine est vide ou déjà AR.
-- Saisons : `pluriel` (« 1 saison », « 3 saisons ») ; « …… saison(s) » reste écrit tel quel (complété à la main).
-- **Pas de borne** sur l'étiquette. achat-repro (`saisonsPourLigne`) borne entre 1 et `NB_SAISONS_MAX` (20) :
-  divergence seulement au-delà de 20 saisons (accepté ; une plantation future est impossible).
+- « 1 saison », « 3 saisons » ; « …… saison(s) » reste écrit ainsi (complété à la main).
+- Pas de borne sur le nombre de saisons (Achat-repro borne à 20 : divergence seulement au-delà).
 
-## Cas particuliers (mode d'emploi)
-La ligne `Semis` se crée à la main dans la page Grist « Nouvelle ligne d'étiquettes » (vue de `Semis` : `NomVariete`, `Millesime`,
-`Date_s`, `Note_attente`, `Nb_etiquettes`), décision du 30/11.
-- **Variété découverte dans un sachet mélangé** (ex. Tournesol White dans « Tournesol mélange ») : créer la variété si besoin,
-  puis ajouter une ligne `Semis` avec `NomVariete` = la variété découverte, `Millesime` = le millésime du mélange semé,
-  `Date_s` = date du semis du mélange, `Nb_etiquettes`. Ni godets, ni graines, ni germés, ni plantés (déjà comptés sur la ligne
-  du mélange). Étiquette complète (origine du mélange → AR, saisons du mélange + 1) ; achat-repro la reconnaît comme vrai semis.
-- **Ces lignes dans À gérer** (testé le 02/12, vaut pour toutes les lignes créées pour obtenir des étiquettes) : elles n'apparaissent
-  que dans le volet **Fin de saison**, groupe « Au jardin, à décider », avec « Étiquettes en attente : passe d'abord par Achat-repro ».
-  Une fois le millésime créé dans Achat-repro (`Etiq_en_attente` vidé ; la ligne reste si elle a une `Date_s`), elle rejoint les
-  « lignes sans plant au jardin » et part avec « Tout clôturer ». Rien à faire de plus.
-- **Ressemis spontané** (ex. soucis semés en 2025, ressemés seuls en 2026) : la génération spontanée n'a pas de millésime,
-  il manque une saison.
-  - Graines récoltées l'année du premier semis (millésime 2025 existant) : rattacher la nouvelle ligne à **ce** millésime,
-    `Date_s` = une date de l'année de levée. Saisons justes.
-  - Rien récolté entre-temps : rattacher au millésime d'origine, corriger le nombre de saisons au stylo sur l'étiquette et
-    dans le menu « Nb saisons » d'achat-repro avant de créer le millésime.
-  - Si le cas devient fréquent : idée d'une colonne `Semis.Saisons_spontanees` (touche aussi Achat-repro), dans `Memo/reste_a_faire.md`.
+## Liens avec les autres outils
+- **Sélection pour étiquettes** ajoute à `Nb_etiquettes` ; cet outil imprime puis remet `Nb_etiquettes` à 0 et ajoute le nombre à `Etiq_en_attente`. Il ne supprime aucune ligne.
+- **Achat-repro** (« Issu de mes étiquettes ») liste les lignes où `Etiq_en_attente` > 0, vide `Etiq_en_attente` à la création du millésime et supprime les lignes de transit (sans `Date_s` ni quantités) et les lignes sans variété. Le nombre de saisons qu'il prépare suit les mêmes règles (plante mère comptée jusqu'à l'**année du millésime saisi**).
+- **À gérer** : une ligne qui a des étiquettes en attente ne se clôture pas (« passe d'abord par Achat-repro »). Les lignes créées à la main pour avoir des étiquettes n'apparaissent que dans **Fin de saison** ; après Achat-repro, elles partent avec « Tout clôturer ».
 
-## Fonctionnement
-- **En-tête collé** (masqué à l'impression) : statut (Chargement / Enregistrement… / À jour), champ « Récolte »,
-  boutons Imprimer et Marquer, aperçu « N étiquettes · M lignes de Semis · P feuilles » (ou « Aucune étiquette à imprimer »),
-  « N places libres sur la dernière feuille » (gris gras), « 🖨️ Imprimé à HH:MM » ou « Pas encore imprimé ».
-- **Année de récolte** : champ texte (`inputmode="numeric"`) validé par `entierOuNull` (4 chiffres). Invalide :
-  message rouge, Imprimer grisé. Changée : toutes les étiquettes se recalculent (`watch` sur `etat.saisieRecolte`).
-  Non conservée au rechargement.
-- **Alerte colonnes** : `colonnesAbsentes(lignes[0], COLONNES_NECESSAIRES)`. Avec `includeColumns`, une colonne ne manque
-  que si elle a été renommée ou supprimée : message rouge, Imprimer et Marquer grisés.
-- **Imprimer** : `imprimer()` du commun, ne modifie rien. Fermer la fenêtre d'impression (même en annulant : le navigateur ne le
-  dit pas) note l'heure : `noterImpression`, appelée par l'évènement `afterprint`, le seul signal, pour tous les navigateurs.
-- **Marquer comme imprimées** : grisé tant que rien n'a été imprimé ; **pas de fenêtre de confirmation** (un Ctrl+Z dans Grist
-  défait l'écriture, règle du mémo). Bouton désactivé pendant l'écriture. Après l'écriture, « Imprimé à » est remis à zéro et
-  Grist renvoie lui-même les lignes (`onRecords`) : rien à recharger.
-- Messages : `TEXTES` en haut du JS (échec, succès). Succès 4 s ; erreur jusqu'au prochain clic (`effacerAuClic`).
-  Tous les messages de l'en-tête portent `entete__message`.
+## Mode d'emploi
+Le panneau d'aide de l'outil fait foi : **s'il change, le modifier dans `etiquettes.html`** (et ici).
+- 🌱 **Mes plants semés ou mes plantes mères** : rien à créer, Sélection pour étiquettes.
+- Les autres cas se créent à la main dans la page Grist **« Nouvelle ligne d'étiquettes »** (vue de `Semis` : `NomVariete`, `Millesime`, `Date_s`, `Note_attente`, `Nb_etiquettes`) :
+  - 🎨 **Variété découverte dans un sachet mélangé** : `NomVariete` = la variété découverte (la créer avant si besoin), `Millesime` = le mélange semé, `Date_s` = date du semis du mélange, `Nb_etiquettes`. Ni godets, ni graines, ni germés, ni plantés. Étiquette complète ; Achat-repro y voit un vrai semis.
+  - 🔁 **Ressemis spontané** : `NomVariete`, `Millesime` = dernier millésime récolté (sinon le sachet d'origine), `Date_s` = une date de l'année de levée, `Nb_etiquettes`. Sans récolte entre-temps, il manque une saison par génération spontanée : corriger au stylo et dans « Nb saisons » d'Achat-repro (idée `Saisons_spontanees` dans `Memo/reste_a_faire.md`).
+  - 🧳 **Graines ramassées ailleurs, variété connue** : `NomVariete`, `Nb_etiquettes`, sans `Date_s` ni `Millesime`. Étiquette : origine seule (souvent vide), « …… saison(s) ». Achat-repro : « or. », origine à vérifier.
+  - ❓ **Graines à identifier** : `NomVariete` vide, `Nb_etiquettes`, `Note_attente` (ce que tu sais). Étiquette vierge. Achat-repro : « Graines à identifier » → « Créer la variété ».
 
 ## Choix techniques
-- Zones Vue : `#appEntete`, `#appPages` ; un seul `etat`.
-- Lignes à imprimer : `recordsParId.aImprimer` (Map id → `{ id, nbEtiquettes, enAttente }`).
-  Dernières lignes reçues : `lignesRecues` (recalcul quand l'année de récolte change).
-- `etat.feuilles` : feuilles → rangées (5) → étiquettes ; 20 par feuille. Trois `v-for` imbriqués dans le HTML.
-- Le JS renvoie des codes : `libelleDate: 'semis' | 'plantation'`, `saisons: nombre | null`, `versAR` ; le HTML écrit les textes.
-- 2e et 4e étiquettes d'une rangée retournées (`estInversee(i)`) : `etiquette--inversee` (marges −17,25 mm),
-  `etiquette__contenu--retourne` (rotation 180°). Leur SVG ne dessine que les deux traits horizontaux : les côtés en biais
-  sont ceux des voisines normales. Retournée et dernière de sa rangée (`estDerniere(i, rangee)`) : elle dessine son côté
-  droit (`x1=517.5 y1=0 x2=690 y2=470`).
-- Aperçu réduit à l'écran : après les `createApp`, `suivreZoom('appPages', zoom => { etat.zoom = zoom; })` (commun) →
-  `:style="{ '--zoom-ecran': etat.zoom }"` sur chaque `.feuille`.
-
-## CSS
-- Commun impression (`styles_communs_pourimpression.css`) : `.feuille` (A4 paysage, police remise, `zoom`), `.zone-feuilles`,
-  `.tronque` (nom de l'étiquette), `@media print` (en-tête masqué, `body` sans padding, saut de page, `zoom: 1`).
-- `etiquettes.css` : `.feuille { padding: 10mm }` (remplace celui du commun impression), étiquette : `rangee`, `etiquette`
-  (+ `--inversee`, `__cadre`, `__forme`, `__contenu` (+ `--retourne`), `__nom`, `__variete`, `__espace` (+ `--petit`),
-  `__infos`, `__info`, `__libelle`, `__valeur`, `__saisons`) aux dimensions de l'ancien main.css.
-  Le champ « Récolte » utilise `champ champ--compact champ--court` (commun).
-- Utilisé du commun : `entete`, `entete__message`, `statut`, `ligne` (+ `--pleine`), `champ` (+ `--compact`, `--court`),
-  `btn` (+ `--enregistrer`), `texte` (+ `--discret`, `--gras`, `--erreur`, `--succes`, `--note`), `encart` (+ `--succes`),
-  balises `h1`, `h2`.
+- `etat.feuilles` : feuilles → rangées → étiquettes, calculées par `afficherLignes` ; le JS renvoie des codes (`libelleDate: 'semis' | 'plantation'`, `saisons` nombre ou `null`, `versAR`), le HTML écrit les textes.
+- `lignesRecues` garde les dernières lignes de Grist : un `watch` sur `etat.saisieRecolte` recalcule les étiquettes quand l'année change (les saisons des plantes mères en dépendent).
+- `recordsParId.aImprimer` : les lignes affichées (`id`, `nbEtiquettes`, `enAttente`) ; « Marquer » écrit avec ces valeurs, en un `BulkUpdateRecord`.
+- Pas d'erreur de chargement : les lignes arrivent par `onRecords`, qui n'a pas d'échec à signaler.
+- « Imprimé à » : posé par l'évènement `afterprint` (fermeture de la fenêtre d'impression), remis à zéro après le marquage.
+- Étiquette retournée : son SVG ne dessine que les deux traits horizontaux ; ses côtés en biais sont ceux des voisines. Dernière de sa rangée (`estDerniere`), elle dessine son côté droit.
+- `.feuille { padding: 10mm }` remplace celui du commun impression.
+- Le panneau d'aide est du HTML fixe (`<details>` / `<summary>`), hors des zones Vue, masqué à l'impression par `ecran-seulement`. `#aide { margin-bottom: 12px }` et `.aide__contenu { gap: 10px }` sortent de la règle « aucune marge » et de l'échelle (relevé dans `Memo/reste_a_faire.md`).
 
 ## Points de vigilance
-- Impression : tester un PDF A4 paysage après toute modification du CSS (local, commun ou commun impression).
-- Ne jamais lancer « Mettre en forme le document » sur le HTML.
-- Limites connues (assumées) : « Imprimé à » ne surveille pas les changements faits après l'impression ; une impression
-  annulée compte comme faite. Ne marquer qu'après avoir vraiment imprimé (sinon Ctrl+Z dans Grist).
-- Un plant acheté sans `Date_s` (non plante mère) donne « origine seule, …… saison(s) » : règle partagée avec achat-repro.
+- Le navigateur ne dit pas si l'impression a été annulée : fermer la fenêtre compte comme imprimer.
+- « Imprimé à » ne voit pas les changements faits après l'impression : des étiquettes ajoutées entre-temps seraient marquées sans avoir été imprimées. Un marquage par erreur s'annule par Ctrl+Z dans Grist (cliquer d'abord dans la table).
+- « Imprimé à » ne survit pas au rechargement du widget : réimprimer (ou ouvrir puis fermer l'impression) avant de marquer.
+- Année de récolte invalide : « Récolte : » vide et plantes mères en « …… saison(s) » à l'écran (Imprimer est grisé).
+
+## Écarté (pour ne pas y revenir)
+- Fenêtre de confirmation avant « Marquer » (28/11) : action petite, Ctrl+Z dans Grist.
+- Relecture de `Semis` avant écriture et empreintes d'impression (« Modifié depuis l'impression ») : risque faible, retirées.
+- Année de récolte = année de `Date_p` : fausse pour une plante mère et une plantation d'automne.
+- Formulaire « Nouvelle ligne d'étiquettes » dans un outil (30/11) : une page Grist suffit.
+- Borne du nombre de saisons sur l'étiquette.
 
 ## Reste à faire
-Rien (02/12/2026).
+Rien.
+
+## Idées (non décidées)
+Aucune (semis spontanés : `Memo/reste_a_faire.md`, touche aussi Achat-repro).

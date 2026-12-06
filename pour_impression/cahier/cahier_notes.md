@@ -1,46 +1,23 @@
-# Granothèque Grist : widget « Cahier » (cahier)
-
-> Dernière mise à jour : 02/12/2026 (notes nettoyées). En prod, y compris les ajouts des 26-27/11.
+# Cahier (`pour_impression/cahier`)
+> En prod · mis à jour le 04/12/2026
 
 ## Rôle
-Imprimer le cahier papier emporté au potager : un tableau A4 paysage, une ligne par variété,
-avec les sachets (Millesimes) et, en petit gris sous les cases, des rappels de la fiche variété (Varietes).
-Lecture seule : l'outil n'écrit jamais dans Grist.
-Usage : impression A4 paysage (PC). Migré en Vue, CSS commun BEM.
-Accès Grist : `full`. Versions dev (branche `Vue`) et prod (`main`).
-Volume : environ 449 variétés affichées (558 dans Varietes).
+Imprimer le cahier papier emporté au potager : un tableau A4 paysage, une ligne par variété, avec ses sachets (`Millesimes`) et, en petit gris sous les cases, des rappels de la fiche variété (`Varietes`). PC, impression seulement. Lit `Millesimes` (les lignes reçues du widget) et `Varietes` ; n'écrit rien.
 
-## Fichiers
-- `cahier.html`, `cahier.js`, `cahier.css`
-- Commun : `../../script/scriptcommun.js`, `../../styles/styles_communs.css`, `../../styles/styles_communs_pourimpression.css` (chargé entre le commun et `cahier.css`)
-- Fonctions communes utilisées : `tableEnLignes`, `listeChoix`, `pluriel`, `anneeDepuisDate`, `colonnesAbsentes`, `suivreZoom`, `imprimer`, `numeroMois`, `LISTE_MOIS`, `indexerVarietes`, `varieteReferencee`.
-
-## Données
-- Widget lié à **Millesimes** : `grist.onRecords(afficherMillesimes, { includeColumns: 'normal' })`
-  (toutes les colonnes, même masquées dans la vue). Mise à jour en direct.
-- **Varietes** relue par `fetchTable('Varietes')` à chaque appel de `onRecords`, puis indexée par `indexerVarietes`
-  (`indexVarietes` : `parId`, `parNom`, `doublons`).
-  Limite : une modification faite seulement dans Varietes n'est vue qu'à la prochaine modification de Millesimes (ou au rechargement du widget).
-- `NomVariete` (Millesimes) arrive de `onRecords` sous forme de **texte** (`"Nom\nVariété"`), parfois d'id selon la vue.
-  `varieteReferencee(indexVarietes, r.NomVariete)` gère les deux.
-  Deux variétés de même `NomVariete` ne devraient pas exister : la première est gardée, **sans message** dans le Cahier
-  (les sachets des deux seraient rangés sous la première). Le Calendrier les signale dans ses « points à revoir ».
-- **`Origine`** (liste de choix reçue de `onRecords`, sans le `'L'`) : lue par `listeChoix(r.Origine).join(', ')`, depuis que
-  `listeChoix` du commun accepte les deux formes (29/11).
-- `Millesimes.Variete` est une formule qui renvoie le nom de la variété : pour retrouver une variété, passer par `NomVariete`.
-- Colonnes Millesimes : `NomVariete`, `Type`, `Origine`, `Nb_sachets`, `Millesime`, `Nb_saisons`,
-  `Nb_saisons_manuel`, `Qtte_graines`, `Germination_cahier`, `Epuise`, `Plante_mere`, `Lieu_cahier`, `Annee_plantation`
-  (liste `COLONNES_MILLESIMES`).
-- Colonnes Varietes : `Type`, `Nom`, `Variete`, `NomVariete`, `Num_epingle`, `Nb_epingle`, `Semis_profondeur`,
-  `Duree_germ`, `Temp_germ`, `Semis_sous_abris`, `Semis_pleine_terre`, `Arrosage`, `Exposition`,
-  `Ou_cultiver`, `Conservation` (liste `COLONNES_VARIETES`).
-- Écrites : aucune.
-- **Dépendance à la table Semis** :
-  - `Germination_cahier` (formule) lit les semis. En fin de saison, À gérer recopie la germination des lignes clôturées dans
-    `Millesimes.Germination_historique` (même envoi que la clôture) : la colonne « Germ. » garde sa valeur après la suppression
-    des lignes Semis. Une ligne supprimée à la main **sans** passer par la clôture d'À gérer fait perdre la germination.
-  - `Lieu_cahier` (formule Texte, ajoutée le 26/11) lit `Semis.Ou` de la ligne Semis de la plante mère. Si on supprime cette
-    ligne Semis, le lieu disparaît du cahier. Formule :
+## Fichiers et données
+- CSS propre : `cahier.css` (tableau, cases à plusieurs sachets, case Qté + Germ. fusionnée, légende, largeurs des colonnes).
+- Widget lié à **`Millesimes`** : `onRecords` avec `includeColumns: 'normal'` (colonnes masquées de la vue comprises). **`Varietes`** est relue en entier par `fetchTable` à chaque appel d'`onRecords`, puis indexée par `indexerVarietes`.
+- `Millesimes.NomVariete` arrive de `onRecords` en texte (« Nom↵Variété ») : `varieteReferencee` retrouve la variété (elle accepte aussi un id). Deux variétés de même `NomVariete` : la première est gardée, sans message.
+- Colonnes lues et vérifiées :
+  - `Millesimes` (`COLONNES_MILLESIMES`) : `NomVariete`, `Type`, `Origine`, `Nb_sachets`, `Millesime`, `Nb_saisons`, `Nb_saisons_manuel`, `Qtte_graines`, `Germination_cahier`, `Epuise`, `Plante_mere`, `Lieu_cahier`, `Annee_plantation` ;
+  - `Varietes` (`COLONNES_VARIETES`) : `Type`, `Nom`, `Variete`, `NomVariete`, `Num_epingle`, `Nb_epingle`, `Semis_profondeur`, `Duree_germ`, `Temp_germ`, `Semis_sous_abris`, `Semis_pleine_terre`, `Arrosage`, `Exposition`, `Ou_cultiver`, `Conservation`.
+  Une colonne absente : alerte dans l'en-tête, aucun tableau, Imprimer grisé (pas de cahier faux).
+- Colonnes écrites : aucune.
+- Formules de `Millesimes` lues par l'outil :
+  - `Epuise` : ni plante mère, ni `Qtte_graines`, ni `Nb_sachets` ;
+  - `Nb_saisons` : voir « Règles métier » ;
+  - `Germination_cahier` (texte « 85% (26) » : germination du dernier semis du millésime, sinon `Germination_historique` ; vide pour une plante mère) ;
+  - **`Lieu_cahier`** (Texte), créée pour cet outil : les lieux (`Semis.Ou`) des lignes `Semis` d'une plante mère.
     ```python
     if not $Plante_mere:
       return ""
@@ -51,119 +28,67 @@ Volume : environ 449 variétés affichées (558 dans Varietes).
           lieux.append(l)
     return ", ".join(lieux)
     ```
-- `Qtte_graines` : depuis le 01/12, Semis réalisés la fait baisser des graines semées ; la colonne « Qté » montre donc la quantité
-  restante (approximative), plus celle de l'achat.
 
-## Règles du cahier
-- Un sachet = une ligne de Millesimes ; regroupés par variété (clé = id de la ligne Varietes).
-- **Sachets épuisés (`Epuise`) exclus dans le code** ; une variété dont tous les sachets sont épuisés disparaît.
-  Les variétés sans aucun millésime n'apparaissent pas non plus.
-  Les plantes mères (jamais épuisées) et les sachets avec `Qtte_graines` mais sans `Nb_sachets` apparaissent : voulu.
-  Le Calendrier filtre volontairement sur `Nb_sachets` (décision du 25/11) : ces plantes mères et ces sachets en vrac
-  sont dans le Cahier mais pas dans le Calendrier.
-- Tri des variétés : type, nom, variété (`localeCompare` en `'fr'`).
-- **Ordre des sachets dans une variété** (`trierSachets`, depuis le 27/11) : d'abord les sachets, du millésime le plus ancien
-  au plus récent ; puis les plantes mères, de l'année de plantation (`Annee_plantation`) la plus ancienne à la plus récente.
-  Sans année : en dernier de leur groupe. À égalité : ordre de la vue Grist. Clé de tri : `anneeTri` de chaque sachet.
-- **Colonne « Millésime »** : année de `Millesime` pour un sachet ; **année de plantation** (`Annee_plantation`) pour une plante mère
-  (vide si inconnue), comme l'étiquette (« Plantation » + année). L'en-tête reste « Millésime ».
-- **Saisons** : colonne `Nb_saisons` de Grist, jamais recalculée par le Cahier. Pour une mère, `année en cours − Annee_plantation + 1`
-  (l'année de plantation compte pour la saison 1 ; se recalcule à chaque ouverture) ; même règle que l'étiquette et Achat-repro.
-  Pour que l'âge soit juste, `Annee_plantation` doit être l'année où la plante a commencé (semée ou plantée), toujours la même convention.
-- **Pagination** (`recalculerPages`) : un type ne partage jamais une page avec un autre ;
-  `LIGNES_PAR_PAGE = 26` ; une variété à 1 sachet compte pour 2 lignes, sinon 1 ligne par sachet.
-  Mesures (26/11) : une ligne de variété à 1 sachet ≈ 13,3 mm, donc 1 unité ≈ 6,7 mm ; la zone utile (185 mm moins
-  l'en-tête du tableau et la légende) contient environ 26,5 unités au maximum. 26 est donc proche du maximum :
-  si une page pleine déborde (page blanche, légende seule sur une page), revenir à 25.
-- **Lignes vides** : `NB_LIGNES_VIDES_PAR_TYPE = 3` en fin de chaque type (fabriquées par `ligneVide`), à remplir à la main.
-  `nom` et `variete` contiennent une espace insécable (` `) : sans texte, leurs `<span>` n'ont aucune hauteur et la ligne
-  ne ferait que la moitié d'une variété à 1 sachet (mesuré : 15 contre 29). Avec elle, la ligne fait 2 lignes, comme le compte
-  de `recalculerPages`. Colonne Type pré-remplie. Elles comptent dans le nombre de pages mais pas dans « N variétés ».
-- **Plantes mères** (`Plante_mere`) : chaque millésime a sa ligne dans la variété. Un sachet affiche `Qtte_graines` dans « Qté » (quantité restante approximative) ;
-  une plante mère affiche à la place la liste de ses lieux (`Lieu_cahier`) sur les deux cases « Qté » et « Germ. » fusionnées
-  (« Germ. » n'a pas de sens pour une mère : `Germination_cahier` vaut `""`).
-  La fusion se fait seulement pour les variétés qui contiennent au moins une mère (`avecMere`, calculé par `buildGrainesMap`) :
-  les autres gardent deux cellules. Dans une variété avec mère, les lignes de sachet ont deux moitiés (`tableau__demi`) qui
-  reproduisent deux cellules. Les lieux sont en 7 px sur 2 lignes au plus (`tableau__lieu`, `max-height: 6mm`) : une 3e ligne
-  serait coupée sans avertissement.
-- Colonnes « haut de case » (une ligne par sachet) : Orig., Sac., Millésime, Sais., Qté, Germ.
-- Colonnes « bas de case » (petit gris, fiche variété) : Nb.gr = `Semis_profondeur` (+ « cm »),
-  Nb.go = `Duree_germ` (+ « j »), Année.s = `Temp_germ`, Date.s = `Semis_sous_abris` (initiales des mois),
-  Germé = `Semis_pleine_terre` (initiales des mois), Planté = `Arrosage`, Date.p = `Exposition`,
-  Où = `Ou_cultiver`, Donné = `Conservation` (+ « an(s) »). Oups : colonne vide à remplir à la main.
-- `Semis_profondeur` reste en **texte** (valeurs comme « 1-2 ») : « cm » ajouté toujours, sans test de doublon.
-- Unités : `&nbsp;j`, `&nbsp;cm`, `an` / `ans` via `pluriel` (« 1,5 an »), nombres à la française
-  (`toLocaleString('fr-FR')`), rien dans une cellule vide.
-- « Sais. » : `valeurSaisons` (`or.` reste `or.`, un nombre devient un entier).
-- **Légende** en bas de chaque feuille (texte dans le HTML, classe `legende`). Pas de phrase sur les initiales des mois (voulu).
+## Fonctionnalités
+**En-tête** (masqué à l'impression) : statut (« Chargement… », « ✓ À jour »), bouton **Imprimer** (grisé tant que rien n'est chargé, s'il n'y a aucune variété ou si une colonne manque), « N variétés · N pages », puis les messages : colonnes introuvables, erreur de chargement.
 
-## Fonctionnement
-- **En-tête collé** (masqué à l'impression) : statut (Chargement / ✓ À jour), bouton Imprimer,
-  « N variétés · N pages » (`etat.pages.length`), avertissement de colonnes introuvables, erreur de chargement.
-- **Colonnes introuvables** : si une colonne des deux listes manque, avertissement rouge, aucun tableau, Imprimer grisé
-  (pas de cahier faux).
-- **Imprimer** : `imprimer()` du commun, ne modifie rien.
-- **Erreur de chargement** : `TEXTES.erreurChargement(detail)` dans `etat.message`, affichée dans l'en-tête (`entete__message`)
-  jusqu'au prochain chargement réussi (règle du mémo).
-- Hors Grist, la page reste sur « Chargement… » (pas de message dédié : retiré le 25/11, voir « Décisions »).
+**Feuilles** : une feuille A4 paysage par page, avec son tableau et sa légende. Vingt colonnes, reprises du cahier papier :
+- Type · Nom-Variété · Ép. (`Num_epingle`) · Nb (`Nb_epingle`, gris) ;
+- **une ligne par sachet** quand la variété en a plusieurs : Orig. (`Origine`, séparée par des virgules) · Sac. (`Nb_sachets`) · Millésime · Sais. · Qté (`Qtte_graines`) · Germ. (`Germination_cahier`) ;
+- **rappels de la fiche variété, en petit gris, en bas de case** : Nb.gr (`Semis_profondeur` + « cm ») · Nb.go (`Duree_germ` + « j ») · Année.s (`Temp_germ`) · Date.s (`Semis_sous_abris`) · Germé (`Semis_pleine_terre`) · **Oups** (vide, à remplir à la main) · Planté (`Arrosage`) · Date.p (`Exposition`) · Où (`Ou_cultiver`, séparé par des virgules) · Donné (`Conservation` + « an(s) »).
+
+Détails d'affichage :
+- Date.s et Germé : initiales des mois séparées par une espace ; une valeur non reconnue reste telle quelle.
+- `Semis_profondeur` reste en texte (« 1-2 ») : « cm » est ajouté toujours. `Duree_germ` et `Conservation` sont des nombres à la française ; « an » seulement sous 2 (« 1,5 an », « 10 ans »). Une cellule vide n'affiche rien, unité comprise.
+- Sais. : « or. » reste « or. », un nombre devient un entier, tout autre texte est affiché tel quel.
+- **Lignes vides** : 3 à la fin de chaque type (`NB_LIGNES_VIDES_PAR_TYPE`), type pré-rempli, à remplir à la main. Elles comptent dans les pages, pas dans « N variétés ».
+- **Légende** en bas de chaque feuille : une phrase écrite dans le HTML qui explique les titres hérités du papier.
+
+## Règles métier
+- **Variétés affichées** : une ligne par variété (clé = id de `Varietes`), ses sachets = ses lignes `Millesimes`. Ignorés, sans message : les sachets `Epuise` (une variété dont tous les sachets sont épuisés disparaît) et ceux dont la variété est introuvable ou n'a ni `Nom` ni `Variete`. Une variété sans millésime n'apparaît pas. Les plantes mères (jamais épuisées) et les sachets en vrac (`Qtte_graines` sans `Nb_sachets`) apparaissent : voulu. Type affiché : celui de `Varietes`, sinon celui du millésime.
+- **Tri des variétés** : type, nom, variété (`localeCompare` en français).
+- **Ordre des sachets dans une variété** (`trierSachets`) : d'abord les sachets, du millésime le plus ancien au plus récent ; puis les plantes mères, de l'année de plantation la plus ancienne à la plus récente. Sans année : en dernier de son groupe. À égalité : ordre de la vue Grist. Clé de tri : `anneeTri`.
+- **Colonne Millésime** : année de `Millesime` pour un sachet ; **année de plantation** (`Annee_plantation`) pour une plante mère, vide si inconnue. L'en-tête reste « Millésime ».
+- **Saisons** : `Nb_saisons` de Grist, sinon `Nb_saisons_manuel` ; jamais recalculées par le Cahier. Pour une plante mère, la formule Grist donne *année en cours − `Annee_plantation` + 1* (l'année de plantation est la saison 1, recalculé à chaque ouverture), ou « or. » sans année de plantation. `Annee_plantation` doit donc être l'année où la plante a commencé (semée ou plantée), toujours selon la même convention. Plusieurs mères d'une variété (triées par année croissante) : « Sais. » diminue de haut en bas.
+- **Plantes mères** : chaque millésime a sa ligne dans la variété. Un sachet affiche `Qtte_graines` dans « Qté » (quantité restante, approximative) et sa germination dans « Germ. ». Une plante mère affiche à la place la liste de ses lieux (`Lieu_cahier`) sur les deux cases « Qté » et « Germ. » fusionnées (« Germ. » n'a pas de sens pour une mère). La fusion ne concerne que les variétés qui ont au moins une mère (`avecMere`) : les autres gardent deux cellules. Dans une variété avec mère, les lignes de sachet ont deux moitiés (`tableau__demi`) qui reproduisent deux cellules. Les lieux tiennent sur 2 lignes au plus (`tableau__lieu`, 7,5 px, `max-height: 6mm`) : une 3e ligne est coupée sans avertissement.
+- **Pagination** (`recalculerPages`) : un type ne partage jamais une page avec un autre ; `LIGNES_PAR_PAGE = 26` ; une variété à 1 sachet compte pour 2 lignes, sinon 1 ligne par sachet. Mesures : une ligne de variété à 1 sachet ≈ 13,3 mm, donc 1 unité ≈ 6,7 mm ; la zone utile (185 mm moins l'en-tête du tableau et la légende) contient au plus environ 26,5 unités.
+- **Lignes vides** (`ligneVide`) : `nom` et `variete` valent `' '`, pour que la ligne fasse 2 lignes de haut, comme le compte de `recalculerPages` (mesuré : 15 contre 29 sans cela).
+
+## Liens avec les autres outils
+- **Calendrier** : même lecture de `Varietes` (`indexerVarietes`, `varieteReferencee`, dans le commun), mais il ne garde que les millésimes avec `Nb_sachets`. Les plantes mères et les sachets en vrac sont donc dans le Cahier et pas dans le Calendrier : voulu. Seul le Calendrier signale les doublons de `NomVariete` (ses « points à revoir »).
+- **À gérer** : en fin de saison, la clôture copie la germination des lignes `Semis` dans `Millesimes.Germination_historique` (même envoi). Une ligne `Semis` supprimée à la main sans clôture fait perdre la germination du cahier. C'est aussi À gérer qui crée la ligne `Semis` d'une plante mère : tant qu'elle n'existe pas (plante mère juste ajoutée dans Achat-repro), ou si on la supprime, `Lieu_cahier` est vide.
+- **Semis réalisés** fait baisser `Qtte_graines` des graines semées : « Qté » montre la quantité restante. « Sachet vidé » vide `Qtte_graines` et `Nb_sachets` : le sachet devient épuisé et disparaît du cahier.
+- **Achat-repro** crée les millésimes (`Nb_saisons_manuel`, `Origine`…) ; **Étiquettes** compte les saisons d'une mère de la même façon (la plantation est la saison 1), mais jusqu'à l'année de récolte qu'on lui donne, pas jusqu'à l'année en cours.
+- **Numérotation** attribue `Num_epingle`, affiché dans « Ép. ».
 
 ## Choix techniques
-- Zones Vue : `#appEntete`, `#appPages` ; un seul `etat` (`charge`, `nbVarietes`, `pages`, `zoom`, `colonnesManquantes`, `message`).
-- `recordsParId.millesimes` (Map) et `indexVarietes` (résultat de `indexerVarietes`, deux Maps). La liste affichée est copiée
-  dans `etat.pages` par `recalculerPages()` ; `etat.pages` = pages → variétés → sachets (trois `v-for` imbriqués).
-- Un sachet : `{ origine, sachet, annee, saisons, qtte, germination, mere, lieu, anneeTri }`.
-  Une variété : `{ id, avecMere, … , sachets }`.
-- Le JS renvoie des valeurs (listes d'initiales de mois, nombres, `listeChoix`) ; le HTML met en forme (unités, `join`).
-- Pas de `watch` (pas de filtre).
-- **Zoom d'aperçu** : `zoom: var(--zoom-ecran, 1)` sur `.feuille` (commun) ; après les `createApp`,
-  `suivreZoom('appPages', zoom => { etat.zoom = zoom; })` (commun) ; `zoom: 1` à l'impression.
-  Les mesures faites dans l'inspecteur sont à l'échelle de ce zoom : seuls les rapports comptent.
-- Une variable du JS n'est pas visible dans la console de Firefox si elle n'est pas dans le contexte de l'iframe du widget :
-  pour inspecter `etat`, utiliser un `console.log` provisoire dans le code.
-
-## CSS
-- Du commun d'impression (`styles_communs_pourimpression.css`) : `.feuille` (A4 paysage, padding `15mm 10mm 10mm 10mm`,
-  `print-color-adjust: exact`), `.zone-feuilles`, `.tronque`, `.tableau`, `.insecable`, `@media print`.
-- **`print-color-adjust: exact` (avec le préfixe `-webkit-`) est nécessaire** : sans lui, Firefox imprime les petits textes gris
-  en noir dans le PDF. Ce n'était pas un problème de finesse du trait.
-- `cahier.css` : `tableau__titre`, `tableau__cellule` (+ `--bas`, `--gris`, `--multi`), `tableau__sachet`, `tableau__nom`,
-  `tableau__variete`, `tableau__demi` (+ `--droite`), `tableau__lieu`, `legende`.
-  Le gris des infos et de la légende est `var(--gris-legende)` (`#888`, variable du commun).
-- Lignes du tableau : classe `insecable` (commun) sur le `<tr>` ; plus de `tableau__ligne`.
-- Classes de colonnes (largeur seule) d'après l'en-tête papier : `col-type`, `col-nom`, `col-ep`, `col-nb`,
-  `col-orig`, `col-sac`, `col-millesime`, `col-sais`, `col-qte`, `col-germ`, `col-nb-gr`, `col-nb-go`,
-  `col-annee-s`, `col-date-s`, `col-germe`, `col-oups`, `col-plante`, `col-date-p`, `col-ou`, `col-donne`.
-- **Largeurs : total 100 %** (rééquilibrées le 25/11 : anciennes valeurs ÷ 1,15, rendu identique ; l'ancien total de 115 %
-  était réduit en silence par le navigateur). Pour ajuster une colonne : retirer à une autre ce qu'on ajoute, le total reste 100.
-  `col-qte` et `col-germ` ont la même largeur : les deux moitiés d'une cellule fusionnée tombent donc au bon endroit ;
-  si on change l'une des deux, revoir `tableau__demi`.
-- Utilisé du commun : `entete`, `entete__message`, `statut`, `ligne` (+ `--pleine`), `btn`, `texte` (+ `--discret`, `--gras`, `--erreur`), balise `h1`.
-
-## Décisions
-- 25/11 : retrait de `numeroLecture` (une lecture dépassée par une plus récente pouvait écraser l'affichage ; le risque,
-  deux modifications très rapprochées dans Grist, est accepté : rechargement ou modification suivante) et de `horsGrist`.
-- 25/11 : pas de fusion avec le Calendrier ; deux widgets, lecture de Varietes mise en commun (`indexerVarietes`, `varieteReferencee`).
-- 25/11 : doublons de `NomVariete` ignorés dans le Cahier (« ne devrait pas arriver ») ; le Calendrier les signale.
-- 26/11 : pas de pagination mesurée par le navigateur : après mesure, une unité ≈ 6,7 mm et une page en contient 26,5 au maximum,
-  le gain restant possible est d'environ une unité par page. `LIGNES_PAR_PAGE` passe de 25 à 26.
-- 26/11 : lieu des plantes mères dans la case « Qté », colonne formule `Lieu_cahier` dans Millesimes (plutôt qu'une lecture
-  de Semis dans le Cahier). Fusion Qté + Germ. limitée aux variétés qui ont une mère (jamais pour un simple sachet).
-- 27/11 : ordre des sachets fixé par `trierSachets` (sachets par millésime croissant, puis mères par année de plantation croissante),
-  indépendant du tri de la vue Grist. Année affichée d'une mère = année de plantation.
-- 27/11 : règle des saisons inchangée (formule `Nb_saisons` de Grist, même règle que l'étiquette et Achat-repro).
-- 29/11 : `listeChoix` du commun accepte les deux formes de liste de choix ; le filtre local du `'L'` sur `Origine` est retiré.
-  Zoom par `suivreZoom` du commun ; erreur de chargement dans `etat.message` (corrigé le 29/11 : le `catch` appelait encore `TEXTES.echec`).
+- Données : `recordsParId.millesimes` (Map id → ligne reçue) et `indexVarietes` (résultat de `indexerVarietes`) ne sont pas dans `etat`. `etat.pages` (pages → variétés → sachets) est recalculé en entier par `recalculerPages()` à chaque appel d'`onRecords` : `buildGrainesMap` regroupe, `trierSachets` ordonne, puis tri, lignes vides et pagination.
+- Une variété : `{ id, avecMere, type, nom, variete, num_epingle, nb_epingle, profondeur, germ_duree, germ_temp, abri, semis_ext, arrosage, exposition, ou, conservation, sachets }`. Un sachet : `{ origine, sachet, annee, saisons, qtte, germination, mere, lieu, anneeTri }` (`anneeTri` ne sert qu'au tri). Les unités (« cm », « j », « an(s) ») sont ajoutées par le HTML.
+- **Hauteur fixe d'un sachet** (`tableau__sachet` : `calc(6mm + 1px)`, `overflow: hidden`) : un sachet a la même hauteur dans toutes les colonnes, quel que soit le contenu (une ligne de 6 mm, ou deux lignes de lieux de 3 mm), pour que les bordures tombent au même endroit. C'est l'ancien `min-height: 6mm` plus la bordure : le compte de la pagination ne change pas.
+- **Largeurs** des colonnes (`col-*`) en %, total 100 %. Pour ajuster une colonne, retirer à une autre ce qu'on ajoute. `col-qte` et `col-germ` ont la même largeur : les deux moitiés d'une case fusionnée tombent au bon endroit ; si on change l'une des deux, revoir `tableau__demi`.
+- **Gris** : rappels de la fiche variété et colonne Nb en `--gris-fonce` ; bordures du tableau et légende en `--gris-moyen`. Ils s'impriment grâce à `print-color-adjust: exact` de `.feuille` (commun).
+- Une cellule qui peut être vide contient `' '` (`{{ … || ' ' }}`) pour garder sa hauteur de ligne.
 
 ## Points de vigilance
-- Impression : tester l'aperçu en A4 paysage après toute modification du CSS (local ou commun : le `body` du commun compte).
-- Ne jamais lancer « Mettre en forme le document » sur le HTML.
-- Si une colonne est renommée dans Grist, l'avertissement « Colonne introuvable » le signale ; mettre à jour les deux listes.
-- Une erreur `Property "xxx" was accessed during render…` : un nom utilisé dans le HTML manque dans le `return` du `setup`.
-- Le texte coupé par `ellipsis` (colonnes étroites) n'est pas signalé : vérifier « 1-2 cm » et « 10 ans » à l'impression,
-  ainsi que les listes de lieux des plantes mères (coupées au-delà de 2 lignes).
-- Après un changement de police, de padding ou de hauteur de ligne dans le CSS : refaire le PDF, car `LIGNES_PAR_PAGE` suppose
-  une unité de 6,7 mm.
-- Contrôle de l'ordre des mères : dans une variété avec plusieurs mères, la colonne « Sais. » doit diminuer de haut en bas.
+- Une modification faite seulement dans `Varietes` n'apparaît qu'à la prochaine modification de `Millesimes` ou au rechargement du widget.
+- Aucun message pour un doublon de `NomVariete` (les sachets des deux variétés sont rangés sous la première) ni pour un sachet dont la variété est introuvable : il manque simplement du cahier.
+- Texte coupé sans signal : les colonnes étroites (points de suspension) et les lieux au-delà de 2 lignes. À regarder sur le PDF : « 1-2 cm », « 10 ans », les plantes mères aux lieux nombreux.
+- `LIGNES_PAR_PAGE = 26` est proche du maximum. Si une page pleine déborde (page blanche, légende seule sur une page), revenir à 25. Après un changement de police, de padding ou de hauteur de ligne dans le CSS, refaire le PDF : le calcul suppose une unité de 6,7 mm.
+
+## Écarté (pour ne pas y revenir)
+- Fusionner « Qté » et « Germ. » pour tous les sachets : limité aux variétés qui ont une plante mère.
+- Lire `Semis` dans le Cahier pour les lieux des mères : colonne formule `Lieu_cahier` dans `Millesimes`.
+- Recalculer les saisons dans le Cahier : `Nb_saisons` de Grist fait foi.
+- Filtrer sur `Nb_sachets` comme le Calendrier : le Cahier garde les plantes mères et les sachets en vrac pour décider d'un semis et de l'emplacement.
+- Fusionner le Cahier et le Calendrier : deux widgets, la lecture de `Varietes` est mise en commun.
+- Signaler les doublons de `NomVariete` dans le Cahier : « ça ne devrait pas arriver », le Calendrier les signale.
+- Faire mesurer les pages par le navigateur au lieu de compter des unités : le gain serait d'environ une unité par page.
+- Protéger l'affichage contre une lecture dépassée par une plus récente (`numeroLecture`) : deux modifications très rapprochées dans Grist pourraient laisser l'ancienne ; risque accepté (le prochain changement ou un rechargement corrige).
+- Un message « hors de Grist » (`horsGrist`) : la page reste sur « Chargement… ».
+- Une phrase sur les initiales des mois dans la légende.
 
 ## Reste à faire
-Rien (02/12/2026).
+Rien.
+
+## Idées (non décidées)
+Aucune.

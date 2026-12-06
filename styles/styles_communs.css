@@ -75,11 +75,14 @@ h1 {
 }
 h2 {
   font-size: 1.1rem;
-  margin: 4px 0 4px;
+  margin: 0;
 }
 h3 {
   font-size: 1rem;
-  margin: 8px 0 8px;
+  margin: 0;
+}
+p {
+  margin: 0;
 }
 [hidden] {
   display: none !important;
@@ -88,7 +91,7 @@ h3 {
 .page {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 12px;
 }
 /* ===== Bandeau du haut, collé à l'écran ===== */
 .entete {
@@ -133,17 +136,13 @@ h3 {
 .ligne--pleine {
   flex-basis: 100%;
 }
-/* Ecart de cette ligne avec l'objet en dessous */
-.ligne--sur-champ {
-  margin-bottom: 6px;
-}
 /* Grille 2 colonnes, 1 colonne sur écran étroit */
 .grille {
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 12px;
 }
-/* Grille de champs : même écart entre les lignes que .formulaire */
+/* Grille de champs : même écart entre les lignes que .pile */
 .grille--champs {
   row-gap: 12px;
 }
@@ -152,14 +151,14 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
-
-/* ===== Formulaire : un champ = un bloc (libellé au-dessus) ===== */
+/* ===== Groupe : un libellé + son champ, empilés ===== */
 .groupe {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
-.formulaire {
+/* Pile : les blocs d'une section s'empilent, 12 px entre chacun */
+.pile {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -168,6 +167,7 @@ h3 {
 /* ===== Champ ===== */
 .champ {
   width: 100%;
+  font: inherit;
   font-size: 0.9rem;
   padding: 10px;
   border: 1px solid var(--gris);
@@ -272,7 +272,7 @@ h3 {
   text-align: center;
   cursor: default;
 }
-/* Menu aussi large que son plus long texte, sans s'étirer (même règle qu'À gérer) */
+/* Menu aussi large que son plus long texte, sans s'étirer (tri, mois) */
 .menu--auto {
   flex: 0 0 auto;
   width: max-content;
@@ -284,8 +284,15 @@ h3 {
   padding: 6px 12px;
   border: 1px solid;
   border-radius: 6px;
+  font: inherit;
   font-size: 0.85rem;
   border-color: var(--gris-clair);
+}
+/* Pastille neutre : non choisie, ou bouton discret (fiche, − et +) */
+.pastille--neutre {
+  background: var(--arriere-plan);
+  border-color: var(--gris);
+  color: var(--gris-fonce);
 }
 .pastille--lieu {
   background: var(--ici-clair);
@@ -318,17 +325,25 @@ h3 {
 .pastille--etape {
   background: var(--orange-clair);
   border-color: var(--orange-moyen);
+  color: var(--label);
 }
 /* ===== Pastille cochable (choix multiple) ===== */
 .pastille--choix {
   cursor: pointer;
   user-select: none;
 }
+.pastille:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
 /* ===== Carte ===== */
+/* Liste de cartes : 6 px entre les cartes (une colonne ; .grille en ajoute une seconde) */
 .liste-carte {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: grid;
+  row-gap: 6px;
 }
 .carte {
   display: flex;
@@ -336,7 +351,6 @@ h3 {
   justify-content: space-between;
   gap: 6px;
   padding: 10px;
-  margin: 6px 0;
   background: var(--blanc);
   border: 1px solid var(--gris);
   border-radius: 6px;
@@ -429,7 +443,7 @@ h3 {
 
 /* ===== Encart (succès, info) ===== */
 .encart {
-  padding: 5px;
+  padding: 6px;
   border: 1px solid;
   border-radius: 6px;
   display: flex;
@@ -437,12 +451,10 @@ h3 {
   gap: 4px;
 }
 .encart--succes {
-  margin-top: 10px;
   border-color: var(--bleu-moyen);
   background: var(--bleu-clair);
 }
 .encart--alerte {
-  margin-top: 10px;
   background: var(--erreur-clair);
   border-color: var(--erreur-moyen);
 }
@@ -545,10 +557,4 @@ h3 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-}
-input,
-select,
-button,
-textarea {
-  color-scheme: light;
 }
