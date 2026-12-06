@@ -1,0 +1,13 @@
+/* Jauge de remplissage d'une réserve (cartes « Réserves ») */
+.jauge {
+  height: 10px;
+  border: 1px solid var(--bleu-moyen);
+  border-radius: 6px;
+  background: var(--blanc);
+  overflow: hidden;
+}
+
+.jauge__niveau {
+  height: 100%;
+  background: var(--bleu-moyen);
+}

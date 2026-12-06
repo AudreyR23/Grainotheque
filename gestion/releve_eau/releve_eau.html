@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1" />
+  <title>Relevé d'eau</title>
+  <link rel="stylesheet"
+        href="../../styles/styles_communs.css" />
+  <link rel="stylesheet"
+        href="releve_eau.css" />
+</head>
+
+<body>
+  <header id="appEntete"
+          class="entete">
+    <h1>💧 Relevé d'eau</h1>
+    <span class="statut"
+          :class="{ 'statut--non-sauvegarde': nombreAttentes() > 0 }">
+      <template v-if="!etat.charge">Chargement…</template>
+      <template v-else-if="nombreAttentes() > 0">● Non sauvegardé ({{ nombreAttentes() }})</template>
+      <template v-else>✓ À jour</template>
+    </span>
+    <nav class="ligne ligne--pleine">
+      <button v-if="nombreAttentes() > 0"
+              type="button"
+              class="btn btn--etape"
+              @click="aller('appEnCours')">En cours ({{ nombreAttentes() }})</button>
+      <button v-if="fosse()"
+              type="button"
+              class="btn"
+              @click="aller('appFosse')">🌊 {{ fosse().nom }}</button>
+      <button v-if="cuves().length"
+              type="button"
+              class="btn"
+              @click="aller('appCuves')">🛢 Cuves</button>
+      <button type="button"
+              class="btn"
+              @click="aller('appReserves')">Réserves</button>
+    </nav>
+    <p v-if="etat.colonnesManquantes.length"
+       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie qu'elle existe dans Grist sous ce nom : sans elle, l'outil se tromperait.</p>
+    <p v-if="etat.message"
+       class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
+    <p v-if="etat.erreur"
+       class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
+    <p v-if="etat.succes"
+       class="encart encart--succes texte texte--succes entete__message">{{ etat.succes }}</p>
+  </header>
+
+  <main class="page">
+
+    <div id="appEnCours">
+      <section v-show="nombreAttentes() > 0"
+               class="pile">
+        <h2>À enregistrer ({{ nombreAttentes() }})</h2>
+        <ul class="liste-carte">
+          <li v-if="etat.lecture && fosse()"
+              class="carte carte--etape">
+            <div class="carte__contenu">
+              <div><strong>🌊 {{ fosse().nom }}</strong></div>
+              <div class="texte texte--etape">{{ etat.lecture.litres.toLocaleString('fr-FR') }} L · {{ etat.lecture.pourcent }} % · {{ etat.lecture.hauteur }} cm</div>
+              <div v-if="etat.noteFosse.trim()"
+                   class="texte texte--discret">{{ etat.noteFosse }}</div>
+              <div v-if="etat.lecture.coupure"
+                   class="texte texte--discret">Coupure secteur notée</div>
+            </div>
+            <button type="button"
+                    class="btn btn--suppr carte__action"
+                    title="Retirer de la liste"
+                    aria-label="Retirer le relevé de la fosse"
+                    @click="retirerFosse">✕</button>
+          </li>
+          <li v-for="c in cartesCuves()"
+              :key="c.id"
+              class="carte carte--etape">
+            <div class="carte__contenu">
+              <div><strong>🛢 {{ c.nom }}</strong></div>
+              <div class="texte texte--etape"><template v-if="c.etatCuve">{{ c.etatCuve }}</template><template v-if="c.etatCuve && c.hauteur !== null"> · </template><template v-if="c.hauteur !== null">{{ c.hauteur }} cm</template></div>
+            </div>
+            <button type="button"
+                    class="btn btn--suppr carte__action"
+                    title="Retirer de la liste"
+                    :aria-label="'Retirer ' + c.nom"
+                    @click="retirerCuve(c.id)">✕</button>
+          </li>
+        </ul>
+        <button type="button"
+                class="btn btn--enregistrer btn--grand"
+                :disabled="etat.enCours"
+                @click="enregistrer">{{ etat.enCours ? 'Enregistrement…' : 'Enregistrer' }}</button>
+      </section>
+    </div>
+
+    <div id="appFosse">
+      <section v-if="etat.charge && fosse()"
+               class="pile">
+        <h2>🌊 {{ fosse().nom }}</h2>
+        <div class="groupe">
+          <label class="texte texte--titre texte--discret"
+                 for="texteSonde">Texte de la sonde</label>
+          <textarea id="texteSonde"
+                    class="champ"
+                    rows="6"
+                    placeholder="Colle ici la réponse copiée dans Serial Bluetooth Terminal"
+                    v-model="etat.texteSonde"></textarea>
+        </div>
+        <div v-if="etat.lecture"
+             class="groupe">
+          <div class="ligne">
+            <span class="pastille pastille--etape">{{ etat.lecture.litres.toLocaleString('fr-FR') }} L</span>
+            <span class="pastille pastille--etape">{{ etat.lecture.pourcent }} %</span>
+            <span class="pastille pastille--etape">{{ etat.lecture.hauteur }} cm</span>
+          </div>
+          <p v-if="etat.lecture.coupure"
+             class="texte texte--erreur">⚠ La sonde signale une coupure secteur récente.</p>
+        </div>
+        <p v-else-if="etat.texteSonde.trim()"
+           class="texte texte--erreur">Je ne trouve pas les lignes « Niveau: … » et « Volume: … » dans ce texte.</p>
+        <div class="groupe">
+          <label class="texte texte--titre texte--discret"
+                 for="noteFosse">Note (facultatif)</label>
+          <input id="noteFosse"
+                 class="champ"
+                 type="text"
+                 placeholder="ex. + cuve serre (1 000 L), après arrosage…"
+                 v-model="etat.noteFosse" />
+        </div>
+        <div v-if="etat.texteSonde">
+          <button type="button"
+                  class="btn"
+                  @click="etat.texteSonde = ''">Effacer le texte</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="appCuves">
+      <section v-if="etat.charge && cuves().length"
+               class="pile">
+        <h2>🛢 Cuves</h2>
+        <p v-if="!etat.etatsCuve.length"
+           class="texte texte--erreur">La colonne Releves_eau.Etat n'a aucun choix : ajoute Pleine, Pas pleine et Vide dans Grist.</p>
+        <ul class="liste-carte">
+          <li v-for="c in cuves()"
+              :key="c.id"
+              class="carte">
+            <div class="carte__contenu">
+              <div><strong>{{ c.nom }}</strong></div>
+              <div class="texte texte--discret"><template v-if="c.dernier"><template v-if="c.dernier.volume !== null">{{ c.dernier.volume.toLocaleString('fr-FR') }} L · </template><template v-if="c.dernier.hauteur">{{ c.dernier.hauteur }} cm · </template><template v-if="c.dernier.etatCuve">{{ c.dernier.etatCuve }} · </template>{{ c.dernier.date }}</template><template v-else>Pas encore de relevé</template></div>
+              <div class="ligne">
+                <button v-for="e in etat.etatsCuve"
+                        :key="e"
+                        type="button"
+                        class="pastille pastille--choix pastille--neutre"
+                        :class="{ 'pastille--etape': etat.choixCuves[c.id] === e }"
+                        @click="choisirEtat(c.id, e)">{{ e }}</button>
+              </div>
+              <div v-if="c.hauteurMax"
+                   class="ligne">
+                <label class="texte texte--discret"
+                       :for="'hauteur' + c.id">Hauteur au tuteur</label>
+                <input :id="'hauteur' + c.id"
+                       class="champ champ--compact champ--court"
+                       type="text"
+                       inputmode="numeric"
+                       v-model="etat.hauteursCuves[c.id]" />
+                <span class="texte texte--discret">cm (pleine : {{ c.hauteurMax }})</span>
+              </div>
+              <p v-if="hauteurInvalide(c.id)"
+                 class="texte texte--erreur">Nombre entier de centimètres attendu.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div id="appReserves">
+      <section v-if="etat.charge && !etat.colonnesManquantes.length"
+               class="pile">
+        <h2>Réserves</h2>
+        <ul class="liste-carte">
+          <li v-for="r in etat.reserves"
+              :key="r.id"
+              class="carte">
+            <div class="carte__contenu">
+              <div><strong>{{ r.nom }}</strong><span class="carte__type">{{ r.format }}</span></div>
+              <div v-if="!r.dernier"
+                   class="texte texte--discret">Pas encore de relevé</div>
+              <div v-else-if="r.fosse && r.dernier.litres !== null"
+                   class="texte texte--discret">{{ r.dernier.litres.toLocaleString('fr-FR') }} L ({{ r.dernier.pourcent }} %) · {{ r.dernier.date }}</div>
+              <div v-else
+                   class="texte texte--discret"><template v-if="r.dernier.volume !== null">{{ r.dernier.volume.toLocaleString('fr-FR') }} L · </template><template v-if="r.dernier.hauteur">{{ r.dernier.hauteur }} cm · </template><template v-if="r.dernier.etatCuve">{{ r.dernier.etatCuve }} · </template>{{ r.dernier.date }}</div>
+              <div v-if="r.dernier && r.dernier.remplissage !== null"
+                   class="jauge"
+                   role="img"
+                   :aria-label="r.dernier.remplissage + ' % rempli'">
+                <div class="jauge__niveau"
+                     :style="{ width: r.dernier.remplissage + '%' }"></div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+  <script src="../../script/vue-3.4.38.global.prod.js"></script>
+  <script src="../../script/scriptcommun.js"></script>
+  <script src="releve_eau.js"></script>
+</body>
+
+</html>
