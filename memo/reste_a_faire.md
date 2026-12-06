@@ -7,16 +7,18 @@
 
 ## À faire
 
-- [ ] **Notes des outils** : toutes au même modèle (chantier commencé le 04/12, après le CSS). Celles de Semis réalisés (`.pile`) et d'Achat-repro (règle `:not`, libellés « Partir d'une variété », « ➕ Nouvelle variété ») ne sont plus à jour.
+- [ ] **Notes des outils** : toutes au même modèle (chantier commencé le 04/12, après le CSS). Celles de Semis réalisés (`.pile`) ne sont plus à jour.
 
 ## Commun (discussion du commun)
 
 En attente d'un deuxième outil (règle du mémo : au commun quand deux outils s'en servent à l'identique) :
+
 - fonctions d'Achat-repro : `ajouterChoixColonne`, `existeDeja`, `sansVides` ;
 - classes d'Achat-repro : `.badge`, `.champ--vide` ; du Plan : `.btn--compact` ; du Calendrier : `.a-revoir` ;
 - `.grille` sans `align-items: start` : les cartes d'une même rangée s'étirent à la hauteur de la plus grande (vu dans Sélection pour étiquettes). À changer dans le commun seulement si les autres outils le veulent aussi.
 
 À regarder dans le CSS (non décidé, relevé le 04/12) :
+
 - outils d'impression laissés hors du chantier CSS : écarts en mm, `.aide__contenu` (Étiquettes), `.a-revoir__ligne` (Calendrier) ;
 - `.barre` a trois sens selon l'outil (barre du bas de la Boîte, barre d'outils du Plan, barre de semis du Calendrier) ;
 - contour de focus : orange 1 px sur un champ, vert 2 px sur un bouton ;
@@ -36,7 +38,9 @@ En attente d'un deuxième outil (règle du mémo : au commun quand deux outils s
 ## Nouveaux chantiers
 
 ### Eau en stock
+
 But : savoir en gros quel volume d'eau il reste dans chaque réserve. Une fosse a un capteur.
+
 - D'abord savoir ce que mesure le capteur (hauteur, volume, pression) et comment il transmet (affichage seul, application, fichier, envoi possible vers Grist).
 - Piste sans code : une table `Cuves` (nom, capacité), une table `Releves_eau` (date, cuve, litres), un formulaire Grist pour saisir au téléphone et un graphique Grist. Un widget seulement si un besoin n'y rentre pas.
 

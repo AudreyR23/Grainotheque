@@ -4,7 +4,7 @@
 
 ## Rôle
 
-Noter le volume d'eau qui reste dans chaque réserve : la fosse (sonde) et les cuves ou tonneaux (état ou hauteur au tuteur). Au moins un relevé par semaine, plus des relevés libres (après un arrosage, un transvasement). Sur le **Fairphone** (Android, Firefox), au jardin. Lit `Reserves` et `Releves_eau`, écrit seulement `Releves_eau` (une ligne par relevé).
+Noter le volume d'eau qui reste dans chaque réserve : la fosse (sonde) et les cuves ou tonneaux (état ou hauteur au tuteur). Au moins un relevé par semaine, plus des relevés libres (après un arrosage, un transvasement). Sur le **Fairphone** (Android, Firefox), au jardin. Lit `Reserves` et `Releves_eau`, écrit seulement `Releves_eau` (une ligne par relevé). L'historique se consulte dans la page Grist « Eau » (voir « Mode d'emploi »).
 
 ## Fichiers et données
 
@@ -14,7 +14,7 @@ Noter le volume d'eau qui reste dans chaque réserve : la fosse (sonde) et les c
 - Colonnes écrites (données) : `Releves_eau.Date` (date **et heure**, Europe/Paris), `Reserve`, `Hauteur_cm`, `Pourcent`, `Litres`, `Etat`, `Note`.
 - Tables (créées le 06/12) :
   - `Reserves` : `Nom`, `Format` (choix **Fosse**, **Cuve**), `Capacite_L`, `Hauteur_max_cm` (hauteur d'eau quand la cuve est pleine, mesurée au tuteur ; vide = pas de mesure au tuteur), `Dernier_niveau` (formule).
-  - `Releves_eau` : `Date` (formule de déclenchement `NOW()` pour le formulaire Grist), `Reserve` (référence), `Hauteur_cm`, `Pourcent`, `Litres`, `Etat` (choix **Pleine**, **Pas pleine**, **Vide**), `Note`, `Volume` (formule).
+  - `Releves_eau` : `Date` (formule de déclenchement `NOW()` pour le formulaire Grist), `Reserve` (référence), `Hauteur_cm`, `Pourcent`, `Litres`, `Etat` (choix **Pleine**, **Pas pleine**, **Vide**), `Note`, `Volume` (formule), `Variation` (formule, non lue par l'outil).
 - Formule `Releves_eau.Volume` (lue par l'outil, aussi pour les graphiques Grist) :
   ```python
   if $Reserve.Format == "Fosse":
@@ -26,6 +26,14 @@ Noter le volume d'eau qui reste dans chaque réserve : la fosse (sonde) et les c
   if $Hauteur_cm and $Reserve.Hauteur_max_cm:
     return round($Reserve.Capacite_L * min($Hauteur_cm / $Reserve.Hauteur_max_cm, 1))
   return None
+  ```
+- Formule `Releves_eau.Variation` (litres gagnés ou perdus depuis le relevé précédent de la même réserve qui a un volume ; vide si l'un des deux volumes est inconnu) :
+  ```python
+  precedents = [r for r in Releves_eau.lookupRecords(Reserve=$Reserve, sort_by="Date")
+                if r.Date < $Date and r.Volume is not None]
+  if $Volume is None or not precedents:
+    return None
+  return $Volume - precedents[-1].Volume
   ```
 - Formule `Reserves.Dernier_niveau` (pour Grist, et pour le signal, voir « Points de vigilance ») :
   ```python
@@ -50,7 +58,7 @@ Noter le volume d'eau qui reste dans chaque réserve : la fosse (sonde) et les c
 - **Fosse** : les litres et le % sont ceux de la sonde, jamais recalculés. Si le texte collé contient plusieurs relevés, c'est le **dernier** qui compte.
 - **Cuve** : « Pleine » et « Vide » décident du volume ; sinon la hauteur au tuteur donne un volume proportionnel (`min(…, 1)` : jamais plus que la capacité) ; « Pas pleine » sans hauteur = volume inconnu. Une cuve à sec : choisir **Vide** (0 cm compte pour « pas de mesure »).
 - État et hauteur peuvent être notés ensemble ; la formule `Volume` tranche (Pleine / Vide d'abord).
-- **Transvasement** (cuve vers fosse) : deux relevés dans le même envoi (cuve « Vide », fosse après), avec une note sur celui de la fosse (« + cuve serre (1 000 L) »).
+- **Transvasement** (cuve vers fosse) : deux relevés dans le même envoi (cuve « Vide », fosse après), avec une note sur celui de la fosse (« + cuve serre (1 000 L) »). La `Variation` de la fosse ne distingue pas pluie et transvasement : la note le dit.
 - Coupure secteur signalée par la sonde : « Coupure secteur signalée par la sonde » ajouté à la note de la fosse (après la note tapée, séparé par « · »).
 - Jauge : fosse = `Pourcent` ; cuve = `Volume` / `Capacite_L`, plafonnée à 100 %.
 
@@ -72,6 +80,11 @@ Contrat : si le programme de la sonde change ces deux lignes (« Niveau: N% (Hcm
 - **Relevé de la fosse** : près de la fosse, Serial Bluetooth Terminal, commande `NIVEAU`, appui long sur la réponse, Copier ; dans le widget, coller, vérifier les pastilles, Enregistrer.
 - **Nouvelle cuve** : une ligne dans `Reserves` (Format **Cuve**, capacité ; `Hauteur_max_cm` si on la mesure au tuteur).
 - **Mesurer `Hauteur_max_cm`** : cuve pleine jusqu'au trop-plein, tuteur posé au fond, lire au niveau de l'eau.
+- **Page Grist « Eau »** (historique, sans code, 06/12) :
+  - table `Reserves` (`Nom`, `Format`, `Capacite_L`, `Dernier_niveau`) : sert de sélecteur ;
+  - graphique en ligne sur `Releves_eau`, **sélectionné par** `Reserves`, axe X `Date`, série `Volume`, tri `Date` croissante : la courbe de la réserve cliquée ;
+  - table `Releves_eau` (journal), **sélectionnée par** `Reserves`, tri `Date` décroissante : `Date`, `Volume`, `Variation`, `Pourcent`, `Hauteur_cm`, `Etat`, `Note` ; c'est là qu'on corrige une saisie ;
+  - graphique en barres sur `Reserves` (sans sélection), axe X `Nom`, série `Dernier_niveau` : l'eau disponible aujourd'hui.
 
 ## Choix techniques
 
@@ -89,6 +102,7 @@ Contrat : si le programme de la sonde change ces deux lignes (« Niveau: N% (Hcm
 - Tonneau bombé : volume au tuteur approché (parois supposées droites), de l'ordre de 10 % au pire.
 - Une seule fosse prévue : s'il y en avait deux, seule la première (par nom) aurait la zone de collage.
 - Si la sonde ajoute une espace particulière dans « 6 225 », `\s` la couvre (espaces insécables comprises).
+- `Variation` relit tous les relevés de la réserve à chaque ligne : sans souci pour quelques centaines de relevés par an.
 
 ## Écarté (pour ne pas y revenir)
 
@@ -96,8 +110,9 @@ Contrat : si le programme de la sonde change ces deux lignes (« Niveau: N% (Hcm
 - **Envoi automatique par la sonde** (ESP32 en Wi-Fi vers l'API Grist) : le Wi-Fi n'atteint pas la fosse.
 - **Page hors de Grist avec une clé API** : inutile avec le copier-coller, et la clé donnerait accès à tout le compte.
 - **Formule de conversion hauteur → litres pour la fosse** : la sonde la fait déjà.
-- **Recopier tendance et comparatif de la sonde** : Grist les calcule depuis l'historique.
+- **Recopier tendance et comparatif de la sonde** : Grist les calcule depuis l'historique (`Variation`, page « Eau »).
 - **Colonne `Motif`** (pluie, transvasement, arrosage) : la note suffit tant que les transvasements sont rares.
+- **Graphique dans le widget** : la page Grist « Eau » le fait sans code.
 
 ## Reste à faire
 
@@ -105,5 +120,4 @@ Rien.
 
 ## Idées (non décidées)
 
-- Graphique Grist du `Volume` de la fosse dans le temps (page « Eau »), sans code.
 - Jauge rouge sous un seuil (ex. 20 %), si le besoin d'alerte apparaît en été.

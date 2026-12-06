@@ -22,6 +22,8 @@
     </span>
     <p v-if="etat.message"
        class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
+    <p v-if="etat.info"
+       class="encart encart--info texte entete__message">{{ etat.info }}</p>
     <div v-if="etat.charge"
          class="entete__filtres">
       <input id="recherche"
@@ -71,7 +73,8 @@
   </header>
 
   <main class="page">
-    <div id="appListe" class="pile">
+    <div id="appListe"
+         class="pile">
       <p v-if="etat.charge && etat.affichees.length === 0"
          class="texte texte--discret">Aucune variété ne correspond.</p>
       <ul class="liste-carte">
@@ -111,7 +114,8 @@
             </template>
 
           </div>
-          <div v-show="etat.fichesOuvertes.includes(v.id)" class="pile">
+          <div v-show="etat.fichesOuvertes.includes(v.id)"
+               class="pile">
             <h3>Culture</h3>
             <div class="grille grille--champs">
               <div v-if="v.type"
