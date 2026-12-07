@@ -1,4 +1,19 @@
 @grist.UserTable
+class Historique_lieux:
+  Annee = grist.Numeric()
+  Lieu = grist.Text()
+  Varietes = grist.ReferenceList('Varietes')
+
+  def Familles(rec, table):
+    familles = []
+    for v in rec.Varietes:
+      for f in (v.Famille or []):
+        if f not in familles:
+          familles.append(f)
+    return ", ".join(familles)
+
+
+@grist.UserTable
 class Millesimes:
   NomVariete = grist.Reference('Varietes')
   Origine = grist.ChoiceList()
@@ -123,6 +138,53 @@ class Plan:
 
 
 @grist.UserTable
+class Releves_eau:
+
+  def _default_Date(rec, table, value, user):
+    return NOW()
+  Date = grist.DateTime('Europe/Paris')
+  Reserve = grist.Reference('Reserves')
+  Hauteur_cm = grist.Numeric()
+  Pourcent = grist.Numeric()
+  Litres = grist.Numeric()
+  Etat = grist.Choice()
+  Note = grist.Text()
+
+  def Volume(rec, table):
+    if rec.Reserve.Format == "Fosse":
+      return rec.Litres
+    if rec.Etat == "Pleine":
+      return rec.Reserve.Capacite_L
+    if rec.Etat == "Vide":
+      return 0
+    if rec.Hauteur_cm and rec.Reserve.Hauteur_max_cm:
+      return round(rec.Reserve.Capacite_L * min(rec.Hauteur_cm / rec.Reserve.Hauteur_max_cm, 1))
+    return None
+
+  def Variation(rec, table):
+    precedents = [r for r in Releves_eau.lookupRecords(Reserve=rec.Reserve, sort_by="Date")
+                  if r.Date < rec.Date and r.Volume is not None]
+    if rec.Volume is None or not precedents:
+      return None
+    return rec.Volume - precedents[-1].Volume
+
+
+@grist.UserTable
+class Reserves:
+  Nom = grist.Text()
+  Format = grist.Choice()
+  Capacite_L = grist.Numeric()
+
+  def Dernier_niveau(rec, table):
+    releves = Releves_eau.lookupRecords(Reserve=rec.id, sort_by="Date")
+    return releves[-1].Volume if releves else None
+
+  @grist.formulaType(grist.Numeric())
+  def Hauteur_max_cm(rec, table):
+    return 0.0
+
+
+@grist.UserTable
 class Semis:
   NomVariete = grist.Reference('Varietes')
   Nb_godets = grist.Numeric()
@@ -242,6 +304,9 @@ class Semis:
     if isinstance(origine, (list, tuple)):
         return ", ".join(str(v) for v in origine)
     return str(origine)
+
+  def Type_plant_mil(rec, table):
+    return rec.Millesime.Type_plant
 
 
 @grist.UserTable

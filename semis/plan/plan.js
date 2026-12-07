@@ -2,8 +2,7 @@
 const TEXTES = {
   erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   sauvegarde: "Sauvegardé",
-  erreurSauvegarde: (detail) =>
-    `❌ Sauvegarde impossible : ${detail}`,
+  erreurSauvegarde: (detail) => `❌ Sauvegarde impossible : ${detail}`,
 };
 
 // Colonnes lues : si l'une manque (renommée, supprimée), aucune étiquette n'est affichée et la sauvegarde est bloquée
@@ -491,14 +490,54 @@ const LIEUX_CONNUS = new Set(
    fond = pastel, bord = même teinte plus foncée
    ============================================= */
 const COULEURS_TYPE = [
-  { emoji: "🌼", nom: "Fleurs", fond: "rgba(255, 245, 157, 0.5)", bord: "#f9a825" }, // jaune
-  { emoji: "🥬", nom: "Lég-feu.", fond: "rgba(200, 230, 201, 0.5)", bord: "#388e3c" }, // vert
-  { emoji: "🌿", nom: "Arom.Méd", fond: "rgba(187, 222, 251, 0.5)", bord: "#1976d2" }, // bleu
-  { emoji: "🍅", nom: "Lég-fru.", fond: "rgba(255, 205, 210, 0.5)", bord: "#d32f2f" }, // rouge
-  { emoji: "🌾", nom: "Lég-gra.", fond: "rgba(255, 224, 178, 0.5)", bord: "#f57c00" }, // orange
-  { emoji: "🥕", nom: "Lég-rac.", fond: "rgba(225, 190, 231, 0.5)", bord: "#8e24aa" }, // violet
-  { emoji: "🫐", nom: "Petits Fruits", fond: "rgba(253, 203, 221, 0.5)", bord: "#f80f64" }, // rose
-  { emoji: "🧅", nom: "Tub.bul.", fond: "rgba(215, 204, 200, 0.5)", bord: "#6d4c41" }, // marron
+  {
+    emoji: "🌼",
+    nom: "Fleurs",
+    fond: "rgba(255, 245, 157, 0.5)",
+    bord: "#f9a825",
+  }, // jaune
+  {
+    emoji: "🥬",
+    nom: "Lég-feu.",
+    fond: "rgba(200, 230, 201, 0.5)",
+    bord: "#388e3c",
+  }, // vert
+  {
+    emoji: "🌿",
+    nom: "Arom.Méd",
+    fond: "rgba(187, 222, 251, 0.5)",
+    bord: "#1976d2",
+  }, // bleu
+  {
+    emoji: "🍅",
+    nom: "Lég-fru.",
+    fond: "rgba(255, 205, 210, 0.5)",
+    bord: "#d32f2f",
+  }, // rouge
+  {
+    emoji: "🌾",
+    nom: "Lég-gra.",
+    fond: "rgba(255, 224, 178, 0.5)",
+    bord: "#f57c00",
+  }, // orange
+  {
+    emoji: "🥕",
+    nom: "Lég-rac.",
+    fond: "rgba(225, 190, 231, 0.5)",
+    bord: "#8e24aa",
+  }, // violet
+  {
+    emoji: "🫐",
+    nom: "Petits Fruits",
+    fond: "rgba(253, 203, 221, 0.5)",
+    bord: "#f80f64",
+  }, // rose
+  {
+    emoji: "🧅",
+    nom: "Tub.bul.",
+    fond: "rgba(215, 204, 200, 0.5)",
+    bord: "#6d4c41",
+  }, // marron
 ];
 
 // Pas de type, ou type inconnu : gris
@@ -525,13 +564,10 @@ const PAGE_H = PAGE_H_MM * MM_EN_PX; // ~1043,1 px
 const NB_COL = 2; // 2 feuilles de large
 const NB_LIG = 2; // 2 feuilles de haut
 
-/* Agrandissement des zones par rapport aux coordonnées enregistrées.
-   1,3 : tout l'ancien plan (2000 x 1600) reste visible, avec des zones
-         30 % plus grandes.
-   1,5 : zones plus grandes encore, mais ce qui se trouvait au-delà de
-         x = 2016 ou y = 1391 (anciennes coordonnées) sort de la surface.
-   1   : aucun agrandissement.
-   Les données (Plan, Semis) ne sont jamais modifiées par ce réglage. */
+/* Agrandissement des zones et des étiquettes par rapport aux coordonnées enregistrées
+   (1 = aucun). La surface de travail reste celle des 4 feuilles A3 : plus le facteur
+   est grand, plus les zones sont grandes, et plus ce qui est loin à droite ou en bas
+   risque de sortir de la surface. Les données (Plan, Semis) ne changent jamais. */
 const FACTEUR_PLAN = 1.6;
 
 const LARGEUR_PX = NB_COL * PAGE_W; // surface de travail affichée, en px écran
@@ -579,6 +615,7 @@ const etat = Vue.reactive({
   outilsOuverts: false, // rangée « ⋯ Plus » de la barre ouverte
   colonnesManquantes: [], // colonnes nécessaires absentes (ex. 'Semis.Positions')
   lieuxInconnus: [], // lieux des plantes affichées rattachés à aucune zone (à ajouter dans ZONE_MAP)
+  quotaDepasse: [], // plantes affichées avec plus de pieds posés que leur quota (« Nom - Variété »)
   zoneActive: null, // label de la zone cliquée (filtre du panneau), null = toutes
   recherche: "", // texte tapé dans le champ du panneau
   etiquetteChoisie: null, // id de la ligne Semis choisie dans le panneau (pose en 2 touches)
@@ -589,6 +626,7 @@ const etat = Vue.reactive({
   fiches: {}, // id de la ligne Semis → ce qu'affiche son étiquette (voir recalculerFiches)
   etiquettesSelectionnees: [], // uid des étiquettes prises dans la sélection (mode Sélection)
   rectangle: null, // rectangle de sélection en cours de tracé : { x0, y0, x1, y1 } (x1, y1 suivent le pointeur)
+  fenetre: null, // fenêtre ouverte (#appFenetre) : { type: 'reinit' | 'suppr' | 'pose' | 'pieds', nom, saisie, max }, null = fermée
   succes: "", // message de succès (disparaît seul)
   erreur: "", // erreur de sauvegarde (jusqu'au prochain clic)
   message: "", // erreur de chargement, jusqu'au prochain chargement réussi
@@ -607,7 +645,7 @@ let recordsParId = new Map(); // id de la ligne Semis → enregistrement
 let nextUid = 1;
 let signaturePositions = "";
 let finGlissement = 0;
-
+let actionFenetre = null; // ce que fait « Valider » dans la fenêtre (une fonction : Vue n'a pas à la suivre)
 // Zones à dessiner : ZONES_DEF (forme, couleurs) + position du moment. Recalculée seule quand etat.zonePos change.
 const zonesAffichees = Vue.computed(() =>
   ZONES_DEF.map((z) => ({ ...z, ...getZoneState(z) })),
@@ -628,7 +666,7 @@ const nomsAffiches = Vue.computed(() =>
   }),
 );
 
-// Cadre bleu du mode Sélection : le rectangle en cours de tracé, sinon la boîte autour du groupe choisi
+// Cadre orange du mode Sélection : le rectangle en cours de tracé, sinon la boîte autour du groupe choisi
 // (elle suit seule le groupe pendant son déplacement). null = rien à dessiner.
 const cadreSelection = Vue.computed(() => {
   const r = etat.rectangle;
@@ -727,7 +765,7 @@ Vue.createApp({
       transformEtiquette,
       appuyerEtiquette,
       doubleClicEtiquette,
-      removePlacement,
+      supprimerEtiquette,
     };
   },
 }).mount("#appPlantes");
@@ -755,6 +793,18 @@ Vue.createApp({
     return { FEUILLES, PAGE_W_MM, PAGE_H_MM, TUILE_W, TUILE_H };
   },
 }).mount("#appImpression");
+
+Vue.createApp({
+  setup() {
+    return {
+      etat,
+      fenetreValide,
+      changerNombre,
+      validerFenetre,
+      fermerFenetre,
+    };
+  },
+}).mount("#appFenetre");
 
 // Le filtre du panneau change (texte tapé, zone cliquée) : la liste est recalculée
 Vue.watch(() => [etat.recherche, etat.zoneActive], recalculerPanneau);
@@ -803,24 +853,25 @@ function resteAPlacer(r) {
   return maxPlacements(r) - piedsPlaces(r.id);
 }
 
-// Double-clic sur une étiquette : change son nombre de pieds
+// Double-clic ou appui long sur une étiquette : change son nombre de pieds
 function modifierNombre(uid) {
   const p = etat.placements.find((x) => x.uid === uid);
   const r = p && recordsParId.get(p.pid);
   if (!r) return;
   const max = maxPlacements(r) - (piedsPlaces(p.pid) - pieds(p)); // quota dispo pour cette étiquette
-  const rep = prompt(
-    "Nombre de pieds pour cette étiquette" +
-      (Number.isFinite(max) ? " (max " + max + ")" : "") +
-      " :",
-    pieds(p),
+  ouvrirFenetre(
+    {
+      type: "pieds",
+      nom: libelle({ nom: r.Nom || "", variete: r.Variete || "" }),
+      saisie: String(pieds(p)),
+      max: Math.max(1, max),
+    },
+    (n) => {
+      p.n = n;
+      etat.modifie = true;
+      recalculerPanneau();
+    },
   );
-  if (rep === null) return;
-  const n = parseInt(rep);
-  if (!(n >= 1)) return;
-  p.n = Number.isFinite(max) ? Math.min(n, Math.max(1, max)) : n;
-  etat.modifie = true;
-  recalculerPanneau();
 }
 
 function maxPlacements(r) {
@@ -880,14 +931,16 @@ function lirePlacements() {
 }
 
 // Positions des zones enregistrées dans la table Plan (résultat de fetchTable)
+// ?? : un 0 enregistré est une vraie valeur (zone contre le bord gauche ou haut) ; seule une case vide prend la valeur de ZONES_DEF.
+// Largeur et hauteur gardent || : une zone de taille 0 n'a pas de sens.
 function lirePlan(tablePlan) {
   planRecords = tableEnLignes(tablePlan);
   planRecords.forEach((pr) => {
     const z = ZONES_DEF.find((z) => z.label === pr.Zone);
     if (!z) return;
     etat.zonePos[z.id] = {
-      x: pr.X || z.x,
-      y: pr.Y || z.y,
+      x: pr.X ?? z.x,
+      y: pr.Y ?? z.y,
       rot: pr.Rotation || 0,
       w: pr.Largeur || z.w,
       h: pr.Hauteur || z.h,
@@ -1068,10 +1121,68 @@ function removePlacement(uid) {
   recalculerPanneau();
 }
 
+// Croix × : au doigt, on confirme (un appui accidentel est vite arrivé) ; à la souris, l'étiquette part tout de suite
+function supprimerEtiquette(e, uid) {
+  if (e.pointerType !== "touch") {
+    removePlacement(uid);
+    return;
+  }
+  const p = etat.placements.find((x) => x.uid === uid);
+  const f = p && etat.fiches[p.pid];
+  ouvrirFenetre({ type: "suppr", nom: f ? f.titre : "" }, () =>
+    removePlacement(uid),
+  );
+}
+
+/* =============================================
+   FENÊTRE (#appFenetre) : confirmation ou nombre de pieds
+   ============================================= */
+function ouvrirFenetre(fenetre, action) {
+  etat.fenetre = fenetre;
+  actionFenetre = action;
+  if (avecNombre() && !tabletteActive()) donnerLeFocus("fenetreNombre"); // au doigt : pas de clavier, les boutons − et + suffisent
+}
+
+function fermerFenetre() {
+  etat.fenetre = null;
+  actionFenetre = null;
+}
+
+// La fenêtre demande-t-elle un nombre de pieds ?
+function avecNombre() {
+  return etat.fenetre.type === "pose" || etat.fenetre.type === "pieds";
+}
+
+// Nombre tapé, ramené au maximum ; null si ce n'est pas un entier d'au moins 1
+function nombreFenetre() {
+  const n = entierOuNull(etat.fenetre.saisie);
+  if (n === null || n < 1) return null;
+  return Math.min(n, etat.fenetre.max);
+}
+
+function fenetreValide() {
+  return !avecNombre() || nombreFenetre() !== null;
+}
+
+// Boutons − et + : entre 1 et le maximum
+function changerNombre(ecart) {
+  const n = (entierOuNull(etat.fenetre.saisie) || 1) + ecart;
+  etat.fenetre.saisie = String(Math.min(Math.max(1, n), etat.fenetre.max));
+}
+
+function validerFenetre() {
+  if (!fenetreValide()) return;
+  const action = actionFenetre;
+  const n = avecNombre() ? nombreFenetre() : null;
+  fermerFenetre();
+  action(n);
+}
+
 /* =============================================
    PANNEAU (#appPanneau)
    ============================================= */
 // Copie dans etat.panneau des plantes à afficher, filtrées par le texte tapé et la zone cliquée.
+// Calcule aussi les plantes dont le quota est dépassé (toutes les plantes affichées, sans les filtres du panneau).
 // À appeler après chaque changement des étiquettes posées (le watch s'occupe des filtres).
 function recalculerPanneau() {
   const saisie = normaliser(etat.recherche);
@@ -1079,6 +1190,9 @@ function recalculerPanneau() {
     ? ZONE_MAP[etat.zoneActive] || [etat.zoneActive]
     : null;
   const totaux = totauxPieds();
+  etat.quotaDepasse = records
+    .filter((r) => (totaux.get(r.id) || 0) > maxPlacements(r))
+    .map((r) => libelle({ nom: r.Nom || "", variete: r.Variete || "" }));
   etat.panneau = records
     .filter((r) =>
       correspondRecherche(
@@ -1101,6 +1215,7 @@ function recalculerPanneau() {
         places,
         max,
         complet: max - places <= 0,
+        depasse: places > max,
         cloture: !!r.Cloture,
         fond: c.fond,
         bord: c.bord,
@@ -1208,14 +1323,33 @@ function poserEtiquette(id, pt) {
   };
   limiterAuPlan(np);
 
-  if (reste > 1) {
-    const info = Number.isFinite(reste) ? " (reste " + reste + ")" : "";
-    const n = parseInt(prompt("Combien de pieds à cet endroit ?" + info, 1));
-    if (n >= 1) np.n = Number.isFinite(reste) ? Math.min(n, reste) : n;
+  if (reste === 1) {
+    ajouterEtiquette(np);
+    return;
   }
-  etat.placements.push(np); // une fois prête : Vue la dessine
+  // Plusieurs pieds à placer : on demande combien ; Annuler ne pose rien
+  ouvrirFenetre(
+    {
+      type: "pose",
+      nom: libelle({ nom: r.Nom || "", variete: r.Variete || "" }),
+      saisie: "1",
+      max: reste,
+    },
+    (n) => {
+      np.n = n;
+      ajouterEtiquette(np);
+    },
+  );
+}
+
+// Étiquette prête : Vue la dessine. Quota atteint → la plante choisie est désélectionnée.
+function ajouterEtiquette(np) {
+  etat.placements.push(np);
   etat.modifie = true;
   recalculerPanneau();
+  const r = recordsParId.get(np.pid);
+  if (etat.etiquetteChoisie === np.pid && (!r || resteAPlacer(r) <= 0))
+    etat.etiquetteChoisie = null;
 }
 svg.addEventListener("drop", (e) => {
   if (etat.mode !== "plant") return;
@@ -1225,11 +1359,9 @@ svg.addEventListener("drop", (e) => {
   poserEtiquette(id, svgPoint(e, svg));
 });
 svg.addEventListener("click", (e) => {
-  if (etat.mode !== "plant" || !etat.etiquetteChoisie) return;
+  if (etat.mode !== "plant" || !etat.etiquetteChoisie || etat.fenetre) return;
   if (e.target.closest(".etiquette")) return; // un clic sur une étiquette ne pose rien
   poserEtiquette(etat.etiquetteChoisie, svgPoint(e, svg));
-  const r = recordsParId.get(etat.etiquetteChoisie);
-  if (!r || resteAPlacer(r) <= 0) etat.etiquetteChoisie = null; // quota atteint : on désélectionne
 });
 
 // Pan : bouton du milieu dans tous les modes, n'importe quel bouton en mode Vue
@@ -1446,10 +1578,11 @@ async function sauvegarder() {
   }
 }
 function reinitialiserPlantes() {
-  if (!confirm("Réinitialiser les positions des plantes ?")) return;
-  etat.placements = [];
-  etat.modifie = true;
-  recalculerPanneau();
+  ouvrirFenetre({ type: "reinit" }, () => {
+    etat.placements = [];
+    etat.modifie = true;
+    recalculerPanneau();
+  });
 }
 /* ---------------------------------------------
    Taille de la surface de travail (appelée au chargement)

@@ -102,6 +102,10 @@ body {
   font-size: 0.9em;
   color: var(--gris-fonce);
 }
+.panneau__compteur--depasse {
+  color: var(--erreur-fonce);
+  font-weight: bold;
+}
 .panneau__variete {
   font-size: 0.9em;
   font-style: italic;
@@ -159,9 +163,11 @@ svg#plan {
   cursor: move;
   --pointilles: 4, 2;
 }
+/* Zone cliquée (filtre du panneau) : violet = lieu, comme la pastille du panneau */
 .zone--active {
   --epaisseur: 3;
-  --ombre: drop-shadow(var(--ici-moyen)); /*Pas visible*/
+  --bord-selection: var(--ici-moyen);
+  --ombre: drop-shadow(0 0 4px var(--ici-moyen));
 }
 .zone--selection {
   --epaisseur: 3;
@@ -191,12 +197,12 @@ svg#plan {
   stroke: var(--orange-clair);
   stroke-width: 1;
 }
-/* ===== Noms des zones (#appNoms) : couleur du bord de la zone, halo blanc ===== */
+/* ===== Noms des zones (#appNoms) : couleur du bord de la zone, halo blanc pour la lisibilité ===== */
 .nom-zone {
   font-family: Arial, sans-serif;
   font-weight: bold;
   fill: var(--bord);
-  stroke: var(--orange-clair);
+  stroke: var(--blanc);
   stroke-width: 3;
   stroke-linejoin: round;
   paint-order: stroke;
@@ -280,6 +286,7 @@ svg#plan {
 }
 .cadre--trace {
   fill: var(--orange-clair);
+  fill-opacity: 0.3; /* on voit le plan à travers pendant le tracé */
 }
 #viewport,
 #plan,

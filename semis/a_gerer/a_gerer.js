@@ -90,22 +90,58 @@ const ORIGINE_PRODUCTION = "Monjardin"; // origine d'une plante mère issue de m
 // Colonnes lues ou écrites par l'outil. Une colonne absente (renommée, formule supprimée) ne donne aucune erreur :
 // la valeur vaut undefined et les cartes sont fausses. On vérifie donc après chaque lecture.
 const COLONNES_SEMIS = [
-  "Cloture", "Date_p", "Date_s", "Don_p", "Etiq_en_attente", "Germes",
-  "Germes_attente", "Germination_duree", "Graines_semees", "Info_germination",
-  "Millesime", "Nb_etiquettes", "Nb_godets", "Nb_graines", "Nom", "NomVariete",
-  "Ou", "Oups", "Plante_mere", "Plantes", "Positions", "Reste_a_planter",
-  "Type", "Variete",
+  "Cloture",
+  "Date_p",
+  "Date_s",
+  "Don_p",
+  "Etiq_en_attente",
+  "Germes",
+  "Germes_attente",
+  "Germination_duree",
+  "Graines_semees",
+  "Info_germination",
+  "Millesime",
+  "Nb_etiquettes",
+  "Nb_godets",
+  "Nb_graines",
+  "Nom",
+  "NomVariete",
+  "Ou",
+  "Oups",
+  "Plante_mere",
+  "Plantes",
+  "Positions",
+  "Reste_a_planter",
+  "Type",
+  "Variete",
 ];
 const COLONNES_MILLESIMES = [
-  "Annee_germination_ref", "Annee_plantation", "Controle_mere", "Duree_cons_ecoulee",
-  "Germination_historique", "Germination_semis", "Millesime", "Nb_plants",
-  "Nb_saisons_manuel", "Nb_sachets", "Nom", "NomVariete", "Origine",
-  "Plante_mere", "Qtte_graines", "Statut_mere", "Type", "Type_plant", "Variete",
+  "Annee_germination_ref",
+  "Annee_plantation",
+  "Controle_mere",
+  "Duree_cons_ecoulee",
+  "Germination_historique",
+  "Germination_semis",
+  "Millesime",
+  "Nb_plants",
+  "Nb_saisons_manuel",
+  "Nb_sachets",
+  "Nom",
+  "NomVariete",
+  "Origine",
+  "Plante_mere",
+  "Qtte_graines",
+  "Statut_mere",
+  "Type",
+  "Type_plant",
+  "Variete",
 ];
-
+const COLONNES_HISTORIQUE = ["Annee", "Lieu", "Varietes"];
 function verifierColonnes(tab, nomTable, colonnes) {
   // Remplace, dans etat.colonnesManquantes, les colonnes absentes de cette table (ex. 'Semis.Ou')
-  const absentes = colonnesAbsentes(tab, colonnes).map((c) => nomTable + "." + c);
+  const absentes = colonnesAbsentes(tab, colonnes).map(
+    (c) => nomTable + "." + c,
+  );
   etat.colonnesManquantes = [
     ...etat.colonnesManquantes.filter((c) => !c.startsWith(nomTable + ".")),
     ...absentes,
@@ -114,6 +150,7 @@ function verifierColonnes(tab, nomTable, colonnes) {
 const recordsParId = {
   semis: new Map(),
   millesimes: new Map(),
+  historique: new Map(), // 'annee|lieu' → { id, varietes: [idVariete] } (table Historique_lieux)
 };
 
 // ===== Saisies en attente =====
@@ -369,6 +406,23 @@ async function chargerMillesimes() {
         typeof m.Germination_semis === "number" ? m.Germination_semis : null,
       saisons: m.Nb_saisons_manuel || "",
       conservationDepassee: m.Duree_cons_ecoulee > 1, // formule Grist : vide (épuisé, plante mère, sans conservation) → faux
+    });
+  }
+}
+
+// ===== Historique des lieux (rotation des cultures) =====
+function cleHistorique(annee, lieu) {
+  return annee + "|" + lieu;
+}
+
+async function chargerHistorique() {
+  const tab = await grist.docApi.fetchTable("Historique_lieux");
+  verifierColonnes(tab, "Historique_lieux", COLONNES_HISTORIQUE);
+  recordsParId.historique.clear();
+  for (const h of tableEnLignes(tab)) {
+    recordsParId.historique.set(cleHistorique(h.Annee, h.Lieu), {
+      id: h.id,
+      varietes: listeChoix(h.Varietes), // liste de références : ['L', 3, 5] → [3, 5]
     });
   }
 }
@@ -996,6 +1050,44 @@ function actionsGermination(idsClotures) {
   return actions;
 }
 
+function actionsHistorique(passages) {
+  // passages : [{ annee, lieu, varieteId }] → une ligne par (année, lieu) dans Historique_lieux, variétés sans doublon
+  const aEcrire = new Map(); // 'annee|lieu' → { annee, lieu, id, varietes }
+  for (const p of passages) {
+    if (!p.annee || !p.lieu || !p.varieteId) continue;
+    const cle = cleHistorique(p.annee, p.lieu);
+    if (!aEcrire.has(cle)) {
+      const existante = recordsParId.historique.get(cle);
+      aEcrire.set(cle, {
+        annee: p.annee,
+        lieu: p.lieu,
+        id: existante ? existante.id : null,
+        varietes: existante ? [...existante.varietes] : [],
+      });
+    }
+    const h = aEcrire.get(cle);
+    if (!h.varietes.includes(p.varieteId)) h.varietes.push(p.varieteId);
+  }
+  const actions = [];
+  for (const h of aEcrire.values()) {
+    if (h.id)
+      actions.push([
+        "UpdateRecord",
+        "Historique_lieux",
+        h.id,
+        { Varietes: enListeChoix(h.varietes) },
+      ]);
+    else
+      actions.push([
+        "AddRecord",
+        "Historique_lieux",
+        null,
+        { Annee: h.annee, Lieu: h.lieu, Varietes: enListeChoix(h.varietes) },
+      ]);
+  }
+  return actions;
+}
+
 // ===== Enregistrement =====
 const afficherSucces = creerMessageTemporaire((texte) => {
   etat.succes = texte;
@@ -1146,6 +1238,7 @@ async function enregistrerTout() {
       etat.devenirMere = {}; // les millésimes existent : pas de doublon si la suite échoue
     }
     const actions = [];
+    const passages = []; // historique des lieux : { annee, lieu, varieteId }
     if (lignesGermes.length) {
       actions.push([
         "BulkUpdateRecord",
@@ -1231,6 +1324,13 @@ async function enregistrerTout() {
           actions.push(["UpdateRecord", "Semis", s.id, champs]);
         }
       }
+      // Historique des lieux : une plante mère morte « était là » (année du contrôle)
+      const anneeControle = new Date().getFullYear();
+      for (const { id, e } of effets) {
+        const m = recordsParId.millesimes.get(id);
+        for (const lieu of e.morts)
+          passages.push({ annee: anneeControle, lieu, varieteId: m.varieteId });
+      }
       // « Encore là » avec un lieu choisi (sans lieu connu, ou ajouté par « Ajuster ») : ligne Semis existante, sinon création
       for (const l of lignesMeres) {
         const nouveaux = l.saisie.ou || [];
@@ -1301,6 +1401,18 @@ async function enregistrerTout() {
       ]);
       actions.push(...actionsGermination(idsAFermer));
     }
+    // Historique des lieux : lignes clôturées qui ont eu des plants au jardin (pas les futures plantes mères, qui restent en place)
+    for (const id of lignesClotures) {
+      const s = recordsParId.semis.get(id);
+      if (s.plantes > 0)
+        for (const lieu of s.ou)
+          passages.push({
+            annee: anneePlantationDe(s),
+            lieu,
+            varieteId: s.varieteId,
+          });
+    }
+    actions.push(...actionsHistorique(passages));
     await grist.docApi.applyUserActions(actions);
     etat.saisies = {};
     etat.saisiesMeres = {};
@@ -1320,6 +1432,7 @@ async function enregistrerTout() {
   try {
     await chargerSemis();
     await chargerMillesimes();
+    await chargerHistorique();
     recalculerTout();
   } catch (err) {
     console.error(err);
@@ -1485,6 +1598,7 @@ grist.ready({ requiredAccess: "full" });
 chargerSemis()
   .then(chargerChoix)
   .then(chargerMillesimes)
+  .then(chargerHistorique)
   .then(() => {
     recalculerTout();
     etat.charge = true;
