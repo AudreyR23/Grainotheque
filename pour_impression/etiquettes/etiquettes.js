@@ -21,6 +21,7 @@ const COLONNES_NECESSAIRES = [
   "Origine_millesime",
   "Plante_mere",
   "Annee_plantation_mil",
+  "Type_plant_mil",
 ];
 
 // ===== État global =====
@@ -48,11 +49,6 @@ const etat = Vue.reactive({
 });
 
 // ===== Contenu d'une étiquette =====
-function anneeRecolteParDefaut() {
-  // Janvier et février : étiquettes de la fin de saison précédente ; ensuite l'année en cours
-  const d = new Date();
-  return d.getMonth() <= 1 ? d.getFullYear() - 1 : d.getFullYear();
-}
 
 function lireAnneeRecolte(texte) {
   // Année à 4 chiffres, sinon null
@@ -94,7 +90,9 @@ function etiquetteDepuisLigne(r, anneeRecolte) {
 
   if (r.Plante_mere) {
     origineAvecAR(e, origine);
-    e.libelleDate = "plantation";
+    // Tache qui se ressème seule (Type_plant « Ressemis ») : « Semis : » plutôt que « Plantation : »
+    e.libelleDate =
+      normaliser(r.Type_plant_mil) === "ressemis" ? "semis" : "plantation";
     const annee = r.Annee_plantation_mil || null;
     e.annee = annee;
     // Saisons comptées jusqu'à l'année de récolte (pas l'année en cours)

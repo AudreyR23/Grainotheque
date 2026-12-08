@@ -46,7 +46,8 @@
   <main class="page">
     <!-- ===== À enregistrer ===== -->
     <div id="appEnCours">
-      <section v-show="etat.aEnregistrer.length > 0" class="pile">
+      <section v-show="etat.aEnregistrer.length > 0"
+               class="pile">
         <h2>À enregistrer ({{ etat.aEnregistrer.length }})</h2>
         <ul class="liste-carte">
           <li v-for="b in etat.aEnregistrer"
@@ -90,7 +91,7 @@
              v-show="etat.varieteOuverte">
           <div class="ligne ligne--entre">
             <div class="ligne">
-              <label class="texte texte--titre texte--discret"
+              <label class="texte texte--discret"
                      for="v-base">Modèle de base</label>
               <div class="menu">
                 <input type="search"
@@ -426,9 +427,7 @@
     <!-- ===== Millésime ===== -->
     <div id="appMillesime">
       <section class="pile">
-        <div class="ligne ligne--entre">
-          <h2>Nouveau millésime</h2>
-        </div>
+        <h2>Nouveau millésime</h2>
         <p v-if="etat.bandeaux.millesime"
            class="encart encart--succes texte texte--succes">
           <template v-if="etat.bandeaux.millesime.type === 'graines'">🔗 Variété « {{ etat.bandeaux.millesime.nom }} » créée — choisis l'origine et la quantité de tes graines.</template>
@@ -441,7 +440,7 @@
                    v-model="etat.issuEtiquettes" />
             <span class="case__texte">Issu de mes étiquettes</span>
           </label>
-                    <button type="button"
+          <button type="button"
                   class="btn"
                   @click="reinitialiserMillesime()">Réinitialiser</button>
         </div>
@@ -555,6 +554,13 @@
           <div class="texte"> <span class="texte texte--gras texte--info">Déjà {{ millesimesMemeAnnee.length }} {{ pluriel(millesimesMemeAnnee.length, 'millésime') }} {{ etat.millesime.annee }} : </span>
             <template v-for="(x, i) in millesimesMemeAnnee"
                       :key="x.id"><template v-if="i > 0"> ; </template>{{ x.origine || 'origine ?' }}<template v-if="x.qtte"> ({{ x.qtte }} graines)</template></template>.
+          </div>
+        </div>
+        <div v-if="plantesMereExistantes.length"
+             class="encart encart--info">
+          <div class="texte"> <span class="texte texte--gras texte--info">Déjà {{ plantesMereExistantes.length }} {{ pluriel(plantesMereExistantes.length, 'plante mère', 'plantes mères') }} pour cette variété : </span>
+            <template v-for="(x, i) in plantesMereExistantes"
+                      :key="x.id"><template v-if="i > 0"> ; </template>plantée en {{ x.anneePlantation || '?' }}<template v-if="x.nbPlants">, {{ x.nbPlants }} {{ pluriel(x.nbPlants, 'plant') }}</template></template>.
           </div>
         </div>
         <div class="groupe">

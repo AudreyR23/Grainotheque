@@ -16,7 +16,7 @@ const COLONNES_VARIETES = [
   "Semis_sous_abris",
   "Semis_pleine_terre",
 ];
-const LIGNES_PAR_COLONNE = 30; // plantes par colonne (2 colonnes par feuille) : à ajuster après le test d'impression
+const LIGNES_PAR_COLONNE = 26; // plantes par colonne (2 colonnes par feuille) : à ajuster après le test d'impression
 // Données lues dans Grist
 const recordsParId = {
   varietes: indexerVarietes([]), // { parId, parNom, doublons } (voir indexerVarietes dans scriptcommun.js)

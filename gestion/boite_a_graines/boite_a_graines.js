@@ -12,8 +12,9 @@ const etat = Vue.reactive({
   affichees: [], // variétés qui passent les filtres
   fichesOuvertes: [], // ids des variétés dont la fiche est dépliée
   selection: {}, // { id de variété: nombre de sachets demandés } ; une variété à 0 n'y est pas
-  prenom: "", // champ « Ton prénom » du panneau
+  prenom: "", // champ « Ton prénom » du panneau (non mémorisé)
   panneauOuvert: false,
+  info: "", // « La liste a été mise à jour… » (effacée au prochain clic)
   texteMessage: "", // message à copier, refait à l'ouverture du panneau et quand le prénom change
   copie: "", // « Message copié. » (disparaît seul)
   erreurCopie: "", // copie impossible (effacée au prochain clic)
@@ -23,7 +24,8 @@ const etat = Vue.reactive({
 const TEXTES = {
   erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   fichierIntrouvable: (code) => `dons.json introuvable (${code})`,
-
+  listeMiseAJour:
+    "La liste a été mise à jour : ta sélection a été vidée. Refais-la si besoin.",
   // Message envoyé par la personne
   bonjour: (prenom) => (prenom ? `Bonjour, ici ${prenom}.` : "Bonjour,"),
   demande: "Je voudrais ces graines de ta boîte à graines :",
@@ -40,6 +42,7 @@ const TEXTES = {
 // ===== Données =====
 let varietes = []; // toutes les variétés de dons.json, préparées par preparerVariete
 let varietesParId = new Map(); // id → variété
+let genereLe = ""; // date de génération du dons.json affiché (pour savoir s'il a été republié)
 
 function preparerVariete(v) {
   // Une variété de dons.json + ce que la page calcule une seule fois (recherche, numéros de mois)
@@ -144,6 +147,7 @@ const afficherCopie = creerMessageTemporaire((texte) => {
 });
 effacerAuClic(() => {
   etat.erreurCopie = "";
+  etat.info = "";
 });
 
 async function copierMessage() {
@@ -165,55 +169,61 @@ async function partagerMessage() {
   }
 }
 
-// ===== Mémorisation (localStorage : permis ici, la page est hors de Grist) =====
-const CLE_STOCKAGE = "boite_a_dons";
-
-function sauvegarder() {
-  try {
-    localStorage.setItem(
-      CLE_STOCKAGE,
-      JSON.stringify({ selection: etat.selection, prenom: etat.prenom }),
-    );
-  } catch (e) {
-    // stockage indisponible (navigation privée…) : la page continue sans mémoriser
-  }
-}
-
-function restaurer() {
-  // Relit la sélection mémorisée : variétés qui ne sont plus en don ignorées, quantités ramenées au disponible
-  try {
-    const sauvegarde = JSON.parse(localStorage.getItem(CLE_STOCKAGE) || "{}");
-    for (const [id, nombre] of Object.entries(sauvegarde.selection || {})) {
-      const v = varietesParId.get(Number(id));
-      const n = v ? Math.min(v.sachets, Number(nombre) || 0) : 0;
-      if (n > 0) etat.selection[v.id] = n;
-    }
-    etat.prenom = sauvegarde.prenom || "";
-  } catch (e) {
-    // données illisibles : on repart de zéro
-  }
-}
-
 // ===== Chargement =====
+async function lireFichier() {
+  // ?v=… : le navigateur ne ressert jamais un ancien dons.json gardé en mémoire
+  const reponse = await fetch("./dons.json?v=" + Date.now());
+  if (!reponse.ok) throw new Error(TEXTES.fichierIntrouvable(reponse.status));
+  return reponse.json();
+}
+
+function appliquer(donnees) {
+  // Remplace la liste affichée par celle du fichier lu
+  varietes = donnees.varietes.map(preparerVariete);
+  varietesParId = new Map(varietes.map((v) => [v.id, v]));
+  genereLe = donnees.genere_le;
+  etat.miseAJour = dateAffichee(Date.parse(genereLe) / 1000);
+  etat.nbTotal = varietes.length;
+  etat.types = compterTypes();
+  recalculerListe();
+}
+
 async function charger() {
   try {
-    // ?v=… : le navigateur ne ressert jamais un ancien dons.json gardé en mémoire
-    const reponse = await fetch("./dons.json?v=" + Date.now());
-    if (!reponse.ok) throw new Error(TEXTES.fichierIntrouvable(reponse.status));
-    const donnees = await reponse.json();
-    varietes = donnees.varietes.map(preparerVariete);
-    varietesParId = new Map(varietes.map((v) => [v.id, v]));
-    etat.miseAJour = dateAffichee(Date.parse(donnees.genere_le) / 1000);
-    etat.nbTotal = varietes.length;
-    etat.types = compterTypes();
-    restaurer();
-    recalculerListe();
+    appliquer(await lireFichier());
+    etat.message = "";
     etat.charge = true;
   } catch (err) {
     console.error(err);
     etat.message = TEXTES.erreurChargement(err.message);
   }
 }
+
+async function rechargerSiChange() {
+  // Retour sur la page : relit dons.json ; s'il a été republié, la liste est remplacée et la sélection vidée
+  try {
+    const donnees = await lireFichier();
+    if (donnees.genere_le === genereLe) return; // rien de nouveau
+    appliquer(donnees);
+    if (nbVarietesChoisies() > 0) {
+      etat.selection = {};
+      etat.panneauOuvert = false;
+      etat.info = TEXTES.listeMiseAJour;
+    }
+  } catch (err) {
+    console.error(err); // la page reste telle quelle ; nouvel essai au prochain retour
+  }
+}
+
+// Retour sur l'onglet (téléphone rallumé, autre application, autre onglet) ou retour par « précédent »
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  if (etat.charge) rechargerSiChange();
+  else charger(); // le premier chargement avait échoué : on réessaie
+});
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted && etat.charge) rechargerSiChange(); // page resservie depuis la mémoire du navigateur
+});
 
 // ===== Zones Vue =====
 Vue.createApp({
@@ -236,7 +246,7 @@ Vue.createApp({
       ouvrirPanneau,
     };
   },
-}).mount("#appBarre");
+}).mount("#appBasDePage");
 Vue.createApp({
   setup() {
     return {
@@ -258,9 +268,6 @@ Vue.watch(
     Vue.nextTick(() => aller("appListe"));
   },
 );
-
-// Quand la sélection ou le prénom change : on mémorise
-Vue.watch(() => [etat.selection, etat.prenom], sauvegarder, { deep: true });
 
 // Quand le prénom change : le message se refait (comme avant, une modification à la main du message est alors perdue)
 Vue.watch(

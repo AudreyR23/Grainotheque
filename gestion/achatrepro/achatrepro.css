@@ -7,13 +7,11 @@
 
 /* ===== Badge « obligatoire » ===== */
 .badge {
-  margin-left: 4px;
   padding: 1px 6px;
   border-radius: 6px;
   font-size: 0.7rem;
 }
 .badge--obligatoire {
-  background:var(--erreur-clair);
+  background: var(--erreur-clair);
   color: var(--erreur-fonce);
 }
-

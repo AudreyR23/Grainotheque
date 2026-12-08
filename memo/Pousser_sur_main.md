@@ -40,14 +40,10 @@ git checkout Vue
 
 ## 6. Tester
 
-# Attendre 1 à 2 min, ouvrir l'URL du .html dans le navigateur du téléphone (cache vidé),
-
-# puis dans Grist. Ouvrir un autre outil pour vérifier qu'il marche toujours.
+Attendre 1 à 2 min, ouvrir l'URL du .html dans le navigateur du téléphone (cache vidé), puis dans Grist. Ouvrir un autre outil pour vérifier qu'il marche toujours.
 
 ## En cas de blocage
 
-# « Vos modifications locales seraient écrasées » : valider d'abord sur Vue (git add -A, commit, push).
-
-# « ne correspond à aucun fichier connu » : on n'est pas à la racine (cd ci-dessus), ou chemin faux.
-
-# Pager qui reste affiché (un « : » en bas) : appuyer sur q.
+- « Vos modifications locales seraient écrasées » : valider d'abord sur Vue (git add -A, commit, push).
+- « ne correspond à aucun fichier connu » : on n'est pas à la racine (cd ci-dessus), ou chemin faux.
+- Pager qui reste affiché (un « : » en bas) : appuyer sur q.

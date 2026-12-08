@@ -40,7 +40,9 @@
   align-items: center;
   justify-content: center;
   border-bottom: 1px solid var(--gris-moyen);
-  height: calc(6mm + 1px);   /* hauteur fixe : 6 mm + la bordure, identique dans toutes les colonnes */
+  height: calc(
+    6mm + 1px
+  ); /* hauteur fixe : 6 mm + la bordure, identique dans toutes les colonnes */
   overflow: hidden;
 }
 .tableau__sachet:last-child {
@@ -90,23 +92,63 @@
   text-align: left;
 }
 /* ----- Largeurs des colonnes ----- */
-.col-type { width: 6.52%; }
-.col-nom { width: 10.85%; }
-.col-ep { width: 2.17%; }
-.col-nb { width: 2.17%; }
-.col-orig { width: 4.35%; }
-.col-sac { width: 2.17%; }
-.col-millesime { width: 4.35%; }
-.col-sais { width: 2.17%; }
-.col-qte { width: 4.35%; }
-.col-germ { width: 4.35%; }
-.col-nb-gr { width: 4.35%; }
-.col-nb-go { width: 4.35%; }
-.col-annee-s { width: 4.35%; }
-.col-date-s { width: 8.7%; }
-.col-germe { width: 4.35%; }
-.col-oups { width: 4.35%; }
-.col-plante { width: 4.35%; }
-.col-date-p { width: 8.7%; }
-.col-ou { width: 8.7%; }
-.col-donne { width: 4.35%; }
+.col-type {
+  width: 6.52%;
+}
+.col-nom {
+  width: 10.85%;
+}
+.col-ep {
+  width: 2.17%;
+}
+.col-nb {
+  width: 2.17%;
+}
+.col-orig {
+  width: 4.35%;
+}
+.col-sac {
+  width: 2.17%;
+}
+.col-millesime {
+  width: 4.35%;
+}
+.col-sais {
+  width: 2.17%;
+}
+.col-qte {
+  width: 4.35%;
+}
+.col-germ {
+  width: 4.35%;
+}
+.col-nb-gr {
+  width: 4.35%;
+}
+.col-nb-go {
+  width: 4.35%;
+}
+.col-annee-s {
+  width: 4.35%;
+}
+.col-date-s {
+  width: 8.7%;
+}
+.col-germe {
+  width: 4.35%;
+}
+.col-oups {
+  width: 4.35%;
+}
+.col-plante {
+  width: 4.35%;
+}
+.col-date-p {
+  width: 8.7%;
+}
+.col-ou {
+  width: 8.7%;
+}
+.col-donne {
+  width: 4.35%;
+}

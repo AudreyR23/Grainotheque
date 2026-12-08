@@ -8,8 +8,8 @@
   width: 297mm;
   margin: 0 auto;
   padding: 15mm 10mm 10mm 10mm; /* cahier et numéros ; les étiquettes le remplacent par 10mm dans leur CSS */
-  background: white;
-  border: 0.5px solid #ddd;
+  background: var(--blanc);
+  border: 0.5px solid var(--gris-clair);
   font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
   font-size: 9px;
   color: var(--noir);

@@ -21,9 +21,9 @@
   --noir-clair: #333;
   --gris-clair: #e0e0e0;
   --gris: #aaa;
-  --gris-fonce: #555;
-  --gris-moyen: #777;
   --gris-bordure: #999;
+  --gris-moyen: #777;
+  --gris-fonce: #555;
 
   /* catégorie « plante-mère » */
   --plantemere-clair: #f5fcd2;
@@ -62,13 +62,6 @@ body {
   color: var(--label);
   background: var(--arriere-plan);
 }
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
-}
 h1 {
   font-size: 1.2rem;
   margin: 0;
@@ -94,12 +87,17 @@ p {
   gap: 12px;
 }
 /* ===== Bandeau du haut, collé à l'écran ===== */
+/* Écart avec le contenu : padding du bas (12 px, comme entre les blocs), pas de marge */
 .entete {
+  display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   position: sticky;
   top: 0;
   z-index: 20;
-  padding: 6px 0;
+  padding: 6px 0 12px;
   background: var(--arriere-plan);
 }
 /* Filtres dans l'en-tête : champ de recherche, puis la ligne de filtres dessous */
@@ -175,8 +173,14 @@ p {
   background: var(--arriere-plan);
   color: var(--label);
 }
-.champ:focus {
-  outline: 1px solid var(--orange-fonce);
+/* Élément actif : orange (ce que tu es en train de faire).
+   Champ : dès qu'on le touche. Bouton, pastille, case : au clavier seulement (touche Tab). */
+.champ:focus,
+.btn:focus-visible,
+.pastille:focus-visible,
+.case__saisie:focus-visible {
+  outline: 2px solid var(--orange-fonce);
+  outline-offset: 1px;
 }
 .champ--flexible {
   flex: 1;
@@ -227,7 +231,7 @@ p {
   border-color: var(--orange-fonce);
 }
 .case__saisie:disabled {
-  opacity: 0.4;
+  opacity: 0.6;
   cursor: default;
 }
 
@@ -397,7 +401,7 @@ p {
 }
 
 .carte__type {
-  margin-left: 4px;
+  padding-left: 4px; /* écart avec le nom, sur la même ligne de texte */
   font-size: 0.85rem;
   color: var(--gris-fonce);
 }
@@ -493,10 +497,6 @@ p {
 .btn:disabled {
   opacity: 0.6;
   cursor: default;
-}
-.btn:focus-visible {
-  outline: 2px solid var(--sousabri-moyen);
-  outline-offset: 2px;
 }
 .btn--grand {
   width: 100%;

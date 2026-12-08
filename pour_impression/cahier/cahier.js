@@ -137,9 +137,9 @@ function trierSachets(sachets) {
 }
 
 /* =============================================
-   CONSTRUCTION DE LA MAP DES GRAINES
+   REGROUPEMENT DES SACHETS PAR VARIÉTÉ
    ============================================= */
-function buildGrainesMap(lignes) {
+function grouperParVariete(lignes) {
   // Regroupe les sachets par variété (clé = id de la ligne Varietes)
   const map = new Map();
 
@@ -198,7 +198,7 @@ function buildGrainesMap(lignes) {
    ============================================= */
 function recalculerPages() {
   const graines = [
-    ...buildGrainesMap([...recordsParId.millesimes.values()]).values(),
+    ...grouperParVariete([...recordsParId.millesimes.values()]).values(),
   ];
   for (const g of graines) trierSachets(g.sachets);
   // Tri par type, puis nom, puis variété

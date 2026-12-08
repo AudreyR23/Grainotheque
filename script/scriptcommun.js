@@ -18,34 +18,45 @@ function tableEnLignes(tableau) {
 function listeChoix(valeur) {
   // ChoiceList Grist : ['L', 'a', 'b'] (fetchTable) ou ['a', 'b'] (onRecords) → ['a', 'b']
   if (!Array.isArray(valeur)) return [];
-  return valeur[0] === 'L' ? valeur.slice(1) : valeur;
+  return valeur[0] === "L" ? valeur.slice(1) : valeur;
 }
 
 function normaliser(texte) {
   // minuscules, sans accents, « œ » → « oe » et « æ » → « ae », espaces simplifiés
-  return String(texte || '')
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  return String(texte || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/œ/g, 'oe').replace(/æ/g, 'ae')
-    .replace(/\s+/g, ' ').trim();
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function dateAffichee(secondes) {
-  if (typeof secondes !== 'number') return '?';
-  return new Date(secondes * 1000).toLocaleDateString('fr-FR', { timeZone: 'UTC' });
+  if (typeof secondes !== "number") return "?";
+  return new Date(secondes * 1000).toLocaleDateString("fr-FR", {
+    timeZone: "UTC",
+  });
 }
 
 function dateDuJour() {
-// 'AAAA-MM-JJ' (format d'un champ <input type="date">)
-const d = new Date();
-const p = n => String(n).padStart(2, '0');
-return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  // 'AAAA-MM-JJ' (format d'un champ <input type="date">)
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+function anneeRecolteParDefaut() {
+  // Janvier et février : fin de la saison précédente ; ensuite l'année en cours (Étiquettes, Achat-repro)
+  const d = new Date();
+  return d.getMonth() <= 1 ? d.getFullYear() - 1 : d.getFullYear();
 }
 
 function dateEnSecondes(iso) {
-// 'AAAA-MM-JJ' → secondes depuis 1970, à minuit UTC (format Grist pour une colonne Date)
-const [a, m, j] = iso.split('-').map(Number);
-return Date.UTC(a, m - 1, j) / 1000;
+  // 'AAAA-MM-JJ' → secondes depuis 1970, à minuit UTC (format Grist pour une colonne Date)
+  const [a, m, j] = iso.split("-").map(Number);
+  return Date.UTC(a, m - 1, j) / 1000;
 }
 
 function libelle(v) {
@@ -53,53 +64,64 @@ function libelle(v) {
 }
 
 function lieuxFiltres(lieux, choisis, saisie) {
-// Lieux pas encore choisis dont le nom contient la saisie (saisie vide = tous)
-const s = normaliser(saisie);
-return lieux.filter(l => !choisis.includes(l) && (!s || normaliser(l).includes(s)));
+  // Lieux pas encore choisis dont le nom contient la saisie (saisie vide = tous)
+  const s = normaliser(saisie);
+  return lieux.filter(
+    (l) => !choisis.includes(l) && (!s || normaliser(l).includes(s)),
+  );
 }
 
 function correspondRecherche(texte, saisie) {
-// texte et saisie sont déjà normalisés (voir normaliser) ; chaque mot de la saisie doit se trouver dans le texte
-if (!saisie) return true;
-return saisie.split(' ').every(mot => texte.includes(mot));
+  // texte et saisie sont déjà normalisés (voir normaliser) ; chaque mot de la saisie doit se trouver dans le texte
+  if (!saisie) return true;
+  return saisie.split(" ").every((mot) => texte.includes(mot));
 }
 
 function choixColonne(tabTables, tabColonnes, tableId, colId) {
-  // Choix d'une colonne Choice / ChoiceList, lus dans les métadonnées Grist. Renvoie null s'il n'y en a pas.
+  // Choix d'une colonne Choice / ChoiceList, lus dans les métadonnées Grist, sans les choix vides.
+  // Renvoie null s'il n'y en a pas.
   const col = colonneGrist(tabTables, tabColonnes, tableId, colId);
   if (!col || !col.widgetOptions) return null;
   try {
     const options = JSON.parse(col.widgetOptions);
-    return Array.isArray(options.choices) && options.choices.length ? options.choices : null;
-  } catch (e) { return null; }
+    const choix = Array.isArray(options.choices)
+      ? options.choices.filter((c) => String(c).trim() !== "")
+      : [];
+    return choix.length ? choix : null;
+  } catch (e) {
+    return null;
+  }
 }
 
 async function lireChoixColonnes(tableId, colIds) {
-// Choix de plusieurs colonnes Choice / ChoiceList : { colId: [choix] ou null }.
-// Seule fonction du commun qui appelle grist : le plugin doit être chargé avant l'appel.
-const [tabTables, tabColonnes] = await Promise.all([
-grist.docApi.fetchTable('_grist_Tables'),
-grist.docApi.fetchTable('_grist_Tables_column')
+  // Choix de plusieurs colonnes Choice / ChoiceList : { colId: [choix] ou null }.
+  // Seule fonction du commun qui appelle grist : le plugin doit être chargé avant l'appel.
+  const [tabTables, tabColonnes] = await Promise.all([
+    grist.docApi.fetchTable("_grist_Tables"),
+    grist.docApi.fetchTable("_grist_Tables_column"),
   ]);
-const resultat = {};
-for (const c of colIds) resultat[c] = choixColonne(tabTables, tabColonnes, tableId, c);
-return resultat;
+  const resultat = {};
+  for (const c of colIds)
+    resultat[c] = choixColonne(tabTables, tabColonnes, tableId, c);
+  return resultat;
 }
 
 function creerMessageTemporaire(definir, duree = 4000) {
-// Renvoie une fonction (texte) qui affiche le texte via definir(texte), puis l'efface après duree ms
-let minuterie = null;
-return texte => {
-clearTimeout(minuterie);
+  // Renvoie une fonction (texte) qui affiche le texte via definir(texte), puis l'efface après duree ms
+  let minuterie = null;
+  return (texte) => {
+    clearTimeout(minuterie);
 
-definir(texte);
-if (texte) minuterie = setTimeout(() => definir(''), duree);
+    definir(texte);
+    if (texte) minuterie = setTimeout(() => definir(""), duree);
   };
 }
 
-function enListeChoix(valeurs) { return ['L', ...valeurs]; }
+function enListeChoix(valeurs) {
+  return ["L", ...valeurs];
+}
 
-function pluriel(n, singulier, formePluriel = singulier + 's') {
+function pluriel(n, singulier, formePluriel = singulier + "s") {
   // 0 et 1 → singulier ; 2 et plus → pluriel
   return n >= 2 ? formePluriel : singulier;
 }
@@ -114,12 +136,26 @@ function entierOuNull(valeur) {
   return /^\d+$/.test(t) ? parseInt(t, 10) : null;
 }
 
+// ===== Saisons d'un millésime (Millesimes.Nb_saisons_manuel : 'or.', puis 1 à NB_SAISONS_MAX) =====
+const NB_SAISONS_MAX = 20; // garder aligné avec les choix de la colonne dans Grist
+
+function saisonsBornees(n) {
+  // Nombre de saisons ramené entre 1 et NB_SAISONS_MAX, en texte (valeur de Nb_saisons_manuel)
+  return String(Math.min(Math.max(n, 1), NB_SAISONS_MAX));
+}
+
+function saisonsSuivantes(saisons) {
+  // Millésime issu d'un semis : saisons du millésime semé + 1 ('or.' ou vide comptent 0)
+  const n = parseInt(saisons);
+  return saisonsBornees(isNaN(n) ? 1 : n + 1);
+}
+
 // ===== Aperçu à l'écran : feuilles réduites à la largeur du widget =====
 function facteurZoom(largeur) {
   // Réduction d'une feuille A4 paysage pour qu'elle tienne dans une zone de « largeur » pixels.
   // Jamais agrandie au-delà de la taille réelle ; arrondi vers le bas pour éviter une barre de défilement d'un pixel.
-  const largeurFeuille = 297 * 96 / 25.4;   // 297 mm en pixels d'écran (≈ 1123)
-  return Math.min(1, Math.floor(largeur / largeurFeuille * 1000) / 1000);
+  const largeurFeuille = (297 * 96) / 25.4; // 297 mm en pixels d'écran (≈ 1123)
+  return Math.min(1, Math.floor((largeur / largeurFeuille) * 1000) / 1000);
 }
 // Colonnes de la liste absentes des lignes reçues (aucune ligne : rien à vérifier)
 function colonnesAbsentes(colonnes, liste) {
@@ -128,45 +164,116 @@ function colonnesAbsentes(colonnes, liste) {
   //   - ou la première ligne reçue (lignes[0]) ; aucune ligne → undefined → rien à vérifier
   // liste : noms des colonnes nécessaires. Renvoie ceux qui manquent.
   if (!colonnes) return [];
-  return liste.filter(c => !(c in colonnes));
+  return liste.filter((c) => !(c in colonnes));
 }
 
 // Mois de l'année. court : affichage ; long : dans une phrase ; initiale : colonnes étroites du cahier ;
 // valeurs : ce qu'on peut trouver dans Grist (la première est celle des listes de choix).
 const LISTE_MOIS = [
-  { num: 1,  court: 'Jan',  long: 'janvier',   initiale: 'J',  valeurs: ['Jan', 'Janvier'] },
-  { num: 2,  court: 'Fév',  long: 'février',   initiale: 'F',  valeurs: ['Fév', 'Février'] },
-  { num: 3,  court: 'Mar',  long: 'mars',      initiale: 'M',  valeurs: ['Mar', 'Mars'] },
-  { num: 4,  court: 'Avr',  long: 'avril',     initiale: 'A',  valeurs: ['Avr', 'Avril'] },
-  { num: 5,  court: 'Mai',  long: 'mai',       initiale: 'Ma', valeurs: ['Mai'] },
-  { num: 6,  court: 'Juin', long: 'juin',      initiale: 'Ju', valeurs: ['Jui', 'Juin'] },
-  { num: 7,  court: 'Juil', long: 'juillet',   initiale: 'Jl', valeurs: ['Juil', 'Juillet'] },
-  { num: 8,  court: 'Août', long: 'août',      initiale: 'Ao', valeurs: ['Aou', 'Août'] },
-  { num: 9,  court: 'Sep',  long: 'septembre', initiale: 'S',  valeurs: ['Sep', 'Septembre'] },
-  { num: 10, court: 'Oct',  long: 'octobre',   initiale: 'O',  valeurs: ['Oct', 'Octobre'] },
-  { num: 11, court: 'Nov',  long: 'novembre',  initiale: 'N',  valeurs: ['Nov', 'Novembre'] },
-  { num: 12, court: 'Déc',  long: 'décembre',  initiale: 'D',  valeurs: ['Déc', 'Décembre'] }
+  {
+    num: 1,
+    court: "Jan",
+    long: "janvier",
+    initiale: "J",
+    valeurs: ["Jan", "Janvier"],
+  },
+  {
+    num: 2,
+    court: "Fév",
+    long: "février",
+    initiale: "F",
+    valeurs: ["Fév", "Février"],
+  },
+  {
+    num: 3,
+    court: "Mar",
+    long: "mars",
+    initiale: "M",
+    valeurs: ["Mar", "Mars"],
+  },
+  {
+    num: 4,
+    court: "Avr",
+    long: "avril",
+    initiale: "A",
+    valeurs: ["Avr", "Avril"],
+  },
+  { num: 5, court: "Mai", long: "mai", initiale: "Ma", valeurs: ["Mai"] },
+  {
+    num: 6,
+    court: "Juin",
+    long: "juin",
+    initiale: "Ju",
+    valeurs: ["Jui", "Juin"],
+  },
+  {
+    num: 7,
+    court: "Juil",
+    long: "juillet",
+    initiale: "Jl",
+    valeurs: ["Juil", "Juillet"],
+  },
+  {
+    num: 8,
+    court: "Août",
+    long: "août",
+    initiale: "Ao",
+    valeurs: ["Aou", "Août"],
+  },
+  {
+    num: 9,
+    court: "Sep",
+    long: "septembre",
+    initiale: "S",
+    valeurs: ["Sep", "Septembre"],
+  },
+  {
+    num: 10,
+    court: "Oct",
+    long: "octobre",
+    initiale: "O",
+    valeurs: ["Oct", "Octobre"],
+  },
+  {
+    num: 11,
+    court: "Nov",
+    long: "novembre",
+    initiale: "N",
+    valeurs: ["Nov", "Novembre"],
+  },
+  {
+    num: 12,
+    court: "Déc",
+    long: "décembre",
+    initiale: "D",
+    valeurs: ["Déc", "Décembre"],
+  },
 ];
 
 function numeroMois(valeur) {
   // 'Mar' ou 'Mars' → 3 ; valeur inconnue → null
-  const m = LISTE_MOIS.find(m => m.valeurs.includes(valeur));
+  const m = LISTE_MOIS.find((m) => m.valeurs.includes(valeur));
   return m ? m.num : null;
 }
 
 function anneeDepuisDate(valeur) {
   // Année d'une date Grist : secondes (fetchTable) ou objet Date (onRecords) ; autre chose → null
   if (valeur instanceof Date) return valeur.getUTCFullYear();
-  return typeof valeur === 'number' ? new Date(valeur * 1000).getUTCFullYear() : null;
+  return typeof valeur === "number"
+    ? new Date(valeur * 1000).getUTCFullYear()
+    : null;
 }
 
 function aller(id) {
   // Fait défiler jusqu'à l'élément, juste sous l'en-tête collé (.entete), quelle que soit sa hauteur du moment
   const el = document.getElementById(id);
   if (!el) return;
-  const entete = document.querySelector('.entete');
+  const entete = document.querySelector(".entete");
   const marge = (entete ? entete.offsetHeight : 0) + 8;
-  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - marge, behavior: 'smooth' });
+  window.scrollTo({
+    top: el.getBoundingClientRect().top + window.scrollY - marge,
+    behavior: "smooth",
+  });
 }
 
 function estLigneMere(s) {
@@ -177,13 +284,18 @@ function estLigneMere(s) {
 function effacerAuClic(effacer) {
   // Une erreur reste affichée jusqu'au prochain clic. Phase de capture : l'ancienne erreur est effacée
   // AVANT que le bouton cliqué agisse ; s'il reste un problème, il la réaffiche.
-  document.addEventListener('click', effacer, true);
+  document.addEventListener("click", effacer, true);
 }
 function colonneGrist(tabTables, tabColonnes, tableId, colId) {
   // Ligne de _grist_Tables_column pour tableId.colId, ou null si la colonne n'existe pas
-  const table = tableEnLignes(tabTables).find(t => t.tableId === tableId);
-  if (!table) throw new Error(`table ${tableId} introuvable dans les métadonnées`);
-  return tableEnLignes(tabColonnes).find(c => c.parentId === table.id && c.colId === colId) || null;
+  const table = tableEnLignes(tabTables).find((t) => t.tableId === tableId);
+  if (!table)
+    throw new Error(`table ${tableId} introuvable dans les métadonnées`);
+  return (
+    tableEnLignes(tabColonnes).find(
+      (c) => c.parentId === table.id && c.colId === colId,
+    ) || null
+  );
 }
 function indexerVarietes(varietes) {
   // Lignes de Varietes (après tableEnLignes) → { parId, parNom, doublons }
@@ -203,7 +315,9 @@ function indexerVarietes(varietes) {
 function varieteReferencee(index, reference) {
   // Variété pointée par une colonne Référence vers Varietes : un id (nombre) ou le texte « Nom↵Variété » (onRecords)
   // index : résultat de indexerVarietes ; renvoie undefined si rien ne correspond
-  return typeof reference === 'number' ? index.parId.get(reference) : index.parNom.get(reference);
+  return typeof reference === "number"
+    ? index.parId.get(reference)
+    : index.parNom.get(reference);
 }
 
 function donnerLeFocus(id) {
@@ -213,22 +327,28 @@ function donnerLeFocus(id) {
   });
 }
 
-// Pour outils d'impression//
+// ===== Impression ===== //
 function imprimer() {
   window.print();
 }
 
 function suivreZoom(idZone, definir) {
   // Aperçu à l'écran : à chaque changement de largeur de la zone, calcule le zoom et le donne à definir
-  new ResizeObserver(entrees => definir(facteurZoom(entrees[0].contentRect.width)))
-    .observe(document.getElementById(idZone));
+  new ResizeObserver((entrees) =>
+    definir(facteurZoom(entrees[0].contentRect.width)),
+  ).observe(document.getElementById(idZone));
 }
 
 function chercher(liste, saisie, texteDe, limite = 40) {
   // Éléments de la liste dont le texte contient chaque mot tapé : les 40 premiers, et le nombre des autres
   const s = normaliser(saisie);
-  const trouves = liste.filter(x => correspondRecherche(normaliser(texteDe(x)), s));
-  return { affiches: trouves.slice(0, limite), autres: Math.max(0, trouves.length - limite) };
+  const trouves = liste.filter((x) =>
+    correspondRecherche(normaliser(texteDe(x)), s),
+  );
+  return {
+    affiches: trouves.slice(0, limite),
+    autres: Math.max(0, trouves.length - limite),
+  };
 }
 
 function basculerDans(liste, valeur) {

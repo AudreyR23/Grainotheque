@@ -51,7 +51,7 @@
       </button>
     </nav>
     <p v-if="etat.colonnesManquantes.length"
-       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Rien n'est affiché ni enregistré.</p>    
+       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Rien n'est affiché ni enregistré.</p>
     <p v-if="etat.message"
        class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
     <p v-if="etat.erreurs.general"
@@ -105,10 +105,12 @@
 
   <main class="page">
     <div id="appEnCours">
-      <section v-if="recapGermes().length || recapPlantation().length || recapMeres().length || nombreClotures() || nombreDevenirMere()" class="pile" >
+      <section v-if="recapGermes().length || recapPlantation().length || recapMeres().length || nombreClotures() || nombreDevenirMere()"
+               class="pile">
         <h2>À enregistrer ({{ nombreSaisies() }})</h2>
 
-        <div v-if="recapGermes().length" class="pile">
+        <div v-if="recapGermes().length"
+             class="pile">
           <h3>🔍 Germination ({{ recapGermes().length }})</h3>
           <ul class="liste-carte grille">
             <li v-for="r in recapGermes()"
@@ -144,7 +146,8 @@
           </ul>
         </div>
 
-        <div v-if="recapPlantation().length" class="pile">
+        <div v-if="recapPlantation().length"
+             class="pile">
           <h3>🪏 Plantation ({{ recapPlantation().length }})</h3>
           <ul class="liste-carte grille">
             <li v-for="r in recapPlantation()"
@@ -187,7 +190,8 @@
           </ul>
         </div>
 
-        <div v-if="recapMeres().length" class="pile">
+        <div v-if="recapMeres().length"
+             class="pile">
           <h3>🪴 Plantes mères ({{ recapMeres().length }})</h3>
           <ul class="liste-carte grille">
             <li v-for="r in recapMeres()"
@@ -237,7 +241,8 @@
             </li>
           </ul>
         </div>
-        <div v-if="nombreClotures() || nombreDevenirMere()" class="pile">
+        <div v-if="nombreClotures() || nombreDevenirMere()"
+             class="pile">
           <h3>🧹 Fin de saison</h3>
           <ul class="liste-carte grille">
             <li class="carte carte--etape carte--cliquable"
@@ -268,7 +273,8 @@
       </section>
     </div>
 
-    <div id="appVerifier" class="pile">
+    <div id="appVerifier"
+         class="pile">
       <h2>
         🔍 À vérifier (<template v-if="etat.recherche.trim()">{{ etat.listeVerifier.length }} sur </template>{{ etat.totalVerifier }})
       </h2>
@@ -351,7 +357,8 @@
       </ul>
     </div>
 
-    <div id="appPlanter" class="pile">
+    <div id="appPlanter"
+         class="pile">
       <h2>
         🪏 À planter (<template v-if="etat.recherche.trim()">{{ etat.listePlanter.length }} sur </template>{{ etat.totalPlanter }})
       </h2>
@@ -427,6 +434,12 @@
                     class="pastille pastille--choix pastille--lieu"
                     @click="retirerLieu('semis', s.id, lieu)">{{ lieu }} ✕</span>
             </div>
+            <template v-for="lieu in lieuxChoisis('semis', s.id)"
+                      :key="'historique-' + lieu">
+              <div v-if="historiqueDuLieu(lieu).length"
+                   class="texte texte--info">ℹ {{ lieu }} : <template v-for="(h, i) in historiqueDuLieu(lieu)"
+                          :key="h.annee"><template v-if="i > 0"> · </template>{{ h.annee }} {{ h.familles || 'familles non renseignées' }}</template></div>
+            </template>
             <div class="menu">
               <input type="search"
                      class="champ"
@@ -469,7 +482,8 @@
       </ul>
     </div>
 
-    <div id="appMeres" class="pile">
+    <div id="appMeres"
+         class="pile">
       <div class="ligne ligne--entre">
         <h2>
           🪴 À contrôler (<template v-if="etat.recherche.trim()">{{ etat.listeMeres.length }} sur </template>{{ etat.totalMeres }})
@@ -484,7 +498,8 @@
          class="texte texte--erreur texte--gras">
         {{ etat.erreurs.meres }}
       </p>
-      <section v-if="etat.controleMeres" class="pile">
+      <section v-if="etat.controleMeres"
+               class="pile">
         <div class="ligne">
           <label class="case">
             <input type="checkbox"
@@ -559,7 +574,8 @@
               <span v-if="plantsMereInvalide(m.id)"
                     class="texte texte--erreur texte--gras">⚠ Nombre entier, 1 au minimum.</span>
             </div>
-            <div v-if="besoinLieuMere(m)" class="groupe">
+            <div v-if="besoinLieuMere(m)"
+                 class="groupe">
               <div v-if="lieuxChoisis('mere', m.id).length"
                    class="ligne">
                 <span v-for="lieu in lieuxChoisis('mere', m.id)"
@@ -605,7 +621,8 @@
         Aucune plante mère à contrôler cette année.
       </p>
     </div>
-    <div id="appFinSaison" class="pile">
+    <div id="appFinSaison"
+         class="pile">
       <div class="ligne ligne--entre">
         <h2>🧹 Fin de saison</h2>
         <button type="button"
@@ -618,7 +635,8 @@
          class="texte texte--erreur texte--gras">
         {{ etat.erreurs.saison }}
       </p>
-      <section v-if="etat.finSaison" class="pile">
+      <section v-if="etat.finSaison"
+               class="pile">
         <div class="ligne">
 
           <p v-if="etat.totalClotures"

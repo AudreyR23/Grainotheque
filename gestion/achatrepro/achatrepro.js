@@ -12,7 +12,6 @@ const TABLE_VARIETES = "Varietes";
 const TABLE_MILLESIMES = "Millesimes";
 const TABLE_SEMIS = "Semis";
 const NB_FAVORIS = 6; // les 6 premiers choix de Origine sont des pastilles, les autres un menu
-const NB_SAISONS_MAX = 20; // nombre de saisons maximum proposé (menu et préremplissage)
 const NB_SAISONS = [
   "or.",
   ...Array.from({ length: NB_SAISONS_MAX }, (_, i) => String(i + 1)),
@@ -88,14 +87,14 @@ const etat = Vue.reactive({
   // Variétés
   choixVariete: Object.fromEntries(COLONNES_CHOIX.map((c) => [c, []])),
   varietes: [], // variétés existantes
-  varieteBase: "", // id de l'espèce choisie comme modèle de base (panneau Variété)
+  varieteBase: "", // id de la variété choisie comme modèle de base (section Variété)
   variete: { nom: "", variete: "", description: "", ...champsVides() },
 
   // Millésimes
   choixOrigine: [], // choix de la colonne Origine
   choixTypePlant: [], // choix de la colonne Type_plant (plante mère)
   millesime: millesimeVide(),
-  millesimesExistants: [], // millésimes déjà dans Grist : sert à l'alerte « existe déjà »
+  millesimesExistants: [], // millésimes déjà dans Grist : alertes « existe déjà » (même année) et « plante mère déjà là »
   aEnregistrer: [], // millésimes ajoutés à la liste, pas encore écrits dans Grist (perdus au rechargement : voulu)
   autresOrigines: false, // panneau « Autre origine » ouvert
   menuOuvert: "", // nom du menu déroulant ouvert ('' si aucun)
@@ -104,8 +103,6 @@ const etat = Vue.reactive({
 
   // Étiquettes en attente (Semis.Etiq_en_attente)
   issuEtiquettes: false, // case « Issu de mes étiquettes »
-  etiquettesChargees: false, // la liste a été lue (pour afficher « aucune étiquette »)
-  erreurEtiquettes: "", // erreur de lecture de la liste
   semisEnAttente: [], // lignes Semis avec Etiq_en_attente > 0
   ligneAttenteId: "", // ligne choisie dans la liste
   parcoursLigne: false, // true pendant le trajet ligne sans variété → variété → millésime
@@ -217,7 +214,7 @@ function nettoyerProfondeur(valeur) {
 }
 
 function erreurChampsCommuns(f) {
-  // Message d'erreur pour les champs numériques d'une espèce ou d'une variété ('' si tout va bien)
+  // Message d'erreur pour les champs numériques d'une variété ('' si tout va bien)
   if (String(f.conservation).trim() && entierOuNull(f.conservation) === null)
     return TEXTES.conservationEntier;
   if (String(f.dureeGerm).trim() && entierOuNull(f.dureeGerm) === null)
@@ -229,7 +226,7 @@ function erreurChampsCommuns(f) {
 }
 
 function colonnesCommunes(f) {
-  // Colonnes identiques pour une espèce et une variété, au format attendu par Grist
+  // Champs de culture d'une variété, au format attendu par Grist
   return {
     Type: f.type || null,
     Conservation: entierOuNull(f.conservation),
@@ -251,7 +248,7 @@ function colonnesCommunes(f) {
 }
 
 function appliquerVariete(m, formulaire) {
-  // Copie les champs communs d'une espèce dans un formulaire (le nom n'est pas copié)
+  // Copie les champs de culture d'une variété dans un formulaire (ni le nom, ni la variété, ni la description)
   for (const cle of Object.keys(champsVides())) {
     const v = m[cle];
     formulaire[cle] = Array.isArray(v) ? [...v] : v;
@@ -308,10 +305,6 @@ document.addEventListener("click", (e) => {
   if (!e.target.closest(".menu")) etat.menuOuvert = "";
 });
 
-function sansVides(liste) {
-  return (liste || []).filter((c) => String(c).trim() !== ""); // choix vides de Grist ignorés
-}
-
 function ajouterDans(nom, liste, valeur) {
   liste.push(valeur);
   etat.recherches[nom] = "";
@@ -358,6 +351,15 @@ const millesimesMemeAnnee = Vue.computed(() => {
       x.varieteId === varId &&
       x.annee === annee &&
       x.planteMere === m.planteMere,
+  );
+});
+// Plantes mères déjà enregistrées pour la variété choisie, quelle que soit l'année (information, pas un blocage)
+const plantesMereExistantes = Vue.computed(() => {
+  const m = etat.millesime;
+  const varId = Number(m.varieteId);
+  if (!varId || !m.planteMere) return [];
+  return etat.millesimesExistants.filter(
+    (x) => x.varieteId === varId && x.planteMere,
   );
 });
 // Millésime : étiquettes en attente
@@ -415,7 +417,7 @@ const infosProposees = Vue.computed(() =>
 );
 
 // ===== 6. Observateurs (watch) =====
-// Choisir une espèce comme modèle de base (panneau Variété) :
+// Choisir une variété comme modèle de base (section Variété) :
 // copie ses champs dans le formulaire, le nom n'est pas copié
 Vue.watch(
   () => etat.varieteBase,
@@ -459,8 +461,6 @@ Vue.watch(
 Vue.watch(
   () => etat.issuEtiquettes,
   async (actif) => {
-    etat.erreurEtiquettes = "";
-    etat.etiquettesChargees = false;
     if (!actif) {
       viderSaisieMillesime();
       return;
@@ -468,7 +468,7 @@ Vue.watch(
     try {
       await chargerSemisEnAttente();
     } catch (e) {
-      etat.erreurEtiquettes = e.message; // le texte est dans le HTML
+      dire(TEXTES.erreurChargement(e.message), true);
     }
   },
 );
@@ -536,6 +536,8 @@ async function chargerMillesimes() {
     origine: listeChoix(m.Origine).join(", "),
     qtte: m.Qtte_graines,
     planteMere: !!m.Plante_mere,
+    anneePlantation: m.Annee_plantation || null,
+    nbPlants: m.Nb_plants || null,
   }));
 }
 // Étiquettes en attente (Semis.Etiq_en_attente)
@@ -589,7 +591,6 @@ async function chargerSemisEnAttente() {
     });
   });
   etat.semisEnAttente = liste;
-  etat.etiquettesChargees = true;
 }
 
 async function rafraichirEtiquettes() {
@@ -714,24 +715,19 @@ function libelleAttente(l) {
 
 function saisonsPourLigne(l, anneeRef) {
   // Nb de saisons du nouveau millésime : même règle que l'étiquette.
-  // Pour une plante mère, on compte jusqu'à l'année du millésime saisi (la récolte), pas jusqu'à aujourd'hui.
-  let n;
+  // Plante mère : comptée jusqu'à l'année du millésime saisi (la récolte), pas jusqu'à aujourd'hui.
   if (l.mil && l.mil.planteMere) {
     if (!l.mil.anneePlantation) return "or.";
-    n = anneeRef - l.mil.anneePlantation + 1;
-  } else if (!l.seme) {
-    return "or.";
-  } else {
-    n = parseInt(l.mil ? l.mil.saisons : "");
-    n = isNaN(n) ? 1 : n + 1;
+    return saisonsBornees(anneeRef - l.mil.anneePlantation + 1);
   }
-  return String(Math.min(Math.max(n, 1), NB_SAISONS_MAX));
+  if (!l.seme) return "or.";
+  return saisonsSuivantes(l.mil ? l.mil.saisons : "");
 }
 
 function preremplirLigneSansVariete(l) {
   // Ligne sans variété : l'origine n'est pas devinable, tu la choisis
   const m = etat.millesime;
-  m.annee = new Date().getFullYear();
+  m.annee = anneeRecolteParDefaut(); // même année que l'étiquette imprimée
   m.nbSaisons = "or.";
   m.origine = "";
   m.sachet = true;
@@ -766,7 +762,7 @@ function chargerLigneAttente() {
     return;
   }
   m.varieteId = l.varId;
-  m.annee = new Date().getFullYear();
+  m.annee = anneeRecolteParDefaut(); // même année que l'étiquette imprimée
   m.nbSaisons = saisonsPourLigne(l, parseInt(m.annee));
   const produit = (l.mil && l.mil.planteMere) || l.seme;
   const origine = produit ? ORIGINE_PRODUCTION : l.originesOr[0] || "";
@@ -1070,7 +1066,7 @@ Vue.createApp({
     return { etat, libelle, pluriel, retirerDeLaListe, enregistrerTout };
   },
 }).mount("#appEnCours");
-// Panneau « Nouveau millésime »
+// Section « Nouveau millésime »
 Vue.createApp({
   setup() {
     return {
@@ -1081,6 +1077,7 @@ Vue.createApp({
       origineAutre,
       typeVariete,
       millesimesMemeAnnee,
+      plantesMereExistantes,
       ajouterALaListe,
       reinitialiserMillesime,
       ligneAttente,
@@ -1106,7 +1103,7 @@ Vue.createApp({
   },
 }).mount("#appMillesime");
 
-// Panneau « Nouvelle variété »
+// Section « Nouvelle variété »
 Vue.createApp({
   setup() {
     return {
@@ -1147,9 +1144,9 @@ async function demarrer() {
       chargerMillesimes(),
     ]);
     for (const c of COLONNES_CHOIX)
-      etat.choixVariete[c] = sansVides(choixVariete[c]);
-    etat.choixOrigine = sansVides(choixMillesime.Origine);
-    etat.choixTypePlant = sansVides(choixMillesime.Type_plant);
+      etat.choixVariete[c] = choixVariete[c] || [];
+    etat.choixOrigine = choixMillesime.Origine || [];
+    etat.choixTypePlant = choixMillesime.Type_plant || [];
   } catch (err) {
     console.error(err);
     etat.erreurChargement = TEXTES.erreurChargement(err.message);

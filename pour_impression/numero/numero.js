@@ -42,13 +42,14 @@ suivreZoom("appPages", (zoom) => {
 /* =============================================
    CALCUL DES PAGES
    ============================================= */
-// Épingles à imprimer : numéro > 0, un seul par numéro (la première variété rencontrée), triées par numéro
+// Épingles à imprimer : numéro entier > 0, un seul par numéro (la première variété rencontrée), triées par numéro
 function epinglesTriees(lignes) {
   const vus = new Set();
   const epingles = [];
   for (const v of lignes) {
     const num = v.Num_epingle;
-    if (!num || num <= 0 || vus.has(num)) continue; // doublon ignoré sans message (un autre outil s'en charge)
+    // Texte, décimal, vide ou ≤ 0 : ignoré (Numérotation le signale) ; doublon ignoré aussi
+    if (!Number.isInteger(num) || num <= 0 || vus.has(num)) continue;
     vus.add(num);
     epingles.push({
       id: v.id,

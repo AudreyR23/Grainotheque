@@ -1,6 +1,6 @@
 /* =============================================
    CALENDRIER DES SEMIS : styles propres à l'outil
-   À jour après styles_communs.css et styles_communs_pourimpression.css
+   Chargé après styles_communs.css et styles_communs_pourimpression.css
    (qui fournissent .entete, .btn, .feuille, .zone-feuilles et @media print)
    Feuille A4 paysage : zone utile 277 x 185 mm (padding de .feuille : 15/10/10/10 mm)
    ============================================= */
@@ -13,18 +13,21 @@
   cursor: pointer;
   color: var(--erreur-fonce);
 }
-.a-revoir__ligne {
-  margin: 4px 0 0;
+/* Lignes de l'encart, sous le résumé : colonne espacée de 4 px (pas de flex sur <details>, peu fiable) */
+.a-revoir__lignes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
 }
 /* ----- Haut de feuille : titre et légende ----- */
 .calendrier__haut {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 3mm;
+  padding-bottom: 3mm;
 }
 .calendrier__titre {
-  margin: 0;
   font-size: 16px;
   font-weight: bold;
 }
@@ -36,7 +39,6 @@
 .calendrier__legende {
   display: flex;
   gap: 5mm;
-  margin: 0;
   font-size: 9px;
   color: var(--gris-fonce);
 }
@@ -85,40 +87,40 @@
   border-bottom: 0.5px solid var(--gris-bordure);
   border-left: 0.5px solid var(--gris-clair);
 }
-/* ----- Barres de semis : verte = sous abri, marron = pleine terre ----- */
-.barre {
+/* ----- rectangles de semis : vert = sous abri, marron = pleine terre ----- */
+.rectangle {
   display: block;
   height: 1.8mm;
   margin: 0.3mm 0;
   border-radius: 0.2mm;
 }
-.barre--abri {
+.rectangle--abri {
   background: var(--sousabri-moyen);
 }
-.barre--terre {
+.rectangle--terre {
   background: var(--pleineterre-moyen);
 }
-/* Hachurée : seulement certaines variétés de la plante (après la barre pleine : elle la remplace) */
-.barre--abri-partielle {
+/* Hachuré : seulement certaines variétés de la plante (après la rectangle pleine : elle la remplace) */
+.rectangle--abri-partielle {
   background: repeating-linear-gradient(
     45deg,
     var(--sousabri-moyen) 0 0.5mm,
     var(--sousabri-clair) 0.5mm 1mm
   );
 }
-.barre--terre-partielle {
+.rectangle--terre-partielle {
   background: repeating-linear-gradient(
     45deg,
     var(--pleineterre-moyen) 0 0.5mm,
     var(--pleineterre-clair) 0.5mm 1mm
   );
 }
-/* Pas de semis : la place reste réservée pour que l'autre barre ne bouge pas */
-.barre--vide {
+/* Pas de semis : la place reste réservée pour que l'autre rectangle ne bouge pas */
+.rectangle--vide {
   visibility: hidden;
 }
-/* Petite barre de la légende */
-.barre--legende {
+/* Petit rectangle de la légende */
+.rectangle--legende {
   width: 6mm;
   margin: 0;
 }
