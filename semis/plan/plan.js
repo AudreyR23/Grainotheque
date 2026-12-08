@@ -642,13 +642,13 @@ effacerAuClic(() => {
 let records = [];
 let lignesRecues = []; // dernières lignes reçues de Grist : refiltrées quand la case « clôturées » change
 let recordsParId = new Map(); // id de la ligne Semis → enregistrement
-let nextUid = 1;
+let prochainUid = 1;
 let signaturePositions = "";
 let finGlissement = 0;
 let actionFenetre = null; // ce que fait « Valider » dans la fenêtre (une fonction : Vue n'a pas à la suivre)
 // Zones à dessiner : ZONES_DEF (forme, couleurs) + position du moment. Recalculée seule quand etat.zonePos change.
 const zonesAffichees = Vue.computed(() =>
-  ZONES_DEF.map((z) => ({ ...z, ...getZoneState(z) })),
+  ZONES_DEF.map((z) => ({ ...z, ...positionZone(z) })),
 );
 
 // Noms des zones : au-dessus de la boîte englobante de chaque zone (tournée comprise), jamais hors du plan.
@@ -750,8 +750,8 @@ Vue.createApp({
       transformZone,
       pointsZone,
       cheminDemiCercle,
-      onZoneMouseDown,
-      rotateZone,
+      appuyerZone,
+      pivoterZone,
     };
   },
 }).mount("#appZones");
@@ -897,10 +897,10 @@ function lirePositions(r) {
 
 let planRecords = []; // lignes de la table Plan
 
-// Drag état
+// Glissement en cours
 let drag = null;
 
-// Pan état
+// Déplacement de la vue
 let pan = { active: false, startX: 0, startY: 0, ox: 0, oy: 0, x: 0, y: 0 };
 let scale = 1; // zoom du plan (à ne pas confondre avec etat.tailleEtiquettes)
 
@@ -920,7 +920,7 @@ function lirePlacements() {
   records.forEach((r) => {
     lirePositions(r).forEach((p) => {
       etat.placements.push({
-        uid: nextUid++,
+        uid: prochainUid++,
         pid: r.id,
         x: p.x,
         y: p.y,
@@ -1021,7 +1021,7 @@ function choisirMode(m) {
 /* =============================================
    RENDU ZONES
    ============================================= */
-function getZoneState(z) {
+function positionZone(z) {
   return etat.zonePos[z.id] || { x: z.x, y: z.y, rot: 0, w: z.w, h: z.h };
 }
 
@@ -1042,10 +1042,10 @@ function cheminDemiCercle(z) {
   return `M0,0 A${z.w / 2},${z.h} 0 0,1 ${z.w},0 Z`;
 }
 
-function rotateZone(zid, deg) {
+function pivoterZone(zid, deg) {
   if (etat.mode !== "edit") return;
   const z = ZONES_DEF.find((x) => x.id === zid);
-  const st = getZoneState(z);
+  const st = positionZone(z);
   etat.zonePos[zid] = { ...st, rot: (st.rot + deg) % 360 };
   etat.modifie = true; // Vue redessine la zone et son nom
 }
@@ -1084,7 +1084,7 @@ function appuyerEtiquette(e, uid) {
     return;
   }
   if (etat.mode !== "plant") return;
-  onPlantMouseDown(e, uid);
+  commencerGlissementEtiquette(e, uid);
   if (e.pointerType === "touch") attendreAppuiLong(e, uid);
 }
 
@@ -1115,7 +1115,7 @@ function attendreAppuiLong(e, uid) {
   window.addEventListener("pointerup", annuler);
 }
 
-function removePlacement(uid) {
+function retirerEtiquette(uid) {
   etat.placements = etat.placements.filter((p) => p.uid !== uid);
   etat.modifie = true;
   recalculerPanneau();
@@ -1124,13 +1124,13 @@ function removePlacement(uid) {
 // Croix × : au doigt, on confirme (un appui accidentel est vite arrivé) ; à la souris, l'étiquette part tout de suite
 function supprimerEtiquette(e, uid) {
   if (e.pointerType !== "touch") {
-    removePlacement(uid);
+    retirerEtiquette(uid);
     return;
   }
   const p = etat.placements.find((x) => x.uid === uid);
   const f = p && etat.fiches[p.pid];
   ouvrirFenetre({ type: "suppr", nom: f ? f.titre : "" }, () =>
-    removePlacement(uid),
+    retirerEtiquette(uid),
   );
 }
 
@@ -1248,9 +1248,9 @@ function commencerGlissement(e, p) {
 }
 
 /* =============================================
-   DRAG ZONES (mode edit)
+   DÉPLACER UNE ZONE (mode Éditer)
    ============================================= */
-function onZoneMouseDown(e, z) {
+function appuyerZone(e, z) {
   if (etat.mode === "plant" && etat.etiquetteChoisie) return;
   if (etat.mode === "select") {
     demarrerDeplacementSelection(e, "zone", z.id);
@@ -1265,11 +1265,11 @@ function onZoneMouseDown(e, z) {
   e.stopPropagation();
   // Clic sur poignée rotation ?
   if (e.target.classList.contains("zone__poignee")) {
-    rotateZone(z.id, 15);
+    pivoterZone(z.id, 15);
     return;
   }
-  const st = getZoneState(z);
-  const pt = svgPoint(e, svg);
+  const st = positionZone(z);
+  const pt = pointDuPlan(e, svg);
   drag = {
     type: "zone",
     zid: z.id,
@@ -1280,13 +1280,13 @@ function onZoneMouseDown(e, z) {
   };
 }
 
-function onPlantMouseDown(e, uid) {
+function commencerGlissementEtiquette(e, uid) {
   if (etat.mode !== "plant") return;
   e.preventDefault();
   capturer(e);
   const p = etat.placements.find((x) => x.uid === uid);
   if (!p) return;
-  const pt = svgPoint(e, svg);
+  const pt = pointDuPlan(e, svg);
   drag = {
     type: "plant",
     uid,
@@ -1299,7 +1299,7 @@ function onPlantMouseDown(e, uid) {
 }
 
 /* =============================================
-   PAN + DRAG global
+   DÉPLACER LA VUE ET GLISSER
    ============================================= */
 const svg = document.getElementById("plan");
 const vp = document.getElementById("viewport");
@@ -1315,7 +1315,7 @@ function poserEtiquette(id, pt) {
   if (reste <= 0) return;
 
   const np = {
-    uid: nextUid++,
+    uid: prochainUid++,
     pid: id,
     x: Math.round(pt.x),
     y: Math.round(pt.y),
@@ -1356,12 +1356,12 @@ svg.addEventListener("drop", (e) => {
   e.preventDefault();
   const id = parseInt(e.dataTransfer.getData("plantId"));
   if (!id) return;
-  poserEtiquette(id, svgPoint(e, svg));
+  poserEtiquette(id, pointDuPlan(e, svg));
 });
 svg.addEventListener("click", (e) => {
   if (etat.mode !== "plant" || !etat.etiquetteChoisie || etat.fenetre) return;
   if (e.target.closest(".etiquette")) return; // un clic sur une étiquette ne pose rien
-  poserEtiquette(etat.etiquetteChoisie, svgPoint(e, svg));
+  poserEtiquette(etat.etiquetteChoisie, pointDuPlan(e, svg));
 });
 
 // Pan : bouton du milieu dans tous les modes, n'importe quel bouton en mode Vue
@@ -1379,7 +1379,7 @@ window.addEventListener("pointermove", (e) => {
   if (!pan.active || pincement) return;
   pan.x = pan.ox + e.clientX - pan.startX;
   pan.y = pan.oy + e.clientY - pan.startY;
-  applyTransform();
+  appliquerZoom();
 });
 window.addEventListener("pointerup", () => {
   pan.active = false;
@@ -1393,7 +1393,7 @@ vp.addEventListener(
     e.preventDefault();
     const delta = e.deltaY > 0 ? 0.9 : 1.1;
     scale = Math.min(3, Math.max(0.2, scale * delta));
-    applyTransform();
+    appliquerZoom();
   },
   { passive: false },
 );
@@ -1440,7 +1440,7 @@ window.addEventListener("pointermove", (e) => {
   pan.x = m.cx - r.left - (pincement.cx - r.left - pincement.px) * k;
   pan.y = m.cy - r.top - (pincement.cy - r.top - pincement.py) * k;
   scale = s;
-  applyTransform();
+  appliquerZoom();
 });
 
 function finDoigt(e) {
@@ -1450,17 +1450,17 @@ function finDoigt(e) {
 window.addEventListener("pointerup", finDoigt);
 window.addEventListener("pointercancel", finDoigt);
 
-function applyTransform() {
+function appliquerZoom() {
   svg.style.transform = `translate(${pan.x}px,${pan.y}px) scale(${scale})`;
 }
 
 function agrandir() {
   scale = Math.min(3, scale * 1.2);
-  applyTransform();
+  appliquerZoom();
 }
 function reduire() {
   scale = Math.max(0.2, scale * 0.8);
-  applyTransform();
+  appliquerZoom();
 }
 
 // Pendant le glissement du curseur : redessine seulement
@@ -1480,7 +1480,7 @@ grist.onOptions(function (options) {
   if (options && options.modeTablette) etat.modeTablette = options.modeTablette;
 });
 
-function svgPoint(e, svgEl) {
+function pointDuPlan(e, svgEl) {
   const rect = svgEl.getBoundingClientRect();
   const vb = svgEl.viewBox.baseVal;
   return {
@@ -1505,7 +1505,7 @@ async function sauvegarder() {
 
     // Positions zones → table Plan
     ZONES_DEF.forEach((z) => {
-      const st = getZoneState(z);
+      const st = positionZone(z);
       const pr = planRecords.find((p) => p.Zone === z.label);
       if (pr) {
         actions.push([
@@ -1603,7 +1603,7 @@ function ajusterZoom() {
   );
   pan.x = 0;
   pan.y = 0;
-  applyTransform();
+  appliquerZoom();
 }
 
 // Lignes de coupe A3 à l'écran (zone #appCoupures)
@@ -1643,7 +1643,7 @@ function limiterAuPlan(p) {
    --------------------------------------------- */
 function boiteZone(zid) {
   const z = ZONES_DEF.find((x) => x.id === zid);
-  const st = getZoneState(z);
+  const st = positionZone(z);
   const cx = st.x + st.w / 2;
   const cy = st.y + st.h / 2;
   const a = ((st.rot || 0) * Math.PI) / 180;
@@ -1694,7 +1694,7 @@ function boiteSelection() {
    --------------------------------------------- */
 function demarrerRectangle(e) {
   e.preventDefault();
-  const pt = svgPoint(e, svg);
+  const pt = pointDuPlan(e, svg);
   etat.rectangle = { x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y };
   drag = { type: "rectangle", startX: pt.x, startY: pt.y };
 }
@@ -1753,7 +1753,7 @@ function demarrerDeplacementSelection(e, type, id) {
 
   e.preventDefault();
   e.stopPropagation();
-  const pt = svgPoint(e, svg);
+  const pt = pointDuPlan(e, svg);
   drag = {
     type: "groupe",
     startX: pt.x,
@@ -1761,7 +1761,7 @@ function demarrerDeplacementSelection(e, type, id) {
     boite: boiteSelection(),
     zones: etat.zonesSelectionnees.map((zid) => ({
       zid,
-      st: { ...getZoneState(ZONES_DEF.find((z) => z.id === zid)) },
+      st: { ...positionZone(ZONES_DEF.find((z) => z.id === zid)) },
     })),
     plants: etat.etiquettesSelectionnees.map((uid) => {
       const p = etat.placements.find((x) => x.uid === uid);
@@ -1812,13 +1812,13 @@ window.addEventListener("pointermove", (e) => {
     return;
   }
 
-  const pt = svgPoint(e, svg);
+  const pt = pointDuPlan(e, svg);
   const dx = pt.x - drag.startX;
   const dy = pt.y - drag.startY;
 
   if (drag.type === "zone") {
     const z = ZONES_DEF.find((x) => x.id === drag.zid);
-    const st = { ...getZoneState(z), x: drag.origX + dx, y: drag.origY + dy };
+    const st = { ...positionZone(z), x: drag.origX + dx, y: drag.origY + dy };
     etat.zonePos[drag.zid] = st;
 
     // Garde la zone (tournée comprise) dans la surface de travail

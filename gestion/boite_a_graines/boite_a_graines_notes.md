@@ -8,7 +8,7 @@ Page publique, ouverte par un lien sans compte Grist, pour voir les graines que 
 
 ## Fichiers et données
 
-- **Page publique** : `boite_a_graines.html`, `boite_a_graines.js`, `boite_a_graines.css` + commun. Hors de Grist : pas de plugin Grist. CSS propre : la barre fixe du bas (`.bas--de--page`) et la place laissée sous la dernière carte (`body { padding-bottom: 80px; }`).
+- **Page publique** : `boite_a_graines.html`, `boite_a_graines.js`, `boite_a_graines.css` + commun. Hors de Grist : pas de plugin Grist. CSS propre : la barre fixe du bas (`.bas-de-page`) et la place laissée sous la dernière carte (`body { padding-bottom: 80px; }`).
 - **`dons.json`** : à côté du HTML, dans `gestion/boite_a_graines/`, remplacé à la main sur `main` à chaque publication. Le dépôt est public, donc ce fichier aussi.
 - **Lien à partager** : `…github.io/grainotheque/graines/`. C'est `graines/index.html`, à la racine du dépôt, qui renvoie vers `gestion/boite_a_graines/boite_a_graines.html` (l'adresse complète marche aussi).
 - **Générateur** : `generateur_dons/generateur_dons.html`, `.js`, `.css` + commun (un `../` de plus). Widget Grist avec accès complet, aucune colonne à associer : il lit les tables par `fetchTable`. Le widget de prod pointe vers `…/gestion/boite_a_graines/generateur_dons/generateur_dons.html`. CSS propre : l'aperçu `#apercu` (haut de 55vh, police à chasse fixe de 12 px).

@@ -87,7 +87,7 @@
   border-bottom: 0.5px solid var(--gris-bordure);
   border-left: 0.5px solid var(--gris-clair);
 }
-/* ----- rectangles de semis : verte = sous abri, marron = pleine terre ----- */
+/* ----- rectangles de semis : vert = sous abri, marron = pleine terre ----- */
 .rectangle {
   display: block;
   height: 1.8mm;
@@ -100,7 +100,7 @@
 .rectangle--terre {
   background: var(--pleineterre-moyen);
 }
-/* Hachurée : seulement certaines variétés de la plante (après la rectangle pleine : elle la remplace) */
+/* Hachuré : seulement certaines variétés de la plante (après la rectangle pleine : elle la remplace) */
 .rectangle--abri-partielle {
   background: repeating-linear-gradient(
     45deg,
@@ -119,7 +119,7 @@
 .rectangle--vide {
   visibility: hidden;
 }
-/* Petite rectangle de la légende */
+/* Petit rectangle de la légende */
 .rectangle--legende {
   width: 6mm;
   margin: 0;

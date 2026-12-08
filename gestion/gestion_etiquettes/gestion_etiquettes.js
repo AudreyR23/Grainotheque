@@ -33,9 +33,21 @@ const TEXTES = {
 
 // Colonnes de Semis lues par l'outil : une colonne renommée dans Grist donnerait des cartes fausses, sans erreur
 const COLONNES_NECESSAIRES = [
-  "Nom", "Variete", "Annee_graine", "Plantes", "Date_p", "Ou",
-  "Nb_etiquettes", "Etiq_en_attente", "Plante_mere", "Annee_plantation_mil",
-  "Type", "Nb_godets", "Nb_graines", "Millesime", "Cloture",
+  "Nom",
+  "Variete",
+  "Annee_graine",
+  "Plantes",
+  "Date_p",
+  "Ou",
+  "Nb_etiquettes",
+  "Etiq_en_attente",
+  "Plante_mere",
+  "Annee_plantation_mil",
+  "Type",
+  "Nb_godets",
+  "Nb_graines",
+  "Millesime",
+  "Cloture",
 ];
 
 // ===== Chargement =====

@@ -198,8 +198,8 @@
                                                    :class="{ 'zone--active': etat.zoneActive === z.label, 'zone--edition': etat.mode === 'edit', 'zone--selection': etat.zonesSelectionnees.includes(z.id) }"
                                                    :style="{ '--fond': z.fill, '--bord': z.stroke }"
                                                    :transform="transformZone(z)"
-                                                   @pointerdown="onZoneMouseDown($event, z)"
-                                                   @contextmenu.prevent="rotateZone(z.id, 15)">
+                                                   @pointerdown="appuyerZone($event, z)"
+                                                   @contextmenu.prevent="pivoterZone(z.id, 15)">
                                                         <ellipse v-if="z.shape === 'ellipse'"
                                                                  class="zone__forme"
                                                                  :cx="z.w / 2"
