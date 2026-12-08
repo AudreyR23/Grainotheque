@@ -24,7 +24,7 @@ const etat = Vue.reactive({
   nbGodets: "",
   nbGraines: "",
   message: "",
-  colonnesManquantes: [], // colonnes de Varietes introuvables (ex. 'A_reproduire')  
+  colonnesManquantes: [], // colonnes de Varietes introuvables (ex. 'A_reproduire')
   charge: false, // devient vrai à la fin du chargement
 
   // Section « À semer » (ancien widget À semer)
@@ -68,7 +68,9 @@ const TEXTES = {
   echecEnregistrement: (detail) =>
     "Échec de l'enregistrement : " + detail + " — tes lignes sont conservées.",
   echecRechargement: (detail) =>
-    "Enregistré, mais le rechargement a échoué : " + detail + " — recharge le widget.",  
+    "Enregistré, mais le rechargement a échoué : " +
+    detail +
+    " — recharge le widget.",
 };
 
 // ===== État global =====
@@ -441,7 +443,12 @@ async function enregistrerTout() {
     // Stock de graines : quantité chargée moins les graines semées (sauf sachet vidé, déjà mis à vide)
     for (const [id, s] of stocksApresSemis(liste)) {
       if (!millesimesVides.includes(id) && s.apres !== s.avant) {
-        actions.push(["UpdateRecord", "Millesimes", id, { Qtte_graines: s.apres }]);
+        actions.push([
+          "UpdateRecord",
+          "Millesimes",
+          id,
+          { Qtte_graines: s.apres },
+        ]);
       }
     }
     // « À reproduire » changé : une écriture par variété (si deux cartes diffèrent, la dernière gagne)
@@ -636,9 +643,16 @@ function comparerSelonTri(a, b) {
   return parNom;
 }
 
+function anneeDuMois(mois) {
+  // Mois choisi dans « À semer » : un mois déjà passé cette année désigne celui de l'année prochaine
+  const aujourdhui = new Date();
+  const annee = aujourdhui.getFullYear();
+  return mois < aujourdhui.getMonth() + 1 ? annee + 1 : annee;
+}
+
 function varietesASemer() {
   const mois = etat.aSemer.mois;
-  const annee = new Date().getFullYear();
+  const annee = anneeDuMois(mois);
 
   // Dates de semis par variété
   const datesParVariete = new Map();
@@ -738,7 +752,8 @@ Vue.createApp({
       dateAffichee,
       dateEnSecondes,
       libelleMillesime,
-      stockDe, evolution
+      stockDe,
+      evolution,
     };
   },
 }).mount("#appEnCours");

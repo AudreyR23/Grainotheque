@@ -115,7 +115,6 @@ Modifier le texte collé efface la lecture : il faut relire. Bouton « Retirer n
   - champs de `dons.json` : écrits par `generer`, lus par `preparerVariete` et le HTML de la page. Changer d'abord le générateur, régénérer, puis la page ;
   - `genere_le` : écrit par `generer`, comparé par `rechargerSiChange`.
 - **Achat-repro** écrit `Millesimes.Don` à la création d'un millésime (« Issu de mes étiquettes » : sachets réels − 1) : ces sachets apparaissent à la génération suivante.
-- **`Varietes.A_donner`** (formule Grist) lit `Don` : elle repasse à faux quand le dernier sachet en don est retiré.
 
 ## Mode d'emploi
 

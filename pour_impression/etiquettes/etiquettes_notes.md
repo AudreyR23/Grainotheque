@@ -54,7 +54,7 @@ Contenu d'une étiquette : nom, variété, « Récolte : 🌱 année », « Orig
 ## Liens avec les autres outils
 
 - **Sélection pour étiquettes** ajoute à `Nb_etiquettes` ; cet outil imprime puis remet `Nb_etiquettes` à 0 et ajoute le nombre à `Etiq_en_attente`. Il ne supprime aucune ligne.
-- **Achat-repro** (« Issu de mes étiquettes ») liste les lignes où `Etiq_en_attente` > 0, vide `Etiq_en_attente` à la création du millésime et supprime les lignes de transit (sans `Date_s` ni quantités) et les lignes sans variété. Le nombre de saisons qu'il prépare suit les mêmes règles (plante mère comptée jusqu'à l'**année du millésime saisi**).
+- **Achat-repro** (« Issu de mes étiquettes ») liste les lignes où `Etiq_en_attente` > 0, vide `Etiq_en_attente` à la création du millésime et supprime les lignes de transit (sans `Date_s` ni quantités). Le nombre de saisons qu'il prépare suit les mêmes règles (plante mère comptée jusqu'à l'**année du millésime saisi**).
 - **À gérer** : une ligne qui a des étiquettes en attente ne se clôture pas (« passe d'abord par Achat-repro »). Les lignes créées à la main pour avoir des étiquettes n'apparaissent que dans **Fin de saison** ; après Achat-repro, elles partent avec « Tout clôturer ». « 🪴 Devenir plante mère » et le contrôle des plantes mères servent aussi aux taches qui se ressèment (voir « Mode d'emploi »).
 - **Grist** : le choix « Ressemis » existe dans `Millesimes.Type_plant` ; À gérer le propose dans les pastilles « Type de plant ».
 
@@ -82,7 +82,7 @@ Le panneau d'aide de l'outil fait foi : **s'il change, le modifier dans `etiquet
 - « Imprimé à » : posé par l'évènement `afterprint` (fermeture de la fenêtre d'impression), remis à zéro après le marquage.
 - Étiquette retournée : son SVG ne dessine que les deux traits horizontaux ; ses côtés en biais sont ceux des voisines. Dernière de sa rangée (`estDerniere`), elle dessine son côté droit.
 - `.feuille { padding: 10mm }` remplace celui du commun impression.
-- Le panneau d'aide est du HTML fixe (`<details>` / `<summary>`), hors des zones Vue, masqué à l'impression par `ecran-seulement`. `#aide { margin-bottom: 12px }` et `.aide__contenu { gap: 10px }` sortent de la règle « aucune marge » et de l'échelle (relevé dans `Memo/reste_a_faire.md`).
+- Le panneau d'aide est du HTML fixe (`<details>` / `<summary>`), hors des zones Vue, masqué à l'impression par `ecran-seulement`. `#aide { margin-bottom: 12px }` et `.aide__contenu { gap: 12px }` sortent de la règle « aucune marge » et de l'échelle (relevé dans `Memo/reste_a_faire.md`).
 
 ## Points de vigilance
 

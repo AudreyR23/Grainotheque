@@ -49,11 +49,6 @@ const etat = Vue.reactive({
 });
 
 // ===== Contenu d'une étiquette =====
-function anneeRecolteParDefaut() {
-  // Janvier et février : étiquettes de la fin de saison précédente ; ensuite l'année en cours
-  const d = new Date();
-  return d.getMonth() <= 1 ? d.getFullYear() - 1 : d.getFullYear();
-}
 
 function lireAnneeRecolte(texte) {
   // Année à 4 chiffres, sinon null

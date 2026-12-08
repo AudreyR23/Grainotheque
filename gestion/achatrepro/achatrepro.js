@@ -727,7 +727,7 @@ function saisonsPourLigne(l, anneeRef) {
 function preremplirLigneSansVariete(l) {
   // Ligne sans variété : l'origine n'est pas devinable, tu la choisis
   const m = etat.millesime;
-  m.annee = new Date().getFullYear();
+  m.annee = anneeRecolteParDefaut(); // même année que l'étiquette imprimée
   m.nbSaisons = "or.";
   m.origine = "";
   m.sachet = true;
@@ -762,7 +762,7 @@ function chargerLigneAttente() {
     return;
   }
   m.varieteId = l.varId;
-  m.annee = new Date().getFullYear();
+  m.annee = anneeRecolteParDefaut(); // même année que l'étiquette imprimée
   m.nbSaisons = saisonsPourLigne(l, parseInt(m.annee));
   const produit = (l.mil && l.mil.planteMere) || l.seme;
   const origine = produit ? ORIGINE_PRODUCTION : l.originesOr[0] || "";

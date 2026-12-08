@@ -150,7 +150,7 @@ Dans Grist, vue de `Historique_lieux` filtrée sur un lieu, triée par `Annee` :
 
 ## Reste à faire
 
-- [ ] Mise en prod de l'historique : créer `Historique_lieux` (colonnes, types et formule ci-dessus) dans la vraie base, puis pousser `a_gerer.js` ; redéposer `a_gerer.js` dans le projet Claude.
+Rien
 
 ## Idées (non décidées)
 

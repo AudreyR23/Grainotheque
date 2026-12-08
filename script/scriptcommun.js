@@ -47,6 +47,12 @@ function dateDuJour() {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
+function anneeRecolteParDefaut() {
+  // Janvier et février : fin de la saison précédente ; ensuite l'année en cours (Étiquettes, Achat-repro)
+  const d = new Date();
+  return d.getMonth() <= 1 ? d.getFullYear() - 1 : d.getFullYear();
+}
+
 function dateEnSecondes(iso) {
   // 'AAAA-MM-JJ' → secondes depuis 1970, à minuit UTC (format Grist pour une colonne Date)
   const [a, m, j] = iso.split("-").map(Number);

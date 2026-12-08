@@ -62,7 +62,7 @@ Lit `Varietes`, `Millesimes`, `Semis`. Écrit `Millesimes`, `Varietes` (créatio
   - l'**origine** n'est gardée que si « Issu de mes étiquettes » est coché (souvent `Monjardin`) ; sinon elle est vidée, pour qu'un achat n'hérite jamais de l'origine précédente ;
   - le curseur retourne dans « Variété ».
 
-**Issu de mes étiquettes** : on récolte, on remplit `Nb_etiquettes` dans Semis, on imprime, puis on ajoute les sachets comme millésimes (un pour toi, le reste en `Don`). Cochée, la case liste les lignes `Semis` dont `Etiq_en_attente` > 0 (menu à choix unique ; une ligne déjà prise par une carte n'y figure plus). Le nouveau millésime est toujours un **sachet**. Si la lecture de `Semis` échoue, le message « Erreur de chargement : … » s'affiche en rouge dans l'en-tête.
+**Issu de mes étiquettes** : on récolte, on remplit `Nb_etiquettes` dans Semis, on imprime, puis on ajoute les sachets comme millésimes (un pour toi, le reste en `Don`). Cochée, la case liste les lignes `Semis` dont `Etiq_en_attente` > 0 (menu à choix unique ; une ligne déjà prise par une carte n'y figure plus). Le nouveau millésime est toujours un **sachet**. Si la lecture de `Semis` échoue, le message « Erreur de chargement : … » s'affiche en rouge dans l'en-tête. Millésime prérempli avec la même année que l'étiquette : l'année précédente en janvier et février, sinon l'année en cours.
 
 | Type de ligne               | Reconnaissance                      | Variété     | Origine préremplie                                                | Nb saisons préparé                                                                  |
 | --------------------------- | ----------------------------------- | ----------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -79,7 +79,7 @@ Lit `Varietes`, `Millesimes`, `Semis`. Écrit `Millesimes`, `Varietes` (créatio
 ## Règles métier
 
 - **Plante mère** : une ligne `Millesimes` (écrite ici) + **une seule** ligne `Semis` sans godets ni graines, que **À gérer** crée quand on choisit l'emplacement. Cet outil n'écrit jamais `Semis` pour une plante mère, et jamais `Controle_mere` ni `Statut_mere` sur `Millesimes`. `Epuise` teste `Plante_mere` : une plante mère n'est jamais épuisée.
-- **« À reproduire »** : la case est `Varietes.A_reproduire` ; `Semis.A_produire` est une formule qui la lit, `Varietes.En_production` bascule après le décochage. Écrit sans relecture : si la case est déjà vide, Grist ne change rien.
+- **« À reproduire »** : la case est `Varietes.A_reproduire` ; `Semis.A_produire` est une formule qui la lit, `Varietes.A_reproduire` bascule après le décochage. Écrit sans relecture : si la case est déjà vide, Grist ne change rien.
 - **Ligne d'étiquettes à l'enregistrement** : `Etiq_en_attente` est vidé ; la ligne est **supprimée** seulement si c'est une ligne de transit (ni `Date_s`, ni `Nb_graines`, ni `Nb_godets`, ni `Germes`, ni `Plantes`, et `Nb_etiquettes` ≤ 0). Ce caractère est calculé au chargement de la liste. Un vrai semis ou la ligne d'une plante mère n'est jamais supprimé.
 - **Ce qu'on garde d'une carte à l'autre** : seulement ce qui est visible et rattrapé par un contrôle (année, nature, origine en mode étiquettes). Le Nb saisons, qui a une valeur par défaut, est toujours remis à `or.`.
 
@@ -90,7 +90,7 @@ Lit `Varietes`, `Millesimes`, `Semis`. Écrit `Millesimes`, `Varietes` (créatio
 - **Plan et Sélection pour étiquettes** ne voient une plante mère qu'une fois sa ligne `Semis` créée ; le **Cahier** n'a pas son lieu d'ici là.
 - **Semis réalisés** écrit aussi `Millesimes` (« Sachet vidé » : `Qtte_graines` et `Nb_sachets` à `null`) et `Nb_sachets`.
 - **Numérotation** : une variété créée ici a `Num_epingle` vide, elle apparaît dans « Variété sans numéro ».
-- Une ligne `Semis` sans `Date_s` ne perturbe pas `Annees_sans_test`, `Dernier_semis`, `Deja_seme_cette_annee`. Aucune formule ne lit une table d'espèces (supprimée le 02/12).
+- Une ligne `Semis` sans `Date_s` ne perturbe pas `Annees_sans_test`, `Dernier_semis`. Aucune formule ne lit une table d'espèces (supprimée le 02/12).
 
 ```text
 Colonnes Semis : Etiq_en_attente (Numérique), Note_attente (Texte).
@@ -116,7 +116,7 @@ Si l'un des deux outils change, vérifier ce contrat : c'est lui qui évite de p
 - **Une carte garde des copies** (nom et type de la variété, `ligne: { id, transit }`) : l'affichage ne dépend pas d'une relecture.
 - **Alertes « existe déjà » et « plante mère déjà là »** : deux valeurs calculées (`millesimesMemeAnnee`, `plantesMereExistantes`) sur la même liste `etat.millesimesExistants`, lue au démarrage et relue après chaque Enregistrer. Chaque entrée porte `anneePlantation` et `nbPlants` pour la seconde.
 - **Erreur de lecture des étiquettes** : pas d'état dédié, elle passe par `dire(TEXTES.erreurChargement(...), true)`, comme les autres erreurs affichées dans l'en-tête.
-- **`ajouterChoixColonne`**, `existeDeja` et `` restent dans l'outil tant qu'aucun autre ne s'en sert.
+- **`ajouterChoixColonne`**, `existeDeja` reste dans l'outil tant qu'aucun autre ne s'en sert.
 - Choix de production : `ORIGINE_PRODUCTION = 'Monjardin'` (affiché « AR » sur l'étiquette). `NB_FAVORIS = 6` pastilles d'origine.
 
 ## Points de vigilance
