@@ -104,7 +104,7 @@
   font-weight: bold;
   padding: 4px 0;
 }
-/* Complète .encart--info du commun : plus d'espace entre les cas */
+/* Complète .encart--info du commun : 12 px entre les cas, comme entre les blocs d'une pile */
 .aide__contenu {
-  gap: 10px;
+  gap: 12px;
 }

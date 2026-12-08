@@ -163,9 +163,9 @@
       </ul>
     </div>
   </main>
-  <div id="appBarre">
+  <div id="appBasDePage">
     <div v-show="nbVarietesChoisies() > 0"
-         class="barre ligne ligne--entre">
+         class="bas--de--page ligne ligne--entre">
       <span class="texte texte--gras">Ma sélection : {{ nbSachetsChoisis() }} {{ pluriel(nbSachetsChoisis(), 'sachet') }} · {{ nbVarietesChoisies() }} {{ pluriel(nbVarietesChoisies(), 'variété') }}</span>
       <button type="button"
               class="btn btn--enregistrer"

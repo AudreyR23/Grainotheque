@@ -21,9 +21,9 @@
   --noir-clair: #333;
   --gris-clair: #e0e0e0;
   --gris: #aaa;
-  --gris-fonce: #555;
-  --gris-moyen: #777;
   --gris-bordure: #999;
+  --gris-moyen: #777;
+  --gris-fonce: #555;
 
   /* catégorie « plante-mère » */
   --plantemere-clair: #f5fcd2;
@@ -175,8 +175,14 @@ p {
   background: var(--arriere-plan);
   color: var(--label);
 }
-.champ:focus {
-  outline: 1px solid var(--orange-fonce);
+/* Élément actif : orange (ce que tu es en train de faire).
+   Champ : dès qu'on le touche. Bouton, pastille, case : au clavier seulement (touche Tab). */
+.champ:focus,
+.btn:focus-visible,
+.pastille:focus-visible,
+.case__saisie:focus-visible {
+  outline: 2px solid var(--orange-fonce);
+  outline-offset: 1px;
 }
 .champ--flexible {
   flex: 1;
@@ -227,7 +233,7 @@ p {
   border-color: var(--orange-fonce);
 }
 .case__saisie:disabled {
-  opacity: 0.4;
+  opacity: 0.6;
   cursor: default;
 }
 
@@ -493,10 +499,6 @@ p {
 .btn:disabled {
   opacity: 0.6;
   cursor: default;
-}
-.btn:focus-visible {
-  outline: 2px solid var(--sousabri-moyen);
-  outline-offset: 2px;
 }
 .btn--grand {
   width: 100%;

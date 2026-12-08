@@ -116,7 +116,7 @@ Si l'un des deux outils change, vérifier ce contrat : c'est lui qui évite de p
 - **Une carte garde des copies** (nom et type de la variété, `ligne: { id, transit }`) : l'affichage ne dépend pas d'une relecture.
 - **Alertes « existe déjà » et « plante mère déjà là »** : deux valeurs calculées (`millesimesMemeAnnee`, `plantesMereExistantes`) sur la même liste `etat.millesimesExistants`, lue au démarrage et relue après chaque Enregistrer. Chaque entrée porte `anneePlantation` et `nbPlants` pour la seconde.
 - **Erreur de lecture des étiquettes** : pas d'état dédié, elle passe par `dire(TEXTES.erreurChargement(...), true)`, comme les autres erreurs affichées dans l'en-tête.
-- **`ajouterChoixColonne`**, `existeDeja` et `sansVides` restent dans l'outil tant qu'aucun autre ne s'en sert.
+- **`ajouterChoixColonne`**, `existeDeja` et `` restent dans l'outil tant qu'aucun autre ne s'en sert.
 - Choix de production : `ORIGINE_PRODUCTION = 'Monjardin'` (affiché « AR » sur l'étiquette). `NB_FAVORIS = 6` pastilles d'origine.
 
 ## Points de vigilance

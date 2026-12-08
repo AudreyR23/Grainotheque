@@ -8,7 +8,7 @@ Imprimer le calendrier des semis à glisser dans le cahier papier : une page (ou
 
 ## Fichiers et données
 
-- CSS propre : `calendrier.css` (encart « à revoir », haut de feuille, tableau, barres). Zone utile d'une feuille : 277 × 185 mm (padding commun de `.feuille`).
+- CSS propre : `calendrier.css` (encart « à revoir », haut de feuille, tableau, rectangles). Zone utile d'une feuille : 277 × 185 mm (padding commun de `.feuille`).
 - Widget posé sur une vue de **`Millesimes`**, avec un accès complet (pour lire `Varietes`) et aucune colonne à associer. L'outil reçoit les lignes de la vue : un filtre de la vue retire donc des plantes du calendrier. Le tri de la vue n'a pas d'effet, puisque l'outil trie lui-même.
 - `Varietes` est relue par `fetchTable` à chaque envoi de Grist (donc à chaque ouverture), puis indexée par `indexerVarietes`.
 - Colonnes lues et vérifiées :
@@ -37,7 +37,7 @@ Imprimer le calendrier des semis à glisser dans le cahier papier : une page (ou
 
 - En haut de chaque feuille : le titre « Calendrier des semis · type » (suivi de « (suite) » sur les feuilles suivantes d'un même type) à gauche, la légende à droite (barre du haut, barre du bas, hachures « Certaines variétés seulement »).
 - Deux tableaux côte à côte, chacun avec une colonne « Plante » de 30 mm et les 12 mois. Un tableau seul garde la largeur d'une moitié de feuille.
-- Dans chaque case, une barre par mode de semis : pleine si toutes les variétés sèment ce mois-là, hachurée si certaines seulement, place vide si aucune.
+- Dans chaque case, un rectangle par mode de semis : pleine si toutes les variétés sèment ce mois-là, hachurée si certaines seulement, place vide si aucune.
 - Des lignes vides sont ajoutées à la fin de chaque type (voir Règles métier).
 
 ## Règles métier
@@ -72,10 +72,10 @@ Imprimer le calendrier des semis à glisser dans le cahier papier : une page (ou
 - `etat.aRevoir` est reconstruit en entier à chaque chargement (`aRevoirVide`). Le JS calcule les listes et le `total`, le HTML écrit les phrases.
 - `recordsParId.varietes` contient l'index `{ parId, parNom, doublons }` renvoyé par `indexerVarietes`, et non une `Map`.
 - `etat.plantes` = `{ cle, nom, type, mois: [12 × { abri, terre }] }`, chaque case valant `'toutes' | 'certaines' | 'aucune'`. `etat.pages` = `{ type, suite, colonnes: [[plante ou ligne vide]] }`. Clé d'une ligne : `cle` (`plante-…` ou `vide-type-n`).
-- Une barre absente est masquée par `barre--vide` (`visibility: hidden`) : elle garde sa place, donc la barre « pleine terre » reste toujours en bas de la case.
-- Les hachures (`barre--abri-partielle`, `barre--terre-partielle`) sont écrites après la barre pleine dans le CSS : à poids égal, elles la remplacent.
+- Un rectangle absent est masqué par `rectangle--vide` (`visibility: hidden`) : il garde sa place, donc la barre « pleine terre » reste toujours en bas de la case.
+- Les hachures (`rectangle--abri-partielle`, `rectangle--terre-partielle`) sont écrites après la barre pleine dans le CSS : à poids égal, elles la remplacent.
 - Les mesures sont en mm (outil d'impression, hors de l'échelle d'espacement). L'écart sous le haut de feuille est un `padding-bottom: 3mm` sur `calendrier__haut`.
-- **Seule marge de l'outil : `.barre { margin: 0.3mm 0; }`**, gardée exprès. Elle espace les deux barres dans une cellule de tableau, où un `gap` demanderait un `display: flex` sur le `<td>`, qui casse le tableau. `.barre--legende` remet cette marge à 0 dans la légende.
+- **Seule marge de l'outil : `.rectangle { margin: 0.3mm 0; }`**, gardée exprès. Elle espace les deux barres dans une cellule de tableau, où un `gap` demanderait un `display: flex` sur le `<td>`, qui casse le tableau. `.rectangle--legende` remet cette marge à 0 dans la légende.
 
 ## Points de vigilance
 

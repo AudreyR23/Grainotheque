@@ -12,7 +12,6 @@ const TABLE_VARIETES = "Varietes";
 const TABLE_MILLESIMES = "Millesimes";
 const TABLE_SEMIS = "Semis";
 const NB_FAVORIS = 6; // les 6 premiers choix de Origine sont des pastilles, les autres un menu
-const NB_SAISONS_MAX = 20; // nombre de saisons maximum proposé (menu et préremplissage)
 const NB_SAISONS = [
   "or.",
   ...Array.from({ length: NB_SAISONS_MAX }, (_, i) => String(i + 1)),
@@ -305,10 +304,6 @@ function choisirRecherche(nom, objet, cle, valeur) {
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".menu")) etat.menuOuvert = "";
 });
-
-function sansVides(liste) {
-  return (liste || []).filter((c) => String(c).trim() !== ""); // choix vides de Grist ignorés
-}
 
 function ajouterDans(nom, liste, valeur) {
   liste.push(valeur);
@@ -720,18 +715,13 @@ function libelleAttente(l) {
 
 function saisonsPourLigne(l, anneeRef) {
   // Nb de saisons du nouveau millésime : même règle que l'étiquette.
-  // Pour une plante mère, on compte jusqu'à l'année du millésime saisi (la récolte), pas jusqu'à aujourd'hui.
-  let n;
+  // Plante mère : comptée jusqu'à l'année du millésime saisi (la récolte), pas jusqu'à aujourd'hui.
   if (l.mil && l.mil.planteMere) {
     if (!l.mil.anneePlantation) return "or.";
-    n = anneeRef - l.mil.anneePlantation + 1;
-  } else if (!l.seme) {
-    return "or.";
-  } else {
-    n = parseInt(l.mil ? l.mil.saisons : "");
-    n = isNaN(n) ? 1 : n + 1;
+    return saisonsBornees(anneeRef - l.mil.anneePlantation + 1);
   }
-  return String(Math.min(Math.max(n, 1), NB_SAISONS_MAX));
+  if (!l.seme) return "or.";
+  return saisonsSuivantes(l.mil ? l.mil.saisons : "");
 }
 
 function preremplirLigneSansVariete(l) {
@@ -1154,9 +1144,9 @@ async function demarrer() {
       chargerMillesimes(),
     ]);
     for (const c of COLONNES_CHOIX)
-      etat.choixVariete[c] = sansVides(choixVariete[c]);
-    etat.choixOrigine = sansVides(choixMillesime.Origine);
-    etat.choixTypePlant = sansVides(choixMillesime.Type_plant);
+      etat.choixVariete[c] = choixVariete[c] || [];
+    etat.choixOrigine = choixMillesime.Origine || [];
+    etat.choixTypePlant = choixMillesime.Type_plant || [];
   } catch (err) {
     console.error(err);
     etat.erreurChargement = TEXTES.erreurChargement(err.message);

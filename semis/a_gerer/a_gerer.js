@@ -993,20 +993,15 @@ function anneePlantationDe(s) {
   return anneeDepuisDate(s.datePlantation ?? s.date);
 }
 
-function saisonsSuivantes(idMillesime) {
-  // Nb saisons du nouveau millésime : celui du millésime semé + 1 (même règle qu'Achat-repro ; « or. » compte 0)
-  const m = recordsParId.millesimes.get(idMillesime);
-  const n = parseInt(m ? m.saisons : "");
-  return String(Math.min(Math.max(isNaN(n) ? 1 : n + 1, 1), 20));
-}
-
 function champsMillesimeMere(l) {
   // Nouveau millésime « plante mère » (mêmes colonnes qu'Achat-repro)
   const annee = anneePlantationDe(l.s);
   return {
     NomVariete: l.s.varieteId,
     Millesime: dateEnSecondes(`${annee}-01-01`),
-    Nb_saisons_manuel: saisonsSuivantes(l.s.millesimeId),
+    Nb_saisons_manuel: saisonsSuivantes(
+      recordsParId.millesimes.get(l.s.millesimeId)?.saisons,
+    ),
     Origine: enListeChoix([ORIGINE_PRODUCTION]),
     Nb_sachets: null,
     Qtte_graines: null,

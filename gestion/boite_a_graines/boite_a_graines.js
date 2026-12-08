@@ -246,7 +246,7 @@ Vue.createApp({
       ouvrirPanneau,
     };
   },
-}).mount("#appBarre");
+}).mount("#appBasDePage");
 Vue.createApp({
   setup() {
     return {
