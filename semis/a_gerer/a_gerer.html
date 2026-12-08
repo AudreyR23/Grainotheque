@@ -434,6 +434,12 @@
                     class="pastille pastille--choix pastille--lieu"
                     @click="retirerLieu('semis', s.id, lieu)">{{ lieu }} ✕</span>
             </div>
+            <template v-for="lieu in lieuxChoisis('semis', s.id)"
+                      :key="'historique-' + lieu">
+              <div v-if="historiqueDuLieu(lieu).length"
+                   class="texte texte--info">ℹ {{ lieu }} : <template v-for="(h, i) in historiqueDuLieu(lieu)"
+                          :key="h.annee"><template v-if="i > 0"> · </template>{{ h.annee }} {{ h.familles || 'familles non renseignées' }}</template></div>
+            </template>
             <div class="menu">
               <input type="search"
                      class="champ"

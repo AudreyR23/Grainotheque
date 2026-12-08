@@ -136,7 +136,8 @@ const COLONNES_MILLESIMES = [
   "Type_plant",
   "Variete",
 ];
-const COLONNES_HISTORIQUE = ["Annee", "Lieu", "Varietes"];
+const COLONNES_HISTORIQUE = ["Annee", "Lieu", "Varietes", "Familles"];
+const NB_ANNEES_HISTORIQUE = 3; // années affichées sous un emplacement choisi (À planter)
 function verifierColonnes(tab, nomTable, colonnes) {
   // Remplace, dans etat.colonnesManquantes, les colonnes absentes de cette table (ex. 'Semis.Ou')
   const absentes = colonnesAbsentes(tab, colonnes).map(
@@ -422,9 +423,20 @@ async function chargerHistorique() {
   for (const h of tableEnLignes(tab)) {
     recordsParId.historique.set(cleHistorique(h.Annee, h.Lieu), {
       id: h.id,
+      annee: h.Annee,
+      lieu: h.Lieu,
       varietes: listeChoix(h.Varietes), // liste de références : ['L', 3, 5] → [3, 5]
+      familles: h.Familles || "", // formule Grist : « Solanacées, Fabacées »
     });
   }
+}
+
+function historiqueDuLieu(lieu) {
+  // Dernières années connues pour ce lieu, la plus récente d'abord : [{ annee, familles, … }]
+  return [...recordsParId.historique.values()]
+    .filter((h) => h.lieu === lieu)
+    .sort((a, b) => b.annee - a.annee)
+    .slice(0, NB_ANNEES_HISTORIQUE);
 }
 
 function meresAControler(lieux) {
@@ -1507,6 +1519,7 @@ Vue.createApp({
       dateAffichee,
       pluriel,
       aPlantationDe,
+      historiqueDuLieu,
       valeurQuantite,
       surQuantite,
       quantiteInvalide,

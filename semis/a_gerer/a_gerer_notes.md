@@ -13,7 +13,7 @@ Suivi de la saison : noter la germination des semis, noter les plantations et le
 - Choix lus dans les réglages des colonnes : `Semis.Ou` (emplacements proposés) et `Millesimes.Type_plant` (pastilles de « Devenir plante mère »). Lecture impossible : message dans l'en-tête, la liste « Où » est vide (« Aucun emplacement »).
 - **Semis**, colonnes lues et vérifiées (`COLONNES_SEMIS`) : `Nom`, `Variete`, `NomVariete`, `Type`, `Date_s`, `Nb_godets`, `Nb_graines`, `Graines_semees`, `Germes`, `Germes_attente`, `Germination_duree`, `Info_germination`, `Plantes`, `Oups`, `Don_p`, `Reste_a_planter`, `Date_p`, `Ou`, `Plante_mere`, `Millesime`, `Nb_etiquettes`, `Etiq_en_attente`, `Positions`, `Cloture`.
 - **Millesimes**, colonnes lues ou écrites et vérifiées (`COLONNES_MILLESIMES`) : `Nom`, `Variete`, `NomVariete`, `Type`, `Millesime`, `Origine`, `Nb_sachets`, `Qtte_graines`, `Nb_saisons_manuel`, `Plante_mere`, `Annee_plantation`, `Nb_plants`, `Type_plant`, `Statut_mere`, `Controle_mere`, `Germination_semis` et `Duree_cons_ecoulee` (formules), `Germination_historique`, `Annee_germination_ref`.
-- **Historique_lieux**, table créée pour cet outil (07/12), une ligne par lieu et par année ; colonnes vérifiées (`COLONNES_HISTORIQUE`) : `Annee` (Numérique), `Lieu` (Texte), `Varietes` (Liste de références vers `Varietes`, affichage `NomVariete`), toutes trois de données. Colonne formule `Familles`, non lue par l'outil :
+- **Historique_lieux**, table créée pour cet outil (07/12), une ligne par lieu et par année ; colonnes vérifiées (`COLONNES_HISTORIQUE`) : `Annee` (Numérique), `Lieu` (Texte), `Varietes` (Liste de références vers `Varietes`, affichage `NomVariete`) `Familles` (formule lu par l'outil) :
   ```python
   familles = []
   for v in $Varietes:
@@ -46,6 +46,7 @@ Suivi de la saison : noter la germination des semis, noter les plantations et le
 - Carte : date de semis, germés, déjà plantés et leur date, « germination en attente » (gris gras), lieux actuels, oups, dons, restants.
 - Champs Plantés, Oups, Don, bouton **Tout** (tous les restants en plantés, oups et don vidés ; orange tant que la saisie correspond ; pas d'annulation par 2e clic).
 - Emplacement : pastilles des lieux choisis (clic : retire) + recherche « Où ». Obligatoire si des plants sont saisis et que la ligne n'a aucun lieu dans Grist ; sinon « 📍 Les plants resteront à : … ».
+  Sous chaque lieu choisi, information bleue : familles cultivées les 3 dernières années connues (« ℹ Pot.HN : 2026 Solanacées · 2025 Fabacées »). Rien sans historique ; aucun blocage.
 
 **🪴 À contrôler** (plantes mères, repliée au départ, bouton Afficher / Masquer) : case « Inclure aussi celles plantées ou contrôlées cette année ». Carte : année de plantation, dernier contrôle et son statut (ou « jamais contrôlée »), nombre de plants, lieux (ou « emplacement inconnu »). Liste vide : « Aucune plante mère à contrôler cette année. » (visible même section repliée).
 
@@ -99,7 +100,7 @@ Suivi de la saison : noter la germination des semis, noter les plantations et le
 - **Achat-repro** : les plantes mères **achetées** y sont saisies (ligne `Millesimes` seulement ; la ligne Semis est créée ici, au premier « Encore là » avec un lieu). Une ligne bloquée par des étiquettes en fin de saison passe d'abord par Achat-repro.
 - **Cahier** : colonne « Germ. » lue dans `Germination_historique` une fois les lignes supprimées.
 - **Numérotation** : une plante mère morte (mort totale) épuise son millésime ; la variété peut devenir « réutilisable ».
-- `Historique_lieux` n'est lue par aucun autre outil : elle se consulte dans Grist (filtre sur `Lieu`, tri sur `Annee`).
+- `Historique_lieux` n'est lue que par À gérer (complétée à la clôture, affichée sous un lieu choisi dans À planter) ; le détail se consulte dans Grist (filtre sur `Lieu`, tri sur Annee).
 
 ## Mode d'emploi
 
@@ -122,6 +123,7 @@ Dans Grist, vue de `Historique_lieux` filtrée sur un lieu, triée par `Annee` :
 - Une colonne manquante vide les données dans `recalculerTout` : aucune liste fausse, aucune saisie possible.
 - Historique : `recordsParId.historique` (clé « année|lieu » → `{ id, varietes }`), relu après chaque enregistrement, sinon une seconde clôture dans la même séance créerait une ligne en double. Les passages d'un même envoi sont regroupés par (année, lieu) avant d'écrire : une seule action par ligne. `Varietes` (liste de références) se lit avec `listeChoix` et s'écrit avec `enListeChoix`, comme une ChoiceList.
 - Un historique résumé (lieu × année) plutôt qu'une archive des lignes Semis : quelques dizaines de lignes par an.
+- `historiqueDuLieu(lieu)` renvoie des valeurs, le HTML écrit la phrase ; `NB_ANNEES_HISTORIQUE = 3`. Fonction propre à l'outil (un seul outil s'en sert).
 
 ## Points de vigilance
 

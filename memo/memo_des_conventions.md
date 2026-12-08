@@ -213,9 +213,8 @@ Dans cet ordre :
 ## Éditeur (VS Codium, Linux)
 
 - **Jamais Prettier sur un HTML** : il coupe les textes entre apostrophes dans les `{{ }}`.
-- **Prettier pour CSS et JS seulement** (`"prettier.singleQuote": true`).
+- **Prettier pour CSS et JS seulement** (guillemets doubles, réglage par défaut).
 - **HTML : formateur intégré** : `"html.format.templating": true`, `"html.format.wrapLineLength": 0`, `"html.format.wrapAttributes": "force-aligned"`.
-- Commit avant chaque mise en forme d'un fichier entier, puis relire le comparatif Git et ouvrir l'outil.
 - Extensions gardées : Prettier, Live Server, French Language Pack, Error Lens, HTML CSS Support, Path Intellisense.
 - Historique d'un fichier : volet **Chronologie**.
 
