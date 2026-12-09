@@ -101,6 +101,7 @@ async function charger() {
     etat.colonnesManquantes = colonnesAbsentes(table, COLONNES_NECESSAIRES).map(
       (c) => "Varietes." + c,
     );
+    etat.message = "";
     if (etat.colonnesManquantes.length) {
       etat.pages = []; // pas de liste fausse : on n'affiche rien
       etat.nbNumeros = 0;
@@ -110,7 +111,6 @@ async function charger() {
     const epingles = epinglesTriees(tableEnLignes(table));
     etat.pages = enPages(serieComplete(epingles)); // les cases vides comptent dans les pages, pas dans « N graines »
     etat.nbNumeros = epingles.length;
-    etat.message = "";
     etat.charge = true;
   } catch (err) {
     console.error("❌ Erreur lors du chargement des données Grist :", err);

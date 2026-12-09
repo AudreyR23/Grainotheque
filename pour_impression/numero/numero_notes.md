@@ -53,6 +53,7 @@ Imprimer la liste des numéros d'épingle, à garder avec les graines : feuilles
 - Fusion avec Numérotation.
 - Contrôle des doublons et des valeurs invalides dans cet outil : fait par Numérotation.
 - Compteur de lectures (`numeroLecture`) : risque accepté de deux modifications très rapprochées dans Grist (la suivante remet l'affichage à jour).
+- Le retrait du message « Page ouverte hors Grist » (horsGrist), décidé le 25/11 en même temps que numeroLecture. Hors de Grist, la page reste sur « Chargement… » et c'est voulu. Seul numeroLecture est noté.
 
 ## Reste à faire
 

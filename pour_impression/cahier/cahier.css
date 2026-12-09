@@ -8,7 +8,7 @@
   font-weight: 600;
   text-align: center;
   padding: 2px 1px;
-  border: 1px solid var(--gris-bordure);
+  border: 1px solid var(--gris-moyen);
   line-height: 1.1;
   vertical-align: middle;
 }

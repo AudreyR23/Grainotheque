@@ -41,6 +41,7 @@ Plan du jardin : les zones (serre, potager, bacs, cour…) dessinées en SVG, et
 - **Sélection** : rectangle tracé sur le fond → sont pris les zones et étiquettes **entièrement** dedans (un simple clic vide la sélection) ; glisser un élément déplace le groupe (un élément hors sélection est d'abord pris seul), qui reste dans la surface ; cadre orange autour.
 - Quitter Sélection vide la sélection ; quitter Placer plantes retire la plante choisie.
 - Partout : molette ou 🔍± (×0,2 à ×3), bouton du milieu pour déplacer la vue, pincement à deux doigts.
+- « ✓ n plantes » compte toutes les lignes gardées, sans tenir compte de la zone cliquée ni de la recherche.
 
 **Dessin** :
 
@@ -100,6 +101,8 @@ La ligne de la table Plan est retrouvée par le `label` : renommer aussi la cell
 - **Fenêtre** (zone `#appFenetre`, classes `confirmation` du commun) : une seule pour quatre cas, `etat.fenetre.type` = `reinit` (Réinit. plantes), `suppr` (croix × au doigt), `pose` (nombre de pieds à la pose), `pieds` (double-clic ou appui long). Textes dans le HTML ; ce que fait « Valider » est rangé hors de `etat`, dans `actionFenetre`. Nombre saisi en `type="text" inputmode="numeric"` + `entierOuNull`, ramené au maximum ; focus sur le champ au PC seulement (au doigt, les boutons − et + évitent le clavier). Plus aucun `prompt()` ni `confirm()`.
 - **Positions des zones relues avec `??`** (`X`, `Y`) : un 0 enregistré est une vraie valeur ; `Largeur` et `Hauteur` gardent `||` (une taille 0 n'a pas de sens).
 - `LIMITE_PAR_PLANTES = true` : passer à `false` supprime le quota.
+- Après 💾 Enregistrer, la table Plan est relue pour que les zones ajoutées aient leur id. Sans cette relecture, l'enregistrement suivant créerait une ligne en double.
+- La fenêtre « nombre de pieds » grise Valider au lieu d'afficher un message d'erreur, et ramène un nombre trop grand au maximum. C'est un écart volontaire avec la règle « Nombres saisis » du mémo.
 
 ## Points de vigilance
 
@@ -107,6 +110,7 @@ La ligne de la table Plan est retrouvée par le `label` : renommer aussi la cell
 - **Enregistrer écrase** les `Positions` des lignes affichées et la position de toutes les zones : une modification faite dans Grist pendant des changements non enregistrés est perdue.
 - Une plante filtrée par la vue Grist n'apparaît pas, même si elle a des étiquettes.
 - Case « clôturées » cochée : leurs étiquettes sont aussi imprimées.
+- Après un appui long au doigt, le doigt qu'on lève produit un « clic » sur le plan, à cause de la capture du pointeur. C'est pour cela que l'écouteur click du SVG ne fait rien tant que etat.fenetre est ouverte. Si on retire ce test, une étiquette se pose sous la fenêtre.
 
 ## Écarté (pour ne pas y revenir)
 

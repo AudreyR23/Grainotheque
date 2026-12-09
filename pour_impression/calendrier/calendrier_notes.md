@@ -50,7 +50,7 @@ Imprimer le calendrier des semis à glisser dans le cahier papier : une page (ou
 - Tri : par type, puis par nom (`localeCompare` en `'fr'`).
 - Pagination :
   - un type ne partage jamais une feuille avec un autre ;
-  - `LIGNES_PAR_COLONNE = 30`, soit 60 plantes par feuille ; au-delà, le type continue sur une feuille « (suite) » ;
+  - `LIGNES_PAR_COLONNE = 26`, soit 52 plantes par feuille ; au-delà, le type continue sur une feuille « (suite) » ;
   - la lecture est continue : d'abord la colonne de gauche (qui prend la moitié arrondie au-dessus), puis celle de droite.
 - **Lignes vides** (à remplir à la main), sur la dernière feuille de chaque type :
   - elles sont ajoutées après la dernière plante, ce qui les place en bas de la colonne de droite ; l'alphabet n'est jamais coupé ;
@@ -80,7 +80,7 @@ Imprimer le calendrier des semis à glisser dans le cahier papier : une page (ou
 ## Points de vigilance
 
 - **Tester l'aperçu en A4 paysage et en noir et blanc** : les deux barres ne se distinguent que par leur position, et les hachures doivent rester visibles.
-- Sur le type le plus fourni, une colonne de 30 lignes (6,5 mm chacune) ne doit pas déborder. Sinon, baisser `LIGNES_PAR_COLONNE`.
+- Sur le type le plus fourni, une colonne de 26 lignes (6,5 mm chacune) ne doit pas déborder. Sinon, baisser `LIGNES_PAR_COLONNE`.
 - Les noms longs sont coupés par « … » (colonne de 30 mm, texte de 12 px). Pour agrandir la colonne Plante, la largeur est prise aux mois.
 - Une modification faite seulement dans `Varietes` (des mois de semis, par exemple) n'apparaît qu'au rechargement du widget ou à la prochaine modification de `Millesimes`.
 - Un widget posé sur une autre table que `Millesimes` donne un calendrier vide. L'alerte « colonnes introuvables » le signale.
@@ -98,6 +98,7 @@ Imprimer le calendrier des semis à glisser dans le cahier papier : une page (ou
 - Rafraîchir quand seule `Varietes` change : inutile, puisqu'elle est relue à chaque ouverture.
 - Réutiliser `encart` ou `groupe` du commun pour les lignes de l'encart « à revoir » : `encart` ajoute bordure et fond, `groupe` est réservé à « un libellé et son champ ».
 - Remplacer la marge des barres par un `gap` : il faudrait un `display: flex` sur le `<td>`, qui casse le tableau.
+- `Varietes.Type` : un haricot peut être en 🌼 (Haricot d'Espagne, surtout décoratif, consommable jeune) ; Pois et Haricots en 🍅. Voulu (09/12), à ne pas « corriger ».
 
 ## Reste à faire
 

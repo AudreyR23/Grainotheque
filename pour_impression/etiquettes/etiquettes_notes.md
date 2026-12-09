@@ -82,7 +82,9 @@ Le panneau d'aide de l'outil fait foi : **s'il change, le modifier dans `etiquet
 - « Imprimé à » : posé par l'évènement `afterprint` (fermeture de la fenêtre d'impression), remis à zéro après le marquage.
 - Étiquette retournée : son SVG ne dessine que les deux traits horizontaux ; ses côtés en biais sont ceux des voisines. Dernière de sa rangée (`estDerniere`), elle dessine son côté droit.
 - `.feuille { padding: 10mm }` remplace celui du commun impression.
-- Le panneau d'aide est du HTML fixe (`<details>` / `<summary>`), hors des zones Vue, masqué à l'impression par `ecran-seulement`. `#aide { margin-bottom: 12px }` et `.aide__contenu { gap: 12px }` sortent de la règle « aucune marge » et de l'échelle (relevé dans `Memo/reste_a_faire.md`).
+- Le panneau d'aide est du HTML fixe (`<details>` / `<summary>`), hors des zones Vue, masqué à l'impression par `ecran-seulement`.
+  Marges assumées :
+  - `#aide { margin-bottom: 12px }` (Étiquettes), car les pages d'impression n'ont pas de `.page` et une colonne flex risque de casser les sauts de page.
 
 ## Points de vigilance
 
@@ -98,9 +100,10 @@ Le panneau d'aide de l'outil fait foi : **s'il change, le modifier dans `etiquet
 - Fenêtre de confirmation avant « Marquer » (28/11) : action petite, Ctrl+Z dans Grist.
 - Relecture de `Semis` avant écriture et empreintes d'impression (« Modifié depuis l'impression ») : risque faible, retirées.
 - Année de récolte = année de `Date_p` : fausse pour une plante mère et une plantation d'automne.
-- Formulaire « Nouvelle ligne d'étiquettes » dans un outil (30/11) : une page Grist suffit.
+- Formulaire « Nouvelle ligne d'étiquettes » dans un outil (30/11) : une page Grist suffit. Deux raisons (01/12) : la saisie d'une référence Millesime devient pénible sur tablette, ou une erreur de millésime fait sortir une étiquette fausse sans rien signaler.
 - Borne du nombre de saisons sur l'étiquette.
 - Colonne `Semis.Saisons_spontanees` pour les ressemis (07/12) : code dans deux outils et mise à jour à la main chaque année ; remplacée par la plante mère « Ressemis ».
+- Ne pas afficher Etiq_en_attente dans l'en-tête : la valeur se voit déjà dans Sélection pour étiquettes, et le message de succès suffit après le marquage.
 
 ## Reste à faire
 

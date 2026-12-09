@@ -5,7 +5,7 @@ const TEXTES = {
   succes: (n) =>
     `✓ ${n} ${pluriel(n, "ligne passée", "lignes passées")} en attente (Ctrl+Z dans Grist pour annuler).`,
 };
-// ===== Mise en page (identique à l'ancien main_etiquettes.js) =====
+// ===== Mise en page =====
 const PAR_RANGEE = 5;
 const RANGEES_PAR_FEUILLE = 4;
 const ETIQUETTES_PAR_FEUILLE = PAR_RANGEE * RANGEES_PAR_FEUILLE; // 20

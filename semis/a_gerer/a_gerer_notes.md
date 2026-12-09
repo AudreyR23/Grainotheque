@@ -1,6 +1,6 @@
 # À gérer (`semis/a_gerer`)
 
-> En prod (historique des lieux : en test) · mis à jour le 07/12/2026
+> Mis à jour le 07/12/2026
 
 ## Rôle
 
@@ -124,6 +124,7 @@ Dans Grist, vue de `Historique_lieux` filtrée sur un lieu, triée par `Annee` :
 - Historique : `recordsParId.historique` (clé « année|lieu » → `{ id, varietes }`), relu après chaque enregistrement, sinon une seconde clôture dans la même séance créerait une ligne en double. Les passages d'un même envoi sont regroupés par (année, lieu) avant d'écrire : une seule action par ligne. `Varietes` (liste de références) se lit avec `listeChoix` et s'écrit avec `enListeChoix`, comme une ChoiceList.
 - Un historique résumé (lieu × année) plutôt qu'une archive des lignes Semis : quelques dizaines de lignes par an.
 - `historiqueDuLieu(lieu)` renvoie des valeurs, le HTML écrit la phrase ; `NB_ANNEES_HISTORIQUE = 3`. Fonction propre à l'outil (un seul outil s'en sert).
+- Les colonnes manquantes sont vérifiées table par table avec verifierColonnes(tab, nomTable, colonnes). Cette fonction remplace seulement les entrées de sa table dans etat.colonnesManquantes (filtre sur « Table. »). Ainsi, une colonne remise dans Grist disparaît de l'alerte au rechargement suivant. Un écart avec le modèle du mémo.
 
 ## Points de vigilance
 

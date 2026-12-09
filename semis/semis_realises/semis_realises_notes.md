@@ -108,6 +108,7 @@ Saisir les semis d'une journée dans la table **Semis**, et rappeler les variét
 - Bouton Enregistrer collé en bas de l'écran : il reste sous les cartes.
 - Renommer `Nb_saisons_manuel` en `Nb_saisons` : le nom est pris par la formule, Achat-repro écrit l'un, le Cahier lit les deux.
 - Espace libre sous la fiche (`padding-bottom`) pour que « Semis réalisés » remonte la fiche jusqu'en haut.
+- Ne pas replier automatiquement « À semer » après un « Semer ».
 
 ## Reste à faire
 

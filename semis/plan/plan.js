@@ -474,7 +474,7 @@ const ZONES_DEF = [
     w: 120,
     h: 80,
     fill: "#f5f5f5",
-    stroke: "var(--gris-bordure)",
+    stroke: "var(--gris-moyen)",
     x: 1400,
     y: 500,
   },
@@ -607,7 +607,7 @@ const etat = Vue.reactive({
   mode: "view", // 'view' | 'edit' | 'plant' | 'select'
   modifie: false, // vrai tant que des changements ne sont pas sauvegardés
   enCours: false, // sauvegarde en cours
-  nbPlantes: 0, // lignes Semis affichées dans le panneau
+  nbPlantes: 0, // lignes Semis gardées (zone et recherche du panneau non comptées)
   tailleEtiquettes: 1, // facteur de taille commun à toutes les étiquettes (option du widget)
   modeTablette: "auto", // 'auto' | 'oui' | 'non' (option du widget)
   coupuresVisibles: false, // lignes de coupe A3 affichées
