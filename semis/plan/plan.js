@@ -1304,7 +1304,7 @@ function commencerGlissementEtiquette(e, uid) {
 const svg = document.getElementById("plan");
 const vp = document.getElementById("viewport");
 
-// Drop depuis panel
+// Dépôt depuis le panneau
 svg.addEventListener("dragover", (e) => {
   if (etat.mode === "plant") e.preventDefault();
 });
@@ -1364,7 +1364,7 @@ svg.addEventListener("click", (e) => {
   poserEtiquette(etat.etiquetteChoisie, pointDuPlan(e, svg));
 });
 
-// Pan : bouton du milieu dans tous les modes, n'importe quel bouton en mode Vue
+// Déplacer la vue : bouton du milieu dans tous les modes, n'importe quel bouton en mode Vue
 vp.addEventListener("pointerdown", (e) => {
   if (drag || pointeurs.size >= 2) return;
   if (e.button !== 1 && etat.mode !== "view") return;

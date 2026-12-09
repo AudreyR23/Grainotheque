@@ -20,7 +20,6 @@ En attente d'un deuxième outil (règle du mémo : au commun quand deux outils s
 ## Grist
 
 - **Tables Grist** : À garder : `Varietes.Dernier_semis` (lue par `Annees_sans_test`), `Varietes.Photo` (pour identifier les graines de mélange), `Millesimes.Duree_cons_ecoulee` (alerte de conservation de Semis réalisés). `Reserves.Dernier_niveau` : sert aussi de signal au widget Relevé d'eau (voir ses notes). `Semis.Type_plant_mil` (`$Millesime.Type_plant`) : lue par Étiquettes (07/12). Choix « Ressemis » dans `Millesimes.Type_plant`.
-- **`Historique_lieux`** (07/12) : à créer dans la vraie base **avant** de pousser À gérer (colonnes et formule dans `a_gerer_notes.md`), sinon l'outil est bloqué par l'alerte de colonnes.
 
 ## Décisions prises (pour ne pas y revenir)
 

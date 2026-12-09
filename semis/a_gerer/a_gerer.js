@@ -151,7 +151,7 @@ function verifierColonnes(tab, nomTable, colonnes) {
 const recordsParId = {
   semis: new Map(),
   millesimes: new Map(),
-  historique: new Map(), // 'annee|lieu' → { id, varietes: [idVariete] } (table Historique_lieux)
+  historique: new Map(), // 'annee|lieu' → { id, annee, lieu, varietes, familles } (table Historique_lieux)
 };
 
 // ===== Saisies en attente =====

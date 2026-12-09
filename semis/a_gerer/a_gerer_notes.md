@@ -138,7 +138,7 @@ Dans Grist, vue de `Historique_lieux` filtrée sur un lieu, triée par `Annee` :
 - Millésime dont une partie des lignes est gardée : après suppression des autres, `Germination_semis` est recalculée sur les lignes gardées, et `Germination_affichee` la préfère à l'historique.
 - Lignes clôturées pas encore supprimées : Semis réalisés ne lit pas `Cloture` et les compte encore. Ne pas trop attendre pour les supprimer.
 - Historique : une plante mère n'y figure qu'à l'année de sa mort (pas pour chaque année passée au même endroit). Une ligne clôturée sans lieu n'y entre pas. Le lieu est écrit tel qu'il est dans `Semis.Ou` : un lieu renommé dans Grist donne une nouvelle série de lignes.
-- `Historique_lieux` doit exister **avant** l'outil dans la vraie base : sinon l'alerte « Colonne introuvable » bloque tout l'outil.
+- `Historique_lieux` doit exister **avant** l'outil dans la vraie base : sinon « Erreur de chargement » et l'outil ne s'affiche pas.
 
 ## Écarté (pour ne pas y revenir)
 
@@ -152,7 +152,7 @@ Dans Grist, vue de `Historique_lieux` filtrée sur un lieu, triée par `Annee` :
 
 ## Reste à faire
 
-Rien
+Rien.
 
 ## Idées (non décidées)
 

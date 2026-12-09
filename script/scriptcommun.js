@@ -327,7 +327,7 @@ function donnerLeFocus(id) {
   });
 }
 
-// ===== Impression ===== //
+// ===== Impression =====
 function imprimer() {
   window.print();
 }
