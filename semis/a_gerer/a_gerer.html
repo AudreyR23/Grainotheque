@@ -41,12 +41,12 @@
       </button>
       <button type="button"
               class="btn"
-              @click="aller('appMeres')">
+              @click="allerMeres()">
         À contrôler ({{ etat.totalMeres }})
       </button>
       <button type="button"
               class="btn"
-              @click="aller('appFinSaison')">
+              @click="allerFinSaison()">
         À clôturer ({{ etat.totalFinSaison }})
       </button>
     </nav>
@@ -637,13 +637,10 @@
       </p>
       <section v-if="etat.finSaison"
                class="pile">
-        <div class="ligne">
-
-          <p v-if="etat.totalClotures"
-             class="texte texte--discret">
-            {{ etat.totalClotures }} {{ pluriel(etat.totalClotures, 'ligne clôturée', 'lignes clôturées') }}, à supprimer dans Grist (filtre Cloture).
-          </p>
-        </div>
+        <p v-if="etat.totalClotures"
+           class="texte texte--discret">
+          {{ etat.totalClotures }} {{ pluriel(etat.totalClotures, 'ligne clôturée', 'lignes clôturées') }}, à supprimer dans Grist (filtre Cloture).
+        </p>
 
         <h3>Au jardin, à décider ({{ etat.listeAuJardin.length }})</h3>
         <ul class="liste-carte grille">

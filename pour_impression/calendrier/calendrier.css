@@ -100,7 +100,7 @@
 .rectangle--terre {
   background: var(--pleineterre-moyen);
 }
-/* Hachuré : seulement certaines variétés de la plante (après le rectangle plein : il la remplace) */
+/* Hachuré : seulement certaines variétés de la plante (après le rectangle plein : elles le remplacent) */
 .rectangle--abri-partielle {
   background: repeating-linear-gradient(
     45deg,

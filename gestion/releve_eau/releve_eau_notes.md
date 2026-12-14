@@ -113,7 +113,8 @@ Contrat : si le programme de la sonde change ces deux lignes (« Niveau: N% (Hcm
 - **Recopier tendance et comparatif de la sonde** : Grist les calcule depuis l'historique (`Variation`, page « Eau »).
 - **Colonne `Motif`** (pluie, transvasement, arrosage) : la note suffit tant que les transvasements sont rares.
 - **Graphique dans le widget** : la page Grist « Eau » le fait sans code.
-- Pas de jauge rouge sous un seuil (ex. 20 %).
+- Boîtier relais ESP32 dans la maison : le copier-coller suffit.
+- Une zone aveugle du capteur (environ 25 cm, fosse presque pleine sous-estimée, à noter dans la note du relevé).
 
 ## Reste à faire
 

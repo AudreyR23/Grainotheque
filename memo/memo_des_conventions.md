@@ -34,7 +34,7 @@
 - Vue ne suit pas les `Map` : les données restent dans des `Map` (`recordsParId`), et les listes affichées sont copiées dans `etat` par des fonctions `recalculer…()`. Une table de correspondance qui doit être suivie (ex. sélection `{ id: n }` de la Boîte à graines) est un **objet** dans `etat` ; `delete etat.objet[id]` est suivi aussi.
 - Un `Vue.watch` recalcule les listes quand un filtre change. Les `watch` peuvent s'enchaîner : vérifier avant d'en ajouter. `{ deep: true }` pour réagir à un changement **à l'intérieur** d'un objet.
 - `@click` (pas `pointerdown`) dans les listes qui défilent. `@mousedown.prevent` sur un menu déroulant garde le focus dans le champ. Pour fermer un menu par un clic ailleurs, un écouteur `click` sur `document` (Safari ne donne pas le focus aux boutons).
-- Bouton dont le choix est en cours (et bouton d'une section ouverte) : `:class="{ 'btn--etape': condition }"`.
+- Bouton dont le choix est en cours : `:class="{ 'btn--etape': condition }"`.
 - `v-else-if` / `v-else` doivent suivre directement la balise qui porte le `v-if`.
 - Pas de `createElement`, `innerHTML` ni `getElementById` pour écrire dans l'interface. Donner le focus : `donnerLeFocus(id)` (commun). Un fichier à télécharger : `<a :href="etat.lien" download="…">` avec `URL.createObjectURL` (générateur de la Boîte à graines).
 - Une chaîne entre apostrophes coupée sur deux lignes dans un `{{ }}` ou un `:class` fait planter toute la zone : la recoller sur une seule ligne. Un titre du type « Titre ({{ n }}) » s'écrit aussi sur une seule ligne : un retour à la ligne dans le texte d'une balise ajoute une espace visible.
@@ -54,7 +54,7 @@
 Dans cet ordre :
 
 1. `<h1>` + statut : « Chargement… » / « ● Non sauvegardé (n) » (`statut statut--non-sauvegarde`) / « ✓ À jour ». Pas de statut « Erreur de chargement » : l'erreur a son propre message.
-2. Navigation : `<nav class="ligne ligne--pleine">`, un bouton par bloc → `aller('appXxx')`. « En cours (n) » (`btn btn--etape`) d'abord, seulement s'il y a des saisies.
+2. Navigation : `<nav class="ligne ligne--pleine">`, un bouton par bloc → `aller('appXxx')`. « En cours (n) » (`btn btn--etape`) d'abord, seulement s'il y a des saisies. Le bouton d'une section repliable l'ouvre et descend dessus (`allerXxx` : ouvrir, `await Vue.nextTick()`, `aller`). Il ne devient jamais orange : orange = saisie en cours.
 3. Messages, chacun avec `entete__message`, dans cet ordre : colonnes manquantes → erreur de chargement → erreur → succès.
 4. Filtres qui valent pour **toute la page** (voir plus bas). Un filtre qui ne vaut que pour une section va dans la section.
 
@@ -65,7 +65,7 @@ L'écart entre l'en-tête et le contenu vient du `padding` du bas de `.entete` (
 - `<main class="page">` : les blocs s'empilent, 12 px entre chacun. Chaque bloc est une zone avec son `id`. **Toute section est une `pile`** (`class="pile"` sur la zone, ou sur la `<section>` qui porte le `v-if` / `v-show`) : ce qu'elle contient (titre, filtres, liste, bouton) est espacé de 12 px.
 - **« À enregistrer (n) » en premier**, zone `#appEnCours` : `<section v-show="etat.aEnregistrer.length > 0" class="pile">`, `<h2>À enregistrer (n)</h2>`, `liste-carte`, `carte carte--etape`, ✕ `retirerDeLaListe(id)` (`btn btn--suppr carte__action`), puis **un seul** bouton « Enregistrer » `btn btn--enregistrer btn--grand` **dans** la section.
 - « Ajouter à la liste » ne parle pas à Grist : il contrôle la saisie, pousse un objet dans `etat.aEnregistrer` (clé `id` = `++prochainIdCarte`, copies de ce qu'il faut pour afficher la carte), vide **une partie** de la saisie (on garde ce qui sert à enchaîner : date, origine, mode…) et redonne le focus. Ce qu'une carte « prend » (ex. une ligne d'étiquettes) est retiré des choix tant que la carte existe.
-- **Section repliable** : un booléen dans l'état ; une ligne `ligne ligne--entre` avec le `<h2>` et un bouton `{{ ouvert ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span>`, puis un `<div v-show="ouvert" class="pile">` autour du contenu (sans `pile`, l'écart de 12 px s'arrête à ce `div`). **Pas de case à cocher** pour replier. Un bouton de l'en-tête peut l'ouvrir et descendre dessus (ouvrir + `aller`). Plusieurs éléments repliables dans une liste (fiches de la Boîte à graines) : une liste d'ids dans l'état (`etat.fichesOuvertes`) + `basculerDans`.
+- **Section repliable** : un booléen dans l'état ; une ligne `ligne ligne--entre` avec le `<h2>` et un bouton `{{ ouvert ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span>`, puis un `<div v-show="ouvert" class="pile">` autour du contenu (sans `pile`, l'écart de 12 px s'arrête à ce `div`). **Pas de case à cocher** pour replier. Fermée à l'ouverture de l'outil ; le bouton de l'en-tête l'ouvre et descend dessus. Plusieurs éléments repliables dans une liste (fiches de la Boîte à graines) : une liste d'ids dans l'état (`etat.fichesOuvertes`) + `basculerDans`.
 - Emojis gardés dans les titres (`🌱 Semis réalisés`, `🧹 Fin de saison`).
 - `aller` place l'élément juste sous l'en-tête collé. Si l'écran change de hauteur juste avant, l'appeler dans `Vue.nextTick`.
 

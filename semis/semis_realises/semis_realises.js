@@ -38,7 +38,7 @@ const etat = Vue.reactive({
     filtreActif: false, // une case Sous abri / Pleine terre est cochée
     filtreSousAbri: false,
     filtrePleineTerre: false,
-    ouvert: true, // section dépliée
+    ouvert: false, // section repliée à l'ouverture de l'outil
     listeTriOuverte: false, // menu Tri ouvert
     listeMoisOuverte: false, // menu Mois ouvert
   },
@@ -736,9 +736,16 @@ function semer(l) {
   aller("appFiche");
 }
 
+async function allerASemer() {
+  // Bouton « Ce mois-ci » de l'en-tête : ouvre « À semer » et descend dessus
+  etat.aSemer.ouvert = true;
+  await Vue.nextTick();
+  aller("appASemer");
+}
+
 Vue.createApp({
   setup() {
-    return { etat, nombreAEnregistrer, aller, pluriel };
+    return { etat, nombreAEnregistrer, aller, allerASemer, pluriel };
   },
 }).mount("#appEntete");
 Vue.createApp({

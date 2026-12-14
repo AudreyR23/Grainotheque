@@ -324,6 +324,13 @@ async function allerMere(idMillesime) {
   }
   aller("mere-" + idMillesime);
 }
+
+async function allerMeres() {
+  // Bouton « À contrôler » et « À clôturer » de l'en-tête : ouvre la section et descend dessus
+  etat.controleMeres = true;
+  await Vue.nextTick();
+  aller("appMeres");
+}
 // ===== Erreurs d'enregistrement =====
 function effacerErreurs() {
   etat.erreurs = {
@@ -1464,7 +1471,16 @@ async function chargerChoix() {
 // ===== Vue =====
 Vue.createApp({
   setup() {
-    return { etat, nombreSaisies, aller, basculerTri, choisirTri, pluriel };
+    return {
+      etat,
+      nombreSaisies,
+      aller,
+      allerMeres,
+      allerFinSaison,
+      basculerTri,
+      choisirTri,
+      pluriel,
+    };
   },
 }).mount("#appEntete");
 Vue.createApp({

@@ -31,7 +31,7 @@
       </button>
       <button type="button"
               class="btn"
-              @click="aller('appASemer')">
+              @click="allerASemer()">
         Ce mois-ci ({{ etat.aSemer.nbTotal }})
       </button>
       <button type="button"
@@ -52,7 +52,8 @@
 
   <main class="page">
     <div id="appEnCours">
-      <section v-show="etat.aEnregistrer.length > 0" class="pile">
+      <section v-show="etat.aEnregistrer.length > 0"
+               class="pile">
         <h2>À enregistrer ({{ etat.aEnregistrer.length }})</h2>
         <ul class="liste-carte">
           <li v-for="b in etat.aEnregistrer"
@@ -87,7 +88,8 @@
                 @click="etat.aSemer.ouvert = !etat.aSemer.ouvert">{{ etat.aSemer.ouvert ? 'Masquer' : 'Afficher' }}<span class="reserve"
                 aria-hidden="true">Masquer</span></button>
       </div>
-      <div v-show="etat.aSemer.ouvert" class="pile">
+      <div v-show="etat.aSemer.ouvert"
+           class="pile">
         <div class="filtres">
           <div class="filtres__groupe">
             <label class="texte texte--discret"

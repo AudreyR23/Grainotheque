@@ -20,7 +20,7 @@ Gérer les numéros d'épingle des variétés (`Varietes.Num_epingle`) : attribu
 
 ## Fonctionnalités
 
-**En-tête** : statut, navigation « En cours (n) », « Réutilisables (n) » (seulement s'il y en a ; ouvre la section et descend dessus, orange tant qu'elle est ouverte), « Attribuer ».
+**En-tête** : statut, navigation « En cours (n) », « Réutilisables (n) » (seulement s'il y en a ; ouvre la section et descend dessus), « Attribuer ».
 
 **À enregistrer (n)** (`#appAttentes`) : une carte orange par ligne en attente, triée par numéro, avec le type et ✕ :
 
@@ -76,7 +76,7 @@ Puis « Enregistrer » : un seul envoi, deux `BulkUpdateRecord` au plus (libér�
 - Relecture de `Millesimes` au clic : remplacée par la formule `Disponible`.
 - Fenêtre de confirmation avant Libérer : le 2e clic et ✕ annulent, Ctrl+Z dans Grist après l'enregistrement.
 - L'écriture immédiate à chaque clic, sans liste « À enregistrer » (la « version minimale ») : liste gardée et affichage de « Non sauvegardé (n) » comme dans les autres outils.
-- Pas de transfert direct d'un numéro d'une variété à une autre : libérer puis attribuer donne le même résultat
+- Pas de transfert direct d'un numéro d'une variété à une autre : libérer puis attribuer donne le même résultat.
 - On ne choisit pas soi-même le numéro : c'est toujours le prochain libre.
 
 ## Reste à faire

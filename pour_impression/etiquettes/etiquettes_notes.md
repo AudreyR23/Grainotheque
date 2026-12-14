@@ -83,8 +83,7 @@ Le panneau d'aide de l'outil fait foi : **s'il change, le modifier dans `etiquet
 - Étiquette retournée : son SVG ne dessine que les deux traits horizontaux ; ses côtés en biais sont ceux des voisines. Dernière de sa rangée (`estDerniere`), elle dessine son côté droit.
 - `.feuille { padding: 10mm }` remplace celui du commun impression.
 - Le panneau d'aide est du HTML fixe (`<details>` / `<summary>`), hors des zones Vue, masqué à l'impression par `ecran-seulement`.
-  Marges assumées :
-  - `#aide { margin-bottom: 12px }` (Étiquettes), car les pages d'impression n'ont pas de `.page` et une colonne flex risque de casser les sauts de page.
+- `#aide { margin-bottom: 12px }` (Étiquettes), car les pages d'impression n'ont pas de `.page` et une colonne flex risque de casser les sauts de page.
 
 ## Points de vigilance
 

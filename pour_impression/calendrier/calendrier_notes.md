@@ -1,6 +1,6 @@
 # Calendrier des semis (`pour_impression/calendrier`)
 
-> En prod · mis à jour le 06/12/2026
+> En prod · mis à jour le 07/12/2026
 
 ## Rôle
 

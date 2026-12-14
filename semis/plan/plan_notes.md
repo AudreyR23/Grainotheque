@@ -124,7 +124,7 @@ La ligne de la table Plan est retrouvée par le `label` : renommer aussi la cell
 
 ## Reste à faire
 
-Rien pour l'instant.
+Rien.
 
 ## Idées (non décidées)
 

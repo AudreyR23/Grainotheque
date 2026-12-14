@@ -1,6 +1,6 @@
 # Numéros d'épingle (`pour_impression/numero`)
 
-> En prod · mis à jour le 04/12/2026
+> En prod · mis à jour le 07/12/2026
 
 ## Rôle
 
@@ -53,7 +53,7 @@ Imprimer la liste des numéros d'épingle, à garder avec les graines : feuilles
 - Fusion avec Numérotation.
 - Contrôle des doublons et des valeurs invalides dans cet outil : fait par Numérotation.
 - Compteur de lectures (`numeroLecture`) : risque accepté de deux modifications très rapprochées dans Grist (la suivante remet l'affichage à jour).
-- Le retrait du message « Page ouverte hors Grist » (horsGrist), décidé le 25/11 en même temps que numeroLecture. Hors de Grist, la page reste sur « Chargement… » et c'est voulu. Seul numeroLecture est noté.
+- Message « Page ouverte hors Grist » (horsGrist), retiré le 25/11 : hors de Grist, la page reste sur « Chargement… » (voulu).
 
 ## Reste à faire
 
@@ -61,4 +61,4 @@ Rien.
 
 ## Idées (non décidées)
 
-Aucune
+Aucune.
