@@ -43,6 +43,7 @@
 - Attribut SVG avec une majuscule (`viewBox`) lié par Vue dans le HTML de la page : `:view-box.camel="…"`. Sans `.camel`, le navigateur l'écrit `viewbox` et le SVG l'ignore.
 - Une `const` lue par un `Vue.computed` (ou par le `return` d'un `setup`) se déclare **avant** les `createApp` : sinon « Cannot access … before initialization » au montage, et le fichier s'arrête. (Une `function` peut être écrite après : voir `Comprendre_le_code.md` §6.)
 - Un champ par carte dans un `v-for` (`v-model="etat.objet[c.id]"`) : un `id` et un `for` différents par carte (`:id="'hauteur' + c.id"`).
+- Écriture en cours : `etat.enregistrement` dans tous les outils (bouton grisé, « Enregistrement… »).
 
 ## Structure d'une page (modèle : Semis réalisés, Achat-repro, À gérer)
 
@@ -63,7 +64,7 @@ L'écart entre l'en-tête et le contenu vient du `padding` du bas de `.entete` (
 ### Corps
 
 - `<main class="page">` : les blocs s'empilent, 12 px entre chacun. Chaque bloc est une zone avec son `id`. **Toute section est une `pile`** (`class="pile"` sur la zone, ou sur la `<section>` qui porte le `v-if` / `v-show`) : ce qu'elle contient (titre, filtres, liste, bouton) est espacé de 12 px.
-- **« À enregistrer (n) » en premier**, zone `#appEnCours` : `<section v-show="etat.aEnregistrer.length > 0" class="pile">`, `<h2>À enregistrer (n)</h2>`, `liste-carte`, `carte carte--etape`, ✕ `retirerDeLaListe(id)` (`btn btn--suppr carte__action`), puis **un seul** bouton « Enregistrer » `btn btn--enregistrer btn--grand` **dans** la section.
+- **« À enregistrer (n) » en premier**, zone `#appEnCours` : `<section v-show="etat.aEnregistrer.length > 0" class="pile">`, `<h2>À enregistrer (n)</h2>`, `liste-carte`, `carte carte--etape`, ✕ `retirerDeLaListe(id)` (`btn btn--suppr carte__action`), title="Retirer de la liste", aria-label « Retirer … », puis **un seul** bouton « Enregistrer » `btn btn--enregistrer btn--grand` **dans** la section.
 - « Ajouter à la liste » ne parle pas à Grist : il contrôle la saisie, pousse un objet dans `etat.aEnregistrer` (clé `id` = `++prochainIdCarte`, copies de ce qu'il faut pour afficher la carte), vide **une partie** de la saisie (on garde ce qui sert à enchaîner : date, origine, mode…) et redonne le focus. Ce qu'une carte « prend » (ex. une ligne d'étiquettes) est retiré des choix tant que la carte existe.
 - **Section repliable** : un booléen dans l'état ; une ligne `ligne ligne--entre` avec le `<h2>` et un bouton `{{ ouvert ? 'Masquer' : 'Afficher' }}<span class="reserve" aria-hidden="true">Masquer</span>`, puis un `<div v-show="ouvert" class="pile">` autour du contenu (sans `pile`, l'écart de 12 px s'arrête à ce `div`). **Pas de case à cocher** pour replier. Fermée à l'ouverture de l'outil ; le bouton de l'en-tête l'ouvre et descend dessus. Plusieurs éléments repliables dans une liste (fiches de la Boîte à graines) : une liste d'ids dans l'état (`etat.fichesOuvertes`) + `basculerDans`.
 - Emojis gardés dans les titres (`🌱 Semis réalisés`, `🧹 Fin de saison`).
@@ -98,6 +99,7 @@ L'écart entre l'en-tête et le contenu vient du `padding` du bas de `.entete` (
 - `filtres` : la ligne qui contient tous les filtres (cases, menus) ; dans une section, on l'utilise seule.
 - `filtres__groupe` : un seul filtre, son libellé + son menu.
 - Recherche sur une liste de cartes entière (pas de limite à 40) : texte normalisé une fois au chargement (`normaliser`), puis `correspondRecherche` dans `recalculerListe` (Boîte à graines).
+- Placeholder : « Rechercher… » pour filtrer une liste ; « Taper pour chercher… » pour choisir une valeur (sauf un texte qui informe : « Où ? (obligatoire si plantés) »).
 
 ### Menus et choix écrits à la main
 
@@ -123,10 +125,7 @@ L'écart entre l'en-tête et le contenu vient du `padding` du bas de `.entete` (
 - **Erreur** : texte dans `etat.erreur`, reste jusqu'au prochain clic : `effacerAuClic(() => { etat.erreur = ''; });`. Achat-repro : `dire(texte, erreur = false)` choisit entre les deux.
 - **Erreur de chargement** : `erreurChargement: (detail) => \`Erreur de chargement : ${detail}\``dans`TEXTES`(même texte dans tous les outils, espace avant les deux-points), rangé dans`etat.message`(Achat-repro :`etat.erreurChargement`), affiché `<p v-if="etat.message" class="texte texte--erreur texte--gras entete__message">`, jusqu'au prochain chargement réussi. **`etat.message = ""`dès que la lecture a réussi**, avant de tester les colonnes manquantes (sinon une ancienne erreur reste affichée après un`return` anticipé).
 - **Après le renommage d'une clé de `TEXTES`, relire les `catch`** : un `catch` qui appelle une clé disparue plante à son tour, et l'erreur ne s'affiche jamais (Cahier et Numéros, 29/11).
-- Messages : « Échec d'enregistrement : toujours TEXTES.echecEnregistrement (« Échec de l'enregistrement : … — rien n'a été écrit, tu peux réessayer. »). Colonnes manquantes : « ⚠ Colonne(s) introuvable(s) : Table.Colonne. Vérifie les noms dans Grist. », le nom de la table toujours devant la colonne. »
-- Structure, À enregistrer : « ✕ : title="Retirer de la liste", aria-label « Retirer … ». »
-- Filtres : « Placeholder : « Rechercher… » pour filtrer une liste ; « Taper pour chercher… » pour choisir une valeur (sauf un texte qui informe : « Où ? (obligatoire si plantés) »). »
-- Vue : « Écriture en cours : etat.enregistrement dans tous les outils (bouton grisé, « Enregistrement… »). »
+- Échec d'enregistrement : toujours TEXTES.echecEnregistrement (« Échec de l'enregistrement : … — rien n'a été écrit, tu peux réessayer. »). Colonnes manquantes : « ⚠ Colonne(s) introuvable(s) : Table.Colonne. Vérifie les noms dans Grist. », le nom de la table toujours devant la colonne.
 
 ## Fonctions communes (`scriptcommun.js`)
 

@@ -326,7 +326,7 @@ async function allerMere(idMillesime) {
 }
 
 async function allerMeres() {
-  // Bouton « À contrôler » et « À clôturer » de l'en-tête : ouvre la section et descend dessus
+  // Bouton « À contrôler » de l'en-tête : ouvre la section et descend dessus
   etat.controleMeres = true;
   await Vue.nextTick();
   aller("appMeres");

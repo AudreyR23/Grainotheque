@@ -51,7 +51,7 @@
       </button>
     </nav>
     <p v-if="etat.colonnesManquantes.length"
-       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Rien n'est affiché ni enregistré.</p>
+       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie les noms dans Grist.</p>
     <p v-if="etat.message"
        class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
     <p v-if="etat.erreurs.general"
@@ -66,7 +66,7 @@
       <input id="recherche"
              class="champ champ--compact"
              type="search"
-             placeholder="Rechercher par nom de variété…"
+             placeholder="Rechercher…"
              autocomplete="off"
              v-model="etat.recherche" />
       <div class="filtres">
@@ -137,7 +137,7 @@
               </div>
               <button type="button"
                       class="btn btn--suppr carte__action"
-                      title="Annuler cette saisie"
+                      title="Retirer de la liste"
                       :aria-label="`Retirer ${r.nom}`"
                       @click.stop="retirerSaisie(r.id)">
                 ✕
@@ -181,7 +181,7 @@
               </div>
               <button type="button"
                       class="btn btn--suppr carte__action"
-                      title="Annuler cette saisie"
+                      title="Retirer de la liste"
                       :aria-label="`Retirer ${r.nom}`"
                       @click.stop="retirerSaisie(r.id)">
                 ✕
@@ -233,7 +233,7 @@
               </div>
               <button type="button"
                       class="btn btn--suppr carte__action"
-                      title="Annuler"
+                      title="Retirer de la liste"
                       :aria-label="`Retirer le contrôle de ${r.nom}`"
                       @click.stop="retirerMere(r.id)">
                 ✕
@@ -255,7 +255,7 @@
               </div>
               <button type="button"
                       class="btn btn--suppr carte__action"
-                      title="Tout annuler"
+                      title="Retirer de la liste"
                       aria-label="Retirer la fin de saison"
                       @click.stop="annulerClotures()">
                 ✕

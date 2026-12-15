@@ -196,7 +196,7 @@ async function marquerImprimees() {
     afficherSucces(TEXTES.succes(lignes.length));
   } catch (err) {
     console.error(err);
-    etat.erreur = TEXTES.echecEnregsitrement(err.message);
+    etat.erreur = TEXTES.echecEnregistrement(err.message);
   } finally {
     etat.enregistrement = false;
   }

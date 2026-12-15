@@ -1,6 +1,6 @@
 # Boîte à graines (`gestion/boite_a_graines`)
 
-> En prod · mis à jour le 06/12/2026
+> En prod · mis à jour le 15/12/2026
 
 ## Rôle
 
@@ -46,7 +46,7 @@ Page publique, ouverte par un lien sans compte Grist, pour voir les graines que 
   - `genere_le` : date et heure du clic sur **Générer**. Elle ne change que là : un fichier modifié à la main garde l'ancienne date. La page l'affiche (« mis à jour le ») et s'en sert pour savoir si le fichier a été republié.
   - Listes sans le `'L'` de Grist, sans doublons ; textes sans espaces autour (`listeNette`, `texteNet`).
   - Mois : valeurs des listes de choix de Grist (`Jui` = juin, `Aou` = août).
-  - croisement : groupe de Varietes.Croisement, seulement si au moins un sachet en don vient de mes graines (millésime qui n'est pas « or. ») ; sinon "".
+  - `croisement` : groupe de `Varietes.Croisement`, seulement si au moins un sachet en don vient de mes graines (millésime qui n'est pas « or. ») ; sinon "".
 
 ## Fonctionnalités
 
@@ -63,10 +63,11 @@ Un changement de filtre remonte au début de la liste. Aucun résultat : « Aucu
 **Cartes** (`#appListe`) : nom en gras, variété en gris, pastille bleue « n sachets ». Dessous, une ligne de boutons-pastilles :
 
 - « Voir la fiche » / « Masquer la fiche » (plusieurs fiches ouvertes à la fois) ;
-- Si croisement est rempli, phrase rouge en tête : « ⚠ Peut s'être croisée avec d'autres … La plante peut être différente. »
 - « J'en veux » (bleue), qui devient `−` n `+` « sur n disponibles » ; le `+` se grise au maximum. Une carte choisie a un liseré orange.
 
 **Fiche** : _Culture_ (type, exposition, arrosage) et _Semis & germination_ (semis sous abri, semis pleine terre, récolte), en grille de 2 colonnes. Mois en clair et en court (« Juin », « Août »). Un champ vide n'est pas affiché.
+
+- Si croisement est rempli, phrase rouge en tête : « ⚠ Peut s'être croisée avec d'autres … La plante peut être différente. »
 
 **Bas de page** (`#appBasDePage`, fixe, seulement s'il y a une sélection) : « Ma sélection : n sachets · n variétés » + « Voir ma sélection ».
 
@@ -116,7 +117,7 @@ Modifier le texte collé efface la lecture : il faut relire. Bouton « Retirer n
 
 - **Contrats entre la page et le générateur** :
   - format des lignes du message, `- … : n sachets (n°id)` : `TEXTES.ligneDemande` (page) et `lignesDuMessage` (générateur) changent ensemble ;
-  - champs de `dons.json` : écrits par `generer`, lus par `preparerVariete` et le HTML de la page. Changer d'abord le générateur, régénérer, puis la page, `croisement` ;
+  - champs de `dons.json` (dont `croisement`) : écrits par `generer`, lus par `preparerVariete` et le HTML de la page. Changer d'abord le générateur, régénérer ;
   - `genere_le` : écrit par `generer`, comparé par `rechargerSiChange`.
 - **Achat-repro** écrit `Millesimes.Don` à la création d'un millésime (« Issu de mes étiquettes » : sachets réels − 1) : ces sachets apparaissent à la génération suivante.
 
