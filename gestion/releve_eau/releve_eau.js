@@ -2,7 +2,7 @@
 const TEXTES = {
   erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   echecEnregistrement: (detail) =>
-    `Erreur d'enregistrement : ${detail}. Rien n'a été écrit, tu peux réessayer.`,
+    `Échec de l'enregistrement : ${detail} — rien n'a été écrit, tu peux réessayer.`,
   succes: (n) => `Enregistré : ${n} ${pluriel(n, "relevé")}.`,
   hauteurInvalide: (noms) =>
     `Hauteur à corriger (nombre entier de cm) : ${noms.join(", ")}. Rien n'a été écrit.`,
@@ -37,7 +37,7 @@ const etat = Vue.reactive({
   colonnesManquantes: [], // ex. 'Releves_eau.Litres'
   erreur: "", // erreur d'enregistrement (jusqu'au prochain clic)
   succes: "", // disparaît après 4 s
-  enCours: false, // true pendant l'écriture dans Grist
+  enregistrement: false, // true pendant l'écriture dans Grist
   reserves: [], // [{ id, nom, format, fosse, capacite, hauteurMax, dernier }] : la fosse d'abord, puis par nom
   texteSonde: "", // texte collé dans la zone de la fosse
   lecture: null, // { hauteur, pourcent, litres, coupure } trouvés dans ce texte, ou null
@@ -191,7 +191,7 @@ function retirerFosse() {
 
 // ===== Enregistrer (un seul envoi : un seul Ctrl+Z dans Grist) =====
 async function enregistrer() {
-  if (etat.enCours || nombreAttentes() === 0) return;
+  if (etat.enregistrement || nombreAttentes() === 0) return;
   const invalides = cuves()
     .filter((c) => hauteurInvalide(c.id))
     .map((c) => c.nom);
@@ -199,7 +199,7 @@ async function enregistrer() {
     etat.erreur = TEXTES.hauteurInvalide(invalides);
     return;
   }
-  etat.enCours = true;
+  etat.enregistrement = true;
   try {
     const maintenant = Date.now() / 1000; // Date et heure : secondes depuis 1970
     const actions = [];
@@ -245,7 +245,7 @@ async function enregistrer() {
     console.error("❌ Erreur lors de l'enregistrement :", err);
     etat.erreur = TEXTES.echecEnregistrement(err.message);
   } finally {
-    etat.enCours = false;
+    etat.enregistrement = false;
   }
 }
 

@@ -72,7 +72,7 @@ const TEXTES = {
   // Résultat de l'enregistrement
   succes: (n) => `✓ ${n} ${pluriel(n, "ligne mise", "lignes mises")} à jour.`,
   echecEnregistrement: (detail) =>
-    "Échec de l'enregistrement : " + detail + " — tes saisies sont conservées.",
+    `Échec de l'enregistrement : ${detail} — rien n'a été écrit, tu peux réessayer.`,
   echecRechargement: (detail) =>
     "Enregistré, mais le rechargement a échoué : " +
     detail +

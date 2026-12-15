@@ -66,7 +66,7 @@ const TEXTES = {
   succes: (n) =>
     `✓ ${n} ${pluriel(n, "semis enregistré", "semis enregistrés")} dans Semis.`,
   echecEnregistrement: (detail) =>
-    "Échec de l'enregistrement : " + detail + " — tes lignes sont conservées.",
+    `Échec de l'enregistrement : ${detail} — rien n'a été écrit, tu peux réessayer.`,
   echecRechargement: (detail) =>
     "Enregistré, mais le rechargement a échoué : " +
     detail +
@@ -111,7 +111,9 @@ async function chargerDonnees() {
   recordsParId.varietes.clear();
   recordsParId.millesimes.clear();
 
-  const manquantes = colonnesAbsentes(tabVarietes, COLONNES_VARIETES);
+  const manquantes = colonnesAbsentes(tabVarietes, COLONNES_VARIETES).map(
+    (c) => "Varietes." + c,
+  );
   etat.colonnesManquantes = manquantes;
 
   for (const v of tableEnLignes(tabVarietes)) {

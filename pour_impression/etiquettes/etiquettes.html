@@ -53,7 +53,7 @@
     <p v-if="etat.anneeRecolte === null"
        class="texte texte--erreur texte--gras entete__message">⚠ Année de récolte invalide : tape une année à 4 chiffres (ex. 2026).</p>
     <p v-if="etat.colonnesManquantes.length"
-       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne absente', 'Colonnes absentes') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie leur nom dans la table Semis : sans elles, les étiquettes seraient fausses.</p>
+       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie les noms dans Grist.</p>
     <p v-if="etat.erreur"
        class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
     <p v-if="etat.succes"

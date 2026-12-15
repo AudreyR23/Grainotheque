@@ -2,7 +2,8 @@
 const TEXTES = {
   erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   sauvegarde: "Sauvegardé",
-  erreurSauvegarde: (detail) => `❌ Sauvegarde impossible : ${detail}`,
+  echecEnregistrement: (detail) =>
+    `Échec de l'enregistrement : ${detail} — rien n'a été écrit, tu peux réessayer.`,
 };
 
 // Colonnes lues : si l'une manque (renommée, supprimée), aucune étiquette n'est affichée et la sauvegarde est bloquée
@@ -606,7 +607,7 @@ const etat = Vue.reactive({
   charge: false, // true quand les données sont chargées
   mode: "view", // 'view' | 'edit' | 'plant' | 'select'
   modifie: false, // vrai tant que des changements ne sont pas sauvegardés
-  enCours: false, // sauvegarde en cours
+  enregistrement: false, // sauvegarde en cours
   nbPlantes: 0, // lignes Semis gardées (zone et recherche du panneau non comptées)
   tailleEtiquettes: 1, // facteur de taille commun à toutes les étiquettes (option du widget)
   modeTablette: "auto", // 'auto' | 'oui' | 'non' (option du widget)
@@ -1499,7 +1500,7 @@ function capturer(e) {
    SAUVEGARDE
    ============================================= */
 async function sauvegarder() {
-  etat.enCours = true;
+  etat.enregistrement = true;
   try {
     const actions = [];
 
@@ -1572,9 +1573,9 @@ async function sauvegarder() {
     afficherSucces(TEXTES.sauvegarde);
   } catch (err) {
     console.error("❌ Erreur lors de la sauvegarde :", err);
-    etat.erreur = TEXTES.erreurSauvegarde(err.message);
+    etat.erreur = TEXTES.echecEnregistrement(err.message);
   } finally {
-    etat.enCours = false;
+    etat.enregistrement = false;
   }
 }
 function reinitialiserPlantes() {

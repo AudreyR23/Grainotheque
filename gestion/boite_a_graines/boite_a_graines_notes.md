@@ -13,7 +13,7 @@ Page publique, ouverte par un lien sans compte Grist, pour voir les graines que 
 - **Lien à partager** : `…github.io/grainotheque/graines/`. C'est `graines/index.html`, à la racine du dépôt, qui renvoie vers `gestion/boite_a_graines/boite_a_graines.html` (l'adresse complète marche aussi).
 - **Générateur** : `generateur_dons/generateur_dons.html`, `.js`, `.css` + commun (un `../` de plus). Widget Grist avec accès complet, aucune colonne à associer : il lit les tables par `fetchTable`. Le widget de prod pointe vers `…/gestion/boite_a_graines/generateur_dons/generateur_dons.html`. CSS propre : l'aperçu `#apercu` (haut de 55vh, police à chasse fixe de 12 px).
 - **Colonnes lues et vérifiées par le générateur** (`COLONNES_VARIETES`, `COLONNES_MILLESIMES`) :
-  - `Varietes` : `Nom`, `Variete`, `Type`, `Exposition`, `Arrosage`, `Semis_sous_abris`, `Semis_pleine_terre`, `Recolte_floraison` ;
+  - `Varietes` : `Nom`, `Variete`, `Type`, `Exposition`, `Arrosage`, `Semis_sous_abris`, `Semis_pleine_terre`, `Recolte_floraison`, `Croisement` (Choix ; le texte est la fin de la phrase affichée, ex. « courges maxima ») ;
   - `Millesimes` : `NomVariete`, `Don`, `Millesime`, `Nb_saisons_manuel`.
 
   Une colonne absente : « Colonnes introuvables : … », et rien n'est lu ni généré.
@@ -35,6 +35,7 @@ Page publique, ouverte par un lien sans compte Grist, pour voir les graines que 
         "semis_sous_abris": ["Jan", "Fév", "Déc"],
         "semis_pleine_terre": ["Sep", "Oct", "Nov"],
         "recolte_floraison": [],
+        "croisement": "courges maxima",
         "sachets": 9
       }
     ]
@@ -45,6 +46,7 @@ Page publique, ouverte par un lien sans compte Grist, pour voir les graines que 
   - `genere_le` : date et heure du clic sur **Générer**. Elle ne change que là : un fichier modifié à la main garde l'ancienne date. La page l'affiche (« mis à jour le ») et s'en sert pour savoir si le fichier a été republié.
   - Listes sans le `'L'` de Grist, sans doublons ; textes sans espaces autour (`listeNette`, `texteNet`).
   - Mois : valeurs des listes de choix de Grist (`Jui` = juin, `Aou` = août).
+  - croisement : groupe de Varietes.Croisement, seulement si au moins un sachet en don vient de mes graines (millésime qui n'est pas « or. ») ; sinon "".
 
 ## Fonctionnalités
 
@@ -61,6 +63,7 @@ Un changement de filtre remonte au début de la liste. Aucun résultat : « Aucu
 **Cartes** (`#appListe`) : nom en gras, variété en gris, pastille bleue « n sachets ». Dessous, une ligne de boutons-pastilles :
 
 - « Voir la fiche » / « Masquer la fiche » (plusieurs fiches ouvertes à la fois) ;
+- Si croisement est rempli, phrase rouge en tête : « ⚠ Peut s'être croisée avec d'autres … La plante peut être différente. »
 - « J'en veux » (bleue), qui devient `−` n `+` « sur n disponibles » ; le `+` se grise au maximum. Une carte choisie a un liseré orange.
 
 **Fiche** : _Culture_ (type, exposition, arrosage) et _Semis & germination_ (semis sous abri, semis pleine terre, récolte), en grille de 2 colonnes. Mois en clair et en court (« Juin », « Août »). Un champ vide n'est pas affiché.
@@ -107,12 +110,13 @@ Modifier le texte collé efface la lecture : il faut relire. Bouton « Retirer n
 - Un `Don` qui tombe à 0 est **vidé**.
 - Seules les lignes reconnues sont retirées. Une ligne « trop » se corrige dans le texte collé (le bon chiffre), puis on relit.
 - **Décompte direct, pas de réservation** : les sachets sortent du stock dès la demande reçue. Si la personne ne vient pas, remettre les sachets à la main dans `Millesimes.Don` (ou Ctrl+Z tout de suite), puis republier.
+- Un sachet d'origine (« or. ») n'a jamais d'avertissement. Une variété pollinisée à la main : vider sa case Croisement dans Grist.
 
 ## Liens avec les autres outils
 
 - **Contrats entre la page et le générateur** :
   - format des lignes du message, `- … : n sachets (n°id)` : `TEXTES.ligneDemande` (page) et `lignesDuMessage` (générateur) changent ensemble ;
-  - champs de `dons.json` : écrits par `generer`, lus par `preparerVariete` et le HTML de la page. Changer d'abord le générateur, régénérer, puis la page ;
+  - champs de `dons.json` : écrits par `generer`, lus par `preparerVariete` et le HTML de la page. Changer d'abord le générateur, régénérer, puis la page, `croisement` ;
   - `genere_le` : écrit par `generer`, comparé par `rechargerSiChange`.
 - **Achat-repro** écrit `Millesimes.Don` à la création d'un millésime (« Issu de mes étiquettes » : sachets réels − 1) : ces sachets apparaissent à la génération suivante.
 
@@ -168,6 +172,7 @@ Modifier le texte collé efface la lecture : il faut relire. Bouton « Retirer n
 - Pendant un retrait du stock, le statut du générateur affiche « Lecture des données… ».
 - Les navigateurs des anciens visiteurs gardent une entrée `boite_a_dons` (ancienne mémorisation) : plus lue, sans effet.
 - Aucune notification : je ne sais qu'une demande existe que quand la personne m'écrit.
+- Nouvelle variété à risque : choisir son groupe dans `Varietes.Croisement` (vide = pas d'avertissement).
 
 ## Écarté (pour ne pas y revenir)
 

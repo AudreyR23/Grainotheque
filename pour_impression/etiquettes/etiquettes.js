@@ -1,7 +1,7 @@
 // ===== Messages (erreurs et succès) =====
 const TEXTES = {
-  echec: (msg) =>
-    `Échec de l'enregistrement : ${msg} — vérifie dans Grist, puis réessaie si les étiquettes sont toujours affichées.`,
+  echecEnregistrement: (detail) =>
+    `Échec de l'enregistrement : ${detail} — rien n'a été écrit, tu peux réessayer.`,
   succes: (n) =>
     `✓ ${n} ${pluriel(n, "ligne passée", "lignes passées")} en attente (Ctrl+Z dans Grist pour annuler).`,
 };
@@ -133,7 +133,10 @@ function estDerniere(i, rangee) {
 function afficherLignes(lignes) {
   // Une étiquette par unité de Nb_etiquettes, dans l'ordre de la vue Grist
   lignesRecues = lignes;
-  etat.colonnesManquantes = colonnesAbsentes(lignes[0], COLONNES_NECESSAIRES);
+  etat.colonnesManquantes = colonnesAbsentes(
+    lignes[0],
+    COLONNES_NECESSAIRES,
+  ).map((c) => "Semis." + c);
   recordsParId.aImprimer.clear();
   const etiquettes = [];
   for (const r of lignes) {
@@ -193,7 +196,7 @@ async function marquerImprimees() {
     afficherSucces(TEXTES.succes(lignes.length));
   } catch (err) {
     console.error(err);
-    etat.erreur = TEXTES.echec(err.message);
+    etat.erreur = TEXTES.echecEnregsitrement(err.message);
   } finally {
     etat.enregistrement = false;
   }

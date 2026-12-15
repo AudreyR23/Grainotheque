@@ -66,7 +66,7 @@
       <input id="recherche"
              class="champ champ--compact"
              type="search"
-             placeholder="Filtrer par nom de variété…"
+             placeholder="Rechercher par nom de variété…"
              autocomplete="off"
              v-model="etat.recherche" />
       <div class="filtres">
@@ -138,7 +138,7 @@
               <button type="button"
                       class="btn btn--suppr carte__action"
                       title="Annuler cette saisie"
-                      :aria-label="`Annuler la saisie de ${r.nom}`"
+                      :aria-label="`Retirer ${r.nom}`"
                       @click.stop="retirerSaisie(r.id)">
                 ✕
               </button>
@@ -182,7 +182,7 @@
               <button type="button"
                       class="btn btn--suppr carte__action"
                       title="Annuler cette saisie"
-                      :aria-label="`Annuler la saisie de ${r.nom}`"
+                      :aria-label="`Retirer ${r.nom}`"
                       @click.stop="retirerSaisie(r.id)">
                 ✕
               </button>
@@ -234,7 +234,7 @@
               <button type="button"
                       class="btn btn--suppr carte__action"
                       title="Annuler"
-                      :aria-label="`Annuler le contrôle de ${r.nom}`"
+                      :aria-label="`Retirer le contrôle de ${r.nom}`"
                       @click.stop="retirerMere(r.id)">
                 ✕
               </button>
@@ -256,7 +256,7 @@
               <button type="button"
                       class="btn btn--suppr carte__action"
                       title="Tout annuler"
-                      aria-label="Annuler la fin de saison"
+                      aria-label="Retirer la fin de saison"
                       @click.stop="annulerClotures()">
                 ✕
               </button>
