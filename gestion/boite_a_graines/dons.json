@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-21T14:01:08.591Z",
+  "genere_le": "2026-12-21T15:41:14.686Z",
   "varietes": [
     {
       "id": 1,
@@ -163,6 +163,54 @@
       ],
       "croisement": "",
       "sachets": 7
+    },
+    {
+      "id": 12,
+      "nom": "Basilic",
+      "variete": "Citron vert",
+      "type": "🌿 Arom.Méd",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "croisement": "basilics",
+      "sachets": 1
+    },
+    {
+      "id": 13,
+      "nom": "Basilic",
+      "variete": "Genovèse",
+      "type": "🌿 Arom.Méd",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "croisement": "basilics",
+      "sachets": 2
     },
     {
       "id": 15,
@@ -492,7 +540,7 @@
         "Oct"
       ],
       "croisement": "concombres et cornichons",
-      "sachets": 2
+      "sachets": 3
     },
     {
       "id": 251,
@@ -1048,6 +1096,29 @@
       "sachets": 2
     },
     {
+      "id": 580,
+      "nom": "Hibiscus",
+      "variete": "Red heart",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "",
+      "semis_sous_abris": [
+        "Mar"
+      ],
+      "semis_pleine_terre": [
+        "Mar",
+        "Oct"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "croisement": "",
+      "sachets": 1
+    },
+    {
       "id": 147,
       "nom": "Ipomée",
       "variete": "Star Of Yelta",
@@ -1073,6 +1144,33 @@
       ],
       "croisement": "ipomées",
       "sachets": 1
+    },
+    {
+      "id": 566,
+      "nom": "Ipomée",
+      "variete": "Mélange",
+      "type": "🌼 Fleurs",
+      "exposition": "☀️",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "croisement": "",
+      "sachets": 4
     },
     {
       "id": 391,
@@ -1217,6 +1315,28 @@
         "Oct"
       ],
       "croisement": "menthes",
+      "sachets": 1
+    },
+    {
+      "id": 311,
+      "nom": "Morelle de Balbis",
+      "variete": "Tomate Litchi",
+      "type": "🍅 Lég-fru.",
+      "exposition": "⛅",
+      "arrosage": "💧💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "croisement": "",
       "sachets": 1
     },
     {
@@ -1841,6 +1961,29 @@
       "sachets": 4
     },
     {
+      "id": 344,
+      "nom": "Tomate",
+      "variete": "Cornue des Andes",
+      "type": "🍅 Lég-fru.",
+      "exposition": "☀️☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Fév",
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "croisement": "",
+      "sachets": 1
+    },
+    {
       "id": 345,
       "nom": "Tomate",
       "variete": "Esmeralda Golosina (Verte)",
@@ -1999,7 +2142,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 1
+      "sachets": 2
     },
     {
       "id": 357,
