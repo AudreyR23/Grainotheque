@@ -2,7 +2,7 @@
 const TEXTES = {
   erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   echecEnregistrement: (detail) =>
-    `Erreur d'enregistrement : ${detail}. Rien n'a été écrit, tu peux réessayer.`,
+    `Échec de l'enregistrement : ${detail} — rien n'a été écrit, tu peux réessayer.`,
   succes: (n, m) =>
     "Enregistré : " +
     [
@@ -41,7 +41,7 @@ const etat = Vue.reactive({
   attributions: {}, // { id: numéro } à donner à l'enregistrement (Lettre vidée)
   liberations: {}, // { id: numéro } à libérer à l'enregistrement (Lettre inchangée)
   attentes: [], // [{ id, numero, action, nom, type }] cartes « À enregistrer »
-  enCours: false, // true pendant l'écriture dans Grist
+  enregistrement: false, // true pendant l'écriture dans Grist
   recherche: "", // texte tapé dans le champ
   menuOuvert: false, // true quand le champ a le focus
   seulementDisponibles: true, // case « Seulement les variétés disponibles »
@@ -234,8 +234,8 @@ function fermerMenu() {
 // ===== Enregistrer les lignes en attente (un seul envoi) =====
 // Libérées : Num_epingle vidé, Lettre inchangée. Numérotées : numéro écrit, Lettre vidée.
 async function enregistrer() {
-  if (etat.enCours || nombreAttentes() === 0) return;
-  etat.enCours = true;
+  if (etat.enregistrement || nombreAttentes() === 0) return;
+  etat.enregistrement = true;
   try {
     const entrees = Object.entries(etat.attributions).map(([cle, numero]) => [
       Number(cle),
@@ -283,7 +283,7 @@ async function enregistrer() {
     console.error("❌ Erreur lors de l'enregistrement :", err);
     etat.erreur = TEXTES.echecEnregistrement(err.message);
   } finally {
-    etat.enCours = false;
+    etat.enregistrement = false;
   }
 }
 

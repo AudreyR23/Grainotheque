@@ -24,9 +24,9 @@ const etat = Vue.reactive({
 // ===== Messages (erreurs et succès) =====
 const TEXTES = {
   erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
-  echec: (detail) =>
-    `Échec de l'enregistrement : ${detail} — tes saisies sont conservées.`,
-  rechargementEchoue: (detail) =>
+  echecEnregistrement: (detail) =>
+    `Échec de l'enregistrement : ${detail} — rien n'a été écrit, tu peux réessayer.`,
+  echecRechargement: (detail) =>
     `Enregistré, mais le rechargement a échoué : ${detail} — recharge le widget.`,
   succes: (n) => `✓ ${n} ${pluriel(n, "ligne mise", "lignes mises")} à jour.`,
 };
@@ -53,7 +53,9 @@ const COLONNES_NECESSAIRES = [
 // ===== Chargement =====
 async function chargerSemis() {
   const tab = await grist.docApi.fetchTable("Semis");
-  etat.colonnesManquantes = colonnesAbsentes(tab, COLONNES_NECESSAIRES);
+  etat.colonnesManquantes = colonnesAbsentes(tab, COLONNES_NECESSAIRES).map(
+    (c) => "Semis." + c,
+  );
   recordsParId.semis.clear();
   for (const s of tableEnLignes(tab)) {
     recordsParId.semis.set(s.id, {
@@ -202,7 +204,7 @@ async function enregistrerTout() {
     afficherSucces(TEXTES.succes(n));
   } catch (err) {
     console.error(err);
-    etat.erreur = TEXTES.echec(err.message);
+    etat.erreur = TEXTES.echecEnregistrement(err.message);
     etat.enregistrement = false;
     return;
   }
@@ -213,7 +215,7 @@ async function enregistrerTout() {
     afficherSelection();
   } catch (err) {
     console.error(err);
-    etat.erreur = TEXTES.rechargementEchoue(err.message);
+    etat.erreur = TEXTES.echecRechargement(err.message);
   } finally {
     etat.enregistrement = false;
   }

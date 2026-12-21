@@ -1,6 +1,6 @@
 # Achat-repro (`gestion/achatrepro`)
 
-> En prod · mis à jour le 06/12/2026
+> En prod · mis à jour le 08/12/2026
 
 ## Rôle
 
@@ -9,7 +9,7 @@ Lit `Varietes`, `Millesimes`, `Semis`. Écrit `Millesimes`, `Varietes` (créatio
 
 ## Fichiers et données
 
-- CSS propre (`achatrepro.css`) : `.champ--vide`, `.badge`, `.badge--obligatoire` (en attente d'un second outil, voir `Memo/reste_a_faire.md`).
+- CSS propre (`achatrepro.css`) : `.champ--vide`, `.badge`, `.badge--obligatoire`.
 - Widget en accès complet (nécessaire aussi pour modifier les choix d'une colonne). Aucune table liée : tout est lu par `fetchTable`.
 - Tables (constantes en haut du JS) : `Varietes`, `Millesimes`, `Semis`. Un renommage dans Grist impose de changer la constante.
 - **Lu au démarrage** : `Varietes` (tous les champs de culture : ils servent de modèle), `Millesimes` (alertes « existe déjà » et « plante mère déjà là »), les choix de neuf colonnes de `Varietes` (`Type`, `Exposition`, `Arrosage`, `Famille`, `Nature_du_sol`, `Qualite_du_sol`, `Ou_cultiver`, `Infos`, `Ou_semer`) et de `Millesimes.Origine` et `Type_plant`. `Semis` et `Millesimes` sont relus quand on coche « Issu de mes étiquettes » ; `Millesimes` l'est aussi après chaque Enregistrer.
@@ -30,7 +30,7 @@ Lit `Varietes`, `Millesimes`, `Semis`. Écrit `Millesimes`, `Varietes` (créatio
 
 ## Fonctionnalités
 
-**En-tête** : titre, statut (Chargement… / ● Non sauvegardé (n) / ✓ À jour), navigation, messages. Boutons : « En cours (n) » (orange, seulement s'il y a des cartes ; descend sur la liste), « Nouvelle variété » (ouvre la section et descend dessus ; orange tant qu'elle est ouverte), « Nouveau millésime ».
+**En-tête** : titre, statut (Chargement… / ● Non sauvegardé (n) / ✓ À jour), navigation, messages. Boutons : « En cours (n) » (orange, seulement s'il y a des cartes ; descend sur la liste), « Nouvelle variété » (ouvre la section et descend dessus), « Nouveau millésime ».
 
 **À enregistrer (n)** (`#appEnCours`, masquée quand la liste est vide) :
 
@@ -139,7 +139,7 @@ Si l'un des deux outils change, vérifier ce contrat : c'est lui qui évite de p
 - Garder la ligne bleue du doublon de variété malgré l'allègement possible : c'est le seul avertissement avant un doublon.
 - Alertes « existe déjà » et « plante mère déjà là » qui regardent aussi les cartes de la liste (« j'ai les sachets en main »).
 - Plusieurs origines par millésime (une seule, décision du 25/10/2026).
-- Fusionner la quantité dans un millésime existant (deux sachets = deux lignes, le second va à la boîte à dons).
+- Fusionner la quantité dans un millésime existant (deux sachets = deux lignes, le second va à la boîte à graines).
 - Décocher `A_reproduire` seulement pour certaines origines (toujours décoché).
 - Retirer toute la saisie des plantes mères d'Achat-repro : les plantes mères **achetées** passent par ici ; seul l'emplacement est confié à À gérer.
 - Deviner l'origine d'une ligne « Graines à identifier » ou lui donner une valeur par défaut (`Monjardin`) : l'origine est choisie à chaque première carte.

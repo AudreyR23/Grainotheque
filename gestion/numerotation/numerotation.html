@@ -28,14 +28,13 @@
       <button v-if="etat.reutilisables.length"
               type="button"
               class="btn"
-              :class="{ 'btn--etape': etat.reutilisablesOuvert }"
               @click="ouvrirReutilisables()">Réutilisables ({{ etat.reutilisables.length }})</button>
       <button type="button"
               class="btn"
               @click="aller('appFiche')">Attribuer</button>
     </nav>
     <p v-if="etat.colonnesManquantes.length"
-       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie qu'elle existe dans Grist sous ce nom : sans elle, l'outil se tromperait.</p>
+       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie les noms dans Grist.</p>
     <p v-if="etat.message"
        class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
     <p v-if="etat.erreur"
@@ -47,7 +46,8 @@
   <main class="page">
 
     <div id="appAttentes">
-      <section v-if="etat.charge && nombreAttentes() > 0" class="pile">
+      <section v-if="etat.charge && nombreAttentes() > 0"
+               class="pile">
         <h2>À enregistrer ({{ nombreAttentes() }})</h2>
         <ul class="liste-carte">
           <li v-for="a in etat.attentes"
@@ -68,13 +68,14 @@
         </ul>
         <button type="button"
                 class="btn btn--enregistrer btn--grand"
-                :disabled="etat.enCours"
-                @click="enregistrer">{{ etat.enCours ? 'Enregistrement…' : 'Enregistrer' }}</button>
+                :disabled="etat.enregistrement"
+                @click="enregistrer">{{ etat.enregistrement ? 'Enregistrement…' : 'Enregistrer' }}</button>
       </section>
     </div>
 
     <div id="appAnomalies">
-      <section v-if="etat.doublons.length || etat.invalides.length" class="pile">
+      <section v-if="etat.doublons.length || etat.invalides.length"
+               class="pile">
         <h2>Anomalies</h2>
         <div class="encart encart--alerte">
           <div class="texte texte--discret">À corriger dans les tables</div>
@@ -95,7 +96,8 @@
     </div>
 
     <div id="appReutilisables">
-      <section v-if="etat.charge && etat.reutilisables.length" class="pile">
+      <section v-if="etat.charge && etat.reutilisables.length"
+               class="pile">
         <div class="ligne ligne--entre">
           <h2>Numéros réutilisables ({{ etat.reutilisables.length }})</h2>
           <button type="button"
@@ -103,7 +105,8 @@
                   @click="etat.reutilisablesOuvert = !etat.reutilisablesOuvert">{{ etat.reutilisablesOuvert ? 'Masquer' : 'Afficher' }}<span class="reserve"
                   aria-hidden="true">Masquer</span></button>
         </div>
-        <div v-show="etat.reutilisablesOuvert" class="pile">
+        <div v-show="etat.reutilisablesOuvert"
+             class="pile">
           <p class="texte texte--discret">Variétés numérotées qui n'ont plus rien de disponible. « Libérer » vide leur numéro à l'enregistrement : il servira ensuite à une autre variété.</p>
           <ul class="liste-carte grille">
             <li v-for="r in etat.reutilisables"

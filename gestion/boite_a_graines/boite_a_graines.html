@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
-  <title>Boîte à dons de graines</title>
+  <title>Boîte à graines</title>
   <link rel="stylesheet"
         href="../../styles/styles_communs.css">
   <link rel="stylesheet"
@@ -116,6 +116,8 @@
           </div>
           <div v-show="etat.fichesOuvertes.includes(v.id)"
                class="pile">
+            <p v-if="v.croisement"
+               class="texte texte--erreur">⚠ Peut s'être croisée avec d'autres {{ v.croisement }}. La plante peut être différente.</p>
             <h3>Culture</h3>
             <div class="grille grille--champs">
               <div v-if="v.type"

@@ -28,7 +28,7 @@
   overflow-x: auto;
 }
 
-/* ----- Texte coupé par ----- */
+/* ----- Texte coupé par « … » ----- */
 .tronque {
   overflow: hidden;
   white-space: nowrap;

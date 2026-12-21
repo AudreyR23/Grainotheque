@@ -187,7 +187,7 @@ svg#plan {
 .zone__case {
   font-family: Arial, sans-serif;
   font-size: 7px;
-  fill: var(--gris-bordure);
+  fill: var(--gris-moyen);
   stroke: none;
 }
 .zone__poignee {
@@ -344,7 +344,7 @@ svg#plan {
   .page-a3__repere {
     font-family: Arial, sans-serif;
     font-size: 8px;
-    fill: var(--gris-bordure);
+    fill: var(--gris-moyen);
   }
 
   /* Sur papier : ni poignées, ni croix, ni contours d'édition ou de sélection.

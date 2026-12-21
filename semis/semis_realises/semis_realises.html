@@ -31,7 +31,7 @@
       </button>
       <button type="button"
               class="btn"
-              @click="aller('appASemer')">
+              @click="allerASemer()">
         Ce mois-ci ({{ etat.aSemer.nbTotal }})
       </button>
       <button type="button"
@@ -41,7 +41,7 @@
       </button>
     </nav>
     <p v-if="etat.colonnesManquantes.length"
-       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} dans Varietes : {{ etat.colonnesManquantes.join(', ') }}.</p>
+       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie les noms dans Grist.</p>
     <p v-if="etat.message"
        class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
     <p v-if="etat.erreur"
@@ -52,7 +52,8 @@
 
   <main class="page">
     <div id="appEnCours">
-      <section v-show="etat.aEnregistrer.length > 0" class="pile">
+      <section v-show="etat.aEnregistrer.length > 0"
+               class="pile">
         <h2>À enregistrer ({{ etat.aEnregistrer.length }})</h2>
         <ul class="liste-carte">
           <li v-for="b in etat.aEnregistrer"
@@ -87,7 +88,8 @@
                 @click="etat.aSemer.ouvert = !etat.aSemer.ouvert">{{ etat.aSemer.ouvert ? 'Masquer' : 'Afficher' }}<span class="reserve"
                 aria-hidden="true">Masquer</span></button>
       </div>
-      <div v-show="etat.aSemer.ouvert" class="pile">
+      <div v-show="etat.aSemer.ouvert"
+           class="pile">
         <div class="filtres">
           <div class="filtres__groupe">
             <label class="texte texte--discret"
@@ -331,7 +333,7 @@
             <input id="rechercheOu"
                    type="search"
                    class="champ"
-                   placeholder="Chercher un emplacement…"
+                   placeholder="Taper pour chercher…"
                    autocomplete="off"
                    :value="etat.rechercheOu"
                    @input="surRechercheOu"

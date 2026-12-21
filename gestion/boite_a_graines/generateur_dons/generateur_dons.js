@@ -1,6 +1,6 @@
 // État lu par le HTML : Vue redessine quand il change
 const etat = Vue.reactive({
-  enCours: false, // lecture ou écriture Grist en cours
+  enregistrement: false, // lecture ou écriture Grist en cours
   genereA: "", // heure de la dernière génération ('' = pas encore généré)
   message: "", // erreur de chargement ou colonnes manquantes
   erreur: "", // échec du retrait (effacé au prochain clic)
@@ -17,11 +17,12 @@ const etat = Vue.reactive({
 // ===== Textes des messages =====
 const TEXTES = {
   erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
-  colonnesManquantes: (noms) => `Colonnes introuvables : ${noms}.`,
+  colonnesManquantes: (noms) =>
+    `⚠ Colonnes introuvables : ${noms}. Vérifie les noms dans Grist.`,
   stockMisAJour: (n) =>
     `✓ ${n} ${pluriel(n, "sachet retiré", "sachets retirés")} du stock. Le JSON est régénéré : télécharge-le et publie-le.`,
-  echecRetrait: (detail) =>
-    `Échec du retrait : ${detail} — rien n'a été retiré.`,
+  echecEnregistrement: (detail) =>
+    `Échec de l'enregistrement : ${detail} — rien n'a été écrit, tu peux réessayer.`,
 };
 
 // Colonnes lues (une colonne renommée ne donne pas d'erreur, juste une valeur vide : on vérifie)
@@ -34,6 +35,7 @@ const COLONNES_VARIETES = [
   "Semis_sous_abris",
   "Semis_pleine_terre",
   "Recolte_floraison",
+  "Croisement",
 ];
 const COLONNES_MILLESIMES = [
   "NomVariete",
@@ -88,6 +90,15 @@ function sachetsEnDon(millesimes) {
   return total;
 }
 
+function varietesReproduitesEnDon(millesimes) {
+  // ids des variétés dont au moins un sachet en don vient de mes graines (millésime qui n'est pas « or. »)
+  return new Set(
+    millesimes
+      .filter((m) => m.Don > 0 && m.Nb_saisons_manuel !== "or.")
+      .map((m) => m.NomVariete),
+  );
+}
+
 // ===== Demande reçue =====
 function lignesDuMessage(texte) {
   // Lignes « - Nom - Variété : 2 sachets (n°104) » → [{ cle, texte, id, demandes }]
@@ -130,7 +141,7 @@ function retraitsPour(millesimes, varieteId, nombre) {
 }
 
 async function lireDemande() {
-  etat.enCours = true;
+  etat.enregistrement = true;
   etat.message = "";
   try {
     const tables = await chargerTables();
@@ -169,7 +180,7 @@ async function lireDemande() {
     console.error(err);
     etat.message = TEXTES.erreurChargement(err.message);
   } finally {
-    etat.enCours = false;
+    etat.enregistrement = false;
   }
 }
 
@@ -195,9 +206,9 @@ async function retirerDuStock() {
   const retraits = etat.lignesDemande
     .filter((l) => l.cas === "ok")
     .flatMap((l) => l.retraits);
-  if (retraits.length === 0 || etat.enCours) return;
+  if (retraits.length === 0 || etat.enregistrement) return;
   const n = nbSachetsARetirer();
-  etat.enCours = true;
+  etat.enregistrement = true;
   try {
     await grist.docApi.applyUserActions([
       [
@@ -209,10 +220,10 @@ async function retirerDuStock() {
     ]);
   } catch (err) {
     console.error(err);
-    etat.erreur = TEXTES.echecRetrait(err.message);
+    etat.erreur = TEXTES.echecEnregistrement(err.message);
     return;
   } finally {
-    etat.enCours = false;
+    etat.enregistrement = false;
   }
   etat.texteDemande = ""; // le watch vide aussi les cartes
   afficherSucces(TEXTES.stockMisAJour(n));
@@ -221,12 +232,13 @@ async function retirerDuStock() {
 
 // ===== Génération =====
 async function generer() {
-  etat.enCours = true;
+  etat.enregistrement = true;
   etat.message = "";
   try {
     const tables = await chargerTables();
     if (!tables) return;
     const sachetsParVariete = sachetsEnDon(tables.millesimes);
+    const reproduites = varietesReproduitesEnDon(tables.millesimes);
 
     // Les noms de colonnes Grist ne sont écrits qu'ici
     const liste = tables.varietes
@@ -241,6 +253,7 @@ async function generer() {
         semis_sous_abris: listeNette(v.Semis_sous_abris),
         semis_pleine_terre: listeNette(v.Semis_pleine_terre),
         recolte_floraison: listeNette(v.Recolte_floraison),
+        croisement: reproduites.has(v.id) ? texteNet(v.Croisement) : "", // vide : sachets d'origine seulement, ou pas de risque
         sachets: sachetsParVariete.get(v.id),
       }))
       .sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
@@ -264,7 +277,7 @@ async function generer() {
     console.error(err);
     etat.message = TEXTES.erreurChargement(err.message);
   } finally {
-    etat.enCours = false;
+    etat.enregistrement = false;
   }
 }
 

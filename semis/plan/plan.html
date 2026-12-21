@@ -32,7 +32,7 @@
                         <button type="button"
                                 class="btn btn--enregistrer"
                                 :class="{ 'btn--compact': !tabletteActive() }"
-                                :disabled="!etat.charge || etat.enCours || etat.colonnesManquantes.length > 0"
+                                :disabled="!etat.charge || etat.enregistrement || etat.colonnesManquantes.length > 0"
                                 @click="sauvegarder">💾 Enregistrer</button>
                         <span class="barre__separateur"></span>
                         <button type="button"
@@ -70,9 +70,9 @@
                                 @click="etat.outilsOuverts = !etat.outilsOuverts">⋯ Plus</button>
                 </nav>
                 <span class="statut"
-                      :class="{ 'statut--non-sauvegarde': etat.modifie && !etat.enCours }">
+                      :class="{ 'statut--non-sauvegarde': etat.modifie && !etat.enregistrement }">
                         <template v-if="!etat.charge">Chargement…</template>
-                        <template v-else-if="etat.enCours">Sauvegarde…</template>
+                        <template v-else-if="etat.enregistrement">Sauvegarde…</template>
                         <template v-else-if="etat.succes">{{ etat.succes }}</template>
                         <template v-else-if="etat.modifie">● Non sauvegardé · {{ etat.nbPlantes }} {{ pluriel(etat.nbPlantes, 'plante') }}</template>
                         <template v-else>✓ {{ etat.nbPlantes }} {{ pluriel(etat.nbPlantes, 'plante') }}</template>
@@ -117,7 +117,7 @@
                                        :disabled="etat.modifie"><span class="case__texte">Voir les lignes clôturées</span></label>
                 </nav>
                 <p v-if="etat.colonnesManquantes.length"
-                   class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie qu'elle existe dans Grist sous ce nom (et que le widget est lié à Semis) : sans elle, le plan serait faux. Aucune étiquette n'est affichée et la sauvegarde est bloquée.</p>
+                   class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie les noms dans Grist.</p>
                 <p v-if="etat.message"
                    class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
                 <p v-if="etat.erreur"
@@ -134,8 +134,7 @@
                         <aside class="panneau"
                                :class="{ 'panneau--tablette': tabletteActive() }">
                                 <div class="panneau__entete">
-                                        <div v-if="etat.zoneActive"
-                                             class="ligne ligne--entre">
+                                        <div v-if="etat.zoneActive">
                                                 <button type="button"
                                                         class="pastille pastille--lieu pastille--choix"
                                                         title="Voir les plantes de toutes les zones"
@@ -151,7 +150,7 @@
                                            class="texte texte--note">Cliquer sur une zone</p>
                                         <input type="search"
                                                class="champ champ--compact"
-                                               placeholder="🔍 Rechercher…"
+                                               placeholder="Rechercher…"
                                                autocomplete="off"
                                                v-model="etat.recherche">
                                 </div>

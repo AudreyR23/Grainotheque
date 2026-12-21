@@ -33,7 +33,7 @@ Saisir les semis d'une journée dans la table **Semis**, et rappeler les variét
 - ✕ pour retirer. Bouton « Enregistrer » sous les cartes.
 - Après l'envoi : message « ✓ n semis enregistrés dans Semis. », rechargement des trois tables, de la fiche et de la section À semer. Si le rechargement échoue : « Enregistré, mais le rechargement a échoué… recharge le widget. »
 
-**🗓️ À semer en {mois} (n)** (`#appASemer`, repliable, ouverte au départ) :
+**🗓️ À semer en {mois} (n)** (`#appASemer`, repliable, fermée au départ ; « Ce mois-ci » l'ouvre et descend dessus) :
 
 - titre « (x sur n) » quand Sous abri ou Pleine terre est coché ; le nombre ne compte pas les variétés estompées ;
 - filtres : Mois (mois en cours par défaut), « Afficher aussi les déjà semées », Sous abri, Pleine terre (cumulables), Trier par (Nom ; % de germination, meilleur d'abord, puis nom) ;
@@ -108,6 +108,7 @@ Saisir les semis d'une journée dans la table **Semis**, et rappeler les variét
 - Bouton Enregistrer collé en bas de l'écran : il reste sous les cartes.
 - Renommer `Nb_saisons_manuel` en `Nb_saisons` : le nom est pris par la formule, Achat-repro écrit l'un, le Cahier lit les deux.
 - Espace libre sous la fiche (`padding-bottom`) pour que « Semis réalisés » remonte la fiche jusqu'en haut.
+- Ne pas replier automatiquement « À semer » après un « Semer ».
 
 ## Reste à faire
 

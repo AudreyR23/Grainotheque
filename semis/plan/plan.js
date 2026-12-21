@@ -2,7 +2,8 @@
 const TEXTES = {
   erreurChargement: (detail) => `Erreur de chargement : ${detail}`,
   sauvegarde: "Sauvegardé",
-  erreurSauvegarde: (detail) => `❌ Sauvegarde impossible : ${detail}`,
+  echecEnregistrement: (detail) =>
+    `Échec de l'enregistrement : ${detail} — rien n'a été écrit, tu peux réessayer.`,
 };
 
 // Colonnes lues : si l'une manque (renommée, supprimée), aucune étiquette n'est affichée et la sauvegarde est bloquée
@@ -474,7 +475,7 @@ const ZONES_DEF = [
     w: 120,
     h: 80,
     fill: "#f5f5f5",
-    stroke: "var(--gris-bordure)",
+    stroke: "var(--gris-moyen)",
     x: 1400,
     y: 500,
   },
@@ -606,8 +607,8 @@ const etat = Vue.reactive({
   charge: false, // true quand les données sont chargées
   mode: "view", // 'view' | 'edit' | 'plant' | 'select'
   modifie: false, // vrai tant que des changements ne sont pas sauvegardés
-  enCours: false, // sauvegarde en cours
-  nbPlantes: 0, // lignes Semis affichées dans le panneau
+  enregistrement: false, // sauvegarde en cours
+  nbPlantes: 0, // lignes Semis gardées (zone et recherche du panneau non comptées)
   tailleEtiquettes: 1, // facteur de taille commun à toutes les étiquettes (option du widget)
   modeTablette: "auto", // 'auto' | 'oui' | 'non' (option du widget)
   coupuresVisibles: false, // lignes de coupe A3 affichées
@@ -1304,7 +1305,7 @@ function commencerGlissementEtiquette(e, uid) {
 const svg = document.getElementById("plan");
 const vp = document.getElementById("viewport");
 
-// Drop depuis panel
+// Dépôt depuis le panneau
 svg.addEventListener("dragover", (e) => {
   if (etat.mode === "plant") e.preventDefault();
 });
@@ -1364,7 +1365,7 @@ svg.addEventListener("click", (e) => {
   poserEtiquette(etat.etiquetteChoisie, pointDuPlan(e, svg));
 });
 
-// Pan : bouton du milieu dans tous les modes, n'importe quel bouton en mode Vue
+// Déplacer la vue : bouton du milieu dans tous les modes, n'importe quel bouton en mode Vue
 vp.addEventListener("pointerdown", (e) => {
   if (drag || pointeurs.size >= 2) return;
   if (e.button !== 1 && etat.mode !== "view") return;
@@ -1499,7 +1500,7 @@ function capturer(e) {
    SAUVEGARDE
    ============================================= */
 async function sauvegarder() {
-  etat.enCours = true;
+  etat.enregistrement = true;
   try {
     const actions = [];
 
@@ -1572,9 +1573,9 @@ async function sauvegarder() {
     afficherSucces(TEXTES.sauvegarde);
   } catch (err) {
     console.error("❌ Erreur lors de la sauvegarde :", err);
-    etat.erreur = TEXTES.erreurSauvegarde(err.message);
+    etat.erreur = TEXTES.echecEnregistrement(err.message);
   } finally {
-    etat.enCours = false;
+    etat.enregistrement = false;
   }
 }
 function reinitialiserPlantes() {

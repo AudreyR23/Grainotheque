@@ -72,7 +72,7 @@ const TEXTES = {
   // Résultat de l'enregistrement
   succes: (n) => `✓ ${n} ${pluriel(n, "ligne mise", "lignes mises")} à jour.`,
   echecEnregistrement: (detail) =>
-    "Échec de l'enregistrement : " + detail + " — tes saisies sont conservées.",
+    `Échec de l'enregistrement : ${detail} — rien n'a été écrit, tu peux réessayer.`,
   echecRechargement: (detail) =>
     "Enregistré, mais le rechargement a échoué : " +
     detail +
@@ -151,7 +151,7 @@ function verifierColonnes(tab, nomTable, colonnes) {
 const recordsParId = {
   semis: new Map(),
   millesimes: new Map(),
-  historique: new Map(), // 'annee|lieu' → { id, varietes: [idVariete] } (table Historique_lieux)
+  historique: new Map(), // 'annee|lieu' → { id, annee, lieu, varietes, familles } (table Historique_lieux)
 };
 
 // ===== Saisies en attente =====
@@ -323,6 +323,13 @@ async function allerMere(idMillesime) {
     await Vue.nextTick();
   }
   aller("mere-" + idMillesime);
+}
+
+async function allerMeres() {
+  // Bouton « À contrôler » de l'en-tête : ouvre la section et descend dessus
+  etat.controleMeres = true;
+  await Vue.nextTick();
+  aller("appMeres");
 }
 // ===== Erreurs d'enregistrement =====
 function effacerErreurs() {
@@ -1464,7 +1471,16 @@ async function chargerChoix() {
 // ===== Vue =====
 Vue.createApp({
   setup() {
-    return { etat, nombreSaisies, aller, basculerTri, choisirTri, pluriel };
+    return {
+      etat,
+      nombreSaisies,
+      aller,
+      allerMeres,
+      allerFinSaison,
+      basculerTri,
+      choisirTri,
+      pluriel,
+    };
   },
 }).mount("#appEntete");
 Vue.createApp({

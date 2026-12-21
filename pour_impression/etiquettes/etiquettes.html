@@ -53,7 +53,7 @@
     <p v-if="etat.anneeRecolte === null"
        class="texte texte--erreur texte--gras entete__message">⚠ Année de récolte invalide : tape une année à 4 chiffres (ex. 2026).</p>
     <p v-if="etat.colonnesManquantes.length"
-       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne absente', 'Colonnes absentes') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie leur nom dans la table Semis : sans elles, les étiquettes seraient fausses.</p>
+       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie les noms dans Grist.</p>
     <p v-if="etat.erreur"
        class="texte texte--erreur texte--gras entete__message">{{ etat.erreur }}</p>
     <p v-if="etat.succes"
@@ -63,7 +63,7 @@
            class="ecran-seulement">
     <summary class="texte aide__titre">❔ Quelle ligne créer pour avoir une étiquette ?</summary>
     <div class="encart encart--info aide__contenu">
-      <div class="texte">Une étiquette = une ligne de la table <strong>Semis</strong> avec <strong>Nb_etiquettes</strong>. Les cas 🎨, 🧳 et ❓ se créent dans la page Grist « Nouvelle ligne d'étiquettes ». Après l'impression : « Marquer comme imprimées », puis achat-repro, case « Issu de mes étiquettes ».</div>
+      <div class="texte">Une étiquette = une ligne de la table <strong>Semis</strong> avec <strong>Nb_etiquettes</strong>. Les cas 🎨, 🧳 et ❓ se créent dans la page Grist « Nouvelle ligne d'étiquettes ». Après l'impression : « Marquer comme imprimées », puis Achat-repro, case « Issu de mes étiquettes ».</div>
 
       <div>
         <div class="texte texte--gras">🌱 Graines de mes plants semés ou de mes plantes mères</div>

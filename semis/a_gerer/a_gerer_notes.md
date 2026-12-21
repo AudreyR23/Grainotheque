@@ -1,6 +1,6 @@
 # À gérer (`semis/a_gerer`)
 
-> En prod (historique des lieux : en test) · mis à jour le 07/12/2026
+> Mis à jour le 07/12/2026. En prod.
 
 ## Rôle
 
@@ -13,7 +13,7 @@ Suivi de la saison : noter la germination des semis, noter les plantations et le
 - Choix lus dans les réglages des colonnes : `Semis.Ou` (emplacements proposés) et `Millesimes.Type_plant` (pastilles de « Devenir plante mère »). Lecture impossible : message dans l'en-tête, la liste « Où » est vide (« Aucun emplacement »).
 - **Semis**, colonnes lues et vérifiées (`COLONNES_SEMIS`) : `Nom`, `Variete`, `NomVariete`, `Type`, `Date_s`, `Nb_godets`, `Nb_graines`, `Graines_semees`, `Germes`, `Germes_attente`, `Germination_duree`, `Info_germination`, `Plantes`, `Oups`, `Don_p`, `Reste_a_planter`, `Date_p`, `Ou`, `Plante_mere`, `Millesime`, `Nb_etiquettes`, `Etiq_en_attente`, `Positions`, `Cloture`.
 - **Millesimes**, colonnes lues ou écrites et vérifiées (`COLONNES_MILLESIMES`) : `Nom`, `Variete`, `NomVariete`, `Type`, `Millesime`, `Origine`, `Nb_sachets`, `Qtte_graines`, `Nb_saisons_manuel`, `Plante_mere`, `Annee_plantation`, `Nb_plants`, `Type_plant`, `Statut_mere`, `Controle_mere`, `Germination_semis` et `Duree_cons_ecoulee` (formules), `Germination_historique`, `Annee_germination_ref`.
-- **Historique_lieux**, table créée pour cet outil (07/12), une ligne par lieu et par année ; colonnes vérifiées (`COLONNES_HISTORIQUE`) : `Annee` (Numérique), `Lieu` (Texte), `Varietes` (Liste de références vers `Varietes`, affichage `NomVariete`) `Familles` (formule lu par l'outil) :
+- **Historique_lieux**, table créée pour cet outil (07/12), une ligne par lieu et par année ; colonnes vérifiées (`COLONNES_HISTORIQUE`) : `Annee` (Numérique), `Lieu` (Texte), `Varietes` (Liste de références vers `Varietes`, affichage `NomVariete`), `Familles` (formule lu par l'outil) :
   ```python
   familles = []
   for v in $Varietes:
@@ -31,7 +31,7 @@ Suivi de la saison : noter la germination des semis, noter les plantations et le
 
 ## Fonctionnalités
 
-**En-tête** : statut ; navigation « En cours (n) » (s'il y a des saisies), « À vérifier (n) », « À planter (n) », « À contrôler (n) », « À clôturer (n) » (les nombres ne tiennent pas compte de la recherche ; les deux derniers boutons descendent sur la section sans l'ouvrir) ; messages (colonnes introuvables, erreur de chargement ou choix non lus, résumé d'un refus ou d'une erreur d'enregistrement, succès « ✓ N lignes mises à jour. ») ; recherche par nom et variété (accents ignorés, plusieurs mots) et menu « Trier par » (« Plus en retard - Plus ancien » ou « Nom »). La recherche et le tri valent pour À vérifier, À planter, À contrôler et le volet Fin de saison.
+**En-tête** : statut ; navigation « En cours (n) » (s'il y a des saisies), « À vérifier (n) », « À planter (n) », « À contrôler (n) », « À clôturer (n) » (les nombres ne tiennent pas compte de la recherche ; les deux derniers ouvrent leur section et descendent dessus) ; messages (colonnes introuvables, erreur de chargement ou choix non lus, résumé d'un refus ou d'une erreur d'enregistrement, succès « ✓ N lignes mises à jour. ») ; recherche par nom et variété (accents ignorés, plusieurs mots) et menu « Trier par » (« Plus en retard - Plus ancien » ou « Nom »). La recherche et le tri valent pour À vérifier, À planter, À contrôler et le volet Fin de saison.
 
 **À enregistrer (n)** (`#appEnCours`, visible s'il y a des saisies) : cartes orange regroupées en 🔍 Germination, 🪏 Plantation, 🪴 Plantes mères, au format « avant → après », puis 🧹 Fin de saison (une seule carte : « N lignes à clôturer · 🪴 N futures plantes mères »). Un clic sur une carte descend sur la carte d'origine (en vidant la recherche si elle la masque ; pour une plante mère, ouvre aussi À contrôler et coche « Inclure… ») ; ✕ annule la saisie (pour Fin de saison : tout le volet). Avertissements rouges repris des cartes (trop de germés, trop de plants saisis, emplacement manquant, lieux morts non cochés). Puis « Enregistrer ».
 
@@ -121,9 +121,10 @@ Dans Grist, vue de `Historique_lieux` filtrée sur un lieu, triée par `Annee` :
 - Deux messages d'erreur par refus : `etat.erreurs.verifier`, `.planter`, `.meres`, `.saison` dans la section (avec un `id` `erreur-…` pour y descendre) et `etat.erreurs.general` dans l'en-tête.
 - Un seul `Vue.watch` (recherche, tri, les deux cases « Inclure ») recalcule les quatre listes.
 - Une colonne manquante vide les données dans `recalculerTout` : aucune liste fausse, aucune saisie possible.
-- Historique : `recordsParId.historique` (clé « année|lieu » → `{ id, varietes }`), relu après chaque enregistrement, sinon une seconde clôture dans la même séance créerait une ligne en double. Les passages d'un même envoi sont regroupés par (année, lieu) avant d'écrire : une seule action par ligne. `Varietes` (liste de références) se lit avec `listeChoix` et s'écrit avec `enListeChoix`, comme une ChoiceList.
+- Historique : `recordsParId.historique` (clé « année|lieu » → `{ id, annee, lieu, varietes, familles }`), relu après chaque enregistrement, sinon une seconde clôture dans la même séance créerait une ligne en double. Les passages d'un même envoi sont regroupés par (année, lieu) avant d'écrire : une seule action par ligne. `Varietes` (liste de références) se lit avec `listeChoix` et s'écrit avec `enListeChoix`, comme une ChoiceList.
 - Un historique résumé (lieu × année) plutôt qu'une archive des lignes Semis : quelques dizaines de lignes par an.
 - `historiqueDuLieu(lieu)` renvoie des valeurs, le HTML écrit la phrase ; `NB_ANNEES_HISTORIQUE = 3`. Fonction propre à l'outil (un seul outil s'en sert).
+- Les colonnes manquantes sont vérifiées table par table avec verifierColonnes(tab, nomTable, colonnes). Cette fonction remplace seulement les entrées de sa table dans etat.colonnesManquantes (filtre sur « Table. »). Ainsi, une colonne remise dans Grist disparaît de l'alerte au rechargement suivant. Un écart avec le modèle du mémo.
 
 ## Points de vigilance
 
@@ -138,7 +139,7 @@ Dans Grist, vue de `Historique_lieux` filtrée sur un lieu, triée par `Annee` :
 - Millésime dont une partie des lignes est gardée : après suppression des autres, `Germination_semis` est recalculée sur les lignes gardées, et `Germination_affichee` la préfère à l'historique.
 - Lignes clôturées pas encore supprimées : Semis réalisés ne lit pas `Cloture` et les compte encore. Ne pas trop attendre pour les supprimer.
 - Historique : une plante mère n'y figure qu'à l'année de sa mort (pas pour chaque année passée au même endroit). Une ligne clôturée sans lieu n'y entre pas. Le lieu est écrit tel qu'il est dans `Semis.Ou` : un lieu renommé dans Grist donne une nouvelle série de lignes.
-- `Historique_lieux` doit exister **avant** l'outil dans la vraie base : sinon l'alerte « Colonne introuvable » bloque tout l'outil.
+- `Historique_lieux` doit exister **avant** l'outil dans la vraie base : sinon « Erreur de chargement » et l'outil ne s'affiche pas.
 
 ## Écarté (pour ne pas y revenir)
 
@@ -152,7 +153,7 @@ Dans Grist, vue de `Historique_lieux` filtrée sur un lieu, triée par `Annee` :
 
 ## Reste à faire
 
-Rien
+Rien.
 
 ## Idées (non décidées)
 

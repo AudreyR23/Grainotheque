@@ -38,7 +38,7 @@ const etat = Vue.reactive({
     filtreActif: false, // une case Sous abri / Pleine terre est cochée
     filtreSousAbri: false,
     filtrePleineTerre: false,
-    ouvert: true, // section dépliée
+    ouvert: false, // section repliée à l'ouverture de l'outil
     listeTriOuverte: false, // menu Tri ouvert
     listeMoisOuverte: false, // menu Mois ouvert
   },
@@ -66,7 +66,7 @@ const TEXTES = {
   succes: (n) =>
     `✓ ${n} ${pluriel(n, "semis enregistré", "semis enregistrés")} dans Semis.`,
   echecEnregistrement: (detail) =>
-    "Échec de l'enregistrement : " + detail + " — tes lignes sont conservées.",
+    `Échec de l'enregistrement : ${detail} — rien n'a été écrit, tu peux réessayer.`,
   echecRechargement: (detail) =>
     "Enregistré, mais le rechargement a échoué : " +
     detail +
@@ -111,7 +111,9 @@ async function chargerDonnees() {
   recordsParId.varietes.clear();
   recordsParId.millesimes.clear();
 
-  const manquantes = colonnesAbsentes(tabVarietes, COLONNES_VARIETES);
+  const manquantes = colonnesAbsentes(tabVarietes, COLONNES_VARIETES).map(
+    (c) => "Varietes." + c,
+  );
   etat.colonnesManquantes = manquantes;
 
   for (const v of tableEnLignes(tabVarietes)) {
@@ -736,9 +738,16 @@ function semer(l) {
   aller("appFiche");
 }
 
+async function allerASemer() {
+  // Bouton « Ce mois-ci » de l'en-tête : ouvre « À semer » et descend dessus
+  etat.aSemer.ouvert = true;
+  await Vue.nextTick();
+  aller("appASemer");
+}
+
 Vue.createApp({
   setup() {
-    return { etat, nombreAEnregistrer, aller, pluriel };
+    return { etat, nombreAEnregistrer, aller, allerASemer, pluriel };
   },
 }).mount("#appEntete");
 Vue.createApp({

@@ -41,17 +41,17 @@
       </button>
       <button type="button"
               class="btn"
-              @click="aller('appMeres')">
+              @click="allerMeres()">
         À contrôler ({{ etat.totalMeres }})
       </button>
       <button type="button"
               class="btn"
-              @click="aller('appFinSaison')">
+              @click="allerFinSaison()">
         À clôturer ({{ etat.totalFinSaison }})
       </button>
     </nav>
     <p v-if="etat.colonnesManquantes.length"
-       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Rien n'est affiché ni enregistré.</p>
+       class="texte texte--erreur texte--gras entete__message">⚠ {{ pluriel(etat.colonnesManquantes.length, 'Colonne introuvable', 'Colonnes introuvables') }} : {{ etat.colonnesManquantes.join(', ') }}. Vérifie les noms dans Grist.</p>
     <p v-if="etat.message"
        class="texte texte--erreur texte--gras entete__message">{{ etat.message }}</p>
     <p v-if="etat.erreurs.general"
@@ -66,7 +66,7 @@
       <input id="recherche"
              class="champ champ--compact"
              type="search"
-             placeholder="Filtrer par nom de variété…"
+             placeholder="Rechercher…"
              autocomplete="off"
              v-model="etat.recherche" />
       <div class="filtres">
@@ -137,8 +137,8 @@
               </div>
               <button type="button"
                       class="btn btn--suppr carte__action"
-                      title="Annuler cette saisie"
-                      :aria-label="`Annuler la saisie de ${r.nom}`"
+                      title="Retirer de la liste"
+                      :aria-label="`Retirer ${r.nom}`"
                       @click.stop="retirerSaisie(r.id)">
                 ✕
               </button>
@@ -181,8 +181,8 @@
               </div>
               <button type="button"
                       class="btn btn--suppr carte__action"
-                      title="Annuler cette saisie"
-                      :aria-label="`Annuler la saisie de ${r.nom}`"
+                      title="Retirer de la liste"
+                      :aria-label="`Retirer ${r.nom}`"
                       @click.stop="retirerSaisie(r.id)">
                 ✕
               </button>
@@ -233,8 +233,8 @@
               </div>
               <button type="button"
                       class="btn btn--suppr carte__action"
-                      title="Annuler"
-                      :aria-label="`Annuler le contrôle de ${r.nom}`"
+                      title="Retirer de la liste"
+                      :aria-label="`Retirer le contrôle de ${r.nom}`"
                       @click.stop="retirerMere(r.id)">
                 ✕
               </button>
@@ -255,8 +255,8 @@
               </div>
               <button type="button"
                       class="btn btn--suppr carte__action"
-                      title="Tout annuler"
-                      aria-label="Annuler la fin de saison"
+                      title="Retirer de la liste"
+                      aria-label="Retirer la fin de saison"
                       @click.stop="annulerClotures()">
                 ✕
               </button>
@@ -637,13 +637,10 @@
       </p>
       <section v-if="etat.finSaison"
                class="pile">
-        <div class="ligne">
-
-          <p v-if="etat.totalClotures"
-             class="texte texte--discret">
-            {{ etat.totalClotures }} {{ pluriel(etat.totalClotures, 'ligne clôturée', 'lignes clôturées') }}, à supprimer dans Grist (filtre Cloture).
-          </p>
-        </div>
+        <p v-if="etat.totalClotures"
+           class="texte texte--discret">
+          {{ etat.totalClotures }} {{ pluriel(etat.totalClotures, 'ligne clôturée', 'lignes clôturées') }}, à supprimer dans Grist (filtre Cloture).
+        </p>
 
         <h3>Au jardin, à décider ({{ etat.listeAuJardin.length }})</h3>
         <ul class="liste-carte grille">

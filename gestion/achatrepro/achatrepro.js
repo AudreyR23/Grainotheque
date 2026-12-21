@@ -140,7 +140,8 @@ const TEXTES = {
   sachetsReelsObligatoire: "Indiquer le nombre de sachets réels (au moins 1).",
 
   // --- Erreurs d'écriture et de lecture ---
-  erreur: (detail) => "❌ Erreur : " + detail,
+  echecEnregistrement: (detail) =>
+    `Échec de l'enregistrement : ${detail} — rien n'a été écrit, tu peux réessayer.`,
   varieteIntrouvable: "Variété introuvable dans la liste (recharge le widget).",
   originePasAjoutee: (detail) => "❌ Origine non ajoutée : " + detail,
   infoPasAjoutee: (detail) => "❌ Info non ajoutée : " + detail,
@@ -656,7 +657,7 @@ async function creerVariete() {
     ]);
     nouvelId = resultat && resultat.retValues ? resultat.retValues[0] : null;
   } catch (e) {
-    dire(TEXTES.erreur(e.message), true);
+    dire(TEXTES.echecEnregistrement(e.message), true);
     etat.enregistrement = false;
     return;
   }
@@ -938,7 +939,7 @@ async function enregistrerTout() {
   try {
     await grist.docApi.applyUserActions(actions);
   } catch (e) {
-    dire(TEXTES.erreur(e.message), true); // rien n'est écrit : les cartes restent
+    dire(TEXTES.echecEnregistrement(e.message), true); // rien n'est écrit : les cartes restent
     etat.enregistrement = false;
     return;
   }
