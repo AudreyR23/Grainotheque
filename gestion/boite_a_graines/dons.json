@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-15T07:49:53.104Z",
+  "genere_le": "2026-12-21T12:36:47.617Z",
   "varietes": [
     {
       "id": 1,
@@ -93,7 +93,32 @@
         "Sep"
       ],
       "croisement": "amarantes",
-      "sachets": 3
+      "sachets": 2
+    },
+    {
+      "id": 384,
+      "nom": "Amarante à grains",
+      "variete": "Rodale Red Leaf",
+      "type": "🌾 Lég-gra.",
+      "exposition": "",
+      "arrosage": "💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr",
+        "Mai"
+      ],
+      "semis_pleine_terre": [
+        "Avr",
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Juil",
+        "Aou",
+        "Sep"
+      ],
+      "croisement": "amarantes",
+      "sachets": 1
     },
     {
       "id": 243,
@@ -115,7 +140,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 7
+      "sachets": 6
     },
     {
       "id": 244,
@@ -137,7 +162,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 7
+      "sachets": 8
     },
     {
       "id": 15,
@@ -185,7 +210,7 @@
         "Oct"
       ],
       "croisement": "basilics",
-      "sachets": 3
+      "sachets": 1
     },
     {
       "id": 19,
@@ -209,7 +234,7 @@
         "Oct"
       ],
       "croisement": "tulsis",
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 22,
@@ -258,7 +283,32 @@
         "Oct"
       ],
       "croisement": "belles-de-nuit",
-      "sachets": 6
+      "sachets": 3
+    },
+    {
+      "id": 111,
+      "nom": "Belles de Nuit",
+      "variete": "À Fleurs Roses",
+      "type": "🌼 Fleurs",
+      "exposition": "⛅☀️",
+      "arrosage": "💧💧",
+      "semis_sous_abris": [
+        "Mar",
+        "Avr"
+      ],
+      "semis_pleine_terre": [
+        "Mai",
+        "Jui"
+      ],
+      "recolte_floraison": [
+        "Jui",
+        "Juil",
+        "Aou",
+        "Sep",
+        "Oct"
+      ],
+      "croisement": "belles-de-nuit",
+      "sachets": 1
     },
     {
       "id": 478,
@@ -283,63 +333,6 @@
         "Oct"
       ],
       "croisement": "belles-de-nuit",
-      "sachets": 1
-    },
-    {
-      "id": 114,
-      "nom": "Bleuet",
-      "variete": "Centaure Cyanus",
-      "type": "🌼 Fleurs",
-      "exposition": "☀️",
-      "arrosage": "💧",
-      "semis_sous_abris": [
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [
-        "Avr",
-        "Mai"
-      ],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "croisement": "",
-      "sachets": 1
-    },
-    {
-      "id": 116,
-      "nom": "Bourrache",
-      "variete": "À Fleurs Blanches",
-      "type": "🌼 Fleurs",
-      "exposition": "⛅☀️",
-      "arrosage": "💧💧",
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Avr",
-        "Mai",
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct",
-        "Nov"
-      ],
-      "croisement": "",
       "sachets": 1
     },
     {
@@ -394,7 +387,7 @@
         "Nov"
       ],
       "croisement": "carottes, sauvages comprises",
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 435,
@@ -473,7 +466,7 @@
         "Oct"
       ],
       "croisement": "concombres et cornichons",
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 251,
@@ -525,7 +518,7 @@
         "Oct"
       ],
       "croisement": "concombres et cornichons",
-      "sachets": 13
+      "sachets": 12
     },
     {
       "id": 25,
@@ -553,7 +546,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 254,
@@ -634,7 +627,7 @@
         "Nov"
       ],
       "croisement": "cosmos",
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 219,
@@ -664,7 +657,7 @@
         "Déc"
       ],
       "croisement": "betteraves et blettes",
-      "sachets": 5
+      "sachets": 2
     },
     {
       "id": 258,
@@ -751,7 +744,7 @@
         "Nov"
       ],
       "croisement": "courges maxima",
-      "sachets": 7
+      "sachets": 6
     },
     {
       "id": 273,
@@ -781,7 +774,7 @@
         "Nov"
       ],
       "croisement": "courgettes et courges pepo",
-      "sachets": 6
+      "sachets": 5
     },
     {
       "id": 275,
@@ -812,36 +805,6 @@
       ],
       "croisement": "courgettes et courges pepo",
       "sachets": 2
-    },
-    {
-      "id": 277,
-      "nom": "Courge Pepo",
-      "variete": "Melonnette Jaspee de Vendee",
-      "type": "🍅 Lég-fru.",
-      "exposition": "☀️",
-      "arrosage": "💧💧💧",
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct",
-        "Nov"
-      ],
-      "croisement": "courgettes et courges pepo",
-      "sachets": 1
     },
     {
       "id": 279,
@@ -934,36 +897,6 @@
       "sachets": 3
     },
     {
-      "id": 290,
-      "nom": "Courgette",
-      "variete": "Sélection Sativa",
-      "type": "🍅 Lég-fru.",
-      "exposition": "☀️",
-      "arrosage": "💧💧",
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Mai",
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "croisement": "",
-      "sachets": 1
-    },
-    {
       "id": 222,
       "nom": "Cresson de Pará",
       "variete": "Lemon Drops",
@@ -1018,7 +951,7 @@
         "Nov"
       ],
       "croisement": "",
-      "sachets": 4
+      "sachets": 2
     },
     {
       "id": 296,
@@ -1066,7 +999,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 302,
@@ -1236,7 +1169,7 @@
         "Oct"
       ],
       "croisement": "melons",
-      "sachets": 6
+      "sachets": 4
     },
     {
       "id": 310,
@@ -1360,7 +1293,7 @@
         "Oct"
       ],
       "croisement": "origans ou marjolaines",
-      "sachets": 4
+      "sachets": 3
     },
     {
       "id": 437,
@@ -1418,7 +1351,7 @@
         "Déc"
       ],
       "croisement": "",
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 318,
@@ -1443,7 +1376,7 @@
         "Déc"
       ],
       "croisement": "",
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 404,
@@ -1484,7 +1417,7 @@
         "Sep"
       ],
       "croisement": "",
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 321,
@@ -1531,7 +1464,7 @@
         "Oct"
       ],
       "croisement": "poivrons et piments",
-      "sachets": 5
+      "sachets": 4
     },
     {
       "id": 325,
@@ -1579,7 +1512,7 @@
         "Oct"
       ],
       "croisement": "poivrons et piments",
-      "sachets": 6
+      "sachets": 5
     },
     {
       "id": 68,
@@ -1606,7 +1539,7 @@
         "Nov"
       ],
       "croisement": "",
-      "sachets": 8
+      "sachets": 7
     },
     {
       "id": 73,
@@ -1659,29 +1592,6 @@
       "sachets": 2
     },
     {
-      "id": 415,
-      "nom": "Sorgho",
-      "variete": "Black Amber Cane",
-      "type": "🌾 Lég-gra.",
-      "exposition": "☀️",
-      "arrosage": "💧",
-      "semis_sous_abris": [
-        "Avr"
-      ],
-      "semis_pleine_terre": [
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "croisement": "sorghos",
-      "sachets": 6
-    },
-    {
       "id": 416,
       "nom": "Sorgho",
       "variete": "Dwarf Mayo",
@@ -1728,35 +1638,6 @@
       "sachets": 1
     },
     {
-      "id": 172,
-      "nom": "Souci",
-      "variete": "Bonbon orange",
-      "type": "🌼 Fleurs",
-      "exposition": "⛅☀️",
-      "arrosage": "💧💧",
-      "semis_sous_abris": [
-        "Mar"
-      ],
-      "semis_pleine_terre": [
-        "Mar",
-        "Avr",
-        "Mai",
-        "Jui",
-        "Juil"
-      ],
-      "recolte_floraison": [
-        "Mai",
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct",
-        "Nov"
-      ],
-      "croisement": "soucis",
-      "sachets": 4
-    },
-    {
       "id": 173,
       "nom": "Souci",
       "variete": "Calendula officinalis",
@@ -1783,7 +1664,7 @@
         "Nov"
       ],
       "croisement": "soucis",
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 174,
@@ -1863,7 +1744,7 @@
         "Sep"
       ],
       "croisement": "",
-      "sachets": 8
+      "sachets": 5
     },
     {
       "id": 182,
@@ -1938,7 +1819,7 @@
         "Sep"
       ],
       "croisement": "tagètes",
-      "sachets": 7
+      "sachets": 6
     },
     {
       "id": 341,
@@ -1984,30 +1865,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 6
-    },
-    {
-      "id": 344,
-      "nom": "Tomate",
-      "variete": "Cornue des Andes",
-      "type": "🍅 Lég-fru.",
-      "exposition": "☀️☀️",
-      "arrosage": "💧💧",
-      "semis_sous_abris": [
-        "Fév",
-        "Mar",
-        "Avr"
-      ],
-      "semis_pleine_terre": [],
-      "recolte_floraison": [
-        "Jui",
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "croisement": "",
-      "sachets": 2
+      "sachets": 5
     },
     {
       "id": 345,
@@ -2053,7 +1911,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 6
+      "sachets": 4
     },
     {
       "id": 348,
@@ -2099,7 +1957,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 2
+      "sachets": 1
     },
     {
       "id": 352,
@@ -2122,7 +1980,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 354,
@@ -2191,7 +2049,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 7
+      "sachets": 6
     },
     {
       "id": 358,
@@ -2260,7 +2118,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 9
+      "sachets": 8
     },
     {
       "id": 362,
@@ -2352,7 +2210,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 5
+      "sachets": 4
     },
     {
       "id": 371,
@@ -2375,7 +2233,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 6
+      "sachets": 5
     },
     {
       "id": 372,
@@ -2398,7 +2256,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 6
+      "sachets": 4
     },
     {
       "id": 373,
@@ -2421,7 +2279,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 7
+      "sachets": 5
     },
     {
       "id": 375,
@@ -2444,7 +2302,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 5
+      "sachets": 4
     },
     {
       "id": 376,
@@ -2490,7 +2348,7 @@
         "Oct"
       ],
       "croisement": "",
-      "sachets": 8
+      "sachets": 7
     },
     {
       "id": 378,
@@ -2514,32 +2372,6 @@
       ],
       "croisement": "",
       "sachets": 4
-    },
-    {
-      "id": 189,
-      "nom": "Tournesol",
-      "variete": "Irish Eyes",
-      "type": "🌼 Fleurs",
-      "exposition": "☀️",
-      "arrosage": "💧💧",
-      "semis_sous_abris": [
-        "Mar",
-        "Avr",
-        "Mai"
-      ],
-      "semis_pleine_terre": [
-        "Avr",
-        "Mai",
-        "Jui"
-      ],
-      "recolte_floraison": [
-        "Juil",
-        "Aou",
-        "Sep",
-        "Oct"
-      ],
-      "croisement": "",
-      "sachets": 1
     },
     {
       "id": 191,
@@ -2617,7 +2449,7 @@
         "Oct"
       ],
       "croisement": "tournesols",
-      "sachets": 4
+      "sachets": 3
     },
     {
       "id": 197,
@@ -2640,7 +2472,7 @@
         "Mai"
       ],
       "croisement": "",
-      "sachets": 3
+      "sachets": 2
     },
     {
       "id": 198,
@@ -2666,7 +2498,7 @@
         "Oct"
       ],
       "croisement": "zinnias",
-      "sachets": 3
+      "sachets": 1
     },
     {
       "id": 202,
